@@ -1,0 +1,25 @@
+{
+  "scope": "Unmodified MIT-licensed Lodash library for owned HTTP correctness and AI form tests. Test fixture only, not shipped runtime dependency or full library API compatibility claim.",
+  "repository": "https://github.com/lodash/lodash",
+  "tag": "4.18.1",
+  "tag_object": "454999199c880707789e941d14e5a62e0c7527fa",
+  "commit": "cb0b9b9212521c08e3eafe7c8cb0af1b42b6649e",
+  "files": [
+    {
+      "path": "benchmarks/vendor/lodash-4.18.1.js",
+      "upstream_path": "lodash.js",
+      "bytes": 545945,
+      "sha256": "f5465f55566bf544aad0a31c6135889ca1ed81eea8f53ec61c6cbe86926f07cf",
+      "git_blob_sha1": "8634cab16747f81f9336d1a231dc501af460179d",
+      "url": "https://raw.githubusercontent.com/lodash/lodash/cb0b9b9212521c08e3eafe7c8cb0af1b42b6649e/lodash.js"
+    },
+    {
+      "path": "licenses/lodash-4.18.1-LICENSE.txt",
+      "upstream_path": "LICENSE",
+      "bytes": 1952,
+      "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc",
+      "git_blob_sha1": "77c42f1408a38a0609cac12c887616cb21bfb736",
+      "url": "https://raw.githubusercontent.com/lodash/lodash/cb0b9b9212521c08e3eafe7c8cb0af1b42b6649e/LICENSE"
+    }
+  ]
+}

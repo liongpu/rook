@@ -1,0 +1,533 @@
+[
+  {
+    "name": "bare-static-alias",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}}</script><script type=module>import {value} from \"pkg\";done(value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "bare-dynamic-alias",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}}</script><script type=module>try{done((await import(\"pkg\")).value)}catch(e){done(e.name)}</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "prefix-and-more-specific-key",
+    "html": "<script type=importmap>{\"imports\": {\"pkg/\": \"./vendor/\", \"pkg/special.js\": \"./two.js\"}}</script><script type=module>const a=await import(\"pkg/a.js\"),b=await import(\"pkg/special.js\");done([a.value,b.value])</script>",
+    "expected": [
+      1,
+      2
+    ],
+    "files": {
+      "/vendor/a.js": "export const value=1",
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "scoped-alias-over-global",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"scopes\": {\"./nested/\": {\"pkg\": \"./two.js\"}}}</script><script type=module src=\"./nested/main.js\"></script>",
+    "expected": 2,
+    "files": {
+      "/nested/main.js": "import {value} from \"pkg\";done(value)",
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "scope-falls-back-to-less-specific",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"scopes\": {\"./\": {\"other\": \"./two.js\"}, \"./nested/\": {\"unused\": \"./two.js\"}}}</script><script type=module src=\"./nested/main.js\"></script>",
+    "expected": 1,
+    "files": {
+      "/nested/main.js": "import {value} from \"pkg\";done(value)",
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "null-scope-blocks-global-fallback",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"scopes\": {\"./\": {\"pkg\": null}}}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "numeric-address-blocks",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": 7}}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "bare-address-blocks",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"one.js\"}}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "prefix-nonslash-address-blocks",
+    "html": "<script type=importmap>{\"imports\": {\"pkg/\": \"./one.js\"}}</script><script type=module>try{await import(\"pkg/x.js\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "prefix-backtracking-rejected",
+    "html": "<script type=importmap>{\"imports\": {\"pkg/\": \"./vendor/\"}}</script><script type=module>try{await import(\"pkg/../one.js\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "prefix-encoded-backtracking-rejected",
+    "html": "<script type=importmap>{\"imports\": {\"pkg/\": \"./vendor/\"}}</script><script type=module>try{await import(\"pkg/%2e%2e/one.js\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "URL-key-normalization",
+    "html": "<script type=importmap>{\"imports\": {\"./a/../x.js\": \"./two.js\"}}</script><script type=module>import {value} from \"./x.js\";done(value)</script>",
+    "expected": 2,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "non-special-prefix-not-applied",
+    "html": "<script type=importmap>{\"imports\": {\"foo:pkg/\": \"./vendor/\"}}</script><script type=module>done(import.meta.resolve(\"foo:pkg/x\"))</script>",
+    "expected": "foo:pkg/x",
+    "files": {}
+  },
+  {
+    "name": "non-HTTP-key-can-map-to-checked-HTTP",
+    "html": "<script type=importmap>{\"imports\": {\"node:owned\": \"./one.js\"}}</script><script type=module>import {value} from \"node:owned\";done(value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "base-captured-per-map",
+    "html": "<base href=\"./a/\"><script type=importmap>{\"imports\": {\"first\": \"./one.js\"}}</script><script>document.querySelector(\"base\").href=\"./b/\"</script><script type=importmap>{\"imports\": {\"second\": \"./two.js\"}}</script><script type=module>done([(await import(\"first\")).value,(await import(\"second\")).value])</script>",
+    "expected": [
+      1,
+      2
+    ],
+    "files": {
+      "/a/one.js": "export const value=1",
+      "/b/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "multiple-maps-first-definition-wins",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}}</script><script type=importmap>{\"imports\": {\"pkg\": \"./two.js\", \"second\": \"./two.js\"}}</script><script type=module>done([(await import(\"pkg\")).value,(await import(\"second\")).value])</script>",
+    "expected": [
+      1,
+      2
+    ],
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "failed-bare-resolution-may-be-defined-later",
+    "html": "<script type=module>try{import.meta.resolve(\"pkg\")}catch(e){}const map=document.createElement(\"script\");map.type=\"importmap\";map.text=JSON.stringify({\"imports\": {\"pkg\": \"./one.js\"}});document.body.appendChild(map);done((await import(\"pkg\")).value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "successful-resolution-cannot-be-remapped",
+    "html": "<script type=module>const before=import.meta.resolve(\"./one.js\");const map=document.createElement(\"script\");map.type=\"importmap\";map.text=JSON.stringify({\"imports\": {\"./one.js\": \"./two.js\"}});document.body.appendChild(map);done([import.meta.resolve(\"./one.js\")===before,(await import(\"./one.js\")).value])</script>",
+    "expected": [
+      true,
+      1
+    ],
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "late-prefix-affecting-successful-resolution-is-dropped",
+    "html": "<script type=module>import.meta.resolve(\"./vendor/one.js\");const map=document.createElement(\"script\");map.type=\"importmap\";map.text=JSON.stringify({\"imports\": {\"./vendor/\": \"./replacement/\"}});document.body.appendChild(map);done(import.meta.resolve(\"./vendor/new.js\").endsWith(\"/vendor/new.js\"))</script>",
+    "expected": true,
+    "files": {}
+  },
+  {
+    "name": "new-scope-does-not-remap-resolved-referrer",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}}</script><script type=module>const first=await import(\"pkg\");const map=document.createElement(\"script\");map.type=\"importmap\";map.text=JSON.stringify({\"scopes\": {\"./\": {\"pkg\": \"./two.js\"}, \"./nested/\": {\"pkg\": \"./two.js\"}}});document.body.appendChild(map);const second=await import(\"pkg\"),third=await import(\"./nested/main.js\");done([first.value,second.value,third.value])</script>",
+    "expected": [
+      1,
+      1,
+      2
+    ],
+    "files": {
+      "/nested/main.js": "export {value} from \"pkg\"",
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "normalization-collision-uses-last-JSON-entry",
+    "html": "<script type=importmap>{\"imports\": {\"./one.js\": \"./one.js\", \"./x/../one.js\": \"./two.js\"}}</script><script type=module>done((await import(\"./one.js\")).value)</script>",
+    "expected": 2,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "JSON-duplicate-key-uses-last-value",
+    "html": "<script type=importmap>{\"imports\":{\"pkg\":\"./one.js\",\"pkg\":\"./two.js\"}}</script><script type=module>done((await import(\"pkg\")).value)</script>",
+    "expected": 2,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "proto-property-is-data",
+    "html": "<script type=importmap>{\"imports\": {\"__proto__\": \"./one.js\"}}</script><script type=module>done([(await import(\"__proto__\")).value,typeof Object.prototype.value])</script>",
+    "expected": [
+      1,
+      "undefined"
+    ],
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "page-JSON-and-prototype-poisoning-ignored",
+    "html": "<script>JSON.parse=()=>{throw Error(\"page JSON\")};Object.defineProperty(Object.prototype,\"imports\",{get(){throw Error(\"inherited getter\")},configurable:true})</script><script type=importmap>{}</script><script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}}</script><script type=module>done((await import(\"pkg\")).value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "UTF16-unpaired-bare-keys-remain-distinct",
+    "html": "<script>addEventListener(\"error\",e=>done({name:e.error.name}))</script><script type=importmap>{\"imports\": {\"\\ud800\": \"./one.js\", \"\\ud801\": \"./two.js\"}}</script><script type=module>import {value as a} from \"\\ud800\";import {value as b} from \"\\ud801\";done([a,b])</script>",
+    "expected": [
+      1,
+      2
+    ],
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "expected_by_engine": {
+      "chrome": {
+        "name": "TypeError"
+      }
+    },
+    "transport_reference_difference": "Chrome 159 ignores these unpaired-UTF16 import-map keys and rejects resolution; Rook retains distinct UTF16 bare keys. Not a shared output or conformance win."
+  },
+  {
+    "name": "invalid-root-atomic",
+    "html": "<script type=importmap>[]</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "invalid-scopes-atomic",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"scopes\": null}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "invalid-scope-map-atomic",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"scopes\": {\"./\": 7}}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "invalid-integrity-atomic",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"integrity\": false}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "invalid-JSON-map-nonfatal",
+    "html": "<script type=importmap>{</script><script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}}</script><script type=module>done((await import(\"pkg\")).value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "external-map-not-fetched",
+    "html": "<script type=importmap src=\"./map.json\">{\"imports\":{\"pkg\":\"./one.js\"}}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/map.json": {
+        "source": "{\"imports\":{\"pkg\":\"./one.js\"}}",
+        "mime": "application/json"
+      },
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/map.json": 0
+    }
+  },
+  {
+    "name": "padded-map-type-inert",
+    "html": "<script type=\" importmap \">{\"imports\":{\"pkg\":\"./one.js\"}}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "fragment-map-inert",
+    "html": "<div id=slot></div><script>document.getElementById(\"slot\").innerHTML=\"<script type=importmap>{\\\"imports\\\": {\\\"pkg\\\": \\\"./one.js\\\"}}<\\/script>\"</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "detached-map-registered-at-connection",
+    "html": "<script type=module>const m=document.createElement(\"script\");m.type=\"importmap\";m.text='{\"imports\":{\"pkg\":\"./one.js\"}}';let before;try{import.meta.resolve(\"pkg\");before=\"wrong\"}catch(e){before=e.name}document.body.appendChild(m);done([before,(await import(\"pkg\")).value])</script>",
+    "expected": [
+      "TypeError",
+      1
+    ],
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "removing-and-reinserting-map-does-not-reprocess",
+    "html": "<script type=module>const m=document.createElement(\"script\");m.type=\"importmap\";m.text='{\"imports\":{\"pkg\":\"./one.js\"}}';document.body.appendChild(m);m.remove();m.text='{\"imports\":{\"pkg\":\"./two.js\"}}';document.body.appendChild(m);done((await import(\"pkg\")).value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "integrity-map-enforced-on-static-dependency",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"integrity\": {\"./one.js\": \"sha256-bqGWd6jQbl0dvhaniczO/Nv1pe00G+a54BOyhSYbBFM=\"}}</script><script type=module>import {value} from \"pkg\";done(value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "integrity-map-rejects-dynamic-dependency",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"integrity\": {\"./one.js\": \"sha256-YmFk\"}}</script><script type=module>try{await import(\"pkg\");done(\"wrong\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "explicit-root-integrity-overrides-map",
+    "html": "<script type=importmap>{\"integrity\": {\"./root.js\": \"sha256-YmFk\"}}</script><script type=module src=\"./root.js\" integrity=\"sha256-vYvk1tzdn3ogbJ5KZRvq9OikWf05BzzA7fmnoTTNRoM=\"></script>",
+    "expected": 3,
+    "files": {
+      "/root.js": "done(3)"
+    }
+  },
+  {
+    "name": "integrity-map-applies-to-external-root",
+    "html": "<script type=importmap>{\"integrity\": {\"./root.js\": \"sha256-YmFk\"}}</script><script type=module src=\"./root.js\" onerror=\"done('blocked')\"></script>",
+    "expected": "blocked",
+    "files": {
+      "/root.js": "done(3)"
+    }
+  },
+  {
+    "name": "integrity-first-definition-wins",
+    "html": "<script type=importmap>{\"integrity\": {\"./one.js\": \"sha256-bqGWd6jQbl0dvhaniczO/Nv1pe00G+a54BOyhSYbBFM=\"}}</script><script type=importmap>{\"integrity\": {\"./one.js\": \"sha256-YmFk\"}}</script><script type=module>done((await import(\"./one.js\")).value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "meta-resolve-is-not-a-fetch",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}}</script><script type=module>done(import.meta.resolve(\"pkg\").endsWith(\"/one.js\"))</script>",
+    "expected": true,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    },
+    "request_counts": {
+      "/one.js": 0
+    }
+  },
+  {
+    "name": "scopes-without-trailing-slash-are-exact",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"scopes\": {\"./nested/main.js\": {\"pkg\": \"./two.js\"}}}</script><script type=module src=\"./nested/main.js\"></script>",
+    "expected": 2,
+    "files": {
+      "/nested/main.js": "import {value} from \"pkg\";done(value)",
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "invalid-scope-URL-ignored",
+    "html": "<script type=importmap>{\"imports\": {\"pkg\": \"./one.js\"}, \"scopes\": {\"https://[\": {\"pkg\": \"./two.js\"}}}</script><script type=module>done((await import(\"pkg\")).value)</script>",
+    "expected": 1,
+    "files": {
+      "/one.js": "export const value=1",
+      "/two.js": "export const value=2"
+    }
+  },
+  {
+    "name": "ordered-module-before-classic",
+    "html": "<script>addEventListener(\"load\",()=>done(seq));for(const [kind,src] of [[\"module\", \"./slow.js\"], [\"classic\", \"./fast.js\"]]){const s=document.createElement(\"script\");if(kind===\"module\")s.type=\"module\";s.async=false;s.src=src;document.body.appendChild(s)}</script>",
+    "expected": [
+      "slow",
+      "fast"
+    ],
+    "files": {
+      "/slow.js": {
+        "source": "seq.push(\"slow\")",
+        "delay": 0.05
+      },
+      "/fast.js": "seq.push(\"fast\")"
+    }
+  },
+  {
+    "name": "ordered-classic-before-module",
+    "html": "<script>addEventListener(\"load\",()=>done(seq));for(const [kind,src] of [[\"classic\", \"./slow.js\"], [\"module\", \"./fast.js\"]]){const s=document.createElement(\"script\");if(kind===\"module\")s.type=\"module\";s.async=false;s.src=src;document.body.appendChild(s)}</script>",
+    "expected": [
+      "slow",
+      "fast"
+    ],
+    "files": {
+      "/slow.js": {
+        "source": "seq.push(\"slow\")",
+        "delay": 0.05
+      },
+      "/fast.js": "seq.push(\"fast\")"
+    }
+  },
+  {
+    "name": "ordered-module-before-module",
+    "html": "<script>addEventListener(\"load\",()=>done(seq));for(const [kind,src] of [[\"module\", \"./slow.js\"], [\"module\", \"./fast.js\"]]){const s=document.createElement(\"script\");if(kind===\"module\")s.type=\"module\";s.async=false;s.src=src;document.body.appendChild(s)}</script>",
+    "expected": [
+      "slow",
+      "fast"
+    ],
+    "files": {
+      "/slow.js": {
+        "source": "seq.push(\"slow\")",
+        "delay": 0.05
+      },
+      "/fast.js": "seq.push(\"fast\")"
+    }
+  },
+  {
+    "name": "ordered-module-TLA-does-not-block-next",
+    "html": "<script>addEventListener(\"load\",()=>seq.push(\"load\"));for(const src of [\"./slow.js\",\"./fast.js\"]){const s=document.createElement(\"script\");s.type=\"module\";s.async=false;s.src=src;document.body.appendChild(s)}</script>",
+    "expected": [
+      "first",
+      "second",
+      "load",
+      "end"
+    ],
+    "files": {
+      "/slow.js": "seq.push(\"first\");await new Promise(r=>setTimeout(r,40));seq.push(\"end\");done(seq)",
+      "/fast.js": "seq.push(\"second\")"
+    }
+  },
+  {
+    "name": "ordered-module-fetch-failure-releases-queue",
+    "html": "<script>addEventListener(\"load\",()=>done(seq));for(const src of [\"./missing.js\",\"./fast.js\"]){const s=document.createElement(\"script\");s.type=\"module\";s.async=false;s.src=src;s.onerror=()=>seq.push(\"error\");document.body.appendChild(s)}</script>",
+    "expected": [
+      "error",
+      "fast"
+    ],
+    "files": {
+      "/fast.js": "seq.push(\"fast\")"
+    }
+  },
+  {
+    "name": "HTMLScriptElement-interface-and-feature-detection",
+    "html": "<script>const s=document.createElement(\"script\");let error;try{new HTMLScriptElement()}catch(e){error=e.name}done([s instanceof HTMLScriptElement,s instanceof HTMLElement,Object.prototype.toString.call(s),HTMLScriptElement.supports(\"classic\"),HTMLScriptElement.supports(\"module\"),HTMLScriptElement.supports(\"importmap\"),HTMLScriptElement.supports(\"Module\"),error])</script>",
+    "expected": [
+      true,
+      true,
+      "[object HTMLScriptElement]",
+      true,
+      true,
+      true,
+      false,
+      "TypeError"
+    ],
+    "files": {}
+  }
+]

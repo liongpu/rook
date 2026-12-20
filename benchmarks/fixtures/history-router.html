@@ -1,0 +1,22 @@
+<!doctype html>
+<title>History Router</title>
+<h1 id="route">Home</h1>
+<input id="name" value="">
+<button id="next">Next</button>
+<form id="save" method="post" action="save"><input id="submitted" name="name"><button id="send">Save</button></form>
+<script>
+const routeNode = document.getElementById('route');
+const routeBody = document.body;
+function showRoute() {
+    const state = history.state;
+    routeNode.textContent = state ? state.label : 'Home';
+    document.getElementById('submitted').value = state ? state.label : '';
+}
+document.getElementById('next').onclick = () => {
+    const state = {label: document.getElementById('name').value, nested: {count: 2}};
+    history.pushState(state, '', 'history-router/two#view');
+    state.nested.count = 99;
+    showRoute();
+};
+onpopstate = showRoute;
+</script>

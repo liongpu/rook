@@ -1,0 +1,3 @@
+<!doctype html><html><head><title>Warm external CSS</title><link rel=stylesheet href="__BASE__external-main.css"></head><body>
+<label>Name<input id=name value=initial></label><button id=go>Submit</button><p id=status>Waiting</p>
+<script>document.getElementById("go").addEventListener("click",()=>{const s=document.getElementById("status");s.textContent="Hello "+document.getElementById("name").value;s.style.marginTop="3px";s.setAttribute("data-done","")})</script></body></html>

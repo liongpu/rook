@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rook native positioned layout</title>
+<style>
+  body { margin: 0; background-color: white }
+  #outer { position: relative; z-index: 1; width: 220px; height: 110px;
+           padding: 10px; border: 4px solid #555; background-color: #eeeeee }
+  #clipper { width: 60px; height: 50px; overflow: hidden; background-color: #13a15a }
+  #negative { position: absolute; z-index: -1; left: 10px; top: 10px;
+              width: 100px; height: 28px; background-color: #e53340 }
+  #escape { position: absolute; left: calc(50% + 12px); top: calc(1em * 2);
+            width: 40px; height: 20px; background-color: #245cca }
+  #overlay { position: absolute; z-index: 2; left: 144px; top: 36px;
+             width: 18px; height: 14px; background-color: #e53340 }
+  #stretch { position: absolute; left: 8px; right: 12px; bottom: 8px;
+             height: 14px; background-color: #13a15a }
+  #scroller { position: relative; margin-top: 10px; width: 200px; height: 80px;
+              overflow: hidden; background-color: #eeeeee }
+  #scroll-content { height: 180px }
+  #scrolled { position: absolute; top: 110px; left: 36px;
+              width: 42px; height: 20px; background-color: #245cca }
+  #fixed { position: fixed; left: 280px; top: 15px; width: 36px; height: 24px;
+           background-color: #e53340 }
+  #grid { position: relative; display: grid; margin-top: 10px; width: 220px;
+          grid-template-columns: 60px 1fr; grid-template-rows: 30px 40px;
+          gap: 10px; background-color: #eeeeee }
+  #first, #second, #third { background-color: #67a9f5 }
+  #grid-action { position: absolute; grid-column: 2 / 3; grid-row: 2 / 3;
+                 left: 10px; right: 10px; top: 5px; bottom: 5px;
+                 background-color: #13a15a }
+  #flex { display: flex; margin-top: 10px; width: 240px; height: 50px;
+          justify-content: center; align-items: center; background-color: #eeeeee }
+  #flex-static { position: absolute; width: 30px; height: 20px; background-color: #245cca }
+  #page-end { height: 900px }
+</style>
+<div id="outer">
+  <div id="negative"></div>
+  <div id="clipper"><div id="escape"></div></div>
+  <div id="overlay"></div>
+  <div id="stretch"></div>
+</div>
+<div id="scroller">
+  <div id="scroll-content"></div>
+  <div id="scrolled"></div>
+  <div id="fixed"></div>
+</div>
+<div id="grid">
+  <div id="first"></div><div id="second"></div><div id="third"></div>
+  <div id="grid-action" role="button" aria-label="Activate positioned grid area"
+       onclick="document.documentElement.dataset.positionedAction = this.id"></div>
+</div>
+<div id="flex">
+  <div id="flex-static"></div>
+</div>
+<div id="page-end"></div>

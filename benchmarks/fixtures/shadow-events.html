@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Shadow event paths</title>
+<style>
+  body { margin: 0 }
+  #point { display:block; width:120px; height:72px }
+  .control { display:block; width:120px; height:72px; padding:0; border:0 }
+</style>
+<div id="point"></div>
+<div id="open-host"></div>
+<div id="slot-host"><b id="light" slot="content">Light</b></div>
+<div id="nested-host"></div>
+<div id="movement-host"></div>
+<script>
+const byId = id => document.getElementById(id);
+const point = byId("point").attachShadow({mode:"closed"});
+point.innerHTML = '<button id="point-button" class="control">Activate</button>'
+  + '<style>.control { display:block; width:120px; height:72px; padding:0; border:0 }</style>'
+  + '<button id="point-other">Other</button>';
+const openTree = byId("open-host").attachShadow({mode:"open"});
+openTree.innerHTML = '<section id="open-wrapper"><i id="open-leaf">Leaf</i></section>';
+const slots = byId("slot-host").attachShadow({mode:"closed"});
+slots.innerHTML = '<section id="slot-wrapper"><slot id="content-slot" name="content"></slot></section>';
+const nested = byId("nested-host").attachShadow({mode:"closed"});
+nested.innerHTML = '<div id="inner-host"><b id="inner-light">Inner light</b></div>';
+const inner = nested.getElementById("inner-host").attachShadow({mode:"open"});
+inner.innerHTML = '<slot id="inner-slot"></slot>';
+const movement = byId("movement-host").attachShadow({mode:"closed"});
+movement.innerHTML = '<mark id="moving">Moving</mark>';
+
+document.body.dataset.pointTrace = "";
+point.getElementById("point-button").addEventListener("click", event => {
+  document.body.dataset.pointTrace = [
+    event.target.id, event.currentTarget.id,
+    event.composedPath().includes(point), event.composed
+  ].join("|");
+});
+byId("point").addEventListener("click", event => {
+  document.body.dataset.pointTrace += "/" + [
+    event.target.id, event.currentTarget.id, event.eventPhase,
+    event.composedPath().includes(point),
+    event.composedPath().includes(point.getElementById("point-button"))
+  ].join("|");
+});
+</script>

@@ -1,0 +1,493 @@
+[
+  {
+    "name": "wrappers-and-owner",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\"),b=document.getElementById(\"b\");return [f instanceof HTMLFormElement,b instanceof HTMLButtonElement,x.form===f,f.elements.length,f.method,f.enctype];",
+    "expected": [
+      true,
+      true,
+      true,
+      2,
+      "get",
+      "application/x-www-form-urlencoded"
+    ]
+  },
+  {
+    "name": "external-order-and-repeated-names",
+    "html": "<input name=a value=before form=f><form id=f><input name=a value=inside></form><input name=a value=after form=f>",
+    "source": "return [...new FormData(document.getElementById(\"f\"))];",
+    "expected": [
+      [
+        "a",
+        "before"
+      ],
+      [
+        "a",
+        "inside"
+      ],
+      [
+        "a",
+        "after"
+      ]
+    ]
+  },
+  {
+    "name": "owner-reassociation",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form><form id=g></form>",
+    "source": "const x=document.getElementById(\"x\"),g=document.getElementById(\"g\");x.setAttribute(\"form\",\"g\");return [x.form===g,document.getElementById(\"f\").elements.length];",
+    "expected": [
+      true,
+      1
+    ]
+  },
+  {
+    "name": "duplicate-id-first-nonform",
+    "html": "<p id=f></p><form id=f></form><input id=x form=f>",
+    "source": "return document.getElementById(\"x\").form===null;",
+    "expected": true
+  },
+  {
+    "name": "detached-ancestor-before-form-attribute",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\");x.setAttribute(\"form\",\"missing\");f.remove();return x.form===f;",
+    "expected": true
+  },
+  {
+    "name": "namespace-form-shadow",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form><form id=g></form>",
+    "source": "const x=document.getElementById(\"x\");x.setAttributeNS(\"urn:page\",\"form\",\"g\");return x.form===document.getElementById(\"f\");",
+    "expected": true
+  },
+  {
+    "name": "values-readonly-disabled-hidden",
+    "html": "<form id=f><input name=a value=1 readonly><input name=b disabled value=no><input type=hidden name=h value=2><input type=hidden name=_charset_ value=bad><textarea name=t>A\nB</textarea></form>",
+    "source": "return [...new FormData(document.getElementById(\"f\"))];",
+    "expected": [
+      [
+        "a",
+        "1"
+      ],
+      [
+        "h",
+        "2"
+      ],
+      [
+        "_charset_",
+        "UTF-8"
+      ],
+      [
+        "t",
+        "A\nB"
+      ]
+    ]
+  },
+  {
+    "name": "first-legend-exemption",
+    "html": "<form id=f><fieldset disabled><legend><input name=a value=yes></legend><input name=b value=no><legend><input name=c value=no></legend></fieldset></form>",
+    "source": "return [...new FormData(document.getElementById(\"f\"))];",
+    "expected": [
+      [
+        "a",
+        "yes"
+      ]
+    ]
+  },
+  {
+    "name": "datalist-descendants-excluded",
+    "html": "<form id=f><datalist><input name=a value=no></datalist><input name=b value=yes></form>",
+    "source": "return [...new FormData(document.getElementById(\"f\"))];",
+    "expected": [
+      [
+        "b",
+        "yes"
+      ]
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        [
+          "a",
+          "no"
+        ],
+        [
+          "b",
+          "yes"
+        ]
+      ]
+    },
+    "reference_note": "HTML constructing-the-entry-list step 5.1 skips datalist descendants. Chrome 159 observed retains the input under datalist but includes its entry; Rook follows the standard skip."
+  },
+  {
+    "name": "submitter-only",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),b=document.getElementById(\"b\");return [[...new FormData(f)],[...new FormData(f,b)]];",
+    "expected": [
+      [
+        [
+          "x",
+          "old"
+        ]
+      ],
+      [
+        [
+          "x",
+          "old"
+        ],
+        [
+          "go",
+          "yes"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "submitter-errors",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form><form id=g><button id=foreign>Other</button></form>",
+    "source": "const f=document.getElementById(\"f\"),r=[];for(const n of [document.getElementById(\"x\"),document.getElementById(\"foreign\")]){try{f.requestSubmit(n)}catch(e){r.push(e.name)}}return r;",
+    "expected": [
+      "TypeError",
+      "NotFoundError"
+    ]
+  },
+  {
+    "name": "private-submit-event-slot",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const b=document.getElementById(\"b\"),e=new SubmitEvent(\"submit\",{submitter:b,bubbles:true,cancelable:true});return [e.submitter===b,e.bubbles,e.cancelable,e.isTrusted];",
+    "expected": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "required-invalid-is-cancelable-nonbubble",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\"),r=[];x.value=\"\";x.required=true;f.addEventListener(\"invalid\",()=>r.push(\"bubble\"));x.addEventListener(\"invalid\",e=>{r.push([e.bubbles,e.cancelable]);e.preventDefault()});return [f.checkValidity(),x.validity.valueMissing,x.validity.valid,r];",
+    "expected": [
+      false,
+      true,
+      false,
+      [
+        [
+          false,
+          true
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "custom-validity-live",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const x=document.getElementById(\"x\"),v=x.validity;x.setCustomValidity(\"blocked\");const a=[v.valid,v.customError,x.validationMessage,x.checkValidity()];x.setCustomValidity(\"\");return [a,v.valid];",
+    "expected": [
+      [
+        false,
+        true,
+        "blocked",
+        false
+      ],
+      true
+    ]
+  },
+  {
+    "name": "readonly-barred-required",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const x=document.getElementById(\"x\");x.value=\"\";x.required=true;x.readOnly=true;return [x.willValidate,x.checkValidity()];",
+    "expected": [
+      false,
+      true
+    ]
+  },
+  {
+    "name": "submit-cancel-stops-formdata",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),r=[];f.addEventListener(\"submit\",e=>{r.push([e.submitter===document.getElementById(\"b\"),e.bubbles,e.cancelable]);e.preventDefault()});f.addEventListener(\"formdata\",()=>r.push(\"bad\"));f.requestSubmit(document.getElementById(\"b\"));return r;",
+    "expected": [
+      [
+        true,
+        true,
+        true
+      ]
+    ]
+  },
+  {
+    "name": "request-submit-reentrancy",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\");let count=0;f.onsubmit=e=>{count++;f.requestSubmit();e.preventDefault()};f.requestSubmit();return count;",
+    "expected": 1
+  },
+  {
+    "name": "invalid-stops-submit",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\"),r=[];x.value=\"\";x.required=true;x.oninvalid=()=>r.push(\"invalid\");f.onsubmit=e=>{r.push(\"bad\");e.preventDefault()};f.requestSubmit();return r;",
+    "expected": [
+      "invalid"
+    ]
+  },
+  {
+    "name": "novalidate-bypasses-required",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\"),r=[];x.value=\"\";x.required=true;f.noValidate=true;f.onsubmit=e=>{r.push(\"submit\");e.preventDefault()};f.requestSubmit();return r;",
+    "expected": [
+      "submit"
+    ]
+  },
+  {
+    "name": "submitter-formnovalidate",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\"),b=document.getElementById(\"b\"),r=[];x.value=\"\";x.required=true;b.formNoValidate=true;f.onsubmit=e=>{r.push(\"submit\");e.preventDefault()};f.requestSubmit(b);return r;",
+    "expected": [
+      "submit"
+    ]
+  },
+  {
+    "name": "formdata-mutations-and-private-slots",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\");f.onformdata=e=>{e.formData.set(\"x\",\"new\");e.formData.append(\"a\",\"1\");e.formData.append(\"a\",\"2\")};const d=new FormData(f);return [[...d],d.get(\"x\"),d.getAll(\"a\"),d.has(\"no\")];",
+    "expected": [
+      [
+        [
+          "x",
+          "new"
+        ],
+        [
+          "a",
+          "1"
+        ],
+        [
+          "a",
+          "2"
+        ]
+      ],
+      "new",
+      [
+        "1",
+        "2"
+      ],
+      false
+    ]
+  },
+  {
+    "name": "formdata-construction-reentrancy",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\");let result;f.onformdata=()=>{try{new FormData(f)}catch(e){result=e.name}};new FormData(f);return result;",
+    "expected": "InvalidStateError"
+  },
+  {
+    "name": "formdata-usv-repeats-set-delete",
+    "html": "<p>Data</p>",
+    "source": "const d=new FormData();d.append(\"a\",\"1\");d.append(\"b\",\"2\");d.append(\"a\",\"3\");d.set(\"a\",\"\\ud800\");d.append(\"c\",\"😀\");d.delete(\"b\");return [[...d],d.get(\"missing\"),[...d.keys()],[...d.values()]];",
+    "expected": [
+      [
+        [
+          "a",
+          "�"
+        ],
+        [
+          "c",
+          "😀"
+        ]
+      ],
+      null,
+      [
+        "a",
+        "c"
+      ],
+      [
+        "�",
+        "😀"
+      ]
+    ]
+  },
+  {
+    "name": "checked-values-and-radio-group",
+    "html": "<form id=f><input id=a name=c type=checkbox><input id=r1 name=r type=radio checked value=1><input id=r2 name=r type=radio checked value=2></form>",
+    "source": "const a=document.getElementById(\"a\"),r1=document.getElementById(\"r1\"),r2=document.getElementById(\"r2\");const before=[r1.checked,r2.checked];a.checked=true;r1.checked=true;return [before,r2.checked,[...new FormData(document.getElementById(\"f\"))]];",
+    "expected": [
+      [
+        false,
+        true
+      ],
+      false,
+      [
+        [
+          "c",
+          "on"
+        ],
+        [
+          "r",
+          "1"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "checkbox-click-preactivation-and-cancel",
+    "html": "<input id=x type=checkbox>",
+    "source": "const x=document.getElementById(\"x\"),r=[];x.onclick=e=>{r.push(x.checked);e.preventDefault()};x.click();return [r,x.checked];",
+    "expected": [
+      [
+        true
+      ],
+      false
+    ]
+  },
+  {
+    "name": "checkbox-click-events",
+    "html": "<input id=x type=checkbox>",
+    "source": "const x=document.getElementById(\"x\"),r=[];for(const t of [\"click\",\"input\",\"change\"])x.addEventListener(t,()=>r.push([t,x.checked]));x.click();return r;",
+    "expected": [
+      [
+        "click",
+        true
+      ],
+      [
+        "input",
+        true
+      ],
+      [
+        "change",
+        true
+      ]
+    ]
+  },
+  {
+    "name": "checkbox-cancel-preserves-unrelated-edit",
+    "html": "<input id=x type=checkbox><input id=y type=checkbox>",
+    "source": "const x=document.getElementById(\"x\"),y=document.getElementById(\"y\");x.onclick=e=>{y.checked=true;e.preventDefault()};x.click();return [x.checked,y.checked];",
+    "expected": [
+      false,
+      true
+    ]
+  },
+  {
+    "name": "select-default-and-value",
+    "html": "<form id=f><select id=s name=s><option value=a>A</option><option value=b>B</option></select></form>",
+    "source": "const s=document.getElementById(\"s\"),before=[s.value,s.selectedIndex];s.value=\"b\";return [before,s.selectedIndex,[...new FormData(document.getElementById(\"f\"))]];",
+    "expected": [
+      [
+        "a",
+        0
+      ],
+      1,
+      [
+        [
+          "s",
+          "b"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "select-disabled-multiple-options",
+    "html": "<form id=f><select id=s name=s multiple><option selected value=a>A</option><optgroup disabled><option selected value=no>No</option></optgroup><option selected disabled value=no>No</option><option selected> C  D </option></select></form>",
+    "source": "return [...new FormData(document.getElementById(\"f\"))];",
+    "expected": [
+      [
+        "s",
+        "a"
+      ],
+      [
+        "s",
+        "C D"
+      ]
+    ]
+  },
+  {
+    "name": "select-required-placeholder",
+    "html": "<select id=s required><option value=\"\">Choose</option><option value=yes>Yes</option></select>",
+    "source": "const s=document.getElementById(\"s\"),a=[s.value,s.checkValidity()];s.selectedIndex=1;return [a,s.value,s.checkValidity()];",
+    "expected": [
+      [
+        "",
+        false
+      ],
+      "yes",
+      true
+    ]
+  },
+  {
+    "name": "reset-values-no-input-change",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form><textarea id=t>default</textarea>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\"),r=[];x.value=\"changed\";for(const t of [\"reset\",\"input\",\"change\"])f.addEventListener(t,()=>r.push(t));f.reset();return [x.value,r];",
+    "expected": [
+      "old",
+      [
+        "reset"
+      ]
+    ]
+  },
+  {
+    "name": "reset-cancel",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\");x.value=\"new\";f.onreset=e=>e.preventDefault();f.reset();return x.value;",
+    "expected": "new"
+  },
+  {
+    "name": "reset-retains-custom-validity",
+    "html": "<form id=f><input id=x name=x value=old><button id=b name=go value=yes>Go</button></form>",
+    "source": "const f=document.getElementById(\"f\"),x=document.getElementById(\"x\");x.setCustomValidity(\"keep\");f.reset();return x.validationMessage;",
+    "expected": "keep"
+  },
+  {
+    "name": "radio-existing-default-attribute-does-not-reset",
+    "html": "<input id=a name=r type=radio checked><input id=b name=r type=radio>",
+    "source": "const a=document.getElementById(\"a\"),b=document.getElementById(\"b\");b.checked=true;const before=[a.checked,b.checked];a.defaultChecked=true;return [before,a.checked,b.checked];",
+    "expected": [
+      [
+        false,
+        true
+      ],
+      false,
+      true
+    ]
+  },
+  {
+    "name": "checkbox-dirty-default-and-reset",
+    "html": "<form id=f><input id=x type=checkbox checked></form>",
+    "source": "const x=document.getElementById(\"x\");x.checked=false;x.defaultChecked=true;const a=x.checked;document.getElementById(\"f\").reset();return [a,x.checked];",
+    "expected": [
+      false,
+      true
+    ]
+  },
+  {
+    "name": "single-option-deselect-restores-default",
+    "html": "<select id=s><option id=o value=a>A</option></select>",
+    "source": "const s=document.getElementById(\"s\"),o=document.getElementById(\"o\");o.selected=false;const a=[o.selected,s.selectedIndex];s.value=\"missing\";return [a,s.selectedIndex,s.value];",
+    "expected": [
+      [
+        true,
+        0
+      ],
+      -1,
+      ""
+    ]
+  },
+  {
+    "name": "existing-selected-attribute-does-not-reset",
+    "html": "<select id=s><option id=a value=a selected>A</option><option id=b value=b>B</option></select>",
+    "source": "const a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),s=document.getElementById(\"s\");b.selected=true;a.defaultSelected=true;return [a.selected,b.selected,s.value];",
+    "expected": [
+      false,
+      true,
+      "b"
+    ]
+  },
+  {
+    "name": "radio-auto-uncheck-dirty-flag-reference-difference",
+    "html": "<form><input id=a name=r type=radio checked><input id=b name=r type=radio></form>",
+    "source": "const a=document.getElementById(\"a\"),b=document.getElementById(\"b\");b.checked=true;a.defaultChecked=false;a.defaultChecked=true;return [a.checked,b.checked];",
+    "expected": [
+      true,
+      false
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        false,
+        true
+      ]
+    },
+    "reference_note": "HTML radio group checkedness propagation does not invoke the checked IDL setter that sets dirtiness; after removing/readding checked, Rook restores a checked and unchecks b. Chrome 159 observed keeps a unchecked even when b is later unchecked. Explicit reference difference, not a shared output."
+  }
+]

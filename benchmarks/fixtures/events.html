@@ -1,0 +1,6 @@
+<!doctype html><html><head><title>Event task</title></head><body>
+<input id="name" value="initial"><button id="go">Go</button><p id="status">Waiting</p>
+<script>
+document.getElementById('name').addEventListener('input',function(){this.setAttribute('data-event','input');});
+document.getElementById('go').onclick=()=>{document.getElementById('status').textContent='Hello '+document.getElementById('name').value;};
+</script></body></html>

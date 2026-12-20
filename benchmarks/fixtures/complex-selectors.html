@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Logical selector lists</title>
+<style>
+  body { margin: 0; background-color: white; }
+  .breadcrumbs { display: flex; list-style: none; gap: 6px; margin: 0; padding: 0; }
+  .breadcrumbs li { display: flex; width: 24px; height: 18px; background-color: rgb(230, 230, 230); }
+  .breadcrumbs li::after { content: none; }
+  :is(.breadcrumbs li, :rook-unknown(), #123):not(:last-child)::after {
+    content: ""; display: block; width: 18px; height: 18px;
+    background-color: red; mask-size: cover; mask-image: url(complex-selector-mask.svg);
+  }
+  :where(main #tail) { color: red; }
+  li { color: green; }
+  :where(main #tail) { color: red; }
+  :is(#missing, .breadcrumbs > li + li) { color: blue; }
+  .breadcrumbs li { color: green; }
+  :not(#none, :rook-unknown()), #tail { display: none; }
+  :is(.breadcrumbs > #tail, ::before) { background-color: rgb(200, 200, 200); }
+</style>
+<main data-selector=":is(main > .breadcrumbs > li + li, #tail):not(:where(#middle))">
+  <ol class="breadcrumbs"><li id="first"></li><!-- keep the element siblings adjacent --><li id="middle"></li><li id="tail"></li></ol>
+  <div id="host" class="outside"><template shadowrootmode="open">
+    <style>
+      :is(:host(.outside), #unused) > .inside { color: blue; }
+      :where(:host) .inside { background-color: rgb(230, 230, 230); }
+      .outside .inside, :not(.unrelated) > .inside { color: red !important; }
+    </style>
+    <div class="inside" id="inside">Scoped</div>
+  </template></div>
+  <span id="123">Numeric ID</span>
+</main>
+<script>
+  globalThis.selectorState = () => {
+    const ids = (scope, selector) => Array.from(scope.querySelectorAll(selector), x => x.id);
+    const css = (id, property, pseudo) => getComputedStyle(document.getElementById(id), pseudo)[property];
+    const shadow = document.getElementById("host").shadowRoot;
+    const inside = shadow.querySelector("#inside");
+    let strict = false;
+    try { document.querySelector("li:not(#none, :rook-unknown())"); }
+    catch { strict = true; }
+    return {
+      lists: ids(document, ":is(, main .breadcrumbs > #first, :rook-unknown(), #123, #first + #middle, ::before,)"),
+      siblings: ids(document, "li:where(#first ~ li):not(.breadcrumbs > #middle)"),
+      empty: ids(document, ":is(#123, :rook-unknown(), ::before)"),
+      strict,
+      color: ["first", "middle", "tail"].map(id => css(id, "color")),
+      content: ["first", "middle", "tail"].map(id => css(id, "content", "::after")),
+      tail: [css("tail", "display"), css("tail", "backgroundColor")],
+      scoped: [ids(document, ":is(#inside)"), ids(shadow, ":is(.outside .inside, #inside)"),
+        getComputedStyle(inside).color, getComputedStyle(inside).backgroundColor],
+    };
+  };
+</script>

@@ -1,0 +1,258 @@
+[
+  {
+    "name": "past-name-and-id-retain-after-renames",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x'),a=f.old===x,b=f.x===x;x.name='new';x.id='renamed';return [a,b,f.old===x,f.x===x,f.new===x,f.renamed===x]})())",
+    "expected": "[true,true,true,true,true,true]"
+  },
+  {
+    "name": "past-names-tree-source-age-order",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');void f.old;x.name='second';void f.second;x.name='third';return Object.getOwnPropertyNames(f)})())",
+    "expected": "[\"0\",\"1\",\"x\",\"third\",\"old\",\"second\",\"y\",\"other\"]",
+    "expected_chrome": "[\"0\",\"1\"]",
+    "reference_note": "Chrome159 omits unenumerable named keys from ownKeys; WebIDL includes visible supported names. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "past-name-remove-reinsert-cannot-revive",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';x.remove();f.append(x);return [f.old===undefined,f.new===x]})())",
+    "expected": "[true,true]"
+  },
+  {
+    "name": "past-name-form-attribute-roundtrip-cannot-revive",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';x.setAttribute('form','g');x.removeAttribute('form');return [x.form===f,f.old===undefined]})())",
+    "expected": "[true,true]"
+  },
+  {
+    "name": "same-owner-form-attribute-keeps-alias",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';x.setAttribute('form','f');x.removeAttribute('form');return f.old===x})())",
+    "expected": "true"
+  },
+  {
+    "name": "namespaced-form-keeps-alias",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';x.setAttributeNS('urn:owned','p:form','g');x.removeAttributeNS('urn:owned','form');return f.old===x})())",
+    "expected": "true"
+  },
+  {
+    "name": "first-ID-insertion-then-removal-revokes-external-alias",
+    "html": "<!doctype html><input id=x name=old form=f><form id=f></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';const div=document.createElement('div');div.id='f';f.before(div);div.remove();return [x.form===f,f.old===undefined]})())",
+    "expected": "[true,true]"
+  },
+  {
+    "name": "form-ID-roundtrip-revokes-external-alias",
+    "html": "<!doctype html><input id=x name=old form=f><form id=f></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';f.id='away';f.id='f';return [x.form===f,f.old===undefined]})())",
+    "expected": "[true,true]"
+  },
+  {
+    "name": "shared-table-subtree-keeps-alias",
+    "html": "<!doctype html><table id=t><form id=f><tr><td><input id=x name=old></table></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old,t=document.getElementById('t');x.name='new';t.remove();document.body.append(t);return f.old===x})())",
+    "expected": "true"
+  },
+  {
+    "name": "whole-explicit-form-subtree-revokes-on-disconnect",
+    "html": "<!doctype html><div id=h><input id=x name=old form=f><form id=f></form></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('h'),f=document.getElementById('f'),x=f.old;x.name='new';h.remove();document.body.append(h);return [x.form===f,f.old===undefined]})())",
+    "expected": "[true,true]"
+  },
+  {
+    "name": "new-candidate-replaces-past-map-entry",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';const y=document.createElement('input');y.name='old';f.append(y);const a=f.old===y;y.remove();return [a,f.old===undefined]})())",
+    "expected": "[true,true]"
+  },
+  {
+    "name": "multi-match-does-not-create-past-entry",
+    "html": "<!doctype html><form id=f><input name=a id=x><input name=a id=y></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),g=f.a;document.getElementById('x').name='x';document.getElementById('y').name='y';return [g instanceof RadioNodeList,g.length,f.a===undefined]})())",
+    "expected": "[true,0,true]",
+    "expected_chrome": "[true,0,false]",
+    "reference_note": "Chrome159 retains a past-name result after a multi-match collection is renamed; current HTML only records a single candidate on named getter. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "single-after-group-does-create-past-entry",
+    "html": "<!doctype html><form id=f><input name=a id=x><input name=a id=y></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),g=f.a,x=document.getElementById('x');document.getElementById('y').name='y';const a=f.a===x;x.name='new';return [a,g.length,f.a===x]})())",
+    "expected": "[true,0,true]"
+  },
+  {
+    "name": "group-source-does-not-switch-between-controls-and-images",
+    "html": "<!doctype html><form id=f><img id=a name=g><img id=b name=g></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),images=f.g;const r1=document.createElement('input'),r2=document.createElement('input');for(const [r,id] of [[r1,'r1'],[r2,'r2']]){r.type='radio';r.name='g';r.id=id;r.value=id;f.append(r)}r2.checked=true;const controls=f.g,a=[Array.from(images,e=>e.id),images.value,Array.from(controls,e=>e.id),controls.value];r1.remove();r2.remove();return [a,controls.length,Array.from(f.g,e=>e.id)]})())",
+    "expected": "[[[\"a\",\"b\"],\"\",[\"r1\",\"r2\"],\"r2\"],0,[\"a\",\"b\"]]"
+  },
+  {
+    "name": "named-descriptor-remembers-past-entry",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');Object.getOwnPropertyDescriptor(f,'old');x.name='new';return f.old===x})())",
+    "expected": "true"
+  },
+  {
+    "name": "has-remembers-past-entry",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x'),a='old' in f;x.name='new';return [a,f.old===x]})())",
+    "expected": "[true,true]"
+  },
+  {
+    "name": "ownKeys-alone-does-not-remember",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');Reflect.ownKeys(f);x.name='new';return f.old===undefined})())",
+    "expected": "true"
+  },
+  {
+    "name": "Object-keys-descriptor-steps-remember",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');const keys=Object.keys(f);x.name='new';return [keys,f.old===x]})())",
+    "expected": "[[\"0\",\"1\"],true]",
+    "expected_chrome": "[[\"0\",\"1\"],false]",
+    "reference_note": "Chrome159 omits named ownKeys and does not run their descriptor getter during Object.keys; WebIDL includes those keys and gets descriptors. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "delete-does-not-remember",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x'),a=Reflect.deleteProperty(f,'old');x.name='new';return [a,f.old===undefined]})())",
+    "expected": "[false,true]",
+    "expected_chrome": "[true,true]",
+    "reference_note": "Chrome159 Reflect.deleteProperty success differs from the readonly supported-name Delete rule. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "define-supported-name-rejects-without-remembering",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x'),a=Reflect.defineProperty(f,'old',{value:5});x.name='new';return [a,f.old===undefined]})())",
+    "expected": "[false,true]",
+    "expected_chrome": "[true,false]",
+    "reference_note": "Chrome159 Reflect.defineProperty succeeds and records the name; WebIDL rejects readonly supported names without invoking their getter. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "named-assignment-strict-sloppy-and-Reflect",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;f.old=5;const a=Reflect.set(f,'old',6);let e;try{(()=>{'use strict';f.old=7})()}catch(x){e=x.name}return [f.old===x,a,e]})())",
+    "expected": "[true,false,\"TypeError\"]",
+    "expected_chrome": "[true,true,\"TypeError\"]",
+    "reference_note": "Chrome159 Reflect.set success differs from readonly-name Set result, while strict assignment still throws. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "named-and-indexed-descriptors",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');return ['0','old'].map(k=>{const d=Object.getOwnPropertyDescriptor(f,k);return [d.value===x,d.writable,d.enumerable,d.configurable]})})())",
+    "expected": "[[true,false,true,true],[true,false,false,true]]"
+  },
+  {
+    "name": "unknown-numeric-index-cannot-be-defined",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f');return [Reflect.defineProperty(f,'99',{value:5,configurable:true}),Reflect.set(f,'99',5),Reflect.deleteProperty(f,'99'),f[99]===undefined]})())",
+    "expected": "[false,false,true,true]",
+    "expected_chrome": "[true,true,true,true]",
+    "reference_note": "Chrome159 Reflect define/set succeed for unsupported numeric properties despite no visible indexed property; WebIDL rejects all indexed definitions without an indexed setter. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "numeric-names-enumerate-without-indexed-fallback",
+    "html": "<!doctype html><form id=f><input name=99><input name=\"01\"><input name=\"-1\"><input name=\"4294967295\"></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f');return [Object.getOwnPropertyNames(f),f[99]===undefined,f['01']===f[1],f[-1]===f[2],f['4294967295']===f[3]]})())",
+    "expected": "[[\"0\",\"1\",\"2\",\"3\",\"99\",\"01\",\"-1\",\"4294967295\"],true,true,true,true]",
+    "expected_chrome": "[[\"0\",\"1\",\"2\",\"3\"],true,true,true,true]",
+    "reference_note": "Chrome159 omits named ownKeys; WebIDL supported names include numeric names even when indexed lookup suppresses named fallback. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "own-expando-shadows-later-control",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f');f.future=5;const x=document.createElement('input');x.name='future';f.append(x);const a=f.future===5,b=Reflect.deleteProperty(f,'future');return [a,b,f.future===x]})())",
+    "expected": "[true,true,true]",
+    "expected_chrome": "[false,true,true]",
+    "reference_note": "Chrome159 named interception masks an existing expando; WebIDL visibility gives own properties priority. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "nonconfig-expando-remains-own",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f');Object.defineProperty(f,'future',{value:5,configurable:false});const x=document.createElement('input');x.name='future';f.append(x);const d=Object.getOwnPropertyDescriptor(f,'future');return [f.future===5,d.configurable,Reflect.deleteProperty(f,'future')]})())",
+    "expected": "[true,false,false]",
+    "expected_chrome": "[false,true,false]",
+    "reference_note": "Chrome159 normalizes nonconfigurable expando requests and later names mask their value; WebIDL retains the actual own descriptor. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "Reflect-set-other-receiver-ignores-named",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),child=Object.create(f);return [Reflect.set(f,'old',5,child),child.old,Object.hasOwn(child,'old'),Reflect.set(f,'0',5,child),Reflect.set(f,'99',5,child),child[99]]})())",
+    "expected": "[true,5,true,false,true,5]",
+    "expected_chrome": "[true,5,true,true,true,5]",
+    "reference_note": "Chrome159 Reflect.set returns success for a readonly indexed property; WebIDL applies the readonly indexed descriptor even with another receiver. Independently observed in installed Chrome159; Rook follows https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops and https://html.spec.whatwg.org/multipage/forms.html#dom-form-nameditem. Not a shared/performance contract."
+  },
+  {
+    "name": "symbol-properties-and-prevent-extensions",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),s=Symbol();f[s]=5;return [f[s],Reflect.ownKeys(f).at(-1)===s,Reflect.preventExtensions(f),Object.isExtensible(f)]})())",
+    "expected": "[5,true,false,true]"
+  },
+  {
+    "name": "image-input-type-keeps-past-alias",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=f.old;x.name='new';x.type='image';return [f.old===x,f.new===undefined,Array.from(f.elements,e=>e.id)]})())",
+    "expected": "[true,true,[\"y\"]]"
+  },
+  {
+    "name": "descendant-tag-name-live-and-template-boundaries",
+    "html": "<!doctype html><div id=h><span id=x name=n class=\"a b\"></span><svg><g id=g name=n class=a></g></svg><template><span name=n></span></template></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('h'),t=h.getElementsByTagName('*'),n=document.getElementsByName('n');const a=[t instanceof HTMLCollection,n instanceof NodeList,Array.from(t,e=>e.localName),Array.from(n,e=>e.id),t.namedItem('g').id];const y=document.createElement('span');y.id='y';y.name='n';h.append(y);return [a,t.length,n.length]})())",
+    "expected": "[[true,true,[\"span\",\"svg\",\"g\",\"template\"],[\"x\"],\"g\"],5,1]"
+  },
+  {
+    "name": "descendant-class-intersection-live",
+    "html": "<!doctype html><div id=h><p id=x class=\"a b\"></p><svg><g id=g class=a></g></svg></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('h'),a=h.getElementsByClassName(' a a b '),b=h.getElementsByClassName('a');const first=[Array.from(a,e=>e.id),Array.from(b,e=>e.id),h.getElementsByClassName('').length];document.getElementById('x').className='b';return [first,a.length,Array.from(b,e=>e.id)]})())",
+    "expected": "[[[\"x\"],[\"x\",\"g\"],0],0,[\"g\"]]"
+  },
+  {
+    "name": "descendant-tag-namespace-and-qualified-case",
+    "html": "<!doctype html><div id=h><input id=x><svg><g id=g></g></svg></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('h'),x=document.createElementNS('urn:owned','p:Upper');h.append(x);return [h.getElementsByTagName('INPUT').length,h.getElementsByTagName('p:Upper').length,h.getElementsByTagName('p:upper').length,h.getElementsByTagNameNS('urn:owned','Upper').length,h.getElementsByTagNameNS('*','g').length,h.getElementsByTagNameNS(null,'input').length,Array.from(h.getElementsByTagNameNS('http://www.w3.org/2000/svg','*'),e=>e.localName)]})())",
+    "expected": "[1,1,0,1,1,0,[\"svg\",\"g\"]]"
+  },
+  {
+    "name": "descendant-method-brands-arguments-and-coercion",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),r=[];for(const fn of [()=>document.getElementsByName(),()=>f.getElementsByTagName(),()=>f.getElementsByTagNameNS('*'),()=>f.getElementsByClassName(),()=>Element.prototype.getElementsByTagName.call(document,'*'),()=>Document.prototype.getElementsByTagName.call(f,'*'),()=>document.getElementsByName(Symbol())])try{fn();r.push('ok')}catch(e){r.push(e.name)}let coerced=0;try{Element.prototype.getElementsByTagName.call({}, {toString(){coerced++;return '*'}})}catch{}return [r,coerced]})())",
+    "expected": "[[\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\"],0]"
+  },
+  {
+    "name": "descendant-conversion-reentrancy-sees-new-node",
+    "html": "<!doctype html><div id=h></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('h');const c=h.getElementsByTagName({toString(){h.append(document.createElement('p'));return '*'}});return [c.length,c[0].localName]})())",
+    "expected": "[1,\"p\"]"
+  },
+  {
+    "name": "descendant-returned-names-ignore-page-getters",
+    "html": "<!doctype html><form id=f><input id=x name=old value=one><input id=y name=other value=two></form><form id=g></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const c=document.getElementsByTagName('input');Element.prototype.getAttribute=()=> 'forged';Object.defineProperty(Element.prototype,'id',{get:()=> 'forged'});return [c.namedItem('x')===document.querySelector('#x'),c.x===document.querySelector('#x'),document.getElementsByName('old')[0]===document.querySelector('#x')]})())",
+    "expected": "[true,true,true]"
+  },
+  {
+    "name": "descendant-live-name-after-real-attribute-change",
+    "html": "<!doctype html><div id=h><span name=n></span></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('h'),c=document.getElementsByName('n'),y=document.createElement('span');y.setAttribute('name','n');h.append(y);return [c.length,c[1]===y]})())",
+    "expected": "[2,true]"
+  },
+  {
+    "name": "name-is-not-a-global-element-reflection",
+    "html": "<!doctype html><div id=h></div>",
+    "expression": "JSON.stringify((()=>{const span=document.createElement('span'),option=document.createElement('option');const before=['name' in span,'name' in option,Object.getOwnPropertyDescriptor(Element.prototype,'name')===undefined,Object.getOwnPropertyDescriptor(HTMLElement.prototype,'name')===undefined];span.name='expando';option.name='expando';return [before,span.getAttribute('name'),option.getAttribute('name'),span.name,option.name]})())",
+    "expected": "[[false,false,true,true],null,null,\"expando\",\"expando\"]"
+  },
+  {
+    "name": "typed-name-interface-reflection-and-brands",
+    "html": "<!doctype html><div></div>",
+    "expression": "JSON.stringify((()=>{const tags=['a','embed','frame','iframe','map','meta','param','slot','img','input','button','form','fieldset','object','output','select','textarea'];const types=tags.map(t=>{const e=document.createElement(t);e.name='owned';return [e.constructor.name,e.name,e.getAttribute('name')]});let count=0,e;try{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'name').set.call(document.createElement('span'),{toString(){count++;return 'bad'}})}catch(x){e=x.name}return [types,e,count]})())",
+    "expected": "[[[\"HTMLAnchorElement\",\"owned\",\"owned\"],[\"HTMLEmbedElement\",\"owned\",\"owned\"],[\"HTMLFrameElement\",\"owned\",\"owned\"],[\"HTMLIFrameElement\",\"owned\",\"owned\"],[\"HTMLMapElement\",\"owned\",\"owned\"],[\"HTMLMetaElement\",\"owned\",\"owned\"],[\"HTMLParamElement\",\"owned\",\"owned\"],[\"HTMLSlotElement\",\"owned\",\"owned\"],[\"HTMLImageElement\",\"owned\",\"owned\"],[\"HTMLInputElement\",\"owned\",\"owned\"],[\"HTMLButtonElement\",\"owned\",\"owned\"],[\"HTMLFormElement\",\"owned\",\"owned\"],[\"HTMLFieldSetElement\",\"owned\",\"owned\"],[\"HTMLObjectElement\",\"owned\",\"owned\"],[\"HTMLOutputElement\",\"owned\",\"owned\"],[\"HTMLSelectElement\",\"owned\",\"owned\"],[\"HTMLTextAreaElement\",\"owned\",\"owned\"]],\"TypeError\",0]"
+  },
+  {
+    "name": "namespace-query-does-not-use-page-array-serializer",
+    "html": "<!doctype html><div id=h><svg><g></g></svg><p></p></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('h');Array.prototype.toJSON=()=>['*','*'];let a;try{a=h.getElementsByTagNameNS('http://www.w3.org/2000/svg','g').length}finally{delete Array.prototype.toJSON}return a})())",
+    "expected": "1"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "unicode_version": "17.0.0",
+  "inputs": {
+    "crates/rook-dom/data/emoji-data.txt": {
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/emoji/emoji-data.txt",
+      "bytes": 107324,
+      "sha256": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b"
+    },
+    "crates/rook-dom/data/DerivedGeneralCategory.txt": {
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/extracted/DerivedGeneralCategory.txt",
+      "bytes": 277514,
+      "sha256": "d62e5bab70ca74f099343f71224fa051cb1fdd61a1ab45c0488c44cfc0b6102e"
+    },
+    "licenses/UNICODE-LICENSE-V3.txt": {
+      "url": "https://www.unicode.org/license.txt",
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    }
+  },
+  "generated_path": "crates/rook-dom/src/unicode_editing_table.rs"
+}

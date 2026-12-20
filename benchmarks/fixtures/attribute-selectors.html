@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Attribute selector fixture</title>
+<style>
+  #checkout { color: rgb(0, 0, 255); }
+  #checkout[data-testid^="checkout-"][data-testid$="-primary"][data-state*="READY" i] {
+    color: rgb(0, 128, 0);
+  }
+</style>
+<button id="checkout" type="submit" data-testid="checkout-primary"
+        data-state="pending" data-tags="One&#9;TWO&#12;three" data-locale="en-US"
+        data-overlap="aAaAaBA" data-accent="É" data-escaped="a]&quot;b" data-empty="">
+  Confirm order
+</button>
+<svg width="16" height="16">
+  <a id="foreign" type="submit" xlink:href="#checkout"></a>
+</svg>

@@ -1,0 +1,2 @@
+#status{font-size:10vw;color:navy}
+@media (max-width:600px){#status{color:green}}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>Owned text measurement</title>
+<label>Name <input id="name"></label><button id="go">Measure greeting</button>
+<canvas id="measurement"></canvas><p id="status">Ready</p>
+<script>
+const canvas = document.getElementById('measurement');
+document.getElementById('go').onclick = () => {
+    const text = 'Hello ' + document.getElementById('name').value;
+    const context = canvas.getContext('2d');
+    context.font = '20px "Noto Sans"';
+    context.fontKerning = 'normal';
+    const metrics = context.measureText(text);
+    const status = document.getElementById('status');
+    status.textContent = text;
+    status.setAttribute('data-width', String(metrics.width));
+};
+</script></html>

@@ -1,0 +1,12 @@
+<!doctype html><title>Fragment insertion</title>
+<div id="target"><button id="old">Old</button></div><table id="grid"></table>
+<script>
+const old=document.getElementById('old'),target=document.getElementById('target');let hits=0;
+old.addEventListener('click',()=>hits++);
+old.insertAdjacentHTML('beforebegin','<span id="before">Before</span>');
+old.insertAdjacentHTML('afterend','<span id="after">After</span>');
+old.insertAdjacentHTML('afterbegin','<strong>Start</strong>');old.insertAdjacentHTML('beforeend','End');
+target.insertAdjacentHTML('beforeend','<script>globalThis.fragmentLeak=true<\/script>');
+document.getElementById('grid').innerHTML='<tr><td>A<td>B</tr><tr><td>C';old.click();
+globalThis.fixtureOut={same:old===document.getElementById('old'),events:hits,ids:Array.from(target.children).map(node=>node.id).filter(Boolean),text:old.textContent,rows:document.querySelectorAll('#grid tbody tr').length,cells:document.querySelectorAll('#grid td').length,inert:typeof fragmentLeak};
+</script>

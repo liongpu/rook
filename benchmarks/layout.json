@@ -1,0 +1,927 @@
+[
+  {
+    "name": "fixed-padding-auto-margin",
+    "html": "<div id=x style=\"width:200px;height:30px;padding:10px;margin:5px auto\"></div>",
+    "source": "return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "percentage-nested-explicit-height",
+    "html": "<div id=p style=\"width:400px;height:200px\"><div id=x style=\"width:50%;height:50%;padding:5%\"></div></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "border-box-padding-min-max",
+    "html": "<div id=x style=\"box-sizing:border-box;width:100px;height:40px;padding:10px;min-width:150px;max-width:120px\"></div>",
+    "source": "return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "auto-width-percent-padding",
+    "html": "<div id=p style=\"width:400px\"><div id=x style=\"padding:10%;height:20px;margin:0 20px\"></div></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "adjoining-positive-negative-margins",
+    "html": "<div id=a style=\"height:20px;margin-bottom:30px\"></div><div id=b style=\"height:10px;margin-top:-5px\"></div>",
+    "source": "return [\"#a\", \"#b\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "parent-child-collapse",
+    "html": "<div id=p style=\"margin:8px\"><div id=x style=\"height:20px;margin:16px 0\"></div></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "padding-prevents-collapse",
+    "html": "<div id=p style=\"margin:8px;padding:1px\"><div id=x style=\"height:20px;margin:16px 0\"></div></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "empty-margin-through",
+    "html": "<div id=a style=\"height:20px;margin-bottom:10px\"></div><div id=e style=\"margin:30px 0 50px\"></div><div id=b style=\"height:10px;margin-top:40px\"></div>",
+    "source": "return [\"#a\", \"#e\", \"#b\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "display-none",
+    "html": "<div id=x style=\"display:none\"><span>Hidden</span></div>",
+    "source": "return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "simple-font-linebox",
+    "html": "<div id=p><span id=x>Hello Rook</span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "wrapped-span-lines",
+    "html": "<div id=p style=\"width:70px\"><span id=x>Hello world</span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "nested-font-sizes",
+    "html": "<div id=p><span id=a>Hello </span><b id=b style=\"font-size:24px\">Rook</b><i id=i> italic</i></div>",
+    "source": "return [\"#p\", \"#a\", \"#b\", \"#i\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "center-align",
+    "html": "<div id=p style=\"width:200px;text-align:center\"><span id=x>Hello</span></div>",
+    "source": "return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "Arabic-RTL-align",
+    "html": "<div id=p style=\"width:200px;direction:rtl\"><span id=x>\u0633\u0644\u0627\u0645 \u0639\u0644\u064a\u0643\u0645</span></div>",
+    "source": "return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "mixed-bidi-span",
+    "html": "<div id=p style=\"width:220px\"><span id=x>Hello \u0633\u0644\u0627\u0645 123!</span></div>",
+    "source": "return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "collapsing-whitespace",
+    "html": "<div id=p style=\"width:150px\"><span id=x>  Hello  \n world  </span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "pre-preserved-lines",
+    "html": "<div id=p style=\"white-space:pre\"><span id=x>Hello\nRook</span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "empty-inline",
+    "html": "<div id=p><span id=x></span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "relative-offset-does-not-change-flow",
+    "html": "<div id=a style=\"height:20px;position:relative;left:15px;top:10px\"></div><div id=b style=\"height:10px\"></div>",
+    "source": "return [\"#a\", \"#b\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "detached-rect-is-empty",
+    "html": "<div id=x></div>",
+    "source": "const x=document.getElementById(\"x\");x.remove();document.body.appendChild(x);const s=x.style;s.display=\"none\";return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "forced-br-lines",
+    "html": "<div id=p><span id=x>Hello<br>Rook</span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "RTL-containing-block-fixed-child",
+    "html": "<div style=\"width:400px;direction:rtl\"><div id=x style=\"width:100px;height:20px\"></div></div>",
+    "source": "return [\"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "empty-first-child-collapse",
+    "html": "<div id=p><div id=e style=\"margin:30px 0 50px\"></div><div id=x style=\"height:10px;margin-top:40px\"></div></div>",
+    "source": "return [\"#p\", \"#e\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "nested-inline-content-box",
+    "html": "<div id=p><span id=x>Text <b id=b style=\"font-size:24px\">Large</b> text</span></div>",
+    "source": "return [\"#p\", \"#x\", \"#b\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "UA-headings-and-paragraphs",
+    "html": "<h1 id=a>Heading</h1><p id=b style=\"margin:1em 0\">Paragraph</p>",
+    "source": "return [\"#a\", \"#b\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "multi-empty-br",
+    "html": "<div id=p><span id=x><br><br></span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})",
+    "expected_by_engine": {
+      "rook": [
+        {
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 40,
+            "top": 0,
+            "right": 1280,
+            "bottom": 40,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 40,
+              "top": 0,
+              "right": 1280,
+              "bottom": 40,
+              "left": 0
+            }
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": -1,
+            "width": 0,
+            "height": 22,
+            "top": -1,
+            "right": 0,
+            "bottom": 21,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": -1,
+              "width": 0,
+              "height": 22,
+              "top": -1,
+              "right": 0,
+              "bottom": 21,
+              "left": 0
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "width": 0,
+              "height": 22,
+              "top": 19,
+              "right": 0,
+              "bottom": 41,
+              "left": 0
+            }
+          ]
+        }
+      ],
+      "chrome": [
+        {
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 40,
+            "top": 0,
+            "right": 1280,
+            "bottom": 40,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 40,
+              "top": 0,
+              "right": 1280,
+              "bottom": 40,
+              "left": 0
+            }
+          ]
+        },
+        {
+          "bounds": {
+            "x": 0,
+            "y": 19,
+            "width": 0,
+            "height": 22,
+            "top": 19,
+            "right": 0,
+            "bottom": 41,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": -1,
+              "width": 0,
+              "height": 22,
+              "top": -1,
+              "right": 0,
+              "bottom": 21,
+              "left": 0
+            },
+            {
+              "x": 0,
+              "y": 19,
+              "width": 0,
+              "height": 22,
+              "top": 19,
+              "right": 0,
+              "bottom": 41,
+              "left": 0
+            }
+          ]
+        }
+      ]
+    },
+    "reference_note": "CSSOM View bounding-box step3 returns the first rectangle when all have zero width/height. Pinned Chrome159 returns the final zero-width line fragment here. Both raw outputs are recorded; this is not a full conformance win."
+  },
+  {
+    "name": "zero-size-text",
+    "html": "<div id=p style=\"font-size:0\"><span id=x>Invisible</span></div>",
+    "source": "return [\"#p\", \"#x\"].map(s=>{const x=document.querySelector(s);return {bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}})"
+  },
+  {
+    "name": "atomic-empty-baseline",
+    "html": "<div id=p><span id=a style=\"display:inline-block;width:50px;height:30px\"></span><span id=b style=\"display:inline-block;width:20px;height:10px\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-fixed-wrap",
+    "html": "<div id=p style=\"width:100px\"><span id=a style=\"display:inline-block;width:70px;height:30px\"></span> <span id=b style=\"display:inline-block;width:50px;height:20px\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-text-baseline",
+    "html": "<div id=p>before <span id=a style=\"display:inline-block;padding:5px\">Hello</span> <span id=t>after</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-shrink-preferred",
+    "html": "<div id=p style=\"width:300px\"><span id=a style=\"display:inline-block\">Hello world</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-shrink-available",
+    "html": "<div id=p style=\"width:70px\"><span id=a style=\"display:inline-block\">Hello world</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-shrink-unbreakable",
+    "html": "<div id=p style=\"width:20px\"><span id=a style=\"display:inline-block\">Hello world</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-fixed-content-wrap",
+    "html": "<div id=p><span id=a style=\"display:inline-block;width:50px;padding:3px\"><span id=t>Hello world again</span></span><span id=b>end</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-auto-margins-zero",
+    "html": "<div id=p style=\"width:300px\"><span id=a style=\"display:inline-block;width:50px;height:20px;margin:5px auto\"></span><span id=b>text</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-vertical-margins",
+    "html": "<div id=p><span id=a style=\"display:inline-block;width:50px;height:20px;margin:5px 10px 7px 3px\"></span><span id=b style=\"display:inline-block;padding:3px\">Hello</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-inner-block-baseline",
+    "html": "<div id=p><span id=a style=\"display:inline-block;padding:4px\"><div style=\"margin:3px\">first</div><div id=t style=\"margin:5px\">last</div></span><span id=b>tail</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-nested-blocks",
+    "html": "<div id=p style=\"width:200px\"><span id=a style=\"display:inline-block;padding:5px\"><div id=c style=\"width:90px;height:10px\"></div><div id=d style=\"width:40px;height:20px\"></div></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-nested-auto",
+    "html": "<div id=p style=\"width:120px\"><span id=a style=\"display:inline-block;padding:4px\">one <span id=b style=\"display:inline-block;padding:2px\">Hello world</span> two</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-percent-box",
+    "html": "<div id=p style=\"width:200px;height:100px\"><span id=a style=\"display:inline-block;width:50%;height:20%;padding:5%\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-minmax-border-box",
+    "html": "<div id=p style=\"width:200px\"><span id=a style=\"display:inline-block;box-sizing:border-box;padding:10px;max-width:70px;min-width:50px\">Hello world again</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-overflow-baseline",
+    "html": "<div id=p><span id=a style=\"display:inline-block;overflow:hidden;padding:5px\">Hello</span><span id=b>after</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-RTL-order",
+    "html": "<div id=p style=\"direction:rtl;width:200px\"><span id=a style=\"display:inline-block;width:50px;height:30px\"></span> <span id=b style=\"display:inline-block;width:20px;height:10px\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-mixed-bidi",
+    "html": "<div id=p style=\"width:250px\">Hello <span id=a style=\"display:inline-block;width:50px;height:30px\">\u0633\u0644\u0627\u0645</span><span id=b> 123!</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-inline-owner",
+    "html": "<div id=p><span id=o>before <span id=a style=\"display:inline-block;padding:2px\">Hello</span> after</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-owner-strut",
+    "html": "<div id=p><span id=o style=\"font-size:30px;line-height:40px\"><span id=a style=\"display:inline-block;font-size:10px;line-height:12px\">Hi</span></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-relative-offset",
+    "html": "<div id=p><span id=a style=\"display:inline-block;position:relative;top:10px;left:5px;width:40px;height:20px\"></span><span id=b style=\"display:inline-block;width:20px;height:10px\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-percent-intrinsic-child",
+    "html": "<div id=p><span id=a style=\"display:inline-block;padding:5px\"><div id=b style=\"width:50%\">Hello world</div></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-negative-margins",
+    "html": "<div id=p><span id=o><span id=a style=\"display:inline-block;width:50px;height:30px;margin:-5px -10px\"></span>tail</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-nowrap-intrinsic",
+    "html": "<div id=p style=\"width:40px\"><span id=a style=\"display:inline-block;white-space:nowrap\">Hello world</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-forced-break-intrinsic",
+    "html": "<div id=p><span id=a style=\"display:inline-block\">Hello<br>world again</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-button-explicit-style",
+    "html": "<div id=p><button id=a style=\"font:16px/20px 'Noto Sans';padding:5px;border:0;text-align:left\">Run action</button><span id=b>Ready</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-baseline-font-size-grid",
+    "html": "<div id=p8 style=\"font-size:8px;line-height:40px\"><span id=t8>Hi</span><span id=b8 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p10 style=\"font-size:10px;line-height:40px\"><span id=t10>Hi</span><span id=b10 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p12 style=\"font-size:12px;line-height:40px\"><span id=t12>Hi</span><span id=b12 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p14 style=\"font-size:14px;line-height:40px\"><span id=t14>Hi</span><span id=b14 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p16 style=\"font-size:16px;line-height:40px\"><span id=t16>Hi</span><span id=b16 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p18 style=\"font-size:18px;line-height:40px\"><span id=t18>Hi</span><span id=b18 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p20 style=\"font-size:20px;line-height:40px\"><span id=t20>Hi</span><span id=b20 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p24 style=\"font-size:24px;line-height:40px\"><span id=t24>Hi</span><span id=b24 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p28 style=\"font-size:28px;line-height:40px\"><span id=t28>Hi</span><span id=b28 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p30 style=\"font-size:30px;line-height:40px\"><span id=t30>Hi</span><span id=b30 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p32 style=\"font-size:32px;line-height:40px\"><span id=t32>Hi</span><span id=b32 style=\"display:inline-block;width:0;height:0\"></span></div><div id=p36 style=\"font-size:36px;line-height:40px\"><span id=t36>Hi</span><span id=b36 style=\"display:inline-block;width:0;height:0\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>[x.id,x.getBoundingClientRect().toJSON()])"
+  },
+  {
+    "name": "atomic-negative-outer-advance",
+    "html": "<div id=p><span id=o><span id=a style=\"display:inline-block;width:50px;height:30px;margin-right:-100px\"></span>tail</span><span id=b>end</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-RTL-overflow-wrap",
+    "html": "<div id=p style=\"direction:rtl;width:60px\"><span id=a style=\"display:inline-block;width:80px;height:20px\"></span><span id=b style=\"display:inline-block;width:30px;height:30px\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-relative-descendant-baseline",
+    "html": "<div id=p><span id=a style=\"display:inline-block;padding:5px\"><div id=t style=\"position:relative;top:10px\">Hi</div></span><span id=b>tail</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-intrinsic-pre-lines",
+    "html": "<div id=p style=\"width:20px\"><span id=a style=\"display:inline-block;white-space:pre\">  Hi\nthere </span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-intrinsic-percent-padding",
+    "html": "<div id=p style=\"width:200px\"><span id=a style=\"display:inline-block;padding:5%\">Hi</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "atomic-overflow-clip-baseline",
+    "html": "<style>body{font-size:0;line-height:0}#a{display:inline-block;height:40px;width:20px;padding:5px;overflow:clip}#b{display:inline-block;width:0;height:0}</style><span id=a>Hi</span><span id=b></span>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>[x.id,x.getBoundingClientRect().toJSON()])"
+  },
+  {
+    "name": "atomic-overflow-clip-paired-hidden",
+    "html": "<style>body{font-size:0;line-height:0}#a{display:inline-block;height:40px;width:20px;padding:5px;overflow:clip hidden}#b{display:inline-block;width:0;height:0}</style><span id=a>Hi</span><span id=b></span>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>[x.id,x.getBoundingClientRect().toJSON()])"
+  },
+  {
+    "name": "flex-row-fixed",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-stretch",
+    "html": "<div id=p style=\"display:flex;width:200px;height:80px\"><span id=a style=\"width:60px\">Hi</span><span id=b style=\"width:80px\">Hello</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-grow-weighted",
+    "html": "<div id=p style=\"display:flex;width:300px;gap:10px\"><div id=a style=\"flex:1 1 0%;height:20px\"></div><div id=b style=\"flex:2 1 0%;height:30px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-shrink-scaled",
+    "html": "<div id=p style=\"display:flex;width:120px\"><div id=a style=\"width:120px;height:20px\"></div><div id=b style=\"width:60px;height:30px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-grow-max-freeze",
+    "html": "<div id=p style=\"display:flex;width:300px\"><div id=a style=\"flex:1;max-width:50px;height:20px\"></div><div id=b style=\"flex:1;height:30px\"></div><div id=c style=\"flex:1;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-shrink-min-freeze",
+    "html": "<div id=p style=\"display:flex;width:100px\"><div id=a style=\"width:80px;min-width:70px;height:20px\"></div><div id=b style=\"width:80px;min-width:0;height:30px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-partial-growth",
+    "html": "<div id=p style=\"display:flex;width:300px;justify-content:center\"><div id=a style=\"flex:.2 1 50px;height:20px\"></div><div id=b style=\"flex:.2 1 50px;height:30px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-justify-flex-start",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;justify-content:flex-start\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-justify-flex-end",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;justify-content:flex-end\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-justify-center",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;justify-content:center\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-justify-space-between",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;justify-content:space-between\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-justify-space-around",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;justify-content:space-around\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-justify-space-evenly",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;justify-content:space-evenly\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-align-flex-start",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;align-items:flex-start\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-align-flex-end",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;align-items:flex-end\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-align-center",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;align-items:center\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-align-stretch",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;align-items:stretch\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-align-self",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;align-items:center\"><div id=a style=\"width:60px;align-self:stretch\"></div><div id=b style=\"width:80px;height:20px;align-self:flex-end\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-baseline-fonts",
+    "html": "<div id=p style=\"display:flex;width:300px;align-items:baseline\"><div id=a style=\"font:30px/40px 'Noto Sans'\">Hi</div><div id=b style=\"font:16px/20px 'Noto Sans'\">Hi<br>again</div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-main-auto-margins",
+    "html": "<div id=p style=\"display:flex;width:300px\"><div id=a style=\"width:60px;height:20px;margin-left:auto\"></div><div id=b style=\"width:80px;height:30px;margin-right:auto\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-cross-auto-margins",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px\"><div id=a style=\"width:60px;height:20px;margin-top:auto\"></div><div id=b style=\"width:80px;height:30px;margin-top:auto;margin-bottom:auto\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-margins-padding",
+    "html": "<div id=p style=\"display:flex;width:250px;padding:10px;gap:8px\"><div id=a style=\"width:60px;height:20px;margin:5px;padding:4px\"></div><div id=b style=\"width:80px;height:30px;margin:2px 7px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-reverse",
+    "html": "<div id=p style=\"display:flex;width:250px;height:180px;gap:10px;flex-direction:row-reverse\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column",
+    "html": "<div id=p style=\"display:flex;width:250px;height:180px;gap:10px;flex-direction:column\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-reverse",
+    "html": "<div id=p style=\"display:flex;width:250px;height:180px;gap:10px;flex-direction:column-reverse\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-rtl-row",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;direction:rtl;gap:10px\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-rtl-row-reverse",
+    "html": "<div id=p style=\"display:flex;width:300px;height:80px;direction:rtl;gap:10px;flex-direction:row-reverse\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-rtl-column",
+    "html": "<div id=p style=\"display:flex;width:300px;height:180px;direction:rtl;gap:10px;flex-direction:column;align-items:flex-start\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-wrap",
+    "html": "<div id=p style=\"display:flex;width:120px;gap:10px;flex-wrap:wrap\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-wrap-reverse",
+    "html": "<div id=p style=\"display:flex;width:120px;height:160px;gap:10px;flex-wrap:wrap-reverse\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-content-center",
+    "html": "<div id=p style=\"display:flex;width:120px;height:160px;gap:10px;flex-wrap:wrap;align-content:center\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-content-flex-end",
+    "html": "<div id=p style=\"display:flex;width:120px;height:160px;gap:10px;flex-wrap:wrap;align-content:flex-end\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-content-space-between",
+    "html": "<div id=p style=\"display:flex;width:120px;height:160px;gap:10px;flex-wrap:wrap;align-content:space-between\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-content-space-around",
+    "html": "<div id=p style=\"display:flex;width:120px;height:160px;gap:10px;flex-wrap:wrap;align-content:space-around\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-content-space-evenly",
+    "html": "<div id=p style=\"display:flex;width:120px;height:160px;gap:10px;flex-wrap:wrap;align-content:space-evenly\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-content-stretch",
+    "html": "<div id=p style=\"display:flex;width:120px;height:160px;gap:10px;flex-wrap:wrap;align-content:stretch\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-wrap",
+    "html": "<div id=p style=\"display:flex;width:300px;height:70px;gap:10px;flex-flow:column wrap\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-auto-main",
+    "html": "<div id=p style=\"display:flex;width:250px;gap:10px;flex-direction:column\"><div id=a style=\"width:60px;height:20px\"></div><div id=b style=\"width:80px;height:30px\"></div><div id=c style=\"width:40px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-grow",
+    "html": "<div id=p style=\"display:flex;width:250px;height:200px;gap:10px;flex-direction:column\"><div id=a style=\"flex:1\">Hello</div><div id=b style=\"flex:2\">world</div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-min-height",
+    "html": "<div id=p style=\"display:flex;width:250px;min-height:200px;flex-direction:column\"><div id=a style=\"flex:1\">Hello</div><div id=b style=\"flex:1\">world</div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-text-wrap",
+    "html": "<div id=p style=\"display:flex;width:80px;flex-direction:column\"><div id=a>Hello world again</div><div id=b>one two</div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-order-stable",
+    "html": "<div id=p style=\"display:flex;width:300px\"><span id=a style=\"width:60px;height:20px;order:2\"></span><span id=b style=\"width:80px;height:30px;order:-1\"></span><span id=c style=\"width:40px;height:10px;order:2\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-anonymous-text",
+    "html": "<div id=p style=\"display:flex;width:300px;height:50px;gap:10px\">Hi <div id=a style=\"width:50px;height:20px\"></div>there</div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-text-auto-min",
+    "html": "<div id=p style=\"display:flex;width:100px\"><div id=a style=\"flex:1\">longwordhere</div><div id=b style=\"width:70px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-text-zero-min",
+    "html": "<div id=p style=\"display:flex;width:100px\"><div id=a style=\"flex:1;min-width:0\">longwordhere</div><div id=b style=\"width:70px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-border-box-basis",
+    "html": "<div id=p style=\"display:flex;width:300px\"><div id=a style=\"flex:1;box-sizing:border-box;padding:10px\">Hi</div><div id=b style=\"flex:2;box-sizing:border-box;padding:10px\">Hi</div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))",
+    "expected_by_engine": {
+      "rook": [
+        {
+          "id": "p",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 300,
+            "height": 40,
+            "top": 0,
+            "right": 300,
+            "bottom": 40,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 300,
+              "height": 40,
+              "top": 0,
+              "right": 300,
+              "bottom": 40,
+              "left": 0
+            }
+          ]
+        },
+        {
+          "id": "a",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 100,
+            "height": 40,
+            "top": 0,
+            "right": 100,
+            "bottom": 40,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 100,
+              "height": 40,
+              "top": 0,
+              "right": 100,
+              "bottom": 40,
+              "left": 0
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "bounds": {
+            "x": 100,
+            "y": 0,
+            "width": 200,
+            "height": 40,
+            "top": 0,
+            "right": 300,
+            "bottom": 40,
+            "left": 100
+          },
+          "rects": [
+            {
+              "x": 100,
+              "y": 0,
+              "width": 200,
+              "height": 40,
+              "top": 0,
+              "right": 300,
+              "bottom": 40,
+              "left": 100
+            }
+          ]
+        }
+      ],
+      "chrome": [
+        {
+          "id": "p",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 300,
+            "height": 40,
+            "top": 0,
+            "right": 300,
+            "bottom": 40,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 300,
+              "height": 40,
+              "top": 0,
+              "right": 300,
+              "bottom": 40,
+              "left": 0
+            }
+          ]
+        },
+        {
+          "id": "a",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 106.671875,
+            "height": 40,
+            "top": 0,
+            "right": 106.671875,
+            "bottom": 40,
+            "left": 0
+          },
+          "rects": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 106.671875,
+              "height": 40,
+              "top": 0,
+              "right": 106.671875,
+              "bottom": 40,
+              "left": 0
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "bounds": {
+            "x": 106.671875,
+            "y": 0,
+            "width": 193.328125,
+            "height": 40,
+            "top": 0,
+            "right": 300,
+            "bottom": 40,
+            "left": 106.671875
+          },
+          "rects": [
+            {
+              "x": 106.671875,
+              "y": 0,
+              "width": 193.328125,
+              "height": 40,
+              "top": 0,
+              "right": 300,
+              "bottom": 40,
+              "left": 106.671875
+            }
+          ]
+        }
+      ]
+    },
+    "reference_note": "Native uses the unfloored inner flex base size required by Flexbox9.2 (https://www.w3.org/TR/css-flexbox-1/#algo-main-item); padded border-box basis0 gives outer sizes100/200. Pinned Chrome159 returns106.671875/193.328125 instead. Both complete outputs recorded; not a conformance/performance win."
+  },
+  {
+    "name": "flex-percent-basis-gap",
+    "html": "<div id=p style=\"display:flex;width:300px;column-gap:5%\"><div id=a style=\"flex:0 0 20%;height:20px\"></div><div id=b style=\"flex:0 0 30%;height:30px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-nested",
+    "html": "<div id=p style=\"display:flex;width:300px;height:100px;gap:10px\"><div id=a style=\"display:flex;flex:1;gap:5px\"><span id=c style=\"flex:1\">Hi</span><span id=d style=\"flex:2\">Hello</span></div><div id=b style=\"flex:1\">other</div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-inline-atomic-baseline",
+    "html": "<span id=o>before <span id=p style=\"display:inline-flex;gap:5px;padding:4px\"><span id=a>Hello</span><span id=b>world<br>again</span></span> after</span>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-inline-empty-baseline",
+    "html": "<span id=o>before <span id=p style=\"display:inline-flex;height:80px;align-items:center\"><span id=a style=\"width:20px;height:20px\"></span></span> after</span>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-wrap-baseline",
+    "html": "<div id=p style=\"display:flex;flex-wrap:wrap;width:120px;align-items:baseline;gap:10px\"><span id=a style=\"width:70px;font-size:24px\">Hi</span><span id=b style=\"width:40px\">Hi</span><span id=c style=\"width:80px\">three<br>lines</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-self-start-rtl",
+    "html": "<div id=p style=\"display:flex;width:300px;height:100px;flex-direction:column\"><span id=a style=\"width:50px;height:20px;direction:rtl;align-self:self-start\"></span><span id=b style=\"width:50px;height:20px;align-self:self-end\"></span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-percent-descendant-stretch",
+    "html": "<div id=p style=\"display:flex;width:200px;height:100px\"><div id=a style=\"flex:1\"><div id=b style=\"height:50%;width:50%\"></div></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-shrink-min",
+    "html": "<div id=p style=\"display:flex;flex-direction:column;height:50px;width:100px\"><div id=a style=\"height:40px;min-height:30px\"></div><div id=b style=\"height:40px;min-height:0\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-column-wrap-reverse",
+    "html": "<div id=p style=\"display:flex;flex-flow:column wrap-reverse;width:300px;height:70px;gap:10px\"><div id=a style=\"height:40px;width:50px\"></div><div id=b style=\"height:40px;width:60px\"></div><div id=c style=\"height:20px;width:40px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-negative-margins",
+    "html": "<div id=p style=\"display:flex;width:200px;gap:10px\"><div id=a style=\"width:100px;height:30px;margin:-5px -10px\"></div><div id=b style=\"width:80px;height:10px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-safe-overflow-center",
+    "html": "<div id=p style=\"display:flex;width:50px;justify-content:safe center\"><div id=a style=\"flex:none;width:100px;height:30px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-fractional-three",
+    "html": "<div id=p style=\"display:flex;width:200px;gap:3px\"><div id=a style=\"flex:1;height:20px\"></div><div id=b style=\"flex:1;height:20px\"></div><div id=c style=\"flex:1;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-left",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row;justify-content:left\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-right",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row;justify-content:right\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-start",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row;justify-content:start\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-end",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row;justify-content:end\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-reverse-left",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row-reverse;justify-content:left\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-reverse-right",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row-reverse;justify-content:right\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-reverse-start",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row-reverse;justify-content:start\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "flex-row-reverse-end",
+    "html": "<div id=p style=\"display:flex;direction:rtl;width:200px;flex-direction:row-reverse;justify-content:end\"><div id=a style=\"width:50px;height:20px\"></div><div id=b style=\"width:30px;height:20px\"></div></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "opentype-kerning-inheritance-and-override",
+    "html": "<div style=\"font:32px/40px 'Noto Sans'\"><span id=default>AV</span><span id=none style=\"font-kerning:none\">AV</span><span style='font-kerning:none;font-feature-settings:\"kern\" 0,\"kern\" 1'><span id=override>AV</span></span><span id=unknown style='font-feature-settings:\"ZZZZ\" 9'>AV</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  },
+  {
+    "name": "opentype-ligatures-cascade-and-reflow",
+    "html": "<div style=\"font:32px/40px 'Noto Sans'\"><span id=x style='font-variant-ligatures:none;font-kerning:none;font-feature-settings:\"liga\",\"kern\" 1'>ffi AV</span><span id=y style='font-feature-settings:\"liga\" 0'>ffi AV</span></div>",
+    "source": "const x=document.getElementById(\"x\"),y=document.getElementById(\"y\");const initial=[x.getBoundingClientRect().width,y.getBoundingClientRect().width];x.style.fontFeatureSettings='\"liga\" 0,\"kern\" 0';return [initial,[x.getBoundingClientRect().width,y.getBoundingClientRect().width]]"
+  },
+  {
+    "name": "opentype-proportional-and-tabular-numerals",
+    "html": "<div style=\"font:32px/40px 'Noto Sans'\"><span id=tab style=\"font-variant-numeric:tabular-nums\">1111</span><span id=prop style=\"font-variant-numeric:proportional-nums\">1111</span><span id=override style='font-variant-numeric:tabular-nums;font-feature-settings:\"tnum\" 0,\"pnum\"'>1111</span></div>",
+    "source": "return [...document.querySelectorAll(\"[id]\")].map(x=>({id:x.id,bounds:x.getBoundingClientRect().toJSON(),rects:[...x.getClientRects()].map(r=>r.toJSON())}))"
+  }
+]

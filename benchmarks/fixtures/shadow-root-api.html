@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Shadow DOM APIs</title>
+<style>.box { width:120px } #field { color:red }</style>
+<x-fields id="declarative"><template shadowrootmode="open">
+  <style>
+    *, :after, :before { box-sizing:border-box }
+    .box { width:120px }
+    #field { display:block; width:100%; padding:0 25px; border:0; color:green }
+    #field, ::rook-invalid { color:red }
+    #field::after { color:blue }
+  </style>
+  <div class="box"><input id="field"></div>
+</template></x-fields>
+<x-fields id="closed"><template shadowrootmode="closed"><span id="original">Hidden root</span><slot></slot></template><b id="closed-light">Assigned</b></x-fields>
+<div id="dynamic"></div>
+<button id="ineligible">Invalid shadow host</button>

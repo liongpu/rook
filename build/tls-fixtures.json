@@ -1,0 +1,193 @@
+{
+  "scope": "Public owned loopback TLS test fixtures only. The shared server key is intentionally public test data, is not trusted by production roots, and is compiled only into native tests. Root and leaf issuance keys are not production credentials.",
+  "files": {
+    "crates/rook-net/data/tls-fixture/wrong-name.der": {
+      "bytes": 371,
+      "sha256": "0e75b995052f6d0c76e14017bc3f5512b1621d5a44e482f04dd2866c7f5d4ccc"
+    },
+    "crates/rook-net/data/tls-fixture/valid.der": {
+      "bytes": 370,
+      "sha256": "0cc77e31634551877f6b6a68cb74f3a384af619a659e2bd2c1ecee43f8caf417"
+    },
+    "crates/rook-net/data/tls-fixture/ca.der": {
+      "bytes": 343,
+      "sha256": "dbf4f251014586ee6bfad1bef719a3415e6402047a8676b55ab447b4ace88425"
+    },
+    "crates/rook-net/data/tls-fixture/expired.der": {
+      "bytes": 371,
+      "sha256": "e376a2d3e4c00e0243b0e78855ed331e84e4129c86c799c484f58835887e3214"
+    },
+    "crates/rook-net/data/tls-fixture/server.pk8": {
+      "bytes": 138,
+      "sha256": "ae1023f6b876a752a18134c8e4eb6701e1a8528f6d0b85a0a7a8e8aacdb0d338"
+    }
+  },
+  "commands": [
+    [
+      "/usr/bin/openssl",
+      "genpkey",
+      "-algorithm",
+      "EC",
+      "-pkeyopt",
+      "ec_paramgen_curve:P-256",
+      "-pkeyopt",
+      "ec_param_enc:named_curve",
+      "-out",
+      "ca.key"
+    ],
+    [
+      "/usr/bin/openssl",
+      "req",
+      "-new",
+      "-x509",
+      "-key",
+      "ca.key",
+      "-out",
+      "ca.pem",
+      "-days",
+      "7300",
+      "-config",
+      "root.cnf"
+    ],
+    [
+      "/usr/bin/openssl",
+      "genpkey",
+      "-algorithm",
+      "EC",
+      "-pkeyopt",
+      "ec_paramgen_curve:P-256",
+      "-pkeyopt",
+      "ec_param_enc:named_curve",
+      "-out",
+      "server.key"
+    ],
+    [
+      "/usr/bin/openssl",
+      "req",
+      "-new",
+      "-key",
+      "server.key",
+      "-out",
+      "server.csr",
+      "-subj",
+      "/CN=Rook Owned TLS Fixture",
+      "-config",
+      "root.cnf"
+    ],
+    [
+      "/usr/bin/openssl",
+      "ca",
+      "-batch",
+      "-notext",
+      "-config",
+      "ca.cnf",
+      "-in",
+      "server.csr",
+      "-out",
+      "valid.pem",
+      "-extensions",
+      "server_valid",
+      "-startdate",
+      "20200101000000Z",
+      "-enddate",
+      "20400101000000Z"
+    ],
+    [
+      "/usr/bin/openssl",
+      "x509",
+      "-in",
+      "valid.pem",
+      "-outform",
+      "DER",
+      "-out",
+      "crates/rook-net/data/tls-fixture/valid.der"
+    ],
+    [
+      "/usr/bin/openssl",
+      "ca",
+      "-batch",
+      "-notext",
+      "-config",
+      "ca.cnf",
+      "-in",
+      "server.csr",
+      "-out",
+      "wrong-name.pem",
+      "-extensions",
+      "server_wrong",
+      "-startdate",
+      "20200101000000Z",
+      "-enddate",
+      "20400101000000Z"
+    ],
+    [
+      "/usr/bin/openssl",
+      "x509",
+      "-in",
+      "wrong-name.pem",
+      "-outform",
+      "DER",
+      "-out",
+      "crates/rook-net/data/tls-fixture/wrong-name.der"
+    ],
+    [
+      "/usr/bin/openssl",
+      "ca",
+      "-batch",
+      "-notext",
+      "-config",
+      "ca.cnf",
+      "-in",
+      "server.csr",
+      "-out",
+      "expired.pem",
+      "-extensions",
+      "server_valid",
+      "-startdate",
+      "20200101000000Z",
+      "-enddate",
+      "20200102000000Z"
+    ],
+    [
+      "/usr/bin/openssl",
+      "x509",
+      "-in",
+      "expired.pem",
+      "-outform",
+      "DER",
+      "-out",
+      "crates/rook-net/data/tls-fixture/expired.der"
+    ],
+    [
+      "/usr/bin/openssl",
+      "x509",
+      "-in",
+      "ca.pem",
+      "-outform",
+      "DER",
+      "-out",
+      "crates/rook-net/data/tls-fixture/ca.der"
+    ],
+    [
+      "/usr/bin/openssl",
+      "pkcs8",
+      "-topk8",
+      "-nocrypt",
+      "-in",
+      "server.key",
+      "-outform",
+      "DER",
+      "-out",
+      "crates/rook-net/data/tls-fixture/server.pk8"
+    ]
+  ],
+  "configuration": {
+    "root.cnf": "[req]\ndistinguished_name=dn\nx509_extensions=v3_ca\nprompt=no\n[dn]\nCN=Rook Owned Test CA\n[v3_ca]\nbasicConstraints=critical,CA:TRUE\nkeyUsage=critical,keyCertSign,cRLSign\n",
+    "ca.cnf": "[ca]\ndefault_ca=owned\n[owned]\ndatabase=index.txt\nnew_certs_dir=newcerts\ncertificate=ca.pem\nprivate_key=ca.key\nserial=serial\ndefault_md=sha256\npolicy=any_name\nunique_subject=no\n[any_name]\ncommonName=supplied\n[server_valid]\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:127.0.0.1\n[server_wrong]\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\nextendedKeyUsage=serverAuth\nsubjectAltName=IP:127.0.0.2\n"
+  },
+  "setup": {
+    "newcerts": "empty directory",
+    "index.txt": "",
+    "serial": "01\n"
+  }
+}

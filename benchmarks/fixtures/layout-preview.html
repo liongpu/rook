@@ -1,0 +1,15 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Rook native layout</title>
+<style>
+html{font:16px/24px "Noto Sans","Noto Sans Arabic";color:#102033;background-color:#f4f7fb}body{margin:0}
+main{padding:36px;width:800px;margin:0 auto}h1{font:bold 32px/40px "Noto Sans";margin:0 0 12px}
+p{margin:0 0 16px}.card{display:flex;flex-direction:column;gap:12px;background-color:white;padding:24px;margin:20px 0} .card p{margin:0} .chips{display:flex;gap:12px} .chips .chip{flex:1;margin:0;min-width:0}
+.label{font:bold 12px/20px "Noto Sans";color:#526479;margin:0 0 8px}
+button{align-self:flex-start;box-sizing:content-box;text-align:left;border:0;display:inline-block;padding:10px 16px;margin:16px 0;background-color:#1769e0;color:white;font:bold 16px/28px "Noto Sans"}
+.chip{display:inline-block;padding:6px 10px;margin:0 12px 8px 0;background-color:#e8eef8;font:16px/22px "Noto Sans","Noto Sans Arabic"}
+#status{font:bold 20px/28px "Noto Sans";color:#12624a}
+</style><main>
+<p class="label">ROOK / RUST BROWSER CORE</p><h1>Native images. Real glyphs.</h1>
+<p>Đo chữ thật. Xuống dòng thật. Hello • Xin chào • مرحبا</p>
+<div class="card"><p class="label">RUST FLEX LAYOUT + RASTER DECODE</p><img src="images/checker.png" alt="Original checker" width="160" height="96" style="align-self:flex-start"><p>This preview uses native DOM/CSS boxes, original image pixels and pinned font outlines. Rook computes the layout and paint itself in Rust.</p><div class="chips"><span class="chip">Content width</span><span class="chip">Xin chào</span><span class="chip">مرحبا</span></div><button id="go">Run native action</button><p id="status">Ready</p></div>
+<p>Prototype: block / inline / flex geometry and bounded SVG/PNG export. Full CSS paint, responsive images, widgets and a desktop window are still in progress.</p>
+</main><script>document.getElementById('go').onclick=()=>{document.getElementById('status').textContent='Hello Rook'}</script></html>

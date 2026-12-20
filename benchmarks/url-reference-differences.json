@@ -1,0 +1,5374 @@
+{
+  "scope": "Exact installed Chrome/Firefox differences from complete pinned WPT URL data, captured before native parser fixes. Standard expectations remain unchanged and are reported separately. No Rook exceptions. Not performance-eligible comparisons or full conformance.",
+  "browser_pin_manifest": "benchmarks/reference-browsers.json",
+  "discovery_report_sha256": "cb84ad1b1f14467df00b6be775ea098f4b71b0f9ca1bb30a497d16d9de65a3a5",
+  "differences": {
+    "chrome": {
+      "urltestdata:117": {
+        "expected": {
+          "href": "file:///tmp/mock/c:/foo/bar.html",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/tmp/mock/c:/foo/bar.html",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///tmp/mock/c:/foo/bar.html"
+        },
+        "standard_expected": {
+          "href": "file:///c:/foo/bar.html",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/c:/foo/bar.html",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///c:/foo/bar.html"
+        }
+      },
+      "urltestdata:118": {
+        "expected": {
+          "href": "file:///tmp/mock/c%7C////foo/bar.html",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/tmp/mock/c%7C////foo/bar.html",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///tmp/mock/c%7C////foo/bar.html"
+        },
+        "standard_expected": {
+          "href": "file:///c:////foo/bar.html",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/c:////foo/bar.html",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///c:////foo/bar.html"
+        }
+      },
+      "urltestdata:119": {
+        "expected": {
+          "href": "file:///tmp/mock/C%7C/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/tmp/mock/C%7C/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///tmp/mock/C%7C/foo/bar"
+        },
+        "standard_expected": {
+          "href": "file:///C:/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/foo/bar"
+        }
+      },
+      "urltestdata:120": {
+        "expected": {
+          "href": "file:///C%7C/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C%7C/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C%7C/foo/bar"
+        },
+        "standard_expected": {
+          "href": "file:///C:/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/foo/bar"
+        }
+      },
+      "urltestdata:121": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "file:///C:/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/foo/bar"
+        }
+      },
+      "urltestdata:131": {
+        "expected": {
+          "href": "file://localhost/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost/"
+        },
+        "standard_expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        }
+      },
+      "urltestdata:132": {
+        "expected": {
+          "href": "file://localhost/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost/"
+        },
+        "standard_expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        }
+      },
+      "urltestdata:133": {
+        "expected": {
+          "href": "file://localhost/test",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "/test",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost/test"
+        },
+        "standard_expected": {
+          "href": "file:///test",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/test",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///test"
+        }
+      },
+      "urltestdata:136": {
+        "expected": {
+          "href": "file:///w%7Cm",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/w%7Cm",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///w%7Cm"
+        },
+        "standard_expected": {
+          "href": "file:///w|m",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/w|m",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///w|m"
+        }
+      },
+      "urltestdata:137": {
+        "expected": {
+          "href": "file:///w%7C%7Cm",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/w%7C%7Cm",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///w%7C%7Cm"
+        },
+        "standard_expected": {
+          "href": "file:///w||m",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/w||m",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///w||m"
+        }
+      },
+      "urltestdata:138": {
+        "expected": {
+          "href": "file:///w%7C/m",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/w%7C/m",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///w%7C/m"
+        },
+        "standard_expected": {
+          "href": "file:///w:/m",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/w:/m",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///w:/m"
+        }
+      },
+      "urltestdata:139": {
+        "expected": {
+          "href": "file:///C%7C/m/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C%7C/m/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C%7C/m/"
+        },
+        "standard_expected": {
+          "href": "file:///C:/m/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/m/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/m/"
+        }
+      },
+      "urltestdata:140": {
+        "expected": {
+          "href": "file:///C%7C%7C/m/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C%7C%7C/m/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C%7C%7C/m/"
+        },
+        "standard_expected": {
+          "href": "file:///C||/m/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C||/m/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C||/m/"
+        }
+      },
+      "urltestdata:287": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://example%20example.com/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:292": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://goo%20%20goo.com/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:302": {
+        "expected": {
+          "href": "non-special:opaque  ?hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  ",
+          "search": "?hi",
+          "hash": "",
+          "canParse": true,
+          "parse": "non-special:opaque  ?hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque %20?hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque %20",
+          "search": "?hi",
+          "hash": "",
+          "canParse": true,
+          "parse": "non-special:opaque %20?hi"
+        }
+      },
+      "urltestdata:303": {
+        "expected": {
+          "href": "non-special:opaque  #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque %20#hi"
+        }
+      },
+      "urltestdata:306": {
+        "expected": {
+          "href": "non-special:opaque   #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque   ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque   #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque  %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  %20#hi"
+        }
+      },
+      "urltestdata:307": {
+        "expected": {
+          "href": "non-special:opaque   #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque   ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque   #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque  %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  %20#hi"
+        }
+      },
+      "urltestdata:308": {
+        "expected": {
+          "href": "non-special:opaque   #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque   ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque   #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque  %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  %20#hi"
+        }
+      },
+      "urltestdata:330": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://a.com/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:331": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://a.com/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:377": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://192.168.0.1%20hello/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:378": {
+        "expected": {
+          "canParse": true,
+          "parse": "https://x%20x:12/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:395": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://[::1]/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:396": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://[::1]/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:422": {
+        "expected": {
+          "href": "notspecial://host/?%27",
+          "origin": "null",
+          "protocol": "notspecial:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "?%27",
+          "hash": "",
+          "canParse": true,
+          "parse": "notspecial://host/?%27"
+        },
+        "standard_expected": {
+          "href": "notspecial://host/?'",
+          "origin": "null",
+          "protocol": "notspecial:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "?'",
+          "hash": "",
+          "canParse": true,
+          "parse": "notspecial://host/?'"
+        }
+      },
+      "urltestdata:519": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://a%20b/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:565": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://ho%20st/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:580": {
+        "expected": {
+          "href": "http://!\"$&'()%2A+,-.;=_`{}~/",
+          "origin": "http://!\"$&'()%2A+,-.;=_`{}~",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "!\"$&'()%2A+,-.;=_`{}~",
+          "hostname": "!\"$&'()%2A+,-.;=_`{}~",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://!\"$&'()%2A+,-.;=_`{}~/"
+        },
+        "standard_expected": {
+          "href": "http://!\"$&'()*+,-.;=_`{}~/",
+          "origin": "http://!\"$&'()*+,-.;=_`{}~",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "!\"$&'()*+,-.;=_`{}~",
+          "hostname": "!\"$&'()*+,-.;=_`{}~",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://!\"$&'()*+,-.;=_`{}~/"
+        }
+      },
+      "urltestdata:685": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        }
+      },
+      "urltestdata:688": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        }
+      },
+      "urltestdata:689": {
+        "expected": {
+          "href": "file://h/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "h",
+          "hostname": "h",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://h/"
+        },
+        "standard_expected": {
+          "href": "file://h/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "h",
+          "hostname": "h",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://h/C:/"
+        }
+      },
+      "urltestdata:691": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "file:///d:",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/d:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///d:"
+        }
+      },
+      "urltestdata:692": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "file:///d:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/d:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///d:/"
+        }
+      },
+      "urltestdata:702": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file:////",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////"
+        }
+      },
+      "urltestdata:703": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file:////",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////"
+        }
+      },
+      "urltestdata:704": {
+        "expected": {
+          "href": "file:///?fox",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "?fox",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///?fox"
+        },
+        "standard_expected": {
+          "href": "file:////?fox",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//",
+          "search": "?fox",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////?fox"
+        }
+      },
+      "urltestdata:705": {
+        "expected": {
+          "href": "file:///#guppy",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "#guppy",
+          "canParse": true,
+          "parse": "file:///#guppy"
+        },
+        "standard_expected": {
+          "href": "file:////#guppy",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//",
+          "search": "",
+          "hash": "#guppy",
+          "canParse": true,
+          "parse": "file:////#guppy"
+        }
+      },
+      "urltestdata:707": {
+        "expected": {
+          "href": "file://localhost//",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "//",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost//"
+        },
+        "standard_expected": {
+          "href": "file:////",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////"
+        }
+      },
+      "urltestdata:709": {
+        "expected": {
+          "href": "file:///localhost//cat",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/localhost//cat",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///localhost//cat"
+        },
+        "standard_expected": {
+          "href": "file:////localhost//cat",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//localhost//cat",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////localhost//cat"
+        }
+      },
+      "urltestdata:710": {
+        "expected": {
+          "href": "file://localhost///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "///",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost///"
+        },
+        "standard_expected": {
+          "href": "file://///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "///",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://///"
+        }
+      },
+      "urltestdata:711": {
+        "expected": {
+          "href": "file:///mouse",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/mouse",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///mouse"
+        },
+        "standard_expected": {
+          "href": "file://///mouse",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "///mouse",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://///mouse"
+        }
+      },
+      "urltestdata:713": {
+        "expected": {
+          "href": "file://localhost//pig",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "//pig",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost//pig"
+        },
+        "standard_expected": {
+          "href": "file:////pig",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//pig",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////pig"
+        }
+      },
+      "urltestdata:714": {
+        "expected": {
+          "href": "file://localhost//pig",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "//pig",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost//pig"
+        },
+        "standard_expected": {
+          "href": "file:////pig",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//pig",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////pig"
+        }
+      },
+      "urltestdata:721": {
+        "expected": {
+          "href": "file://host/dir/C%7C",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C%7C",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C%7C"
+        },
+        "standard_expected": {
+          "href": "file://host/C:",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:"
+        }
+      },
+      "urltestdata:722": {
+        "expected": {
+          "href": "file://host/D:/dir1/dir2/C%7C",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/D:/dir1/dir2/C%7C",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/D:/dir1/dir2/C%7C"
+        },
+        "standard_expected": {
+          "href": "file://host/C:",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:"
+        }
+      },
+      "urltestdata:723": {
+        "expected": {
+          "href": "file://host/dir/C%7C#",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C%7C",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C%7C#"
+        },
+        "standard_expected": {
+          "href": "file://host/C:#",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:#"
+        }
+      },
+      "urltestdata:724": {
+        "expected": {
+          "href": "file://host/dir/C%7C?",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C%7C",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C%7C?"
+        },
+        "standard_expected": {
+          "href": "file://host/C:?",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:?"
+        }
+      },
+      "urltestdata:725": {
+        "expected": {
+          "href": "file://host/dir/C%7C/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C%7C/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C%7C/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:726": {
+        "expected": {
+          "href": "file://host/dir/C%7C/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C%7C/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C%7C/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:727": {
+        "expected": {
+          "href": "file://host/dir/C%7C/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C%7C/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C%7C/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:729": {
+        "expected": {
+          "href": "file://host/dir/C%7Ca",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C%7Ca",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C%7Ca"
+        },
+        "standard_expected": {
+          "href": "file://host/dir/C|a",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C|a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C|a"
+        }
+      },
+      "urltestdata:732": {
+        "expected": {
+          "href": "file:///c%7C/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/c%7C/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///c%7C/foo/bar"
+        },
+        "standard_expected": {
+          "href": "file:///c:/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/c:/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///c:/foo/bar"
+        }
+      },
+      "urltestdata:736": {
+        "expected": {
+          "href": "file://x/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://x/"
+        },
+        "standard_expected": {
+          "href": "file://x/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://x/C:/"
+        }
+      },
+      "urltestdata:742": {
+        "expected": {
+          "href": "file://host/C%7C/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C%7C/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C%7C/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:747": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        }
+      },
+      "urltestdata:748": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        }
+      },
+      "urltestdata:752": {
+        "expected": {
+          "href": "file:///C%7C/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C%7C/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C%7C/"
+        },
+        "standard_expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        }
+      },
+      "urltestdata:753": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        }
+      },
+      "urltestdata:771": {
+        "expected": {
+          "href": "file://localhost///foo",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "///foo",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost///foo"
+        },
+        "standard_expected": {
+          "href": "file://///foo",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "///foo",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://///foo"
+        }
+      },
+      "urltestdata:772": {
+        "expected": {
+          "href": "file://localhost////foo",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "////foo",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost////foo"
+        },
+        "standard_expected": {
+          "href": "file://////foo",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "////foo",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://////foo"
+        }
+      },
+      "urltestdata:773": {
+        "expected": {
+          "href": "file:///foo",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/foo",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///foo"
+        },
+        "standard_expected": {
+          "href": "file:////foo",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//foo",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////foo"
+        }
+      },
+      "urltestdata:775": {
+        "expected": {
+          "href": "file:///one/two",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/one/two",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///one/two"
+        },
+        "standard_expected": {
+          "href": "file:////one/two",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//one/two",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////one/two"
+        }
+      },
+      "urltestdata:778": {
+        "expected": {
+          "href": "file:///one/two",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/one/two",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///one/two"
+        },
+        "standard_expected": {
+          "href": "file:////one/two",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//one/two",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////one/two"
+        }
+      },
+      "urltestdata:785": {
+        "expected": {
+          "canParse": true,
+          "parse": "https://[0:1:2:3:4:5:c000:201]/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:811": {
+        "expected": {
+          "canParse": true,
+          "parse": "http://[::ffff:c0a8:1]/"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:902": {
+        "expected": {
+          "href": "blob:ftp://host/path",
+          "origin": "ftp://host",
+          "protocol": "blob:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "ftp://host/path",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "blob:ftp://host/path"
+        },
+        "standard_expected": {
+          "href": "blob:ftp://host/path",
+          "origin": "null",
+          "protocol": "blob:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "ftp://host/path",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "blob:ftp://host/path"
+        }
+      },
+      "urltestdata:903": {
+        "expected": {
+          "href": "blob:ws://example.org/",
+          "origin": "ws://example.org",
+          "protocol": "blob:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "ws://example.org/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "blob:ws://example.org/"
+        },
+        "standard_expected": {
+          "href": "blob:ws://example.org/",
+          "origin": "null",
+          "protocol": "blob:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "ws://example.org/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "blob:ws://example.org/"
+        }
+      },
+      "urltestdata:904": {
+        "expected": {
+          "href": "blob:wss://example.org/",
+          "origin": "wss://example.org",
+          "protocol": "blob:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "wss://example.org/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "blob:wss://example.org/"
+        },
+        "standard_expected": {
+          "href": "blob:wss://example.org/",
+          "origin": "null",
+          "protocol": "blob:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "wss://example.org/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "blob:wss://example.org/"
+        }
+      },
+      "urltestdata:951": {
+        "expected": {
+          "href": "file://localhost/usr/bin",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": "",
+          "pathname": "/usr/bin",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://localhost/usr/bin"
+        },
+        "standard_expected": {
+          "href": "file:///usr/bin",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/usr/bin",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///usr/bin"
+        }
+      },
+      "urltestdata:964": {
+        "expected": {
+          "href": "foo://%20!%22$%&%27()*+,-.%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "%20!%22$%&%27()*+,-.%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://%20!%22$%&%27()*+,-.%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/"
+        },
+        "standard_expected": {
+          "href": "foo://%20!%22$%&'()*+,-.%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "%20!%22$%&'()*+,-.%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://%20!%22$%&'()*+,-.%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/"
+        }
+      },
+      "urltestdata:965": {
+        "expected": {
+          "href": "wss://%20!%22$%&%27()*+,-.%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "wss://host",
+          "protocol": "wss:",
+          "username": "%20!%22$%&%27()*+,-.%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://%20!%22$%&%27()*+,-.%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/"
+        },
+        "standard_expected": {
+          "href": "wss://%20!%22$%&'()*+,-.%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "wss://host",
+          "protocol": "wss:",
+          "username": "%20!%22$%&'()*+,-.%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://%20!%22$%&'()*+,-.%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/"
+        }
+      },
+      "urltestdata:966": {
+        "expected": {
+          "href": "foo://joe:%20!%22$%&%27()*+,-.%3A%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "joe",
+          "password": "%20!%22$%&%27()*+,-.%3A%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://joe:%20!%22$%&%27()*+,-.%3A%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/"
+        },
+        "standard_expected": {
+          "href": "foo://joe:%20!%22$%&'()*+,-.%3A%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "joe",
+          "password": "%20!%22$%&'()*+,-.%3A%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://joe:%20!%22$%&'()*+,-.%3A%3B%3C%3D%3E%40%5B%5C%5D%5E_%60%7B%7C%7D~@host/"
+        }
+      },
+      "urltestdata:967": {
+        "expected": {
+          "href": "wss://joe:%20!%22$%&%27()*+,-.%3A%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "wss://host",
+          "protocol": "wss:",
+          "username": "joe",
+          "password": "%20!%22$%&%27()*+,-.%3A%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://joe:%20!%22$%&%27()*+,-.%3A%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/"
+        },
+        "standard_expected": {
+          "href": "wss://joe:%20!%22$%&'()*+,-.%3A%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/",
+          "origin": "wss://host",
+          "protocol": "wss:",
+          "username": "joe",
+          "password": "%20!%22$%&'()*+,-.%3A%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://joe:%20!%22$%&'()*+,-.%3A%3B%3C%3D%3E%40%5B%5D%5E_%60%7B%7C%7D~@host/"
+        }
+      },
+      "urltestdata:969": {
+        "expected": {
+          "href": "wss://!\"$&'()%2A+,-.;=_`{}~/",
+          "origin": "wss://!\"$&'()%2A+,-.;=_`{}~",
+          "protocol": "wss:",
+          "username": "",
+          "password": "",
+          "host": "!\"$&'()%2A+,-.;=_`{}~",
+          "hostname": "!\"$&'()%2A+,-.;=_`{}~",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://!\"$&'()%2A+,-.;=_`{}~/"
+        },
+        "standard_expected": {
+          "href": "wss://!\"$&'()*+,-.;=_`{}~/",
+          "origin": "wss://!\"$&'()*+,-.;=_`{}~",
+          "protocol": "wss:",
+          "username": "",
+          "password": "",
+          "host": "!\"$&'()*+,-.;=_`{}~",
+          "hostname": "!\"$&'()*+,-.;=_`{}~",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://!\"$&'()*+,-.;=_`{}~/"
+        }
+      },
+      "urltestdata:970": {
+        "expected": {
+          "href": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B%7C%7D~",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B%7C%7D~",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B%7C%7D~"
+        },
+        "standard_expected": {
+          "href": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B|%7D~",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B|%7D~",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B|%7D~"
+        }
+      },
+      "urltestdata:971": {
+        "expected": {
+          "href": "wss://host/%20!%22$%&'()*+,-./:;%3C=%3E@[/]%5E_%60%7B%7C%7D~",
+          "origin": "wss://host",
+          "protocol": "wss:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/%20!%22$%&'()*+,-./:;%3C=%3E@[/]%5E_%60%7B%7C%7D~",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://host/%20!%22$%&'()*+,-./:;%3C=%3E@[/]%5E_%60%7B%7C%7D~"
+        },
+        "standard_expected": {
+          "href": "wss://host/%20!%22$%&'()*+,-./:;%3C=%3E@[/]%5E_%60%7B|%7D~",
+          "origin": "wss://host",
+          "protocol": "wss:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/%20!%22$%&'()*+,-./:;%3C=%3E@[/]%5E_%60%7B|%7D~",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "wss://host/%20!%22$%&'()*+,-./:;%3C=%3E@[/]%5E_%60%7B|%7D~"
+        }
+      },
+      "urltestdata:972": {
+        "expected": {
+          "href": "foo://host/dir/?%20!%22$%&%27()*+,-./:;%3C=%3E?@[\\]^_`{|}~",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/",
+          "search": "?%20!%22$%&%27()*+,-./:;%3C=%3E?@[\\]^_`{|}~",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://host/dir/?%20!%22$%&%27()*+,-./:;%3C=%3E?@[\\]^_`{|}~"
+        },
+        "standard_expected": {
+          "href": "foo://host/dir/?%20!%22$%&'()*+,-./:;%3C=%3E?@[\\]^_`{|}~",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/",
+          "search": "?%20!%22$%&'()*+,-./:;%3C=%3E?@[\\]^_`{|}~",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://host/dir/?%20!%22$%&'()*+,-./:;%3C=%3E?@[\\]^_`{|}~"
+        }
+      },
+      "urltestdata:1086": {
+        "expected": {
+          "href": "android://x:0/a",
+          "origin": "null",
+          "protocol": "android:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//x:0/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "android://x:0/a"
+        },
+        "standard_expected": {
+          "href": "android://x:0/a",
+          "origin": "null",
+          "protocol": "android:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "android://x:0/a"
+        }
+      },
+      "urltestdata:1087": {
+        "expected": {
+          "href": "drivefs://x:0/a",
+          "origin": "null",
+          "protocol": "drivefs:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//x:0/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "drivefs://x:0/a"
+        },
+        "standard_expected": {
+          "href": "drivefs://x:0/a",
+          "origin": "null",
+          "protocol": "drivefs:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "drivefs://x:0/a"
+        }
+      },
+      "urltestdata:1088": {
+        "expected": {
+          "href": "chromeos-steam://x:0/a",
+          "origin": "null",
+          "protocol": "chromeos-steam:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//x:0/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chromeos-steam://x:0/a"
+        },
+        "standard_expected": {
+          "href": "chromeos-steam://x:0/a",
+          "origin": "null",
+          "protocol": "chromeos-steam:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chromeos-steam://x:0/a"
+        }
+      },
+      "urltestdata:1089": {
+        "expected": {
+          "href": "steam://x:0/a",
+          "origin": "null",
+          "protocol": "steam:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//x:0/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "steam://x:0/a"
+        },
+        "standard_expected": {
+          "href": "steam://x:0/a",
+          "origin": "null",
+          "protocol": "steam:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "steam://x:0/a"
+        }
+      },
+      "urltestdata:1090": {
+        "expected": {
+          "href": "materialized-view://x:0/a",
+          "origin": "null",
+          "protocol": "materialized-view:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//x:0/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "materialized-view://x:0/a"
+        },
+        "standard_expected": {
+          "href": "materialized-view://x:0/a",
+          "origin": "null",
+          "protocol": "materialized-view:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "materialized-view://x:0/a"
+        }
+      },
+      "urltestdata:1092": {
+        "expected": {
+          "href": "chrome-distiller://x/",
+          "origin": "chrome-distiller://x",
+          "protocol": "chrome-distiller:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-distiller://x/"
+        },
+        "standard_expected": {
+          "href": "chrome-distiller://x:0",
+          "origin": "null",
+          "protocol": "chrome-distiller:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-distiller://x:0"
+        }
+      },
+      "urltestdata:1093": {
+        "expected": {
+          "href": "chrome-extension://x/",
+          "origin": "chrome-extension://x",
+          "protocol": "chrome-extension:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-extension://x/"
+        },
+        "standard_expected": {
+          "href": "chrome-extension://x:0",
+          "origin": "null",
+          "protocol": "chrome-extension:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-extension://x:0"
+        }
+      },
+      "urltestdata:1094": {
+        "expected": {
+          "href": "chrome-native://x/",
+          "origin": "null",
+          "protocol": "chrome-native:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-native://x/"
+        },
+        "standard_expected": {
+          "href": "chrome-native://x:0",
+          "origin": "null",
+          "protocol": "chrome-native:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-native://x:0"
+        }
+      },
+      "urltestdata:1096": {
+        "expected": {
+          "href": "chrome-search://x/",
+          "origin": "chrome-search://x",
+          "protocol": "chrome-search:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-search://x/"
+        },
+        "standard_expected": {
+          "href": "chrome-search://x:0",
+          "origin": "null",
+          "protocol": "chrome-search:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "chrome-search://x:0"
+        }
+      },
+      "urltestdata:1098": {
+        "expected": {
+          "href": "isolated-app://x/",
+          "origin": "isolated-app://x",
+          "protocol": "isolated-app:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "isolated-app://x/"
+        },
+        "standard_expected": {
+          "href": "isolated-app://x:0",
+          "origin": "null",
+          "protocol": "isolated-app:",
+          "username": "",
+          "password": "",
+          "host": "x:0",
+          "hostname": "x",
+          "port": "0",
+          "pathname": "",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "isolated-app://x:0"
+        }
+      },
+      "urltestdata:1109": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file://////",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "////",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://////"
+        }
+      },
+      "urltestdata:1120": {
+        "expected": {
+          "href": "foo://foo/a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/a"
+        },
+        "standard_expected": {
+          "href": "foo://foo/\\a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/\\a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/\\a"
+        }
+      },
+      "urltestdata:1121": {
+        "expected": {
+          "href": "foo:/\\/a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/\\/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo:/\\/a"
+        },
+        "standard_expected": {
+          "href": "foo://foo/\\/a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/\\/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/\\/a"
+        }
+      },
+      "urltestdata:1122": {
+        "expected": {
+          "href": "foo:/\\\\a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/\\\\a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo:/\\\\a"
+        },
+        "standard_expected": {
+          "href": "foo://foo/\\\\a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/\\\\a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/\\\\a"
+        }
+      },
+      "urltestdata:1125": {
+        "expected": {
+          "href": "data:text/plain,test#%00%01%09%0A%0D%1F%20!%22#$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_%60az{|}~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "text/plain,test",
+          "search": "",
+          "hash": "#%00%01%09%0A%0D%1F%20!%22#$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_%60az{|}~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "canParse": true,
+          "parse": "data:text/plain,test#%00%01%09%0A%0D%1F%20!%22#$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_%60az{|}~%7F%C2%80%C2%81%C3%89%C3%A9"
+        },
+        "standard_expected": {
+          "href": "data:text/plain,test#%00%01%1F%20!%22#$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_%60az{|}~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "text/plain,test",
+          "search": "",
+          "hash": "#%00%01%1F%20!%22#$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_%60az{|}~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "canParse": true,
+          "parse": "data:text/plain,test#%00%01%1F%20!%22#$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_%60az{|}~%7F%C2%80%C2%81%C3%89%C3%A9"
+        }
+      },
+      "urltestdata:1128": {
+        "expected": {
+          "href": "git://host?q#r/p",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "git://host?q#r/p"
+        },
+        "standard_expected": {
+          "href": "git://host/p",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "git://host/p"
+        }
+      },
+      "urltestdata:1129": {
+        "expected": {
+          "href": "git://host?q#r?q2",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "",
+          "search": "?q2",
+          "hash": "",
+          "canParse": true,
+          "parse": "git://host?q#r?q2"
+        },
+        "standard_expected": {
+          "href": "git://host?q2",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "",
+          "search": "?q2",
+          "hash": "",
+          "canParse": true,
+          "parse": "git://host?q2"
+        }
+      },
+      "urltestdata:1130": {
+        "expected": {
+          "href": "git://host?q#r?q#h",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "",
+          "search": "?q",
+          "hash": "#h",
+          "canParse": true,
+          "parse": "git://host?q#r?q#h"
+        },
+        "standard_expected": {
+          "href": "git://host?q#h",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "",
+          "search": "?q",
+          "hash": "#h",
+          "canParse": true,
+          "parse": "git://host?q#h"
+        }
+      },
+      "urltestdata:1131": {
+        "expected": {
+          "href": "git://a?q2",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//a",
+          "search": "?q2",
+          "hash": "",
+          "canParse": true,
+          "parse": "git://a?q2"
+        },
+        "standard_expected": {
+          "href": "git:/.//a?q2",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//a",
+          "search": "?q2",
+          "hash": "",
+          "canParse": true,
+          "parse": "git:/.//a?q2"
+        }
+      },
+      "urltestdata:1132": {
+        "expected": {
+          "href": "git://a?q#h",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//a",
+          "search": "?q",
+          "hash": "#h",
+          "canParse": true,
+          "parse": "git://a?q#h"
+        },
+        "standard_expected": {
+          "href": "git:/.//a?q#h",
+          "origin": "null",
+          "protocol": "git:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//a",
+          "search": "?q",
+          "hash": "#h",
+          "canParse": true,
+          "parse": "git:/.//a?q#h"
+        }
+      },
+      "setters:protocol:13": {
+        "expected": {
+          "href": "http://localhost/",
+          "protocol": "http:"
+        },
+        "standard_expected": {
+          "href": "file:///",
+          "protocol": "file:"
+        }
+      },
+      "setters:protocol:20": {
+        "expected": {
+          "href": "http://me@example.net/",
+          "protocol": "http:"
+        },
+        "standard_expected": {
+          "href": "mailto:me@example.net",
+          "protocol": "mailto:"
+        }
+      },
+      "setters:protocol:21": {
+        "expected": {
+          "href": "http://me@example.net/",
+          "protocol": "http:"
+        },
+        "standard_expected": {
+          "href": "ssh://me@example.net",
+          "protocol": "ssh:"
+        }
+      },
+      "setters:protocol:22": {
+        "expected": {
+          "href": "https://me@example.net/",
+          "protocol": "https:"
+        },
+        "standard_expected": {
+          "href": "ssh://me@example.net",
+          "protocol": "ssh:"
+        }
+      },
+      "setters:protocol:23": {
+        "expected": {
+          "href": "file://me%40example.net/",
+          "protocol": ":"
+        },
+        "standard_expected": {
+          "href": "ssh://me@example.net",
+          "protocol": "ssh:"
+        }
+      },
+      "setters:protocol:24": {
+        "expected": {
+          "href": "file://example.net/",
+          "protocol": "file:"
+        },
+        "standard_expected": {
+          "href": "ssh://example.net",
+          "protocol": "ssh:"
+        }
+      },
+      "setters:protocol:25": {
+        "expected": {
+          "href": "https://test/",
+          "protocol": "https:"
+        },
+        "standard_expected": {
+          "href": "nonsense:///test",
+          "protocol": "nonsense:"
+        }
+      },
+      "setters:protocol:29": {
+        "expected": {
+          "href": "http://test/",
+          "protocol": "http:",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "https://test/",
+          "protocol": "https:",
+          "port": ""
+        }
+      },
+      "setters:protocol:30": {
+        "expected": {
+          "href": "http://test/",
+          "protocol": "http:"
+        },
+        "standard_expected": {
+          "href": "https://test/",
+          "protocol": "https:"
+        }
+      },
+      "setters:username:8": {
+        "expected": {
+          "href": "http://%00%01%09%0A%0D%1F%20!%22%23$%&%27()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9@example.net/",
+          "username": "%00%01%09%0A%0D%1F%20!%22%23$%&%27()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        },
+        "standard_expected": {
+          "href": "http://%00%01%09%0A%0D%1F%20!%22%23$%&'()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9@example.net/",
+          "username": "%00%01%09%0A%0D%1F%20!%22%23$%&'()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        }
+      },
+      "setters:password:7": {
+        "expected": {
+          "href": "http://:%00%01%09%0A%0D%1F%20!%22%23$%&%27()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9@example.net/",
+          "password": "%00%01%09%0A%0D%1F%20!%22%23$%&%27()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        },
+        "standard_expected": {
+          "href": "http://:%00%01%09%0A%0D%1F%20!%22%23$%&'()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9@example.net/",
+          "password": "%00%01%09%0A%0D%1F%20!%22%23$%&'()*+,-.%2F09%3A%3B%3C%3D%3E%3F%40AZ%5B%5C%5D%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        }
+      },
+      "setters:host:51": {
+        "expected": {
+          "href": "file://x/",
+          "host": "x",
+          "hostname": "x",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file://y/",
+          "host": "y",
+          "hostname": "y",
+          "port": ""
+        }
+      },
+      "setters:host:52": {
+        "expected": {
+          "href": "file://localhost/",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file:///",
+          "host": "",
+          "hostname": "",
+          "port": ""
+        }
+      },
+      "setters:host:63": {
+        "expected": {
+          "href": "https://%2A/",
+          "host": "%2A",
+          "hostname": "%2A"
+        },
+        "standard_expected": {
+          "href": "https://*/",
+          "host": "*",
+          "hostname": "*"
+        }
+      },
+      "setters:hostname:30": {
+        "expected": {
+          "href": "file://localhost/",
+          "host": "localhost",
+          "hostname": "localhost",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file:///",
+          "host": "",
+          "hostname": "",
+          "port": ""
+        }
+      },
+      "setters:hostname:43": {
+        "expected": {
+          "href": "https://%2A/",
+          "host": "%2A",
+          "hostname": "%2A"
+        },
+        "standard_expected": {
+          "href": "https://*/",
+          "host": "*",
+          "hostname": "*"
+        }
+      },
+      "setters:port:18": {
+        "expected": {
+          "href": "file://localhost/",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file:///",
+          "port": ""
+        }
+      },
+      "setters:pathname:14": {
+        "expected": {
+          "href": "a:/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "pathname": "/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]%5E_%60az%7B%7C%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        },
+        "standard_expected": {
+          "href": "a:/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]%5E_%60az%7B|%7D~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "pathname": "/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]%5E_%60az%7B|%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        }
+      },
+      "setters:search:4": {
+        "expected": {
+          "href": "https://example.net/#nav",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "https://example.net/?#nav",
+          "search": ""
+        }
+      },
+      "setters:search:8": {
+        "expected": {
+          "href": "a:/?%00%01%1F%20!%22%23$%&%27()*+,-./09:;%3C=%3E?@AZ[\\]^_`az{|}~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "search": "?%00%01%1F%20!%22%23$%&%27()*+,-./09:;%3C=%3E?@AZ[\\]^_`az{|}~%7F%C2%80%C2%81%C3%89%C3%A9"
+        },
+        "standard_expected": {
+          "href": "a:/?%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_`az{|}~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "search": "?%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E?@AZ[\\]^_`az{|}~%7F%C2%80%C2%81%C3%89%C3%A9"
+        }
+      },
+      "setters:search:10": {
+        "expected": {
+          "href": "data:space ",
+          "pathname": "space ",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "data:space%20",
+          "pathname": "space%20",
+          "search": ""
+        }
+      },
+      "setters:search:11": {
+        "expected": {
+          "href": "sc:space ",
+          "pathname": "space ",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "sc:space%20",
+          "pathname": "space%20",
+          "search": ""
+        }
+      },
+      "setters:search:12": {
+        "expected": {
+          "href": "data:space  #fragment",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "data:space %20#fragment",
+          "search": ""
+        }
+      },
+      "setters:search:13": {
+        "expected": {
+          "href": "sc:space  #fragment",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "sc:space %20#fragment",
+          "search": ""
+        }
+      },
+      "setters:hash:16": {
+        "expected": {
+          "href": "data:space                                                                                                                                  ",
+          "pathname": "space                                                                                                                                  ",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "data:space                                                                                                                                 %20",
+          "pathname": "space                                                                                                                                 %20",
+          "hash": ""
+        }
+      },
+      "setters:hash:17": {
+        "expected": {
+          "href": "sc:space    ",
+          "pathname": "space    ",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "sc:space   %20",
+          "pathname": "space   %20",
+          "hash": ""
+        }
+      },
+      "setters:hash:18": {
+        "expected": {
+          "href": "data:space  ?query",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "data:space %20?query",
+          "hash": ""
+        }
+      },
+      "setters:hash:19": {
+        "expected": {
+          "href": "sc:space  ?query",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "sc:space %20?query",
+          "hash": ""
+        }
+      }
+    },
+    "firefox": {
+      "urltestdata:85": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:86": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:87": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:88": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:122": {
+        "expected": {
+          "href": "file:///file",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/file",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///file"
+        },
+        "standard_expected": {
+          "href": "file://server/file",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "server",
+          "hostname": "server",
+          "port": "",
+          "pathname": "/file",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://server/file"
+        }
+      },
+      "urltestdata:123": {
+        "expected": {
+          "href": "file:///file",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/file",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///file"
+        },
+        "standard_expected": {
+          "href": "file://server/file",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "server",
+          "hostname": "server",
+          "port": "",
+          "pathname": "/file",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://server/file"
+        }
+      },
+      "urltestdata:124": {
+        "expected": {
+          "href": "file:///file",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/file",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///file"
+        },
+        "standard_expected": {
+          "href": "file://server/file",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "server",
+          "hostname": "server",
+          "port": "",
+          "pathname": "/file",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://server/file"
+        }
+      },
+      "urltestdata:130": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file://test/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "test",
+          "hostname": "test",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://test/"
+        }
+      },
+      "urltestdata:302": {
+        "expected": {
+          "href": "non-special:opaque  ?hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  ",
+          "search": "?hi",
+          "hash": "",
+          "canParse": true,
+          "parse": "non-special:opaque  ?hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque %20?hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque %20",
+          "search": "?hi",
+          "hash": "",
+          "canParse": true,
+          "parse": "non-special:opaque %20?hi"
+        }
+      },
+      "urltestdata:303": {
+        "expected": {
+          "href": "non-special:opaque  #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque %20#hi"
+        }
+      },
+      "urltestdata:306": {
+        "expected": {
+          "href": "non-special:opaque   #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque   ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque   #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque  %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  %20#hi"
+        }
+      },
+      "urltestdata:307": {
+        "expected": {
+          "href": "non-special:opaque   #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque   ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque   #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque  %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  %20#hi"
+        }
+      },
+      "urltestdata:308": {
+        "expected": {
+          "href": "non-special:opaque   #hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque   ",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque   #hi"
+        },
+        "standard_expected": {
+          "href": "non-special:opaque  %20#hi",
+          "origin": "null",
+          "protocol": "non-special:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "opaque  %20",
+          "search": "",
+          "hash": "#hi",
+          "canParse": true,
+          "parse": "non-special:opaque  %20#hi"
+        }
+      },
+      "urltestdata:320": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "http://a.b.c.xn--pokxncvks/",
+          "origin": "http://a.b.c.xn--pokxncvks",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "a.b.c.xn--pokxncvks",
+          "hostname": "a.b.c.xn--pokxncvks",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://a.b.c.xn--pokxncvks/"
+        }
+      },
+      "urltestdata:321": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "http://10.0.0.xn--pokxncvks/",
+          "origin": "http://10.0.0.xn--pokxncvks",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "10.0.0.xn--pokxncvks",
+          "hostname": "10.0.0.xn--pokxncvks",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://10.0.0.xn--pokxncvks/"
+        }
+      },
+      "urltestdata:323": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "http://a.b.c.xn--pokxncvks/",
+          "origin": "http://a.b.c.xn--pokxncvks",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "a.b.c.xn--pokxncvks",
+          "hostname": "a.b.c.xn--pokxncvks",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://a.b.c.xn--pokxncvks/"
+        }
+      },
+      "urltestdata:324": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "http://a.b.c.xn--pokxncvks/",
+          "origin": "http://a.b.c.xn--pokxncvks",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "a.b.c.xn--pokxncvks",
+          "hostname": "a.b.c.xn--pokxncvks",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://a.b.c.xn--pokxncvks/"
+        }
+      },
+      "urltestdata:325": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "http://10.0.0.xn--pokxncvks/",
+          "origin": "http://10.0.0.xn--pokxncvks",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "10.0.0.xn--pokxncvks",
+          "hostname": "10.0.0.xn--pokxncvks",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://10.0.0.xn--pokxncvks/"
+        }
+      },
+      "urltestdata:326": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "http://10.0.0.xn--pokxncvks/",
+          "origin": "http://10.0.0.xn--pokxncvks",
+          "protocol": "http:",
+          "username": "",
+          "password": "",
+          "host": "10.0.0.xn--pokxncvks",
+          "hostname": "10.0.0.xn--pokxncvks",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "http://10.0.0.xn--pokxncvks/"
+        }
+      },
+      "urltestdata:364": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file://xn--unicodefte-t7a/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "xn--unicodefte-t7a",
+          "hostname": "xn--unicodefte-t7a",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://xn--unicodefte-t7a/"
+        }
+      },
+      "urltestdata:454": {
+        "expected": {
+          "href": "about:/../",
+          "origin": "null",
+          "protocol": "about:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/../",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "about:/../"
+        },
+        "standard_expected": {
+          "href": "about:/",
+          "origin": "null",
+          "protocol": "about:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "about:/"
+        }
+      },
+      "urltestdata:455": {
+        "expected": {
+          "href": "data:/../",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/../",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "data:/../"
+        },
+        "standard_expected": {
+          "href": "data:/",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "data:/"
+        }
+      },
+      "urltestdata:456": {
+        "expected": {
+          "href": "javascript:/../",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/../",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "javascript:/../"
+        },
+        "standard_expected": {
+          "href": "javascript:/",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "javascript:/"
+        }
+      },
+      "urltestdata:643": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "https://0.0.0.0/",
+          "origin": "https://0.0.0.0",
+          "protocol": "https:",
+          "username": "",
+          "password": "",
+          "host": "0.0.0.0",
+          "hostname": "0.0.0.0",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "https://0.0.0.0/"
+        }
+      },
+      "urltestdata:675": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:676": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:677": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:678": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:679": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:688": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        }
+      },
+      "urltestdata:689": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file://h/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "h",
+          "hostname": "h",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://h/C:/"
+        }
+      },
+      "urltestdata:690": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file://h/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "h",
+          "hostname": "h",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://h/"
+        }
+      },
+      "urltestdata:706": {
+        "expected": {
+          "href": "file://///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "///",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://///"
+        },
+        "standard_expected": {
+          "href": "file://spider///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "spider",
+          "hostname": "spider",
+          "port": "",
+          "pathname": "///",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://spider///"
+        }
+      },
+      "urltestdata:715": {
+        "expected": {
+          "href": "file:////localhost//pig",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//localhost//pig",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:////localhost//pig"
+        },
+        "standard_expected": {
+          "href": "file://lion//localhost//pig",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "lion",
+          "hostname": "lion",
+          "port": "",
+          "pathname": "//localhost//pig",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://lion//localhost//pig"
+        }
+      },
+      "urltestdata:718": {
+        "expected": {
+          "href": "file:///rooibos",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/rooibos",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///rooibos"
+        },
+        "standard_expected": {
+          "href": "file://tea/rooibos",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "tea",
+          "hostname": "tea",
+          "port": "",
+          "pathname": "/rooibos",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://tea/rooibos"
+        }
+      },
+      "urltestdata:719": {
+        "expected": {
+          "href": "file:///?chai",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "?chai",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///?chai"
+        },
+        "standard_expected": {
+          "href": "file://tea/?chai",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "tea",
+          "hostname": "tea",
+          "port": "",
+          "pathname": "/",
+          "search": "?chai",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://tea/?chai"
+        }
+      },
+      "urltestdata:721": {
+        "expected": {
+          "href": "file:///C:",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:"
+        },
+        "standard_expected": {
+          "href": "file://host/C:",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:"
+        }
+      },
+      "urltestdata:722": {
+        "expected": {
+          "href": "file:///C:",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:"
+        },
+        "standard_expected": {
+          "href": "file://host/C:",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:"
+        }
+      },
+      "urltestdata:723": {
+        "expected": {
+          "href": "file:///C|#",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C|",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C|#"
+        },
+        "standard_expected": {
+          "href": "file://host/C:#",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:#"
+        }
+      },
+      "urltestdata:724": {
+        "expected": {
+          "href": "file:///C|?",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C|",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C|?"
+        },
+        "standard_expected": {
+          "href": "file://host/C:?",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:?"
+        }
+      },
+      "urltestdata:725": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:726": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:727": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:728": {
+        "expected": {
+          "href": "file:///dir/C",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/dir/C",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///dir/C"
+        },
+        "standard_expected": {
+          "href": "file://host/dir/C",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C"
+        }
+      },
+      "urltestdata:729": {
+        "expected": {
+          "href": "file:///C|a",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C|a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C|a"
+        },
+        "standard_expected": {
+          "href": "file://host/dir/C|a",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/dir/C|a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/dir/C|a"
+        }
+      },
+      "urltestdata:734": {
+        "expected": {
+          "href": "file:///c:/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/c:/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///c:/foo/bar"
+        },
+        "standard_expected": {
+          "href": "file://host/c:/foo/bar",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/c:/foo/bar",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/c:/foo/bar"
+        }
+      },
+      "urltestdata:735": {
+        "expected": {
+          "href": "abc://x/y/z/C:/",
+          "protocol": "abc:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/y/z/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "abc://x/y/z/C:/"
+        },
+        "standard_expected": {
+          "href": "abc://x/y/z/",
+          "protocol": "abc:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/y/z/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "abc://x/y/z/"
+        }
+      },
+      "urltestdata:736": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://x/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "x",
+          "hostname": "x",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://x/C:/"
+        }
+      },
+      "urltestdata:738": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://example.net/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "example.net",
+          "hostname": "example.net",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://example.net/C:/"
+        }
+      },
+      "urltestdata:739": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://1.2.3.4/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "1.2.3.4",
+          "hostname": "1.2.3.4",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://1.2.3.4/C:/"
+        }
+      },
+      "urltestdata:740": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://[1::8]/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "[1::8]",
+          "hostname": "[1::8]",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://[1::8]/C:/"
+        }
+      },
+      "urltestdata:742": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:743": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:744": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:745": {
+        "expected": {
+          "href": "file:///C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///C:/"
+        },
+        "standard_expected": {
+          "href": "file://host/C:/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/C:/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://host/C:/"
+        }
+      },
+      "urltestdata:776": {
+        "expected": {
+          "href": "file:///two",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/two",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///two"
+        },
+        "standard_expected": {
+          "href": "file://one/two",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "one",
+          "hostname": "one",
+          "port": "",
+          "pathname": "/two",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://one/two"
+        }
+      },
+      "urltestdata:948": {
+        "expected": {
+          "href": "file:///p",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///p"
+        },
+        "standard_expected": {
+          "href": "file://ab/p",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "ab",
+          "hostname": "ab",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://ab/p"
+        }
+      },
+      "urltestdata:949": {
+        "expected": {
+          "href": "file:///p",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///p"
+        },
+        "standard_expected": {
+          "href": "file://ab/p",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "ab",
+          "hostname": "ab",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://ab/p"
+        }
+      },
+      "urltestdata:953": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///p"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:954": {
+        "expected": {
+          "canParse": true,
+          "parse": "file:///p"
+        },
+        "standard_expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        }
+      },
+      "urltestdata:955": {
+        "expected": {
+          "href": "file:///p",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///p"
+        },
+        "standard_expected": {
+          "href": "file://xn--/p",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "xn--",
+          "hostname": "xn--",
+          "port": "",
+          "pathname": "/p",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://xn--/p"
+        }
+      },
+      "urltestdata:970": {
+        "expected": {
+          "href": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]^_%60%7B|%7D~",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]^_%60%7B|%7D~",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]^_%60%7B|%7D~"
+        },
+        "standard_expected": {
+          "href": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B|%7D~",
+          "origin": "null",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "host",
+          "hostname": "host",
+          "port": "",
+          "pathname": "/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B|%7D~",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://host/%20!%22$%&'()*+,-./:;%3C=%3E@[\\]%5E_%60%7B|%7D~"
+        }
+      },
+      "urltestdata:1037": {
+        "expected": {
+          "error": "TypeError",
+          "canParse": false,
+          "parse": null
+        },
+        "standard_expected": {
+          "href": "https://xn--/",
+          "origin": "https://xn--",
+          "protocol": "https:",
+          "username": "",
+          "password": "",
+          "host": "xn--",
+          "hostname": "xn--",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "https://xn--/"
+        }
+      },
+      "urltestdata:1042": {
+        "expected": {
+          "href": "data://example.com:8080/pathname?search#hash",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//example.com:8080/pathname",
+          "search": "?search",
+          "hash": "#hash",
+          "canParse": true,
+          "parse": "data://example.com:8080/pathname?search#hash"
+        },
+        "standard_expected": {
+          "href": "data://example.com:8080/pathname?search#hash",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "example.com:8080",
+          "hostname": "example.com",
+          "port": "8080",
+          "pathname": "/pathname",
+          "search": "?search",
+          "hash": "#hash",
+          "canParse": true,
+          "parse": "data://example.com:8080/pathname?search#hash"
+        }
+      },
+      "urltestdata:1043": {
+        "expected": {
+          "href": "data:///test",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "///test",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "data:///test"
+        },
+        "standard_expected": {
+          "href": "data:///test",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/test",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "data:///test"
+        }
+      },
+      "urltestdata:1044": {
+        "expected": {
+          "href": "data://test/a/../b",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//test/a/../b",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "data://test/a/../b"
+        },
+        "standard_expected": {
+          "href": "data://test/b",
+          "origin": "null",
+          "protocol": "data:",
+          "username": "",
+          "password": "",
+          "host": "test",
+          "hostname": "test",
+          "port": "",
+          "pathname": "/b",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "data://test/b"
+        }
+      },
+      "urltestdata:1048": {
+        "expected": {
+          "href": "javascript://example.com:8080/pathname?search#hash",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//example.com:8080/pathname",
+          "search": "?search",
+          "hash": "#hash",
+          "canParse": true,
+          "parse": "javascript://example.com:8080/pathname?search#hash"
+        },
+        "standard_expected": {
+          "href": "javascript://example.com:8080/pathname?search#hash",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "example.com:8080",
+          "hostname": "example.com",
+          "port": "8080",
+          "pathname": "/pathname",
+          "search": "?search",
+          "hash": "#hash",
+          "canParse": true,
+          "parse": "javascript://example.com:8080/pathname?search#hash"
+        }
+      },
+      "urltestdata:1049": {
+        "expected": {
+          "href": "javascript:///test",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "///test",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "javascript:///test"
+        },
+        "standard_expected": {
+          "href": "javascript:///test",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/test",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "javascript:///test"
+        }
+      },
+      "urltestdata:1050": {
+        "expected": {
+          "href": "javascript://test/a/../b",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "//test/a/../b",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "javascript://test/a/../b"
+        },
+        "standard_expected": {
+          "href": "javascript://test/b",
+          "origin": "null",
+          "protocol": "javascript:",
+          "username": "",
+          "password": "",
+          "host": "test",
+          "hostname": "test",
+          "port": "",
+          "pathname": "/b",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "javascript://test/b"
+        }
+      },
+      "urltestdata:1110": {
+        "expected": {
+          "href": "file:///",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "",
+          "hostname": "",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file:///"
+        },
+        "standard_expected": {
+          "href": "file://a/",
+          "protocol": "file:",
+          "username": "",
+          "password": "",
+          "host": "a",
+          "hostname": "a",
+          "port": "",
+          "pathname": "/",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "file://a/"
+        }
+      },
+      "urltestdata:1120": {
+        "expected": {
+          "href": "foo://foo/a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/a"
+        },
+        "standard_expected": {
+          "href": "foo://foo/\\a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/\\a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/\\a"
+        }
+      },
+      "urltestdata:1121": {
+        "expected": {
+          "href": "foo://a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "a",
+          "hostname": "a",
+          "port": "",
+          "pathname": "",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://a"
+        },
+        "standard_expected": {
+          "href": "foo://foo/\\/a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/\\/a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/\\/a"
+        }
+      },
+      "urltestdata:1122": {
+        "expected": {
+          "href": "foo://a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "a",
+          "hostname": "a",
+          "port": "",
+          "pathname": "",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://a"
+        },
+        "standard_expected": {
+          "href": "foo://foo/\\\\a",
+          "protocol": "foo:",
+          "username": "",
+          "password": "",
+          "host": "foo",
+          "hostname": "foo",
+          "port": "",
+          "pathname": "/\\\\a",
+          "search": "",
+          "hash": "",
+          "canParse": true,
+          "parse": "foo://foo/\\\\a"
+        }
+      },
+      "setters:protocol:17": {
+        "expected": {
+          "href": "file:///path",
+          "protocol": "file:"
+        },
+        "standard_expected": {
+          "href": "file://hi/path",
+          "protocol": "file:"
+        }
+      },
+      "setters:username:11": {
+        "expected": {
+          "href": "javascript://x/",
+          "username": ""
+        },
+        "standard_expected": {
+          "href": "javascript://wario@x/",
+          "username": "wario"
+        }
+      },
+      "setters:username:12": {
+        "expected": {
+          "href": "file:///",
+          "username": ""
+        },
+        "standard_expected": {
+          "href": "file://test/",
+          "username": ""
+        }
+      },
+      "setters:password:10": {
+        "expected": {
+          "href": "javascript://x/",
+          "password": ""
+        },
+        "standard_expected": {
+          "href": "javascript://:bowser@x/",
+          "password": "bowser"
+        }
+      },
+      "setters:password:11": {
+        "expected": {
+          "href": "file:///",
+          "password": ""
+        },
+        "standard_expected": {
+          "href": "file://test/",
+          "password": ""
+        }
+      },
+      "setters:host:51": {
+        "expected": {
+          "href": "file:///",
+          "host": "",
+          "hostname": "",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file://y/",
+          "host": "y",
+          "hostname": "y",
+          "port": ""
+        }
+      },
+      "setters:host:54": {
+        "expected": {
+          "href": "file:///x",
+          "host": "",
+          "hostname": "",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file://example.net/x",
+          "host": "example.net",
+          "hostname": "example.net",
+          "port": ""
+        }
+      },
+      "setters:host:62": {
+        "expected": {
+          "href": "https://example.com/",
+          "host": "example.com",
+          "hostname": "example.com"
+        },
+        "standard_expected": {
+          "href": "https://xn--/",
+          "host": "xn--",
+          "hostname": "xn--"
+        }
+      },
+      "setters:hostname:29": {
+        "expected": {
+          "href": "file:///",
+          "host": "",
+          "hostname": "",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file://y/",
+          "host": "y",
+          "hostname": "y",
+          "port": ""
+        }
+      },
+      "setters:hostname:32": {
+        "expected": {
+          "href": "file:///x",
+          "host": "",
+          "hostname": "",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file://example.net/x",
+          "host": "example.net",
+          "hostname": "example.net",
+          "port": ""
+        }
+      },
+      "setters:hostname:35": {
+        "expected": {
+          "href": "non-spec://h/.//p",
+          "host": "h",
+          "hostname": "h",
+          "pathname": "//p"
+        },
+        "standard_expected": {
+          "href": "non-spec://h//p",
+          "host": "h",
+          "hostname": "h",
+          "pathname": "//p"
+        }
+      },
+      "setters:hostname:36": {
+        "expected": {
+          "href": "non-spec:///.//p",
+          "host": "",
+          "hostname": "",
+          "pathname": "//p"
+        },
+        "standard_expected": {
+          "href": "non-spec:////p",
+          "host": "",
+          "hostname": "",
+          "pathname": "//p"
+        }
+      },
+      "setters:hostname:42": {
+        "expected": {
+          "href": "https://example.com/",
+          "host": "example.com",
+          "hostname": "example.com"
+        },
+        "standard_expected": {
+          "href": "https://xn--/",
+          "host": "xn--",
+          "hostname": "xn--"
+        }
+      },
+      "setters:port:17": {
+        "expected": {
+          "href": "file:///",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "file://test/",
+          "port": ""
+        }
+      },
+      "setters:port:22": {
+        "expected": {
+          "href": "javascript://x/",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "javascript://x:12/",
+          "port": "12"
+        }
+      },
+      "setters:port:27": {
+        "expected": {
+          "href": "https://domain.com/",
+          "port": ""
+        },
+        "standard_expected": {
+          "href": "https://domain.com:3000/",
+          "port": "3000"
+        }
+      },
+      "setters:pathname:5": {
+        "expected": {
+          "href": "foo:///",
+          "pathname": "/"
+        },
+        "standard_expected": {
+          "href": "foo://",
+          "pathname": ""
+        }
+      },
+      "setters:pathname:14": {
+        "expected": {
+          "href": "a:/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]^_%60az%7B|%7D~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "pathname": "/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]^_%60az%7B|%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        },
+        "standard_expected": {
+          "href": "a:/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]%5E_%60az%7B|%7D~%7F%C2%80%C2%81%C3%89%C3%A9",
+          "pathname": "/%00%01%1F%20!%22%23$%&'()*+,-./09:;%3C=%3E%3F@AZ[\\]%5E_%60az%7B|%7D~%7F%C2%80%C2%81%C3%89%C3%A9"
+        }
+      },
+      "setters:pathname:22": {
+        "expected": {
+          "href": "file:////",
+          "pathname": "//"
+        },
+        "standard_expected": {
+          "href": "file://monkey//",
+          "pathname": "//"
+        }
+      },
+      "setters:pathname:25": {
+        "expected": {
+          "href": "non-spec://p",
+          "pathname": "//p"
+        },
+        "standard_expected": {
+          "href": "non-spec:/.//p",
+          "pathname": "//p"
+        }
+      },
+      "setters:pathname:26": {
+        "expected": {
+          "href": "non-spec://p",
+          "pathname": "//p"
+        },
+        "standard_expected": {
+          "href": "non-spec:/.//p",
+          "pathname": "//p"
+        }
+      },
+      "setters:pathname:27": {
+        "expected": {
+          "href": "non-spec://p",
+          "pathname": "//p"
+        },
+        "standard_expected": {
+          "href": "non-spec:/.//p",
+          "pathname": "//p"
+        }
+      },
+      "setters:pathname:28": {
+        "expected": {
+          "href": "non-spec:/./p",
+          "pathname": "/p"
+        },
+        "standard_expected": {
+          "href": "non-spec:/p",
+          "pathname": "/p"
+        }
+      },
+      "setters:pathname:29": {
+        "expected": {
+          "href": "data:space",
+          "pathname": "space"
+        },
+        "standard_expected": {
+          "href": "data:/space%20",
+          "pathname": "/space%20"
+        }
+      },
+      "setters:search:10": {
+        "expected": {
+          "href": "data:space",
+          "pathname": "space",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "data:space%20",
+          "pathname": "space%20",
+          "search": ""
+        }
+      },
+      "setters:search:11": {
+        "expected": {
+          "href": "sc:space",
+          "pathname": "space",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "sc:space%20",
+          "pathname": "space%20",
+          "search": ""
+        }
+      },
+      "setters:search:12": {
+        "expected": {
+          "href": "data:space  #fragment",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "data:space %20#fragment",
+          "search": ""
+        }
+      },
+      "setters:search:13": {
+        "expected": {
+          "href": "sc:space  #fragment",
+          "search": ""
+        },
+        "standard_expected": {
+          "href": "sc:space %20#fragment",
+          "search": ""
+        }
+      },
+      "setters:hash:16": {
+        "expected": {
+          "href": "data:space",
+          "pathname": "space",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "data:space                                                                                                                                 %20",
+          "pathname": "space                                                                                                                                 %20",
+          "hash": ""
+        }
+      },
+      "setters:hash:17": {
+        "expected": {
+          "href": "sc:space",
+          "pathname": "space",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "sc:space   %20",
+          "pathname": "space   %20",
+          "hash": ""
+        }
+      },
+      "setters:hash:18": {
+        "expected": {
+          "href": "data:space  ?query",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "data:space %20?query",
+          "hash": ""
+        }
+      },
+      "setters:hash:19": {
+        "expected": {
+          "href": "sc:space  ?query",
+          "hash": ""
+        },
+        "standard_expected": {
+          "href": "sc:space %20?query",
+          "hash": ""
+        }
+      }
+    }
+  }
+}

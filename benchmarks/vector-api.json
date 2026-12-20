@@ -1,0 +1,267 @@
+[
+  {
+    "name": "SVG-explicit-root-box",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect width=20 height=20 /></svg>",
+    "source": "const r=document.getElementById(\"r\").getBoundingClientRect();return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      0,
+      0,
+      160,
+      120
+    ]
+  },
+  {
+    "name": "SVG-meet-child-box",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=160 height=120 viewBox=\"0 0 80 60\"><rect id=x x=10 y=10 width=20 height=20 /></svg>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      20,
+      20,
+      40,
+      40
+    ]
+  },
+  {
+    "name": "SVG-translated-group-box",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><g id=x transform=\"translate(20,10)\"><rect x=10 y=10 width=20 height=30 /></g></svg>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      30,
+      20,
+      20,
+      30
+    ]
+  },
+  {
+    "name": "SVG-use-child-box",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><defs><rect id=q width=40 height=30 /></defs><use id=x href=\"#q\" x=20 y=10 /></svg>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      20,
+      10,
+      40,
+      30
+    ]
+  },
+  {
+    "name": "SVG-shape-mutation-rebuilds-native-geometry",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><path id=x d=\"M0 0H20V20H0Z\" /></svg>",
+    "source": "document.getElementById(\"x\").setAttribute(\"d\",\"M80 0H100V20H80Z\");const r=document.getElementById(\"x\").getBoundingClientRect();return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      80,
+      0,
+      20,
+      20
+    ]
+  },
+  {
+    "name": "SVG-fill-hole-hit",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><path id=x d=\"M0 0H100V100H0Z M20 20H80V80H20Z\" fill-rule=evenodd /></svg>",
+    "source": "return [document.elementFromPoint(10,10).id,document.elementFromPoint(50,50).id]",
+    "expected": [
+      "x",
+      "r"
+    ]
+  },
+  {
+    "name": "SVG-circle-corner-is-not-a-painted-hit",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><circle id=x cx=50 cy=50 r=30 /></svg>",
+    "source": "return [document.elementFromPoint(50,50).id,document.elementFromPoint(22,22).id]",
+    "expected": [
+      "x",
+      "r"
+    ]
+  },
+  {
+    "name": "SVG-stroke-only-hit",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><line id=x x1=10 y1=30 x2=100 y2=30 stroke=blue stroke-width=10 /></svg>",
+    "source": "return [document.elementFromPoint(50,30).id,document.elementFromPoint(50,10).id]",
+    "expected": [
+      "x",
+      "r"
+    ]
+  },
+  {
+    "name": "SVG-none-fill-and-none-stroke-no-hit",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect id=x x=10 y=10 width=100 height=100 fill=none /></svg>",
+    "source": "return document.elementFromPoint(20,20).id",
+    "expected": "r"
+  },
+  {
+    "name": "SVG-transparent-paint-is-still-a-hit",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect id=x width=80 height=80 fill=blue fill-opacity=0 /></svg>",
+    "source": "return document.elementFromPoint(20,20).id",
+    "expected": "x"
+  },
+  {
+    "name": "SVG-pointer-events-none",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect id=x width=80 height=80 pointer-events=none /></svg>",
+    "source": "return document.elementFromPoint(20,20).id",
+    "expected": "r"
+  },
+  {
+    "name": "SVG-pointer-events-all-unpainted-stroke",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><line id=x x1=10 y1=30 x2=100 y2=30 stroke-width=10 pointer-events=all /></svg>",
+    "source": "return document.elementFromPoint(50,30).id",
+    "expected": "x"
+  },
+  {
+    "name": "SVG-use-hit-retargets-owner",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><defs><rect id=q width=40 height=40 /></defs><use id=x href=\"#q\" x=10 y=10 /></svg>",
+    "source": "return document.elementFromPoint(20,20).id",
+    "expected": "x"
+  },
+  {
+    "name": "SVG-DOM-reordering-updates-hit-order",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect id=x width=80 height=80 /><rect id=y width=80 height=80 /></svg>",
+    "source": "const r=document.getElementById(\"r\");r.appendChild(document.getElementById(\"x\"));return document.elementFromPoint(20,20).id",
+    "expected": "x"
+  },
+  {
+    "name": "SVG-viewBox-mutation-updates-scale",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=160 height=120 viewBox=\"0 0 20 20\"><rect id=x width=10 height=10 /></svg>",
+    "source": "document.getElementById(\"r\").setAttribute(\"viewBox\",\"0 0 40 40\");const r=document.getElementById(\"x\").getBoundingClientRect();return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      20,
+      0,
+      30,
+      30
+    ]
+  },
+  {
+    "name": "SVG-default-overflow-clips-hit",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect id=x x=140 width=80 height=80 /></svg>",
+    "source": "return [document.elementFromPoint(150,20).id,document.elementFromPoint(180,20).id]",
+    "expected": [
+      "x",
+      ""
+    ]
+  },
+  {
+    "name": "SVG-style-presentation-and-important-cascade",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><style>rect{fill:blue!important;stroke:currentColor;stroke-width:2em}</style><svg id=r width=\"160\" height=\"120\"><rect id=x width=40 height=40 fill=red style=\"fill:green;color:red\" /></svg>",
+    "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [s.fill,s.stroke,s.strokeWidth,s.fillRule,s.pointerEvents]",
+    "expected": [
+      "rgb(0, 0, 255)",
+      "rgb(255, 0, 0)",
+      "0px",
+      "nonzero",
+      "auto"
+    ]
+  },
+  {
+    "name": "SVG-currentColor-remains-dependent-through-inheritance",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><g fill=currentColor style=\"color:red\"><rect id=x width=30 height=30 style=\"color:blue\" /></g></svg>",
+    "source": "return getComputedStyle(document.getElementById(\"x\")).fill",
+    "expected": "rgb(0, 0, 255)"
+  },
+  {
+    "name": "SVG-internal-style-sheet",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><style>rect{fill:blue}</style><rect id=x width=30 height=30 fill=red /></svg>",
+    "source": "return getComputedStyle(document.getElementById(\"x\")).fill",
+    "expected": "rgb(0, 0, 255)"
+  },
+  {
+    "name": "SVG-CSS-vars-and-paint-opacity",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect id=x width=40 height=40 style=\"--paint:red;fill:var(--paint);fill-opacity:50%;stroke-width:3\" /></svg>",
+    "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [s.fill,s.fillOpacity,s.strokeWidth]",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "0.5",
+      "3px"
+    ]
+  },
+  {
+    "name": "SVG-root-cannot-be-CSS-scrolled",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><svg id=r width=\"160\" height=\"120\"><rect width=500 height=500 /></svg>",
+    "source": "const r=document.getElementById(\"r\");r.scrollTop=20;return r.scrollTop",
+    "expected": 0
+  },
+  {
+    "name": "HTML-pointer-events-inherited-and-overridden",
+    "html": "<style>body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"pointer-events:none;width:100px;height:100px\"><div id=x style=\"pointer-events:auto;width:50px;height:50px\"></div></div>",
+    "source": "return [document.elementFromPoint(20,20).id,document.elementFromPoint(80,80).id]",
+    "expected": [
+      "x",
+      ""
+    ]
+  },
+  {
+    "name": "SVG-intrinsic-no-ratio-width",
+    "html": "<style>body{margin:0;font:16px/20px sans-serif}div{width:200px}</style><div><svg id=x width=\"80\"></svg></div>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.width,r.height]",
+    "expected": [
+      80,
+      150
+    ]
+  },
+  {
+    "name": "SVG-intrinsic-no-ratio-height",
+    "html": "<style>body{margin:0;font:16px/20px sans-serif}div{width:200px}</style><div><svg id=x height=\"80\"></svg></div>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.width,r.height]",
+    "expected": [
+      300,
+      80
+    ]
+  },
+  {
+    "name": "SVG-intrinsic-ratio-CSS-width",
+    "html": "<style>body{margin:0;font:16px/20px sans-serif}div{width:200px}</style><div><svg id=x viewBox=\"0 0 20 20\" style=\"width:80px\"></svg></div>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.width,r.height]",
+    "expected": [
+      80,
+      80
+    ]
+  },
+  {
+    "name": "SVG-intrinsic-ratio-font-width",
+    "html": "<style>body{margin:0;font:16px/20px sans-serif}div{width:200px}</style><div><svg id=x viewBox=\"0 0 20 20\" width=\"4em\"></svg></div>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.width,r.height]",
+    "expected": [
+      64,
+      64
+    ]
+  },
+  {
+    "name": "SVG-intrinsic-ratio-height",
+    "html": "<style>body{margin:0;font:16px/20px sans-serif}div{width:200px}</style><div><svg id=x viewBox=\"0 0 20 20\" height=\"80\"></svg></div>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.width,r.height]",
+    "expected": [
+      80,
+      80
+    ]
+  },
+  {
+    "name": "SVG-intrinsic-ratio-containing-width",
+    "html": "<style>body{margin:0;font:16px/20px sans-serif}div{width:200px}</style><div><svg id=x viewBox=\"0 0 20 20\"></svg></div>",
+    "source": "const r=document.getElementById(\"x\").getBoundingClientRect();return [r.width,r.height]",
+    "expected": [
+      200,
+      200
+    ]
+  },
+  {
+    "name": "HTML-opacity-context-hit-is-above-later-normal-flow",
+    "html": "<style>body{margin:0}div{width:80px;height:80px}#a{opacity:.5;background-color:red}#b{margin-top:-80px;background-color:blue}</style><div id=a></div><div id=b></div>",
+    "source": "return document.elementFromPoint(10,10).id",
+    "expected": "a"
+  },
+  {
+    "name": "SVG-padding-uses-content-viewport-for-hit-clip",
+    "html": "<style>body{margin:0}svg{padding:10px}</style><svg id=r width=\"100\" height=\"100\"><rect id=x x=\"-10\" width=\"30\" height=\"30\"/></svg>",
+    "source": "return [document.elementFromPoint(5,15).id,document.elementFromPoint(15,15).id]",
+    "expected": [
+      "r",
+      "x"
+    ]
+  },
+  {
+    "name": "SVG-root-pointer-none-can-be-overridden-by-child",
+    "html": "<style>body{margin:0}svg{pointer-events:none}rect{pointer-events:all}</style><svg id=r width=\"100\" height=\"100\"><rect id=x width=\"30\" height=\"30\"/></svg>",
+    "source": "return [document.elementFromPoint(10,10).id,document.elementFromPoint(90,90).id]",
+    "expected": [
+      "x",
+      ""
+    ]
+  }
+]

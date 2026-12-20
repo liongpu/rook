@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/web-platform-tests/wpt.git",
+  "revision": "34606f66d07b707f636765459aa6a9cf2ec165c1",
+  "scope": "Three complete unmodified legacy form indexed/named WPT files, original reduced synchronous assert/test/cleanup shim served over owned HTTP, not upstream harness or full WPT/browser conformance. BSD notice licenses/WPT-LICENSE.txt. Shadow tree, browsing contexts and broader WebIDL remain pending.",
+  "files": {
+    "crates/rook-dom/data/wpt-form-names/form-nameditem.html": {
+      "bytes": 13589,
+      "sha256": "361de4eec80cee985b36f0281c55336096d8f03e6376c79ee4da582e10d12389",
+      "git_blob_sha1": "7b7d573615e4f41c1da306db334f06d47d977961",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/the-form-element/form-nameditem.html"
+    },
+    "crates/rook-dom/data/wpt-form-names/form-indexed-element.html": {
+      "bytes": 1433,
+      "sha256": "01161206dfa624e5540cb61bf69b2eabc1fb47422d29a912bb77df46b6549664",
+      "git_blob_sha1": "5ea96d3d1b21ac6d143b01ec325261a5255c1e8a",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/the-form-element/form-indexed-element.html"
+    },
+    "crates/rook-dom/data/wpt-form-names/form-indexed-property-names.html": {
+      "bytes": 513,
+      "sha256": "e3fd53916923652c5234accda3e8c947c8d7e23a952bfa907984be93971180b9",
+      "git_blob_sha1": "73a838ffcba0c49381d6896ff24cb940ee29022c",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/the-form-element/form-indexed-property-names.html"
+    }
+  },
+  "reference_differences": {
+    "form-nameditem.html": {
+      "chrome_failed_tests": [
+        "Trying to set an expando that would shadow an already-existing named property",
+        "Trying to set an expando that shadows a named property that gets added later",
+        "Trying to set a non-configurable expando that shadows a named property that gets added later"
+      ],
+      "note": "Chrome159 native legacy interceptor differs from current WebIDL DefineOwnProperty/own-property visibility: supported-name define succeeds without expected TypeError; later names mask expandos and nonconfigurable requests normalize configurable=true. Rook follows the standard readonly-name/own-property rules. Complete upstream failures retained, not scored as shared outputs or performance wins.",
+      "spec": "https://webidl.spec.whatwg.org/#legacy-platform-object-abstract-ops"
+    }
+  }
+}

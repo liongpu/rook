@@ -1,0 +1,16 @@
+{
+  "scope": "Bounded native DOM capacity and independent retained limits; exact boundary is tested in the packaged worker, not inferred from this manifest.",
+  "node_limit": 16384,
+  "body_bytes": 1048576,
+  "mutation_arguments": 4096,
+  "profiles": [
+    256,
+    4096,
+    8192,
+    16384
+  ],
+  "timing_trials": 30,
+  "memory_trials": 5,
+  "throughput_batches": 5,
+  "batch_size": 10
+}

@@ -1,0 +1,10 @@
+<!doctype html><title>Template content</title>
+<template id="template"><a id="inside" href="/next">Template link</a><script>globalThis.templateMoved=7</script></template>
+<div id="target"></div>
+<script>
+const template=document.getElementById('template'),target=document.getElementById('target'),hidden=document.getElementById('inside')===null,link=template.content.querySelector('a');
+target.appendChild(template.content);
+template.innerHTML='<script>globalThis.templateLeak=true<\/script>';
+target.appendChild(template.content);
+globalThis.fixtureOut={hidden,same:document.getElementById('inside')===link,empty:template.content.childNodes.length===0,children:template.childNodes.length,moved:templateMoved,inert:typeof templateLeak,text:link.textContent};
+</script>

@@ -1,0 +1,5 @@
+# Retain upstream Unicode inputs/notices byte-for-byte for pinned SHA-256 checks.
+crates/rook-dom/data/emoji-data.txt -text -whitespace
+crates/rook-dom/data/DerivedGeneralCategory.txt -text -whitespace
+licenses/UNICODE-LICENSE-V3.txt -text -whitespace
+licenses/unicode-segmentation-1.13.3-MIT.txt -text -whitespace

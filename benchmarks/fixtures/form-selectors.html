@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Form control states</title>
+<style>
+  #status { color: rgb(0, 0, 255); }
+  #checkout:has(#box:checked) #status { color: rgb(0, 128, 0); }
+</style>
+<button id="first-submit" form="checkout">Submit externally</button>
+<form id="checkout">
+  <fieldset id="delivery" disabled>
+    <legend><button id="apply" type="button">Apply delivery</button></legend>
+    <legend><button id="blocked" type="button">Unavailable</button></legend>
+    <fieldset id="nested"><legend><input id="nested-input"></legend></fieldset>
+    <select id="inherited-select">
+      <optgroup id="inherited-group" label="Inherited">
+        <option id="inherited-option">Inherited</option>
+      </optgroup>
+    </select>
+  </fieldset>
+  <input id="box" type="checkbox" required>
+  <input id="mixed" type="checkbox" checked>
+  <input id="radio" type="radio" name="delivery" required>
+  <input id="other-radio" type="radio" name="delivery">
+  <input id="solo" type="radio">
+  <input id="hidden" type="hidden" required>
+  <input id="range" type="range">
+  <textarea id="notes"></textarea>
+  <select id="choices">
+    <optgroup id="blocked-group" disabled label="Unavailable">
+      <option id="blocked-option">Blocked</option>
+    </optgroup>
+    <option id="first-option" value="first">First</option>
+    <option id="second-option" value="second">Second</option>
+  </select>
+  <div id="manual" aria-disabled="true">Requires confirmation</div>
+  <progress id="progress"></progress>
+  <button id="second-submit">Submit order</button>
+  <output id="status">Waiting</output>
+</form>
+<script>
+  document.getElementById("mixed").indeterminate = true;
+  document.getElementById("apply").addEventListener("click", () => {
+    document.getElementById("status").textContent = "Delivery applied";
+  });
+  document.getElementById("blocked").addEventListener("click", () => {
+    document.getElementById("status").textContent = "Unexpected activation";
+  });
+</script>

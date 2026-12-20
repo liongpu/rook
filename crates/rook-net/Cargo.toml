@@ -1,0 +1,25 @@
+[package]
+name = "rook-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+[dependencies]
+encoding_rs = { version = "=0.8.44", default-features = false, features = ["alloc"] }
+rook-dom = { path = "../rook-dom" }
+rook-protocol = { path = "../rook-protocol" }
+base64 = "=0.23.1"
+aws-lc-rs = { version = "=1.20.0", default-features = false, features = ["aws-lc-sys"] }
+url = "2.5"
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls-preconfigured", "gzip"] }
+tokio = { version = "=1.54.2", default-features = false, features = ["rt", "net", "time"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12"] }
+webpki-roots = "1.0"
+[build-dependencies]
+url = "2.5"
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

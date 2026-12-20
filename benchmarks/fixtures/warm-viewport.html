@@ -1,0 +1,7 @@
+<!doctype html><html><head><title>Virtual viewport</title><link rel=stylesheet href=viewport-style.css></head><body>
+<label>Name<input id=name value=initial></label><button id=go>Submit</button><p id=status>Waiting</p>
+<script>
+globalThis.viewportEvents=[];globalThis.viewportQuery=matchMedia('(max-width:600px)');
+viewportQuery.onchange=e=>{viewportEvents.push(e.matches);document.body.setAttribute('data-view',e.matches?'narrow':'wide')};
+document.getElementById('go').addEventListener('click',()=>{document.getElementById('status').textContent='Hello '+document.getElementById('name').value});
+</script></body></html>

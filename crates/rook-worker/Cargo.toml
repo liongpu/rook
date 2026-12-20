@@ -1,0 +1,20 @@
+[package]
+name = "rook-worker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+[dependencies]
+rook-channel = { path = "../rook-channel" }
+rook-protocol = { path = "../rook-protocol" }
+rook-runtime = { path = "../rook-runtime" }
+serde_json.workspace = true
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[features]
+startup-profile = ["rook-protocol/startup-profile"]
+v8-heap-sandbox = ["rook-runtime/v8-heap-sandbox"]

@@ -1,0 +1,512 @@
+[
+  {
+    "name": "all-four-positions",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target'),old=document.getElementById('old');let n=0;old.addEventListener('click',()=>n++);old.insertAdjacentHTML('beforebegin','<b>A</b>');old.insertAdjacentHTML('afterend','<u>D</u>');old.insertAdjacentHTML('afterbegin','B');old.insertAdjacentHTML('beforeend','C');old.click();return {html:t.innerHTML,same:old===document.getElementById('old'),events:n}",
+    "expected": {
+      "html": "<b>A</b><i id=\"old\">BoldC</i><u>D</u>",
+      "same": true,
+      "events": 1
+    }
+  },
+  {
+    "name": "replace-detaches-old",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target'),old=t.firstChild;t.innerHTML='<p z=last a=first>New &amp; fresh</p>';return {html:t.innerHTML,detached:old.parentNode===null,text:t.textContent}",
+    "expected": {
+      "html": "<p z=\"last\" a=\"first\">New &amp; fresh</p>",
+      "detached": true,
+      "text": "New & fresh"
+    }
+  },
+  {
+    "name": "null-inner-html",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML=null;return t.innerHTML",
+    "expected": ""
+  },
+  {
+    "name": "outer-replacement",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target'),old=t.firstChild;old.outerHTML='<b>one</b><em>two</em>';return {html:t.innerHTML,detached:old.parentNode===null}",
+    "expected": {
+      "html": "<b>one</b><em>two</em>",
+      "detached": true
+    }
+  },
+  {
+    "name": "detached-outer-no-op",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('p');t.textContent='Keep';t.outerHTML='<b>gone</b>';return t.outerHTML",
+    "expected": "<p>Keep</p>"
+  },
+  {
+    "name": "attribute-order-escaping",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='<p z=\"&quot;&amp;&lt;&gt;\" a=x>A&nbsp;&lt;&amp;</p>';const p=t.firstChild;p.removeAttribute('z');p.setAttribute('z','last');return {inner:t.innerHTML,outer:p.outerHTML}",
+    "expected": {
+      "inner": "<p a=\"x\" z=\"last\">A&nbsp;&lt;&amp;</p>",
+      "outer": "<p a=\"x\" z=\"last\">A&nbsp;&lt;&amp;</p>"
+    }
+  },
+  {
+    "name": "table-implied-bodies",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('table');t.innerHTML='<tr><td>A<td>B</tr><tr><td>C';return t.innerHTML",
+    "expected": "<tbody><tr><td>A</td><td>B</td></tr><tr><td>C</td></tr></tbody>"
+  },
+  {
+    "name": "row-context",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('tr');t.innerHTML='<td>A<td>B';return t.innerHTML",
+    "expected": "<td>A</td><td>B</td>"
+  },
+  {
+    "name": "tbody-context",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('tbody');t.innerHTML='<td>A<td>B';return t.innerHTML",
+    "expected": "<tr><td>A</td><td>B</td></tr>"
+  },
+  {
+    "name": "table-cols-rows",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('table');t.innerHTML='<col><tr><td>A';return t.innerHTML",
+    "expected": "<colgroup><col></colgroup><tbody><tr><td>A</td></tr></tbody>"
+  },
+  {
+    "name": "table-foster-text",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('table');t.innerHTML='a<div>b</div><tr><td>c</td></tr>d';return t.innerHTML",
+    "expected": "a<div>b</div><tbody><tr><td>c</td></tr></tbody>d"
+  },
+  {
+    "name": "nested-table-context",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('table');t.innerHTML='<tr><td>outer<table><tr><td>inner</td></tr></table>end</td></tr>';return t.innerHTML",
+    "expected": "<tbody><tr><td>outer<table><tbody><tr><td>inner</td></tr></tbody></table>end</td></tr></tbody>"
+  },
+  {
+    "name": "invalid-table-tags-in-div",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='<tr><td>A</td></tr>';return t.innerHTML",
+    "expected": "A"
+  },
+  {
+    "name": "select-options",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('select');t.innerHTML='<div>ignored tag</div><option>A<option>B<optgroup label=g><option>C<option>D';return t.innerHTML",
+    "expected": "<div>ignored tag</div><option>A</option><option>B</option><optgroup label=\"g\"><option>C</option><option>D</option></optgroup>"
+  },
+  {
+    "name": "optional-list-end-tags",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='<ul><li>A<li>B</ul><p>C<div>D';return t.innerHTML",
+    "expected": "<ul><li>A</li><li>B</li></ul><p>C</p><div>D</div>"
+  },
+  {
+    "name": "raw-context-script",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('script');t.innerHTML='&amp;<b>x</b></script>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "&amp;<b>x</b></script>tail",
+      "html": "&amp;<b>x</b></script>tail"
+    }
+  },
+  {
+    "name": "raw-context-style",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('style');t.innerHTML='&amp;<b>x</b></style>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "&amp;<b>x</b></style>tail",
+      "html": "&amp;<b>x</b></style>tail"
+    }
+  },
+  {
+    "name": "raw-context-iframe",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('iframe');t.innerHTML='&amp;<b>x</b></iframe>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "&amp;<b>x</b></iframe>tail",
+      "html": "&amp;<b>x</b></iframe>tail"
+    }
+  },
+  {
+    "name": "raw-context-xmp",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('xmp');t.innerHTML='&amp;<b>x</b></xmp>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "&amp;<b>x</b></xmp>tail",
+      "html": "&amp;<b>x</b></xmp>tail"
+    }
+  },
+  {
+    "name": "raw-context-noscript",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('noscript');t.innerHTML='&amp;<b>x</b></noscript>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "&amp;<b>x</b></noscript>tail",
+      "html": "&amp;<b>x</b></noscript>tail"
+    }
+  },
+  {
+    "name": "raw-context-plaintext",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('plaintext');t.innerHTML='&amp;<b>x</b></plaintext>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "&amp;<b>x</b></plaintext>tail",
+      "html": "&amp;<b>x</b></plaintext>tail"
+    }
+  },
+  {
+    "name": "rcdata-context-title",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('title');t.innerHTML='\\n&amp;<b>x</b></title>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "\n&<b>x</b></title>tail",
+      "html": "\n&amp;&lt;b&gt;x&lt;/b&gt;&lt;/title&gt;tail"
+    }
+  },
+  {
+    "name": "rcdata-context-textarea",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('textarea');t.innerHTML='\\n&amp;<b>x</b></textarea>tail';return {text:t.textContent,html:t.innerHTML}",
+    "expected": {
+      "text": "\n&<b>x</b></textarea>tail",
+      "html": "\n&amp;&lt;b&gt;x&lt;/b&gt;&lt;/textarea&gt;tail"
+    }
+  },
+  {
+    "name": "nested-raw-eof",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='<style>&amp;<b>x';return t.innerHTML",
+    "expected": "<style>&amp;<b>x</style>"
+  },
+  {
+    "name": "comments-and-incomplete-tags",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='A<!--tail';const one=t.innerHTML;t.innerHTML='B<div a=\"unfinished';return [one,t.innerHTML]",
+    "expected": [
+      "A<!--tail-->",
+      "B"
+    ]
+  },
+  {
+    "name": "adjacent-text-coalescing",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='A < 3 &amp; B';return {html:t.innerHTML,nodes:t.childNodes.length}",
+    "expected": {
+      "html": "A &lt; 3 &amp; B",
+      "nodes": 1
+    }
+  },
+  {
+    "name": "template-inner-content",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('template');t.innerHTML='<p id=hidden>Content</p><script>globalThis.fragmentBad=true</script>';document.body.appendChild(t);return {html:t.innerHTML,children:t.childNodes.length,text:t.textContent,hidden:document.getElementById('hidden')===null,fragment:t.content instanceof DocumentFragment,parent:t.content.parentNode,connected:t.content.isConnected,contents:t.content.childNodes.length,bad:typeof fragmentBad}",
+    "expected": {
+      "html": "<p id=\"hidden\">Content</p><script>globalThis.fragmentBad=true</script>",
+      "children": 0,
+      "text": "",
+      "hidden": true,
+      "fragment": true,
+      "parent": null,
+      "connected": false,
+      "contents": 2,
+      "bad": "undefined"
+    }
+  },
+  {
+    "name": "template-adjacent-direct-children",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('template');t.innerHTML='<b>content</b>';t.insertAdjacentHTML('beforeend','<i>direct</i>');return {inner:t.innerHTML,child:t.firstChild.outerHTML,contents:t.content.firstChild.outerHTML}",
+    "expected": {
+      "inner": "<b>content</b>",
+      "child": "<i>direct</i>",
+      "contents": "<b>content</b>"
+    }
+  },
+  {
+    "name": "template-main-parser",
+    "html": "<template id=t><p id=inside>Inert</p></template>",
+    "source": "const t=document.getElementById('t');return {hidden:document.getElementById('inside')===null,contents:t.content.querySelectorAll('p').length,html:t.innerHTML}",
+    "expected": {
+      "hidden": true,
+      "contents": 1,
+      "html": "<p id=\"inside\">Inert</p>"
+    }
+  },
+  {
+    "name": "main-template-script-move",
+    "html": "<template id=t><script>globalThis.templateRuns=(globalThis.templateRuns||0)+1</script></template>",
+    "source": "const t=document.getElementById('t');document.body.appendChild(t.content);return {runs:globalThis.templateRuns||0,empty:t.content.childNodes.length===0}",
+    "expected": {
+      "runs": 1,
+      "empty": true
+    }
+  },
+  {
+    "name": "inert-scripts-stay-inert",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='<script id=inert>globalThis.fragmentBad=true</script><script src=/probe.js></script>';const s=document.getElementById('inert');s.remove();s.text='globalThis.fragmentBad=true';document.head.appendChild(s);return {bad:typeof fragmentBad,scripts:t.querySelectorAll('script').length}",
+    "expected": {
+      "bad": "undefined",
+      "scripts": 1
+    }
+  },
+  {
+    "name": "script-contents-become-source",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const s=document.createElement('script');s.innerHTML='globalThis.normalScript=7';document.head.appendChild(s);return normalScript",
+    "expected": 7
+  },
+  {
+    "name": "fragment-move-and-order",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const f=document.createDocumentFragment(),t=document.getElementById('target');for(const tag of ['b','u']){const n=document.createElement(tag);n.textContent=tag;f.appendChild(n)}const same=f===f.firstChild.parentNode;const result=t.insertBefore(f,t.firstChild);return {html:t.innerHTML,empty:f.childNodes.length===0,same,returned:result===f}",
+    "expected": {
+      "html": "<b>b</b><u>u</u><i id=\"old\">old</i>",
+      "empty": true,
+      "same": true,
+      "returned": true
+    }
+  },
+  {
+    "name": "new-document-fragment",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const f=new DocumentFragment(),p=document.createElement('p');f.appendChild(p);return {type:f.nodeType,name:f.nodeName,same:p.parentNode===f,connected:f.isConnected}",
+    "expected": {
+      "type": 11,
+      "name": "#document-fragment",
+      "same": true,
+      "connected": false
+    }
+  },
+  {
+    "name": "html-context",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('html');t.innerHTML='<title>T</title><p>B';return t.innerHTML",
+    "expected": "<head><title>T</title></head><body><p>B</p></body>"
+  },
+  {
+    "name": "adjacent-invalid-position",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "try{document.getElementById('target').insertAdjacentHTML('wrong','<b>bad</b>')}catch(e){return {name:e.name,code:e.code,dom:e instanceof DOMException}}",
+    "expected": {
+      "name": "SyntaxError",
+      "code": 12,
+      "dom": true
+    }
+  },
+  {
+    "name": "adjacent-detached-outer",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "try{document.createElement('div').insertAdjacentHTML('beforebegin','x')}catch(e){return e.name}",
+    "expected": "NoModificationAllowedError"
+  },
+  {
+    "name": "outer-document-root",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "try{document.documentElement.outerHTML='<html></html>'}catch(e){return e.name}",
+    "expected": "NoModificationAllowedError"
+  },
+  {
+    "name": "insert-before-foreign-reference",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.getElementById('target'),old=t.firstChild;try{t.insertBefore(old,document.createElement('p'))}catch(e){return {name:e.name,same:old.parentNode===t}}",
+    "expected": {
+      "name": "NotFoundError",
+      "same": true
+    }
+  },
+  {
+    "name": "cyclic-fragment-host",
+    "html": "<div id=\"target\"><i id=\"old\">old</i></div>",
+    "source": "const t=document.createElement('template');try{t.content.appendChild(t);return 'allowed'}catch(e){return e.name}",
+    "expected": "HierarchyRequestError"
+  },
+  {
+    "name": "html-inline-event-handler",
+    "html": "<div id=\"target\"></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='<button onclick=\"globalThis.fragmentClicked=3\">Click</button>';t.firstChild.click();return fragmentClicked",
+    "expected": 3
+  },
+  {
+    "name": "many-inert-scripts",
+    "html": "<div id=\"target\"></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='<script>globalThis.fragmentBad=true</script>'.repeat(150);return {count:t.querySelectorAll('script').length,bad:typeof fragmentBad}",
+    "expected": {
+      "count": 150,
+      "bad": "undefined"
+    }
+  },
+  {
+    "name": "empty-connected-script-innerhtml",
+    "html": "<div id=\"target\"></div>",
+    "source": "const s=document.createElement('script');document.head.appendChild(s);s.innerHTML='globalThis.fragmentChanged=4';return globalThis.fragmentChanged||0",
+    "expected": 4
+  },
+  {
+    "name": "dynamic-script-fragment-move",
+    "html": "<div id=\"target\"></div>",
+    "source": "const f=document.createDocumentFragment(),s=document.createElement('script');s.text='globalThis.fragmentMoved=5';f.appendChild(s);document.body.appendChild(f);return fragmentMoved",
+    "expected": 5
+  },
+  {
+    "name": "template-meta-policy-inert",
+    "html": "<template><meta http-equiv=Content-Security-Policy content=\"script-src none\"></template><script>globalThis.fragmentAfter=6</script>",
+    "source": "return globalThis.fragmentAfter||0",
+    "expected": 6
+  },
+  {
+    "name": "inserted-head-meta-policy",
+    "html": "<div id=\"target\"></div>",
+    "source": "document.head.insertAdjacentHTML('beforeend','<meta http-equiv=Content-Security-Policy content=\"script-src none\">');let error='';try{eval('1')}catch(e){error=e.name}const s=document.createElement('script');s.text='globalThis.fragmentBlocked=true';document.head.appendChild(s);return {error,blocked:typeof fragmentBlocked}",
+    "expected": {
+      "error": "EvalError",
+      "blocked": "undefined"
+    }
+  },
+  {
+    "name": "template-table-row",
+    "html": "<div id=target></div>",
+    "source": "const t=document.createElement(\"template\");t.innerHTML=\"<tr><td>A<td>B\";return t.innerHTML",
+    "expected": "<tr><td>A</td><td>B</td></tr>"
+  },
+  {
+    "name": "template-bare-cell",
+    "html": "<div id=target></div>",
+    "source": "const t=document.createElement(\"template\");t.innerHTML=\"<td>A\";return t.innerHTML",
+    "expected": "<td>A</td>"
+  },
+  {
+    "name": "colgroup-context",
+    "html": "<div id=target></div>",
+    "source": "const t=document.createElement(\"colgroup\");t.innerHTML=\" <col><tr><td>A</td></tr> \";return t.innerHTML",
+    "expected": " <col> "
+  },
+  {
+    "name": "table-nbsp",
+    "html": "<div id=target></div>",
+    "source": "const t=document.createElement(\"table\");t.innerHTML=\"&nbsp;<tr><td>A\";return t.innerHTML",
+    "expected": "&nbsp;<tbody><tr><td>A</td></tr></tbody>"
+  },
+  {
+    "name": "nested-list-scope",
+    "html": "<div id=target></div>",
+    "source": "const t=document.createElement(\"div\");t.innerHTML=\"<ul><li>outer<ul><li>inner</ul>end<li>next</ul>\";return t.innerHTML",
+    "expected": "<ul><li>outer<ul><li>inner</li></ul>end</li><li>next</li></ul>"
+  },
+  {
+    "name": "domexception-name-not-prototype-lookup",
+    "html": "<div></div>",
+    "source": "return ['__proto__','constructor','unknown'].map(name=>new DOMException('message',name).code)",
+    "expected": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "large-unterminated-entity-run",
+    "html": "<div id=target></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML='&'.repeat(60000);return {length:t.textContent.length,nodes:t.childNodes.length}",
+    "expected": {
+      "length": 60000,
+      "nodes": 1
+    }
+  },
+  {
+    "name": "undefined-html-is-domstring",
+    "html": "<div id=target><i id=old>old</i></div>",
+    "source": "const t=document.getElementById('target');t.innerHTML=undefined;const one=t.innerHTML;t.innerHTML='<b>old</b>';t.firstChild.outerHTML=undefined;return [one,t.innerHTML]",
+    "expected": [
+      "undefined",
+      "undefined"
+    ]
+  },
+  {
+    "name": "insertbefore-required-reference",
+    "html": "<div id=target><i id=old>old</i></div>",
+    "source": "const t=document.getElementById('target'),n=document.createElement('p');try{t.insertBefore(n);return 'allowed'}catch(e){return {error:e.name,detached:n.parentNode===null}}",
+    "expected": {
+      "error": "TypeError",
+      "detached": true
+    }
+  },
+  {
+    "name": "removechild-native-parent-check",
+    "html": "<div id=target><i id=old>old</i></div>",
+    "source": "const t=document.getElementById('target'),n=document.createElement('p');Object.defineProperty(n,'parentNode',{get(){return t}});try{t.removeChild(n);return 'allowed'}catch(e){return e.name}",
+    "expected": "NotFoundError"
+  },
+  {
+    "name": "removechild-no-page-method-call",
+    "html": "<div id=target><i id=old>old</i></div>",
+    "source": "const t=document.getElementById('target'),n=t.firstChild;n.remove=()=>{throw new Error('page override')};const result=t.removeChild(n);return {same:result===n,detached:n.parentNode===null,empty:t.childNodes.length===0}",
+    "expected": {
+      "same": true,
+      "detached": true,
+      "empty": true
+    }
+  },
+  {
+    "name": "domexception-legacy-codes",
+    "html": "<div id=target><i id=old>old</i></div>",
+    "source": "return [\"IndexSizeError\", \"HierarchyRequestError\", \"WrongDocumentError\", \"InvalidCharacterError\", \"NoModificationAllowedError\", \"NotFoundError\", \"NotSupportedError\", \"InUseAttributeError\", \"InvalidStateError\", \"SyntaxError\", \"InvalidModificationError\", \"NamespaceError\", \"InvalidAccessError\", \"TypeMismatchError\", \"SecurityError\", \"NetworkError\", \"AbortError\", \"URLMismatchError\", \"QuotaExceededError\", \"TimeoutError\", \"InvalidNodeTypeError\", \"DataCloneError\", \"EncodingError\", \"DOMStringSizeError\", \"NoDataAllowedError\", \"ValidationError\"].map(name=>new DOMException('',name).code)",
+    "expected": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "domexception-private-brand-state",
+    "html": "<div id=target><i id=old>old</i></div>",
+    "source": "const e=new DOMException('message','AbortError');Object.defineProperty(e,'name',{value:'SecurityError'});let brand='';try{Object.getOwnPropertyDescriptor(DOMException.prototype,'code').get.call({})}catch(error){brand=error.name}return {code:e.code,message:e.message,tag:Object.prototype.toString.call(e),error:e instanceof Error,brand,constants:[DOMException.DOMSTRING_SIZE_ERR,DOMException.prototype.NO_DATA_ALLOWED_ERR,DOMException.VALIDATION_ERR]}",
+    "expected": {
+      "code": 20,
+      "message": "message",
+      "tag": "[object DOMException]",
+      "error": true,
+      "brand": "TypeError",
+      "constants": [
+        2,
+        6,
+        16
+      ]
+    }
+  },
+  {
+    "name": "main-template-document-token-isolation",
+    "html": "<template id=t><body id=leak><head><script>globalThis.templateEscaped=1</script></head></body></template><div id=target></div>",
+    "source": "return {bad:typeof templateEscaped,leak:document.getElementById('leak')===null,scripts:document.getElementById('t').content.querySelectorAll('script').length}",
+    "expected": {
+      "bad": "undefined",
+      "leak": true,
+      "scripts": 1
+    }
+  }
+]

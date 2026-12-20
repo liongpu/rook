@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/web-platform-tests/wpt.git",
+  "revision": "34606f66d07b707f636765459aa6a9cf2ec165c1",
+  "scope": "Five complete unmodified upstream files; original bounded runner provides only synchronous test/assert_equals/assert_false/assert_array_equals shim over owned HTTP, not the upstream WPT harness or full WPT conformance. Existing BSD notice licenses/WPT-LICENSE.txt applies.",
+  "files": {
+    "crates/rook-dom/data/wpt-forms/form_owner_and_table.html": {
+      "bytes": 1795,
+      "sha256": "4f102a00e224aaa917d4c6dc6fadd33659e5cb66c1ae5d49cf61cb3155001807",
+      "git_blob_sha1": "1aa75c27b355f322174de05ba64a21c7654fa27c",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/form-control-infrastructure/form_owner_and_table.html"
+    },
+    "crates/rook-dom/data/wpt-forms/form_owner_and_table_2.html": {
+      "bytes": 1679,
+      "sha256": "628eb282a10917b7252274e08a10178e6ba5b71d97145a85e3b7463afb32ae6f",
+      "git_blob_sha1": "b8c1ba612b36b25ce4d5fafe21ffff290fd25372",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/form-control-infrastructure/form_owner_and_table_2.html"
+    },
+    "crates/rook-dom/data/wpt-forms/form_owner_and_table_3.html": {
+      "bytes": 656,
+      "sha256": "a0b76777b45f88bb2321d9b3084e2ea8e3f85b62a660a93dfe223b02cf674494",
+      "git_blob_sha1": "db70b34b1adb81f197013175dc131a8aa361ac52",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/form-control-infrastructure/form_owner_and_table_3.html"
+    },
+    "crates/rook-dom/data/wpt-forms/parser-reparented-open-element.html": {
+      "bytes": 2619,
+      "sha256": "ccd376bb00373b637b563ffb73bee322f264663a39b640a007147269b4fdce92",
+      "git_blob_sha1": "88062fa694171b6fc5e63ffab88da8f7387fda1e",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/form-control-infrastructure/parser-reparented-open-element.html"
+    },
+    "crates/rook-dom/data/wpt-forms/form-removal-resets-form-owner.html": {
+      "bytes": 8679,
+      "sha256": "45c2e4fd1093f096c2ab9ceec127a04a26bbb4ddc15ee83cae885d00ab2cff71",
+      "git_blob_sha1": "ea45bf3ea27bbdaff399f96cbe91d4eb3f7e67c8",
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/semantics/forms/form-control-infrastructure/form-removal-resets-form-owner.html"
+    }
+  }
+}

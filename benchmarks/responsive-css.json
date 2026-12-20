@@ -1,0 +1,759 @@
+[
+  {
+    "name": "query-empty",
+    "steps": [
+      {
+        "source": "return matchMedia(\"\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-screen",
+    "steps": [
+      {
+        "source": "return matchMedia(\"screen\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-only-screen-min-em",
+    "steps": [
+      {
+        "source": "return matchMedia(\"only screen and (min-width: 60em)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-negated-media",
+    "steps": [
+      {
+        "source": "return matchMedia(\"not print\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-width-boolean",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-width-equality",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width:1280px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-width-min-max",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(min-width:1280px) and (max-width:1280px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-height-equality",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(height:720px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-ratio",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(aspect-ratio:16/9)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-resolution",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(resolution:96dpi)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-range",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width >= 1280px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-range-chain",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(400px < width <= 1280px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-range-reversed",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(1280px >= width > 400px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-nested-not",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(not (width < 1280px))\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-or-comma",
+    "steps": [
+      {
+        "source": "return matchMedia(\"print, (width:1280px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-or-condition",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width:1px) or (height:720px)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-nested-and",
+    "steps": [
+      {
+        "source": "return matchMedia(\"((width > 100px) and (height < 800px))\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-unknown-with-color",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(unknown:a), (color)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-hover",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(hover:hover)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-color-scheme",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(prefers-color-scheme:light)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-landscape",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(orientation:landscape)\").matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "query-print",
+    "steps": [
+      {
+        "source": "return matchMedia(\"print\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-narrow",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(max-width:600px)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-unitless-invalid",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width:1)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-invalid-not",
+    "steps": [
+      {
+        "source": "return matchMedia(\"not (width:potato)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-nonmonotonic",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(400px < width > 200px)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-mixed-and-or",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width > 0px) and (color) or (height)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-dark",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(prefers-color-scheme:dark)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-portrait",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(orientation:portrait)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-zero-color-index",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(color-index)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-only-no-type",
+    "steps": [
+      {
+        "source": "return matchMedia(\"only (width)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-dangling-not",
+    "steps": [
+      {
+        "source": "return matchMedia(\"not\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-trailing-tokens",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width) trailing\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-unknown-negated",
+    "steps": [
+      {
+        "source": "return matchMedia(\"not (owned:a)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-invalid-enclosed",
+    "steps": [
+      {
+        "source": "return matchMedia(\"not (owned a)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-invalid-orientation",
+    "steps": [
+      {
+        "source": "return matchMedia(\"not (orientation:banana)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "query-inactive-branch",
+    "steps": [
+      {
+        "source": "return matchMedia(\"(width:0px) and (owned a)\").matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "unit-vw",
+    "html": "<div id=x style=\"font-size:10vw\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "128px"
+      }
+    ]
+  },
+  {
+    "name": "unit-vh",
+    "html": "<div id=x style=\"font-size:10vh\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "72px"
+      }
+    ]
+  },
+  {
+    "name": "unit-vmin",
+    "html": "<div id=x style=\"font-size:10vmin\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "72px"
+      }
+    ]
+  },
+  {
+    "name": "unit-vmax",
+    "html": "<div id=x style=\"font-size:10vmax\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "128px"
+      }
+    ]
+  },
+  {
+    "name": "unit-svw",
+    "html": "<div id=x style=\"font-size:10svw\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "128px"
+      }
+    ]
+  },
+  {
+    "name": "unit-svh",
+    "html": "<div id=x style=\"font-size:10svh\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "72px"
+      }
+    ]
+  },
+  {
+    "name": "unit-lvw",
+    "html": "<div id=x style=\"font-size:10lvw\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "128px"
+      }
+    ]
+  },
+  {
+    "name": "unit-lvh",
+    "html": "<div id=x style=\"font-size:10lvh\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "72px"
+      }
+    ]
+  },
+  {
+    "name": "unit-dvw",
+    "html": "<div id=x style=\"font-size:10dvw\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "128px"
+      }
+    ]
+  },
+  {
+    "name": "unit-dvh",
+    "html": "<div id=x style=\"font-size:10dvh\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "72px"
+      }
+    ]
+  },
+  {
+    "name": "unit-dvmin",
+    "html": "<div id=x style=\"font-size:10dvmin\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "72px"
+      }
+    ]
+  },
+  {
+    "name": "unit-lvmax",
+    "html": "<div id=x style=\"font-size:10lvmax\">Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).fontSize",
+        "expected": "128px"
+      }
+    ]
+  },
+  {
+    "name": "responsive-cascade-resize-and-return",
+    "html": "<style>#x{color:blue;font-size:10vw}@media(max-width:600px){#x{color:red}}@media (orientation:portrait){#x{font-weight:700}}</style><div id=x>Owned</div>",
+    "steps": [
+      {
+        "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [innerWidth,innerHeight,s.color,s.fontSize,s.fontWeight,matchMedia(\"(max-width:600px)\").matches]",
+        "expected": [
+          1280,
+          720,
+          "rgb(0, 0, 255)",
+          "128px",
+          "400",
+          false
+        ]
+      },
+      {
+        "viewport": [
+          500,
+          900
+        ],
+        "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [innerWidth,innerHeight,s.color,s.fontSize,s.fontWeight,matchMedia(\"(max-width:600px)\").matches]",
+        "expected": [
+          500,
+          900,
+          "rgb(255, 0, 0)",
+          "50px",
+          "700",
+          true
+        ]
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [innerWidth,innerHeight,s.color,s.fontSize,s.fontWeight,matchMedia(\"(max-width:600px)\").matches]",
+        "expected": [
+          1280,
+          720,
+          "rgb(0, 0, 255)",
+          "128px",
+          "400",
+          false
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mql-live-events-after-resize",
+    "steps": [
+      {
+        "source": "globalThis.trace=[];globalThis.m=matchMedia(\"(max-width:600px)\");globalThis.callback=e=>trace.push([e.type,e.matches,e.media,e.target===m]);m.addListener(callback);addEventListener(\"resize\",()=>trace.push([\"resize\",innerWidth]));return [m.matches,m instanceof MediaQueryList,Object.prototype.toString.call(m)]",
+        "expected": [
+          false,
+          true,
+          "[object MediaQueryList]"
+        ]
+      },
+      {
+        "viewport": [
+          500,
+          900
+        ],
+        "source": "return [m.matches,trace]",
+        "expected": [
+          true,
+          [
+            [
+              "resize",
+              500
+            ],
+            [
+              "change",
+              true,
+              "(max-width: 600px)",
+              true
+            ]
+          ]
+        ]
+      },
+      {
+        "viewport": [
+          500,
+          900
+        ],
+        "source": "return trace.length",
+        "expected": 2
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "source": "return [m.matches,trace.length,trace[3]]",
+        "expected": [
+          false,
+          4,
+          [
+            "change",
+            false,
+            "(max-width: 600px)",
+            true
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "mql-event-and-illegal-receivers",
+    "steps": [
+      {
+        "source": "const e=new MediaQueryListEvent(\"change\",{media:\"screen\",matches:true});let rejected=false;try{new MediaQueryList()}catch(e){rejected=e.name===\"TypeError\"}return [e.type,e.media,e.matches,e.bubbles,e.cancelable,e.isTrusted,e instanceof Event,rejected]",
+        "expected": [
+          "change",
+          "screen",
+          true,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-0",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"(min-width:-1px)\");return m.matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-1",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"(max-width:-1px)\");return m.matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-2",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"not (width:-1px)\");return m.matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-3",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"(min-color:-1)\");return m.matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-4",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"not (grid:2)\");return m.matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-5",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"not (min-orientation:portrait)\");return m.matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-6",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"not (unknown)\");return m.matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-7",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"not (resolution:-1dppx)\");return m.matches",
+        "expected": false
+      }
+    ]
+  },
+  {
+    "name": "negative-unknown-three-valued-8",
+    "steps": [
+      {
+        "source": "const m=matchMedia(\"(width>1px) or (owned:a)\");return m.matches",
+        "expected": true
+      }
+    ]
+  },
+  {
+    "name": "media-query-canonical-and-general-enclosed-serialization",
+    "steps": [
+      {
+        "source": "return [\" SCREEN   and (min-width:0600PX) \",\"(aspect-ratio:16/9)\",\"not (unknown)\",\"not (orientation:banana)\",\"not\",\"(width>1px) or (owned:a)\"].map(q=>matchMedia(q).media)",
+        "expected": [
+          "screen and (min-width: 600px)",
+          "(aspect-ratio: 16 / 9)",
+          "not (unknown)",
+          "not (orientation:banana)",
+          "not all",
+          "(width > 1px) or (owned:a)"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "root-viewport-font-rem-and-unitless-lineheight",
+    "html": "<style>:root{font-size:2vw}#x{font-size:2rem;line-height:1.5}</style><div id=x>Owned</div>",
+    "steps": [
+      {
+        "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [s.fontSize,s.lineHeight]",
+        "expected": [
+          "51.2px",
+          "76.8px"
+        ]
+      },
+      {
+        "viewport": [
+          500,
+          900
+        ],
+        "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [s.fontSize,s.lineHeight]",
+        "expected": [
+          "20px",
+          "30px"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "inline-style-media-mutation-and-resize",
+    "html": "<style id=sheet media=\"(max-width:600px)\">#x{color:green}</style><div id=x>Owned</div>",
+    "steps": [
+      {
+        "source": "return getComputedStyle(document.getElementById(\"x\")).color",
+        "expected": "rgb(0, 0, 0)"
+      },
+      {
+        "viewport": [
+          500,
+          900
+        ],
+        "source": "return getComputedStyle(document.getElementById(\"x\")).color",
+        "expected": "rgb(0, 128, 0)"
+      },
+      {
+        "source": "document.getElementById(\"sheet\").media=\"print\";return getComputedStyle(document.getElementById(\"x\")).color",
+        "expected": "rgb(0, 0, 0)"
+      }
+    ]
+  },
+  {
+    "name": "raw-query-precision-remains-consistent-with-stylesheet-and-event",
+    "html": "<style>@media (max-width:1279.9999999px){#x{color:red}}</style><div id=x>Owned</div>",
+    "scope_note": "Engine-local consistency at a close fractional boundary; not cross-engine exact numerical precision parity.",
+    "steps": [
+      {
+        "source": "globalThis.m=matchMedia(\"(max-width:1279.9999999px)\");globalThis.observed=m.matches;m.addListener(e=>observed=e.matches);return [m.matches===(getComputedStyle(document.getElementById(\"x\")).color===\"rgb(255, 0, 0)\"),observed===m.matches]",
+        "expected": [
+          true,
+          true
+        ]
+      },
+      {
+        "viewport": [
+          1279,
+          720
+        ],
+        "source": "return [m.matches===(getComputedStyle(document.getElementById(\"x\")).color===\"rgb(255, 0, 0)\"),observed===m.matches]",
+        "expected": [
+          true,
+          true
+        ]
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "source": "return [m.matches===(getComputedStyle(document.getElementById(\"x\")).color===\"rgb(255, 0, 0)\"),observed===m.matches]",
+        "expected": [
+          true,
+          true
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,225 @@
+[
+  {
+    "name": "parser-script-root-visibility",
+    "html": "<!doctype html><!--start--><![CDATA[x]]><script>globalThis.phases=[[document.documentElement.localName,!!document.head,document.body]]</script></head> \n<script>phases.push([document.currentScript.parentNode.localName,document.body])</script><p>X<script>phases.push([document.currentScript.parentNode.localName,document.body.localName])</script>",
+    "expression": "JSON.stringify(phases)",
+    "expected": "[[\"html\",true,null],[\"head\",null],[\"p\",\"body\"]]"
+  },
+  {
+    "name": "detached-original-head-pointer",
+    "html": "<!doctype html><script>globalThis.h=document.head;h.remove()</script></head><meta name=late><body><p>X",
+    "expression": "JSON.stringify([document.head,h.querySelector(\"meta\").name,document.body.localName])",
+    "expected": "[null,\"late\",\"body\"]"
+  },
+  {
+    "name": "removed-root-stays-detached",
+    "html": "<!doctype html><script>globalThis.h=document.documentElement;h.remove()</script></head><p>X",
+    "expression": "JSON.stringify([document.documentElement,h.querySelector(\"p\").textContent])",
+    "expected": "[null,\"X\"]"
+  },
+  {
+    "name": "after-body-and-html-comment-parents",
+    "html": "<!doctype html><p>X</body><!--a--> \n</html><!--b-->",
+    "expression": "JSON.stringify([document.documentElement.lastChild.nodeType,document.documentElement.lastChild.data,document.lastChild.nodeType,document.lastChild.data,document.body.textContent])",
+    "expected": "[8,\"a\",8,\"b\",\"X \\n\"]"
+  },
+  {
+    "name": "after-html-text-resumes-body",
+    "html": "<!doctype html><p>X</body></html>Y<!--z-->",
+    "expression": "JSON.stringify([document.querySelector(\"p\").textContent,document.querySelector(\"p\").lastChild.nodeType,document.querySelector(\"p\").lastChild.data])",
+    "expected": "[\"XY\",8,\"z\"]"
+  },
+  {
+    "name": "late-head-metadata",
+    "html": "<!doctype html></head><meta name=x><title>T</title><style>p{color:red}</style><p>P",
+    "expression": "JSON.stringify([document.head.children.length,document.body.firstChild.localName,document.title])",
+    "expected": "[3,\"p\",\"T\"]"
+  },
+  {
+    "name": "explicit-root-attrs-merge-first",
+    "html": "<!doctype html><html a=1><head b=2></head><body c=3><html a=9 d=4><body c=9 e=5>",
+    "expression": "JSON.stringify([document.documentElement.getAttribute(\"a\"),document.documentElement.getAttribute(\"d\"),document.head.getAttribute(\"b\"),document.body.getAttribute(\"c\"),document.body.getAttribute(\"e\")])",
+    "expected": "[\"1\",\"4\",\"2\",\"3\",\"5\"]"
+  },
+  {
+    "name": "leading-lf-7",
+    "html": "<!doctype html><pre>\n\nX",
+    "expression": "JSON.stringify(document.querySelector(\"pre\").textContent)",
+    "expected": "\"\\nX\""
+  },
+  {
+    "name": "leading-lf-8",
+    "html": "<!doctype html><listing>&#10;X",
+    "expression": "JSON.stringify(document.querySelector(\"listing\").textContent)",
+    "expected": "\"X\""
+  },
+  {
+    "name": "leading-lf-9",
+    "html": "<!doctype html><textarea>\r\nX",
+    "expression": "JSON.stringify(document.querySelector(\"textarea\").textContent)",
+    "expected": "\"X\""
+  },
+  {
+    "name": "leading-lf-10",
+    "html": "<!doctype html><pre><!--c-->\nX",
+    "expression": "JSON.stringify(document.querySelector(\"pre\").textContent)",
+    "expected": "\"\\nX\""
+  },
+  {
+    "name": "leading-lf-11",
+    "html": "<!doctype html><pre></>\nX",
+    "expression": "JSON.stringify(document.querySelector(\"pre\").textContent)",
+    "expected": "\"X\""
+  },
+  {
+    "name": "eof-head-template-table-text",
+    "html": "<!doctype html><template><table>tail",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelector(\"template\").content.textContent])",
+    "expected": "[\"\",\"tail\"]"
+  },
+  {
+    "name": "head-raw-eof-does-not-execute",
+    "html": "<!doctype html><script>globalThis.eofRan=true",
+    "expression": "JSON.stringify([typeof eofRan,document.body.localName,document.head.firstChild.textContent])",
+    "expected": "[\"undefined\",\"body\",\"globalThis.eofRan=true\"]"
+  },
+  {
+    "name": "native-pi-shape-inert-data",
+    "html": "<!doctype html><p><?pi one?><b>B</b></p>",
+    "expression": "JSON.stringify((()=>{const n=document.querySelector(\"p\").firstChild;return [n.nodeType,n.nodeName,n.target,n.data,n.nodeValue,n.textContent,n instanceof ProcessingInstruction,n instanceof CharacterData,document.querySelector(\"p\").textContent]})())",
+    "expected": "[7,\"pi\",\"pi\",\"one\",\"one\",\"one\",true,true,\"B\"]"
+  },
+  {
+    "name": "native-pi-data-mutation",
+    "html": "<!doctype html><p><?pi first?>B",
+    "expression": "JSON.stringify((()=>{const n=document.querySelector(\"p\").firstChild;n.data=\"changed\";n.nodeValue=\"next\";return [n.target,n.data,n.length,document.querySelector(\"p\").textContent]})())",
+    "expected": "[\"pi\",\"next\",4,\"B\"]"
+  },
+  {
+    "name": "native-pi-factory-childnode",
+    "html": "<!doctype html><p id=x>X",
+    "expression": "JSON.stringify((()=>{const p=document.querySelector(\"p\"),n=document.createProcessingInstruction(\"a:b\",\"data\");p.prepend(n);n.after(\"Y\");const a=[n.nodeType,n.target,n.data,p.textContent];n.remove();return a.concat(p.firstChild.nodeType)})())",
+    "expected": "[7,\"a:b\",\"data\",\"YX\",3]"
+  },
+  {
+    "name": "native-pi-invalid-create",
+    "html": "<!doctype html><p>X",
+    "expression": "JSON.stringify((()=>{let v=[];for(const [t,d] of [[\"\",\"\"],[\"0x\",\"\"],[\"pi\",\"?>\"]]){try{document.createProcessingInstruction(t,d);v.push(false)}catch(e){v.push(true)}}return v})())",
+    "expected": "[true,true,true]"
+  },
+  {
+    "name": "native-pi-serialization",
+    "html": "<!doctype html><p><?pi data?>B",
+    "expression": "JSON.stringify([document.querySelector(\"p\").innerHTML,document.querySelector(\"p:empty\")!==null])",
+    "expected": "[\"<?pi data?>B\",false]"
+  },
+  {
+    "name": "native-pi-empty-selector",
+    "html": "<!doctype html><p><?pi data?>",
+    "expression": "JSON.stringify(document.querySelector(\"p:empty\")!==null)",
+    "expected": "true"
+  },
+  {
+    "name": "native-pi-fragment",
+    "html": "<!doctype html><div id=x></div>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById(\"x\");x.innerHTML=\"<?pi one?><b>B</b>\";return [x.firstChild.nodeType,x.firstChild.target,x.lastChild.textContent,x.textContent]})())",
+    "expected": "[7,\"pi\",\"B\",\"B\"]"
+  },
+  {
+    "name": "native-pi-foreign",
+    "html": "<!doctype html><svg><?pi one?><g/></svg>",
+    "expression": "JSON.stringify([document.querySelector(\"svg\").firstChild.nodeType,document.querySelector(\"svg\").firstChild.data])",
+    "expected": "[7,\"one\"]"
+  },
+  {
+    "name": "frameset-native-body",
+    "html": "<!doctype html><frameset><frameset><frame name=x></frameset></frameset>",
+    "expression": "JSON.stringify([document.body.localName,document.querySelectorAll(\"frameset\").length,document.querySelectorAll(\"frame\").length,document.querySelector(\"body\")])",
+    "expected": "[\"frameset\",2,1,null]"
+  },
+  {
+    "name": "frameset-afterbody-disallowed",
+    "html": "<!doctype html><body><frameset><frame name=x></frameset>",
+    "expression": "JSON.stringify([document.body.localName,document.querySelectorAll(\"frame\").length])",
+    "expected": "[\"body\",0]"
+  },
+  {
+    "name": "frameset-aftercontent-disallowed",
+    "html": "<!doctype html>text<frameset><frame></frameset>",
+    "expression": "JSON.stringify([document.body.localName,document.querySelectorAll(\"frame\").length,document.body.textContent])",
+    "expected": "[\"body\",0,\"text\"]"
+  },
+  {
+    "name": "frameset-hidden-input-body-replacement",
+    "html": "<!doctype html><input type=hidden><frameset><frame></frameset>",
+    "expression": "JSON.stringify([document.body.localName,document.querySelector(\"input\"),document.querySelectorAll(\"frame\").length])",
+    "expected": "[\"frameset\",null,1]"
+  },
+  {
+    "name": "frameset-visible-input-prevents-replacement",
+    "html": "<!doctype html><input><frameset><frame></frameset>",
+    "expression": "JSON.stringify([document.body.localName,document.querySelectorAll(\"frame\").length])",
+    "expected": "[\"body\",0]"
+  },
+  {
+    "name": "head-noscript-disabled-pi",
+    "html": "<!doctype html><noscript><?pi><meta name=x></noscript><p>P",
+    "expression": "JSON.stringify([document.head.querySelector(\"noscript\").firstChild.nodeType,document.head.querySelector(\"meta\").name,document.body.textContent])",
+    "expected": "[7,\"x\",\"P\"]",
+    "scripting_enabled": false
+  },
+  {
+    "name": "body-noscript-disabled-dom",
+    "html": "<!doctype html><body><noscript><b>B</b></noscript><script>globalThis.ran=true</script>",
+    "expression": "JSON.stringify([document.querySelector(\"b\").textContent,typeof ran])",
+    "expected": "[\"B\",\"undefined\"]",
+    "scripting_enabled": false
+  },
+  {
+    "name": "fragment-noscript-disabled-dom",
+    "html": "<!doctype html><body><noscript></noscript>",
+    "expression": "JSON.stringify((()=>{const n=document.querySelector(\"noscript\");n.innerHTML=\"<b>B</b>\";return [n.firstChild.nodeType,n.textContent]})())",
+    "expected": "[1,\"B\"]",
+    "scripting_enabled": false
+  },
+  {
+    "name": "CSP-preserves-enabled-noscript-parser",
+    "html": "<!doctype html><meta http-equiv=Content-Security-Policy content=\"script-src 'none'\"><noscript><b>B</b></noscript><p>P",
+    "expression": "JSON.stringify([document.querySelector(\"b\"),document.head.querySelector(\"noscript\").textContent])",
+    "expected": "[null,\"<b>B</b>\"]"
+  },
+  {
+    "name": "alias-image-and-end-br",
+    "html": "<!doctype html><image id=x></br>",
+    "expression": "JSON.stringify(Array.from(document.body.children,n=>n.localName))",
+    "expected": "[\"img\",\"br\"]"
+  },
+  {
+    "name": "native-pi-modern-constructor-brand",
+    "html": "<!doctype html><p>X",
+    "expression": "JSON.stringify((()=>{let n;try{n=new ProcessingInstruction(\"pi\",\"data\")}catch(e){return [e.name]}let bad=false;try{Object.getOwnPropertyDescriptor(ProcessingInstruction.prototype,\"target\").get.call(document.body)}catch(e){bad=true}return [n.nodeType,n.target,n.data,bad,Object.prototype.toString.call(n)]})())",
+    "expected": "[7,\"pi\",\"data\",true,\"[object ProcessingInstruction]\"]",
+    "expected_chrome": "[\"TypeError\"]",
+    "reference_difference": "Installed Chrome159 rejects the modern constructor. Native target/data factory and parsed PI behavior are separately shared; this constructor result is excluded from shared comparisons."
+  },
+  {
+    "name": "disabled-noscript-text-serialization",
+    "html": "<!doctype html><body><noscript>&lt;x&gt;</noscript>",
+    "expression": "JSON.stringify(document.querySelector(\"noscript\").innerHTML)",
+    "expected": "\"&lt;x&gt;\"",
+    "scripting_enabled": false
+  },
+  {
+    "name": "fragment-does-not-create-frame-context-DOM",
+    "html": "<!doctype html><div></div>",
+    "expression": "JSON.stringify((()=>{const d=document.querySelector(\"div\");d.innerHTML=\"<frameset><frame></frameset><b>B</b>\";return [d.children.length,d.firstChild.localName]})())",
+    "expected": "[1,\"b\"]"
+  },
+  {
+    "name": "disabled-head-noscript-text-closes-head",
+    "html": "<!doctype html><noscript>tail<p>X",
+    "expression": "JSON.stringify([document.head.querySelector(\"noscript\").textContent,document.body.textContent])",
+    "expected": "[\"\",\"tailX\"]",
+    "scripting_enabled": false
+  }
+]

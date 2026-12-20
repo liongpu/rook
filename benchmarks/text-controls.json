@@ -1,0 +1,421 @@
+[
+  {
+    "name": "initial-and-specialized-brands",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x'),t=document.getElementById('t');return [x instanceof HTMLInputElement,t instanceof HTMLTextAreaElement,x instanceof HTMLElement,x.selectionStart,x.selectionEnd,x.selectionDirection,t.selectionStart,typeof document.body.setSelectionRange];",
+    "expected": [
+      true,
+      true,
+      true,
+      0,
+      0,
+      "none",
+      0,
+      "undefined"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-selection-[1, 3, 'backward']",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(1,3,\"backward\");return [x.selectionStart,x.selectionEnd,x.selectionDirection];",
+    "expected": [
+      1,
+      3,
+      "backward"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-selection-[8, 3, 'forward']",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(8,3,\"forward\");return [x.selectionStart,x.selectionEnd,x.selectionDirection];",
+    "expected": [
+      3,
+      3,
+      "forward"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-selection-[4294967295, 4294967295, 'bogus']",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(4294967295,4294967295,\"bogus\");return [x.selectionStart,x.selectionEnd,x.selectionDirection];",
+    "expected": [
+      5,
+      5,
+      "none"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-selection-[0, 0, 'none']",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(0,0,\"none\");return [x.selectionStart,x.selectionEnd,x.selectionDirection];",
+    "expected": [
+      0,
+      0,
+      "none"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "unsigned-conversion-and-setters",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(1,3,'backward');x.selectionStart=4;const a=[x.selectionStart,x.selectionEnd,x.selectionDirection];x.selectionEnd=1;const b=[x.selectionStart,x.selectionEnd];x.selectionStart=-1;return [a,b,x.selectionStart,x.selectionEnd];",
+    "expected": [
+      [
+        4,
+        4,
+        "backward"
+      ],
+      [
+        1,
+        1
+      ],
+      5,
+      5
+    ],
+    "after_load": true
+  },
+  {
+    "name": "unsupported-input-selection-email",
+    "html": "<input id=x type=email>",
+    "source": "const x=document.getElementById('x'),out=[x.selectionStart,x.selectionEnd,x.selectionDirection];for(const f of [()=>x.setSelectionRange(0,1),()=>x.setRangeText('a'),()=>x.selectionStart=0])try{f();out.push(false)}catch(e){out.push(e.name)}x.select();return out;",
+    "expected": [
+      null,
+      null,
+      null,
+      "InvalidStateError",
+      "InvalidStateError",
+      "InvalidStateError"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "unsupported-input-selection-number",
+    "html": "<input id=x type=number>",
+    "source": "const x=document.getElementById('x'),out=[x.selectionStart,x.selectionEnd,x.selectionDirection];for(const f of [()=>x.setSelectionRange(0,1),()=>x.setRangeText('a'),()=>x.selectionStart=0])try{f();out.push(false)}catch(e){out.push(e.name)}x.select();return out;",
+    "expected": [
+      null,
+      null,
+      null,
+      "InvalidStateError",
+      "InvalidStateError",
+      "InvalidStateError"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "unsupported-input-selection-checkbox",
+    "html": "<input id=x type=checkbox>",
+    "source": "const x=document.getElementById('x'),out=[x.selectionStart,x.selectionEnd,x.selectionDirection];for(const f of [()=>x.setSelectionRange(0,1),()=>x.setRangeText('a'),()=>x.selectionStart=0])try{f();out.push(false)}catch(e){out.push(e.name)}x.select();return out;",
+    "expected": [
+      null,
+      null,
+      null,
+      "InvalidStateError",
+      "InvalidStateError",
+      "InvalidStateError"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "unsupported-input-selection-date",
+    "html": "<input id=x type=date>",
+    "source": "const x=document.getElementById('x'),out=[x.selectionStart,x.selectionEnd,x.selectionDirection];for(const f of [()=>x.setSelectionRange(0,1),()=>x.setRangeText('a'),()=>x.selectionStart=0])try{f();out.push(false)}catch(e){out.push(e.name)}x.select();return out;",
+    "expected": [
+      null,
+      null,
+      null,
+      "InvalidStateError",
+      "InvalidStateError",
+      "InvalidStateError"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "unsupported-input-selection-file",
+    "html": "<input id=x type=file>",
+    "source": "const x=document.getElementById('x'),out=[x.selectionStart,x.selectionEnd,x.selectionDirection];for(const f of [()=>x.setSelectionRange(0,1),()=>x.setRangeText('a'),()=>x.selectionStart=0])try{f();out.push(false)}catch(e){out.push(e.name)}x.select();return out;",
+    "expected": [
+      null,
+      null,
+      null,
+      "InvalidStateError",
+      "InvalidStateError",
+      "InvalidStateError"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "unsupported-input-selection-hidden",
+    "html": "<input id=x type=hidden>",
+    "source": "const x=document.getElementById('x'),out=[x.selectionStart,x.selectionEnd,x.selectionDirection];for(const f of [()=>x.setSelectionRange(0,1),()=>x.setRangeText('a'),()=>x.selectionStart=0])try{f();out.push(false)}catch(e){out.push(e.name)}x.select();return out;",
+    "expected": [
+      null,
+      null,
+      null,
+      "InvalidStateError",
+      "InvalidStateError",
+      "InvalidStateError"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "invalid-input-type-is-text",
+    "html": "<input id=x type=invalid value=abc>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(1,2);return [x.selectionStart,x.selectionEnd];",
+    "expected": [
+      1,
+      2
+    ],
+    "after_load": true
+  },
+  {
+    "name": "same-value-preserves-selection",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(1,3,'backward');x.value=x.value;return [x.selectionStart,x.selectionEnd,x.selectionDirection];",
+    "expected": [
+      1,
+      3,
+      "backward"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "changed-value-cursor-end",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(1,3);x.value='😀';return [x.selectionStart,x.selectionEnd,x.selectionDirection,x.value.length];",
+    "expected": [
+      2,
+      2,
+      "none",
+      2
+    ],
+    "after_load": true
+  },
+  {
+    "name": "input-linebreak-sanitization",
+    "html": "<input id=x>",
+    "source": "const x=document.getElementById('x');x.value='a\\rb\\nc\\r\\nd';return [x.value,x.selectionStart];",
+    "expected": [
+      "abcd",
+      4
+    ],
+    "after_load": true
+  },
+  {
+    "name": "textarea-linebreak-normalization",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('t');x.value='a\\r\\nb\\rc';return [x.value,x.selectionStart];",
+    "expected": [
+      "a\nb\nc",
+      5
+    ],
+    "after_load": true
+  },
+  {
+    "name": "textarea-default-cursor-clamping",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('t');x.setSelectionRange(1,8);x.defaultValue='ab';const a=[x.value,x.selectionStart,x.selectionEnd];x.defaultValue='long again';return [a,x.selectionEnd];",
+    "expected": [
+      [
+        "ab",
+        0,
+        0
+      ],
+      0
+    ],
+    "after_load": true
+  },
+  {
+    "name": "dirty-value-defaults",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.value='typed';x.defaultValue='default';return [x.value,x.getAttribute('value'),x.defaultValue];",
+    "expected": [
+      "typed",
+      "default",
+      "default"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-range-text-mode-select",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(3,5,'backward');x.setRangeText('xy',1,4,\"select\");return [x.value,[x.selectionStart,x.selectionEnd,x.selectionDirection]];",
+    "expected": [
+      "AxyC",
+      [
+        1,
+        3,
+        "none"
+      ]
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-range-text-mode-start",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(3,5,'backward');x.setRangeText('xy',1,4,\"start\");return [x.value,[x.selectionStart,x.selectionEnd,x.selectionDirection]];",
+    "expected": [
+      "AxyC",
+      [
+        1,
+        1,
+        "none"
+      ]
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-range-text-mode-end",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(3,5,'backward');x.setRangeText('xy',1,4,\"end\");return [x.value,[x.selectionStart,x.selectionEnd,x.selectionDirection]];",
+    "expected": [
+      "AxyC",
+      [
+        3,
+        3,
+        "none"
+      ]
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-range-text-mode-preserve",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(3,5,'backward');x.setRangeText('xy',1,4,\"preserve\");return [x.value,[x.selectionStart,x.selectionEnd,x.selectionDirection]];",
+    "expected": [
+      "AxyC",
+      [
+        1,
+        4,
+        "none"
+      ]
+    ],
+    "after_load": true
+  },
+  {
+    "name": "set-range-text-one-argument",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(1,3);x.setRangeText('hello');return [x.value,x.selectionStart,x.selectionEnd];",
+    "expected": [
+      "AhelloBC",
+      1,
+      6
+    ],
+    "after_load": true
+  },
+  {
+    "name": "range-error-dirties-value",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');let name;try{x.setRangeText('x',4,2)}catch(e){name=e.name}x.defaultValue='new default';return [name,x.value];",
+    "expected": [
+      "IndexSizeError",
+      "A😀BC"
+    ],
+    "after_load": true,
+    "expected_by_engine": {
+      "chrome": [
+        "IndexSizeError",
+        "new default"
+      ]
+    },
+    "reference_note": "HTML setRangeText step 2 sets dirty value before the step 4 invalid-range exception. Rook preserves that dirty flag; Chrome 159.0.8154.58 observed here leaves it unset, so a subsequent defaultValue replaces the value. This is an explicit reference difference."
+  },
+  {
+    "name": "range-mode-conversion-error-before-dirty",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');let name;try{x.setRangeText('x',0,1,'bad')}catch(e){name=e.name}x.defaultValue='new default';return [name,x.value];",
+    "expected": [
+      "TypeError",
+      "new default"
+    ],
+    "after_load": true
+  },
+  {
+    "name": "UTF16-split-surrogate-retained",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setRangeText('x',2,3,'end');return [x.value.length,x.value.charCodeAt(1),x.value.charCodeAt(2),x.selectionStart];",
+    "expected": [
+      5,
+      55357,
+      120,
+      3
+    ],
+    "after_load": true
+  },
+  {
+    "name": "UTF16-unpaired-value-and-replacement",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.value='A\\ud800B';x.setRangeText('\\udfff',1,2,'select');return [x.value.length,x.value.charCodeAt(1),x.selectionStart,x.selectionEnd];",
+    "expected": [
+      3,
+      57343,
+      1,
+      2
+    ],
+    "after_load": true
+  },
+  {
+    "name": "selection-event-not-synchronous",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');let n=0;x.onselect=()=>n++;x.setSelectionRange(1,3);return n;",
+    "expected": 0,
+    "after_load": true
+  },
+  {
+    "name": "value-and-selection-no-input-events",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x'),out=[];x.oninput=()=>out.push('input');x.onbeforeinput=()=>out.push('before');x.value='value';x.setSelectionRange(1,3);x.setRangeText('x');return out;",
+    "expected": [],
+    "after_load": true
+  },
+  {
+    "name": "InputEvent-fields-and-brands",
+    "html": "",
+    "source": "const e=new InputEvent('beforeinput',{data:'😀',inputType:'insertText',isComposing:true,bubbles:true,cancelable:true});return [e instanceof UIEvent,e instanceof InputEvent,e.data,e.inputType,e.isComposing,e.getTargetRanges(),e.dataTransfer,e.isTrusted,e.bubbles,e.cancelable];",
+    "expected": [
+      true,
+      true,
+      "😀",
+      "insertText",
+      true,
+      [],
+      null,
+      false,
+      true,
+      true
+    ],
+    "after_load": true
+  },
+  {
+    "name": "synthetic-input-dispatch-does-not-edit",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.dispatchEvent(new InputEvent('input',{data:'new',inputType:'insertText',bubbles:true}));return x.value;",
+    "expected": "A😀BC",
+    "after_load": true
+  },
+  {
+    "name": "readonly-and-disabled-programmatic-selection",
+    "html": "<input id=x readonly disabled value=abc>",
+    "source": "const x=document.getElementById('x');x.setSelectionRange(1,2);x.setRangeText('X');return [x.value,x.selectionStart,x.selectionEnd];",
+    "expected": [
+      "aXc",
+      1,
+      2
+    ],
+    "after_load": true
+  },
+  {
+    "name": "namespaced-type-does-not-change-native-selection",
+    "html": "<input id=x value=\"A😀BC\"><textarea id=t>line1\nline2</textarea>",
+    "source": "const x=document.getElementById('x');x.setAttributeNS('urn:page','type','email');x.setSelectionRange(1,3);return [x.selectionStart,x.selectionEnd];",
+    "expected": [
+      1,
+      3
+    ],
+    "after_load": true
+  }
+]

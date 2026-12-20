@@ -1,0 +1,575 @@
+[
+  {
+    "name": "inline-identity-brand-and-properties",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById('x').style;s.color='red';s.backgroundColor='#123';return [s===document.getElementById('x').style,s instanceof CSSStyleDeclaration,Object.prototype.toString.call(s),s.color,s['background-color'],s.getPropertyValue('COLOR'),s.length,s.item(0),s[1],s.item(99)]",
+    "expected": [
+      true,
+      true,
+      "[object CSSStyleDeclaration]",
+      "red",
+      "rgb(17, 34, 51)",
+      "red",
+      2,
+      "color",
+      "background-color",
+      ""
+    ]
+  },
+  {
+    "name": "css-text-important-and-recovery",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById('x').style;s.cssText='color:red!important;color:blue;width:-2px;opacity:2;padding:1px 2px;owned:no';return [s.color,s.opacity,s.width,s.padding,s.getPropertyPriority('COLOR'),s.cssText]",
+    "expected": [
+      "red",
+      "2",
+      "",
+      "1px 2px",
+      "important",
+      "opacity: 2; padding: 1px 2px; color: red !important;"
+    ]
+  },
+  {
+    "name": "setter-overrides-important-and-invalid-priority",
+    "html": "<div id=x style=\"color:red!important\">",
+    "source": "const s=document.getElementById('x').style;s.setProperty('color','blue');s.setProperty('color','green',' bad ');return [s.color,s.getPropertyPriority('color'),s.removeProperty('COLOR'),s.color]",
+    "expected": [
+      "blue",
+      "",
+      "blue",
+      ""
+    ]
+  },
+  {
+    "name": "shorthand-longhand-order",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById('x').style;s.margin='1px 2px 3px';s.marginLeft='4px';return [s.length,s.margin,s.marginTop,s.marginRight,s.marginBottom,s.marginLeft,s.cssText,s.removeProperty('margin'),s.length]",
+    "expected": [
+      4,
+      "1px 2px 3px 4px",
+      "1px",
+      "2px",
+      "3px",
+      "4px",
+      "margin: 1px 2px 3px 4px;",
+      "1px 2px 3px 4px",
+      0
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        4,
+        "1px 2px 3px 4px",
+        "1px",
+        "2px",
+        "3px",
+        "4px",
+        "margin: 1px 2px 3px 4px;",
+        "",
+        0
+      ]
+    },
+    "reference_note": "CSSOM removeProperty algorithm returns the pre-removal getPropertyValue; Chrome159 observed empty string for this shorthand. Explicit output reference difference, not a conformance/performance win."
+  },
+  {
+    "name": "pending-shorthand-and-partial-native-state",
+    "html": "<div id=x style=\"--m:2px\">",
+    "source": "const x=document.getElementById('x'),s=x.style;s.margin='var(--m)';const a=[s.margin,s.marginTop];s.marginTop='1px';return [a,s.cssText,s.margin,s.marginRight,getComputedStyle(x).marginTop,getComputedStyle(x).marginRight]",
+    "expected": [
+      [
+        "var(--m)",
+        ""
+      ],
+      "--m: 2px; margin-top: 1px; margin-right: ; margin-bottom: ; margin-left: ;",
+      "",
+      "",
+      "1px",
+      "2px"
+    ]
+  },
+  {
+    "name": "direct-identical-attribute-write-reparses-cssom",
+    "html": "<div id=x style=\"--m:2px\">",
+    "source": "const x=document.getElementById('x');x.style.margin='var(--m)';x.style.marginTop='1px';const a=getComputedStyle(x).marginRight;x.setAttribute('style',x.getAttribute('style'));return [a,getComputedStyle(x).marginRight]",
+    "expected": [
+      "2px",
+      "0px"
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        "2px",
+        "2px"
+      ]
+    },
+    "reference_note": "Native Rook runs CSSOM style attribute change steps even for a repeated identical value, reparsing serialized declarations. Chrome159 retains pending shorthand state here. Explicit output difference; not a speed win."
+  },
+  {
+    "name": "author-important-specificity-inline",
+    "html": "<style>div{color:blue!important}#x{color:green}.a{color:purple!important}</style><div id=x class=a style=\"color:red\">",
+    "source": "const x=document.getElementById('x'),a=getComputedStyle(x).color;x.style.setProperty('color','red','important');return [a,getComputedStyle(x).color]",
+    "expected": [
+      "rgb(128, 0, 128)",
+      "rgb(255, 0, 0)"
+    ]
+  },
+  {
+    "name": "source-order-and-selector-groups",
+    "html": "<style>#x{color:red}p,#x{color:blue}div.a{color:green}</style><div id=x class=a>",
+    "source": "return getComputedStyle(document.getElementById('x')).color",
+    "expected": "rgb(0, 0, 255)"
+  },
+  {
+    "name": "root-vars-inherit-and-currentcolor",
+    "html": "<style>:root{--brand:#123;color:red}.a{color:var(--brand);background-color:currentColor}</style><div class=a><span id=x>",
+    "source": "const s=getComputedStyle(document.getElementById('x')),p=getComputedStyle(document.querySelector('.a'));return [s.color,s.getPropertyValue('--brand'),p.backgroundColor]",
+    "expected": [
+      "rgb(17, 34, 51)",
+      "#123",
+      "rgb(17, 34, 51)"
+    ]
+  },
+  {
+    "name": "live-computed-declaration-after-attribute-and-stylesheet-mutation",
+    "html": "<style id=s>.a{color:red}.b{color:blue}</style><div id=x class=a>",
+    "source": "const x=document.getElementById('x'),s=getComputedStyle(x),out=[s.color];x.className='b';out.push(s.color);document.getElementById('s').textContent='.b{color:green}';out.push(s.color);return out",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "rgb(0, 0, 255)",
+      "rgb(0, 128, 0)"
+    ]
+  },
+  {
+    "name": "invalid-at-computed-value-does-not-reveal-lower-rule",
+    "html": "<style>#x{color:green;color:var(--absent);margin:4px;margin:var(--missing)}</style><div id=x>",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.color,s.marginTop]",
+    "expected": [
+      "rgb(0, 0, 0)",
+      "0px"
+    ]
+  },
+  {
+    "name": "custom-property-cycle-including-fallback",
+    "html": "<style>:root{--a:var(--b,red);--b:var(--a,blue)}#x{color:var(--a,purple);padding:var(--missing,2px 3px)}</style><div id=x>",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.color,s.padding,s.getPropertyValue('--a'),s.getPropertyValue('--b')]",
+    "expected": [
+      "rgb(128, 0, 128)",
+      "2px 3px",
+      "",
+      ""
+    ]
+  },
+  {
+    "name": "whitespace-dependency-and-case-sensitive-custom-name",
+    "html": "<style>:root{--B:blue;--A:var( --B );--b:red}#x{color:var(--A)}</style><div id=x>",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.color,s.getPropertyValue('--B'),s.getPropertyValue('--b')]",
+    "expected": [
+      "rgb(0, 0, 255)",
+      "blue",
+      "red"
+    ]
+  },
+  {
+    "name": "nested-fallback-and-defined-invalid-color",
+    "html": "<div id=x style=\"--bad:17px;color:var(--missing,var(--another,blue));background-color:var(--bad,red)\">",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.color,s.backgroundColor]",
+    "expected": [
+      "rgb(0, 0, 255)",
+      "rgba(0, 0, 0, 0)"
+    ]
+  },
+  {
+    "name": "inherited-custom-values-resolve-before-child-overrides",
+    "html": "<div style=\"--a:var(--b);--b:red\"><span id=x style=\"--b:blue;color:var(--a)\">",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.color,s.getPropertyValue('--a'),s.getPropertyValue('--b')]",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "red",
+      "blue"
+    ]
+  },
+  {
+    "name": "relative-font-rem-and-unitless-line-height",
+    "html": "<div style=\"font-size:20px;line-height:1.5\"><span id=x style=\"font-size:2em;margin-top:1rem\">",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.fontSize,s.lineHeight,s.marginTop]",
+    "expected": [
+      "40px",
+      "60px",
+      "16px"
+    ]
+  },
+  {
+    "name": "font-weight-and-absolute-lengths",
+    "html": "<div style=\"font-weight:400\"><span id=x style=\"font-weight:bolder;padding:1in 2.54cm 25.4mm 72pt\">",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.fontWeight,s.padding]",
+    "expected": [
+      "700",
+      "96px"
+    ]
+  },
+  {
+    "name": "css-wide-inherit-unset-initial-revert",
+    "html": "<div style=\"color:red;visibility:hidden\"><span id=x style=\"color:unset;visibility:initial;display:revert;margin:inherit\">",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.color,s.visibility,s.display,s.marginTop]",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "visible",
+      "inline",
+      "0px"
+    ]
+  },
+  {
+    "name": "minimal-ua-display-and-author-hidden-override",
+    "html": "<div hidden id=x><style>#x{display:block}</style><span id=y>",
+    "source": "return [getComputedStyle(document.getElementById('x')).display,getComputedStyle(document.getElementById('y')).display,getComputedStyle(document.querySelector('style')).display]",
+    "expected": [
+      "block",
+      "inline",
+      "none"
+    ]
+  },
+  {
+    "name": "computed-absolute-blockification",
+    "html": "<span id=x style=\"position:absolute;display:inline-flex\">",
+    "source": "return getComputedStyle(document.getElementById('x')).display",
+    "expected": "flex"
+  },
+  {
+    "name": "paired-overflow-computed-values",
+    "html": "<div id=x style=\"overflow-x:hidden;overflow-y:visible\">",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.overflowX,s.overflowY]",
+    "expected": [
+      "hidden",
+      "auto"
+    ]
+  },
+  {
+    "name": "comments-escaped-properties-and-invalid-token-joining",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById('x').style;s.cssText=String.raw`c\\6flor:r\\65 d;co/**/lor:blue;color:re/**/d`;return s.color",
+    "expected": "red"
+  },
+  {
+    "name": "stylesheet-comments-and-unknown-at-rule",
+    "html": "<style>@owned x{#x{color:blue}} div/**/.a {color:red}</style><div id=x class=a>",
+    "source": "return getComputedStyle(document.getElementById('x')).color",
+    "expected": "rgb(255, 0, 0)"
+  },
+  {
+    "name": "invalid-selector-list-rejects-whole-rule",
+    "html": "<style>#x{color:red}#x, :owned-invalid{color:blue}</style><div id=x>",
+    "source": "return getComputedStyle(document.getElementById('x')).color",
+    "expected": "rgb(255, 0, 0)"
+  },
+  {
+    "name": "template-style-is-inert-until-moved",
+    "html": "<template id=t><style>#x{color:red}</style></template><div id=x>",
+    "source": "const x=document.getElementById('x'),out=[getComputedStyle(x).color];document.head.appendChild(document.getElementById('t').content);out.push(getComputedStyle(x).color);return out",
+    "expected": [
+      "rgb(0, 0, 0)",
+      "rgb(255, 0, 0)"
+    ]
+  },
+  {
+    "name": "css-supports-implemented-values-and-invalid-syntax",
+    "html": "<div>",
+    "source": "return [CSS.supports('color','red'),CSS.supports('(color: #123)'),CSS.supports('padding','1em 2px'),CSS.supports('color','var(--x,blue)'),CSS.supports('color','VAR(--x)'),CSS.supports('width','-1px'),CSS.supports('color','rgb(1%,2,3)'),CSS.supports('color','var(not-custom)'),CSS.supports('color','re/**/d')]",
+    "expected": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  {
+    "name": "read-only-computed-and-illegal-receivers",
+    "html": "<div id=x>",
+    "source": "const s=getComputedStyle(document.getElementById('x')),out=[];for(const f of [()=>s.setProperty('color','red'),()=>{s.cssText='color:red'},()=>CSSStyleDeclaration.prototype.getPropertyValue.call({},'color'),()=>new CSSStyleDeclaration()]){try{f();out.push('allowed')}catch(e){out.push(e.name)}}return out",
+    "expected": [
+      "NoModificationAllowedError",
+      "NoModificationAllowedError",
+      "TypeError",
+      "TypeError"
+    ]
+  },
+  {
+    "name": "svg-and-mathml-inline-style",
+    "html": "<svg><rect id=x></rect></svg><math><mi id=y>x</mi></math>",
+    "source": "const x=document.getElementById('x'),y=document.getElementById('y');x.style.color='red';y.style.color='blue';return [x.style===x.style,getComputedStyle(x).color,getComputedStyle(y).color]",
+    "expected": [
+      true,
+      "rgb(255, 0, 0)",
+      "rgb(0, 0, 255)"
+    ]
+  },
+  {
+    "name": "detached-computed-style-empty",
+    "html": "<div>",
+    "source": "const x=document.createElement('div');x.style.color='red';return [x.style.color,getComputedStyle(x).color,getComputedStyle(x).length]",
+    "expected": [
+      "red",
+      "",
+      0
+    ]
+  },
+  {
+    "name": "invalid-declaration-mutation-is-atomic",
+    "html": "<div id=x style=\"padding:1px;color:red\">",
+    "source": "const x=document.getElementById('x'),s=x.style,before=x.getAttribute('style');s.padding='2px owned';s.color='url(owned-no-fetch)';return [s.padding,s.color,x.getAttribute('style')===before]",
+    "expected": [
+      "1px",
+      "red",
+      true
+    ]
+  },
+  {
+    "name": "custom-property-removal-and-style-putforwards",
+    "html": "<div id=x>",
+    "source": "const x=document.getElementById('x');x.style='color:red;--Case:blue';const a=[x.style.color,x.style.getPropertyValue('--Case')];x.style.setProperty('--Case',null);return [a,x.style.getPropertyValue('--Case'),x.style.cssText]",
+    "expected": [
+      [
+        "red",
+        "blue"
+      ],
+      "",
+      "color: red;"
+    ]
+  },
+  {
+    "name": "structural-pseudo-classes-and-child-combinators",
+    "html": "<style>div>span:first-child{color:red}span:last-child{background-color:blue}span:empty{visibility:hidden}</style><div><span id=a></span><span id=b>Text</span></div>",
+    "source": "const a=getComputedStyle(document.getElementById('a')),b=getComputedStyle(document.getElementById('b'));return [a.color,a.visibility,b.backgroundColor,b.visibility]",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "hidden",
+      "rgb(0, 0, 255)",
+      "visible"
+    ]
+  },
+  {
+    "name": "dynamic-custom-property-recomputes-pending-shorthand",
+    "html": "<div id=x style=\"--m:1px;margin:var(--m)\">",
+    "source": "const x=document.getElementById('x'),s=getComputedStyle(x),out=[s.margin];x.style.setProperty('--m','2px 3px');out.push(s.margin);return out",
+    "expected": [
+      "1px",
+      "2px 3px"
+    ]
+  },
+  {
+    "name": "percent-opacity-and-hex-alpha",
+    "html": "<div id=x style=\"opacity:200%;background-color:#ff000080\">",
+    "source": "const s=getComputedStyle(document.getElementById('x'));return [s.opacity,s.backgroundColor]",
+    "expected": [
+      "1",
+      "rgba(255, 0, 0, 0.5)"
+    ]
+  },
+  {
+    "name": "font-family-cssom-canonical-serialization",
+    "html": "<div id=x>",
+    "source": "const x=document.getElementById('x');x.style.fontFamily='Times New Roman, Arial,sans-serif';return [x.style.fontFamily,getComputedStyle(x).fontFamily]",
+    "expected": [
+      "\"Times New Roman\", Arial, sans-serif",
+      "\"Times New Roman\", Arial, sans-serif"
+    ]
+  },
+  {
+    "name": "named-colors-common-and-extended",
+    "html": "<div id=x>",
+    "source": "const x=document.getElementById('x');return ['aliceblue','darkslategrey','pink','yellowgreen','rebeccapurple'].map(v=>{x.style.color=v;return getComputedStyle(x).color})",
+    "expected": [
+      "rgb(240, 248, 255)",
+      "rgb(47, 79, 79)",
+      "rgb(255, 192, 203)",
+      "rgb(154, 205, 50)",
+      "rgb(102, 51, 153)"
+    ]
+  },
+  {
+    "name": "alpha-and-percent-color-serialization",
+    "html": "<div id=x>",
+    "source": "const x=document.getElementById('x');return ['rgba(0,0,0,0.12345)','#0000007f','#00000080','rgb(10% 20% 30%)','rgb(1%,2%,3%)'].map(v=>{x.style.color=v;return getComputedStyle(x).color})",
+    "expected": [
+      "rgba(0, 0, 0, 0.12)",
+      "rgba(0, 0, 0, 0.498)",
+      "rgba(0, 0, 0, 0.5)",
+      "rgb(26, 51, 77)",
+      "rgb(3, 5, 8)"
+    ]
+  },
+  {
+    "name": "explicit-line-height-inherit-keeps-unitless-multiplier",
+    "html": "<div style=\"font-size:20px;line-height:1.5\"><span id=x style=\"font-size:40px;line-height:inherit\">",
+    "source": "return getComputedStyle(document.getElementById('x')).lineHeight",
+    "expected": "60px"
+  },
+  {
+    "name": "replacement-document-element-is-actual-rem-root",
+    "html": "<div>",
+    "source": "const r=document.createElement('html'),b=document.createElement('body'),x=document.createElement('span');r.style.fontSize='20px';x.style.marginTop='2rem';b.appendChild(x);r.appendChild(b);document.replaceChild(r,document.documentElement);return getComputedStyle(x).marginTop",
+    "expected": "40px"
+  },
+  {
+    "name": "computed-cache-retains-root-font-after-eviction",
+    "html": "<div>",
+    "source": "document.documentElement.style.fontSize='20px';const nodes=[];for(let i=0;i<127;i++){const n=document.createElement('div');document.body.appendChild(n);nodes.push(n)}const x=document.createElement('span');x.style.marginTop='1rem';nodes[126].appendChild(x);for(const n of nodes)getComputedStyle(n).color;return getComputedStyle(x).marginTop",
+    "expected": "20px"
+  },
+  {
+    "name": "CSSOM-string-conversion-rejects-Symbol",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById(\"x\").style,out=[];for(const f of [()=>s.setProperty(\"color\",Symbol()),()=>s.getPropertyValue(Symbol()),()=>CSS.supports(Symbol(),\"red\")]){try{f();out.push(\"allowed\")}catch(e){out.push(e.name)}}return out",
+    "expected": [
+      "TypeError",
+      "TypeError",
+      "TypeError"
+    ]
+  },
+  {
+    "name": "computed-cache-zero-root-font-is-not-missing",
+    "html": "<div>",
+    "source": "document.documentElement.style.fontSize='0px';const nodes=[];for(let i=0;i<127;i++){const n=document.createElement('div');document.body.appendChild(n);nodes.push(n)}const x=document.createElement('span');x.style.marginTop='1rem';nodes[126].appendChild(x);for(const n of nodes)getComputedStyle(n).color;return getComputedStyle(x).marginTop",
+    "expected": "0px"
+  },
+  {
+    "name": "inherited-toJSON-cannot-change-private-CSS-setter-arguments",
+    "html": "<div id=x>",
+    "source": "const x=document.getElementById(\"x\");Object.prototype.toJSON=()=>({value:\"blue\",priority:\"important\"});try{x.style.setProperty(\"color\",\"red\")}finally{delete Object.prototype.toJSON}return [x.style.color,x.style.getPropertyPriority(\"color\"),getComputedStyle(x).color]",
+    "expected": [
+      "red",
+      "",
+      "rgb(255, 0, 0)"
+    ]
+  },
+  {
+    "name": "overflow-shorthand-two-axis",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById('x').style;s.overflow='hidden scroll';return [s.overflow,s.overflowX,s.overflowY,s.length,s.cssText,CSS.supports('overflow','hidden visible'),CSS.supports('overflow','hidden scroll auto')]",
+    "expected": [
+      "hidden scroll",
+      "hidden",
+      "scroll",
+      2,
+      "overflow: hidden scroll;",
+      true,
+      false
+    ]
+  },
+  {
+    "name": "overflow-pending-variable-computed-pairing",
+    "html": "<div id=x style=\"--ov:hidden visible;overflow:var(--ov)\">",
+    "source": "const x=document.getElementById('x'),s=x.style,c=getComputedStyle(x);return [s.overflow,s.overflowX,c.overflowX,c.overflowY,c.overflow]",
+    "expected": [
+      "var(--ov)",
+      "",
+      "hidden",
+      "auto",
+      "hidden auto"
+    ]
+  },
+  {
+    "name": "overflow-priority-invalid-setter-and-remove",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById('x').style;s.setProperty('overflow','hidden','important');s.overflow='visible hidden auto';const before=[s.overflow,s.getPropertyPriority('overflow')];s.removeProperty('overflow');return [before,s.length,s.overflow]",
+    "expected": [
+      [
+        "hidden",
+        "important"
+      ],
+      0,
+      ""
+    ]
+  },
+  {
+    "name": "overflow-clip-paired-computed-value",
+    "html": "<div id=x style=\"overflow:clip hidden\">",
+    "source": "const x=document.getElementById(\"x\"),s=getComputedStyle(x);return [x.style.overflow,s.overflowX,s.overflowY,s.overflow]",
+    "expected": [
+      "clip hidden",
+      "clip",
+      "hidden",
+      "clip hidden"
+    ]
+  },
+  {
+    "name": "flex-shorthand-CSSOM",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById(\"x\").style;s.flex=\"1\";return [s.flex,s.flexGrow,s.flexShrink,s.flexBasis,s.cssText]",
+    "expected": [
+      "1 1 0%",
+      "1",
+      "1",
+      "0%",
+      "flex: 1 1 0%;"
+    ]
+  },
+  {
+    "name": "flex-flow-canonical-order-and-gap",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById(\"x\").style;s.flexFlow=\"wrap column\";s.gap=\"2px 3px\";return [s.flexFlow,s.flexDirection,s.flexWrap,s.gap,s.rowGap,s.columnGap,s.cssText]",
+    "expected": [
+      "column wrap",
+      "column",
+      "wrap",
+      "2px 3px",
+      "2px",
+      "3px",
+      "flex-flow: column wrap; gap: 2px 3px;"
+    ]
+  },
+  {
+    "name": "flex-basis-unitless-zero-after-factors",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById(\"x\").style;s.flex=\"1 2 0\";return [s.flex,s.flexBasis]",
+    "expected": [
+      "1 2 0px",
+      "0px"
+    ]
+  },
+  {
+    "name": "flex-pending-variable-computed",
+    "html": "<div id=x style=\"--f:1 2 20px;flex:var(--f);gap:1em 2em\">",
+    "source": "const x=document.getElementById(\"x\"),s=x.style,c=getComputedStyle(x);return [s.flex,s.flexGrow,c.flexGrow,c.flexShrink,c.flexBasis,c.rowGap,c.columnGap]",
+    "expected": [
+      "var(--f)",
+      "",
+      "1",
+      "2",
+      "20px",
+      "16px",
+      "32px"
+    ]
+  },
+  {
+    "name": "flex-invalid-setter-does-not-reset",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById(\"x\").style;s.flex=\"none\";s.flex=\"1 -2 auto\";s.flexFlow=\"row column\";return [s.flex,s.flexFlow,CSS.supports(\"flex\",\"1 0 10px\"),CSS.supports(\"gap\",\"-1px\"),CSS.supports(\"order\",\"1.5\")]",
+    "expected": [
+      "0 0 auto",
+      "",
+      true,
+      false,
+      false
+    ]
+  },
+  {
+    "name": "flex-item-blockification-native-styles",
+    "html": "<div style=\"display:flex\"><span id=x style=\"display:inline-flex\"></span></div>",
+    "source": "return getComputedStyle(document.getElementById(\"x\")).display",
+    "expected": "flex"
+  },
+  {
+    "name": "flex-flow-wide-keywords",
+    "html": "<div id=x>",
+    "source": "const s=document.getElementById(\"x\").style;s.flex=\"initial\";s.flexFlow=\"inherit\";s.gap=\"unset\";return [s.flex,s.flexFlow,s.gap,s.cssText]",
+    "expected": [
+      "initial",
+      "inherit",
+      "unset",
+      "flex: initial; flex-flow: inherit; gap: unset;"
+    ]
+  }
+]

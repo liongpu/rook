@@ -1,0 +1,473 @@
+[
+  {
+    "name": "omitted-table-body-and-cell-ends",
+    "html": "<table><tr><td>A<td>B</table>",
+    "expected": "<table><tbody><tr><td>A</td><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "omitted-row-ends",
+    "html": "<table><tr><td>A<tr><th>B</table>",
+    "expected": "<table><tbody><tr><td>A</td></tr><tr><th>B</th></tr></tbody></table>"
+  },
+  {
+    "name": "section-transitions",
+    "html": "<table><thead><tr><th>H<tbody><td>B<tfoot><tr><td>F</table>",
+    "expected": "<table><thead><tr><th>H</th></tr></thead><tbody><tr><td>B</td></tr></tbody><tfoot><tr><td>F</td></tr></tfoot></table>"
+  },
+  {
+    "name": "columns-and-implied-group",
+    "html": "<table><col span=2><col><tr><td>A</table>",
+    "expected": "<table><colgroup><col span=\"2\"><col></colgroup><tbody><tr><td>A</td></tr></tbody></table>"
+  },
+  {
+    "name": "caption-to-cells",
+    "html": "<table><caption>Title<tr><td>A</table>",
+    "expected": "<table><caption>Title</caption><tbody><tr><td>A</td></tr></tbody></table>"
+  },
+  {
+    "name": "nested-table-outside-cell-closes-first",
+    "html": "<table id=a><table id=b><td>B</table>",
+    "expected": "<table id=\"a\"></table><table id=\"b\"><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "nested-table-inside-cell",
+    "html": "<table><td>A<table><td>B</table>C</table>",
+    "expected": "<table><tbody><tr><td>A<table><tbody><tr><td>B</td></tr></tbody></table>C</td></tr></tbody></table>"
+  },
+  {
+    "name": "foster-consecutive-text-including-less-than",
+    "html": "<div>old<table> a<3 b<tr><td>X</table>tail</div>",
+    "expected": "<div>old a&lt;3 b<table><tbody><tr><td>X</td></tr></tbody></table>tail</div>"
+  },
+  {
+    "name": "table-whitespace-stays",
+    "html": "<table> \n<tr>\t<td>A</table>",
+    "expected": "<table> \n<tbody><tr>\t<td>A</td></tr></tbody></table>"
+  },
+  {
+    "name": "foster-elements-keep-their-descendants",
+    "html": "<table><div><p>A</p>B</div>C<tr><td>D</table>",
+    "expected": "<div><p>A</p>B</div>C<table><tbody><tr><td>D</td></tr></tbody></table>"
+  },
+  {
+    "name": "foster-stack-cleared-before-row",
+    "html": "<table><div>A<tr><td>B</table>",
+    "expected": "<div>A</div><table><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "comments-do-not-foster",
+    "html": "<table>A<!-- keep -->B<tr><td>C</table>",
+    "expected": "AB<table><!-- keep --><tbody><tr><td>C</td></tr></tbody></table>"
+  },
+  {
+    "name": "hidden-input-table-exception",
+    "html": "<table><input type=HIDDEN value=x><tr><td>A</table>",
+    "expected": "<table><input type=\"HIDDEN\" value=\"x\"><tbody><tr><td>A</td></tr></tbody></table>"
+  },
+  {
+    "name": "visible-input-fosters",
+    "html": "<table><input value=x><tr><td>A</table>",
+    "expected": "<input value=\"x\"><table><tbody><tr><td>A</td></tr></tbody></table>"
+  },
+  {
+    "name": "select-structural-tag-escape",
+    "html": "<table><select><option>A<tr><td>B</table>",
+    "expected": "<select><option>A</option></select><table><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "current-select-preserves-generic-markup",
+    "html": "<select><optgroup label=x><option>A<div>B<option>C</select>",
+    "expected": "<select><optgroup label=\"x\"><option>A<div>B<option>C</option></div></option></optgroup></select>"
+  },
+  {
+    "name": "column-whitespace-prefix-then-foster",
+    "html": "<table><colgroup> \nA<tr><td>B</table>",
+    "expected": "A<table><colgroup> \n</colgroup><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "cell-scope-blocks-outside-end-tag",
+    "html": "<div id=outer><table><td>A</div>B<td>C</table>D</div>",
+    "expected": "<div id=\"outer\"><table><tbody><tr><td>AB</td><td>C</td></tr></tbody></table>D</div>"
+  },
+  {
+    "name": "duplicate-body-does-not-clear-table-stack",
+    "html": "<body id=first><table><body id=second><td>A</table>",
+    "expected": "<table><tbody><tr><td>A</td></tr></tbody></table>"
+  },
+  {
+    "name": "late-head-end-does-not-clear-table-stack",
+    "html": "<table></head><td>A</table>",
+    "expected": "<table><tbody><tr><td>A</td></tr></tbody></table>"
+  },
+  {
+    "name": "template-rows-use-template-content",
+    "html": "<main><template><tr><td>A<td>B</template>X</main>",
+    "expected": "<main><template><tr><td>A</td><td>B</td></tr></template>X</main>"
+  },
+  {
+    "name": "template-cannot-close-outer-table",
+    "html": "<table><template></table><tr><td>T</template><tr><td>R</table>",
+    "expected": "<table><template><tr><td>T</td></tr></template><tbody><tr><td>R</td></tr></tbody></table>"
+  },
+  {
+    "name": "table-script-raw-text",
+    "html": "<table>A<script>globalThis.tableProbe=1</script><td>B</table>",
+    "expected": "A<table><script>globalThis.tableProbe=1</script><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "table-eof-text-flush",
+    "html": "<table> tail",
+    "expected": " tail<table></table>"
+  },
+  {
+    "name": "table-NULL-text-ignored",
+    "html": "<table>\u0000 A\u0000<tr><td>B</table>",
+    "expected": " A<table><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "nested-template-select-does-not-change-outer-table-mode",
+    "html": "<table><select><template><select><option>I</select></template><tr><td>B</table>",
+    "expected": "<select><template><select><option>I</option></select></template></select><table><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "foreign-end-table-delegates-to-table-mode",
+    "html": "<table><svg></table><td>A",
+    "expected": "<svg></svg><table></table>A"
+  },
+  {
+    "name": "foreign-end-cell-delegates-to-cell-mode",
+    "html": "<table><tr><td><svg></td><td>B</table>",
+    "expected": "<table><tbody><tr><td><svg></svg></td><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "document-reconstruct-after-paragraph",
+    "html": "<p><b>one</p>two</b>",
+    "expected": "<p><b>one</b></p><b>two</b>"
+  },
+  {
+    "name": "document-reconstruct-inner-format-after-outer-close",
+    "html": "<b><i>x</b>y</i>",
+    "expected": "<b><i>x</i></b><i>y</i>"
+  },
+  {
+    "name": "document-adopt-link-around-block",
+    "html": "<a href=/a>A<div>B</a>C</div>",
+    "expected": "<a href=\"/a\">A</a><div><a href=\"/a\">B</a>C</div>"
+  },
+  {
+    "name": "document-nested-link-start-closes-old-link",
+    "html": "<a id=a>A<a id=b>B</a>C",
+    "expected": "<a id=\"a\">A</a><a id=\"b\">B</a>C"
+  },
+  {
+    "name": "document-template-marker-stops-inner-format-reconstruction",
+    "html": "<b>pre<template><i>x</template>post</b>",
+    "expected": "<b>pre<template><i>x</i></template>post</b>"
+  },
+  {
+    "name": "document-cell-marker-stops-format-reconstruction",
+    "html": "<table><tr><td><b>a<td>b</table>c",
+    "expected": "<table><tbody><tr><td><b>a</b></td><td>b</td></tr></tbody></table>c"
+  },
+  {
+    "name": "document-caption-marker-stops-format-reconstruction",
+    "html": "<table><caption><b>cap<tr><td>cell</table>tail",
+    "expected": "<table><caption><b>cap</b></caption><tbody><tr><td>cell</td></tr></tbody></table>tail"
+  },
+  {
+    "name": "document-object-marker-stops-outside-format-close",
+    "html": "<b><object><i>x</b>y</i></object>z",
+    "expected": "<b><object><i>xy</i></object>z</b>"
+  },
+  {
+    "name": "document-table-foster-reconstruction-coalesces-text",
+    "html": "<table>A<td>B</td>C</table>",
+    "expected": "AC<table><tbody><tr><td>B</td></tr></tbody></table>"
+  },
+  {
+    "name": "document-nobr-start-repairs-existing-nobr",
+    "html": "<nobr>A<nobr>B</nobr>C",
+    "expected": "<nobr>A</nobr><nobr>B</nobr>C"
+  },
+  {
+    "name": "document-generic-end-cannot-cross-special-block",
+    "html": "<span>A<div>B</span>C</div>D",
+    "expected": "<span>A<div>BC</div>D</span>"
+  },
+  {
+    "name": "fragment-reconstruct-after-paragraph",
+    "html": "<p><b>one</p>two</b>",
+    "expected": "<p><b>one</b></p><b>two</b>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-reconstruct-inner-format-after-outer-close",
+    "html": "<b><i>x</b>y</i>",
+    "expected": "<b><i>x</i></b><i>y</i>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-adopt-link-around-block",
+    "html": "<a href=/a>A<div>B</a>C</div>",
+    "expected": "<a href=\"/a\">A</a><div><a href=\"/a\">B</a>C</div>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-nested-link-start-closes-old-link",
+    "html": "<a id=a>A<a id=b>B</a>C",
+    "expected": "<a id=\"a\">A</a><a id=\"b\">B</a>C",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-template-marker-stops-inner-format-reconstruction",
+    "html": "<b>pre<template><i>x</template>post</b>",
+    "expected": "<b>pre<template><i>x</i></template>post</b>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-cell-marker-stops-format-reconstruction",
+    "html": "<table><tr><td><b>a<td>b</table>c",
+    "expected": "<table><tbody><tr><td><b>a</b></td><td>b</td></tr></tbody></table>c",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-caption-marker-stops-format-reconstruction",
+    "html": "<table><caption><b>cap<tr><td>cell</table>tail",
+    "expected": "<table><caption><b>cap</b></caption><tbody><tr><td>cell</td></tr></tbody></table>tail",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-object-marker-stops-outside-format-close",
+    "html": "<b><object><i>x</b>y</i></object>z",
+    "expected": "<b><object><i>xy</i></object>z</b>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-table-foster-reconstruction-coalesces-text",
+    "html": "<table>A<td>B</td>C</table>",
+    "expected": "AC<table><tbody><tr><td>B</td></tr></tbody></table>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-nobr-start-repairs-existing-nobr",
+    "html": "<nobr>A<nobr>B</nobr>C",
+    "expected": "<nobr>A</nobr><nobr>B</nobr>C",
+    "fragment_context": "div"
+  },
+  {
+    "name": "fragment-generic-end-cannot-cross-special-block",
+    "html": "<span>A<div>B</span>C</div>D",
+    "expected": "<span>A<div>BC</div>D</span>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "Noah-original-token-attributes-after-script-mutation",
+    "html": "<p><b data-n=one><script>document.querySelector(\"b\").setAttribute(\"data-n\",\"changed\")</script><b data-n=one><b data-n=one><b data-n=one></p>x",
+    "expression": "JSON.stringify([document.querySelectorAll(\"b\").length,document.querySelector(\"body > b\").getAttribute(\"data-n\"),document.querySelectorAll(\"b[data-n=changed]\").length])",
+    "expected": "[7,\"one\",1]"
+  },
+  {
+    "name": "Noah-attribute-order-does-not-create-a-new-family",
+    "html": "<p><b x=1 y=2><b y=2 x=1><b x=1 y=2><b y=2 x=1></p>x",
+    "expression": "JSON.stringify([document.querySelectorAll(\"b\").length,document.querySelector(\"body > b\").getAttributeNames()])",
+    "expected": "[7,[\"y\",\"x\"]]"
+  },
+  {
+    "name": "document-formatting-tag-a",
+    "html": "<p><a title=x>one</p>two</a>",
+    "expected": "<p><a title=\"x\">one</a></p><a title=\"x\">two</a>"
+  },
+  {
+    "name": "fragment-formatting-tag-a",
+    "html": "<p><a title=x>one</p>two</a>",
+    "expected": "<p><a title=\"x\">one</a></p><a title=\"x\">two</a>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-b",
+    "html": "<p><b title=x>one</p>two</b>",
+    "expected": "<p><b title=\"x\">one</b></p><b title=\"x\">two</b>"
+  },
+  {
+    "name": "fragment-formatting-tag-b",
+    "html": "<p><b title=x>one</p>two</b>",
+    "expected": "<p><b title=\"x\">one</b></p><b title=\"x\">two</b>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-big",
+    "html": "<p><big title=x>one</p>two</big>",
+    "expected": "<p><big title=\"x\">one</big></p><big title=\"x\">two</big>"
+  },
+  {
+    "name": "fragment-formatting-tag-big",
+    "html": "<p><big title=x>one</p>two</big>",
+    "expected": "<p><big title=\"x\">one</big></p><big title=\"x\">two</big>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-code",
+    "html": "<p><code title=x>one</p>two</code>",
+    "expected": "<p><code title=\"x\">one</code></p><code title=\"x\">two</code>"
+  },
+  {
+    "name": "fragment-formatting-tag-code",
+    "html": "<p><code title=x>one</p>two</code>",
+    "expected": "<p><code title=\"x\">one</code></p><code title=\"x\">two</code>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-em",
+    "html": "<p><em title=x>one</p>two</em>",
+    "expected": "<p><em title=\"x\">one</em></p><em title=\"x\">two</em>"
+  },
+  {
+    "name": "fragment-formatting-tag-em",
+    "html": "<p><em title=x>one</p>two</em>",
+    "expected": "<p><em title=\"x\">one</em></p><em title=\"x\">two</em>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-font",
+    "html": "<p><font title=x>one</p>two</font>",
+    "expected": "<p><font title=\"x\">one</font></p><font title=\"x\">two</font>"
+  },
+  {
+    "name": "fragment-formatting-tag-font",
+    "html": "<p><font title=x>one</p>two</font>",
+    "expected": "<p><font title=\"x\">one</font></p><font title=\"x\">two</font>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-i",
+    "html": "<p><i title=x>one</p>two</i>",
+    "expected": "<p><i title=\"x\">one</i></p><i title=\"x\">two</i>"
+  },
+  {
+    "name": "fragment-formatting-tag-i",
+    "html": "<p><i title=x>one</p>two</i>",
+    "expected": "<p><i title=\"x\">one</i></p><i title=\"x\">two</i>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-nobr",
+    "html": "<p><nobr title=x>one</p>two</nobr>",
+    "expected": "<p><nobr title=\"x\">one</nobr></p><nobr title=\"x\">two</nobr>"
+  },
+  {
+    "name": "fragment-formatting-tag-nobr",
+    "html": "<p><nobr title=x>one</p>two</nobr>",
+    "expected": "<p><nobr title=\"x\">one</nobr></p><nobr title=\"x\">two</nobr>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-s",
+    "html": "<p><s title=x>one</p>two</s>",
+    "expected": "<p><s title=\"x\">one</s></p><s title=\"x\">two</s>"
+  },
+  {
+    "name": "fragment-formatting-tag-s",
+    "html": "<p><s title=x>one</p>two</s>",
+    "expected": "<p><s title=\"x\">one</s></p><s title=\"x\">two</s>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-small",
+    "html": "<p><small title=x>one</p>two</small>",
+    "expected": "<p><small title=\"x\">one</small></p><small title=\"x\">two</small>"
+  },
+  {
+    "name": "fragment-formatting-tag-small",
+    "html": "<p><small title=x>one</p>two</small>",
+    "expected": "<p><small title=\"x\">one</small></p><small title=\"x\">two</small>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-strike",
+    "html": "<p><strike title=x>one</p>two</strike>",
+    "expected": "<p><strike title=\"x\">one</strike></p><strike title=\"x\">two</strike>"
+  },
+  {
+    "name": "fragment-formatting-tag-strike",
+    "html": "<p><strike title=x>one</p>two</strike>",
+    "expected": "<p><strike title=\"x\">one</strike></p><strike title=\"x\">two</strike>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-strong",
+    "html": "<p><strong title=x>one</p>two</strong>",
+    "expected": "<p><strong title=\"x\">one</strong></p><strong title=\"x\">two</strong>"
+  },
+  {
+    "name": "fragment-formatting-tag-strong",
+    "html": "<p><strong title=x>one</p>two</strong>",
+    "expected": "<p><strong title=\"x\">one</strong></p><strong title=\"x\">two</strong>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-tt",
+    "html": "<p><tt title=x>one</p>two</tt>",
+    "expected": "<p><tt title=\"x\">one</tt></p><tt title=\"x\">two</tt>"
+  },
+  {
+    "name": "fragment-formatting-tag-tt",
+    "html": "<p><tt title=x>one</p>two</tt>",
+    "expected": "<p><tt title=\"x\">one</tt></p><tt title=\"x\">two</tt>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "document-formatting-tag-u",
+    "html": "<p><u title=x>one</p>two</u>",
+    "expected": "<p><u title=\"x\">one</u></p><u title=\"x\">two</u>"
+  },
+  {
+    "name": "fragment-formatting-tag-u",
+    "html": "<p><u title=x>one</p>two</u>",
+    "expected": "<p><u title=\"x\">one</u></p><u title=\"x\">two</u>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "dialog-explicit-body-handler",
+    "html": "<p>x<dialog>y",
+    "expected": "<p>x</p><dialog>y</dialog>"
+  },
+  {
+    "name": "dialog-explicit-body-handler-fragment",
+    "html": "<p>x<dialog>y",
+    "expected": "<p>x</p><dialog>y</dialog>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "list-no-preinsert-format-reconstruction",
+    "html": "<p><b>x<li>y<li>z",
+    "expected": "<p><b>x</b></p><li><b>y</b></li><li><b>z</b></li>"
+  },
+  {
+    "name": "list-no-preinsert-format-reconstruction-fragment",
+    "html": "<p><b>x<li>y<li>z",
+    "expected": "<p><b>x</b></p><li><b>y</b></li><li><b>z</b></li>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "xmp-reconstruct-after-p-close",
+    "html": "<p><b>x<xmp>y</xmp>z",
+    "expected": "<p><b>x</b></p><b><xmp>y</xmp>z</b>"
+  },
+  {
+    "name": "xmp-reconstruct-after-p-close-fragment",
+    "html": "<p><b>x<xmp>y</xmp>z",
+    "expected": "<p><b>x</b></p><b><xmp>y</xmp>z</b>",
+    "fragment_context": "div"
+  },
+  {
+    "name": "heading-mismatched-end-scope",
+    "html": "<h1><b>x</h2>y",
+    "expected": "<h1><b>x</b></h1><b>y</b>"
+  },
+  {
+    "name": "heading-mismatched-end-scope-fragment",
+    "html": "<h1><b>x</h2>y",
+    "expected": "<h1><b>x</b></h1><b>y</b>",
+    "fragment_context": "div"
+  }
+]

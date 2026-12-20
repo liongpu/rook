@@ -1,0 +1,330 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1202,11 +1202,19 @@
+ ]
+ 
+ [[package]]
++name = "rook-sandbox"
++version = "0.56.0"
++dependencies = [
++ "serde_json",
++]
++
++[[package]]
+ name = "rook-worker"
+ version = "0.56.0"
+ dependencies = [
+  "rook-protocol",
+  "rook-runtime",
++ "rook-sandbox",
+  "serde_json",
+ ]
+ 
+diff --git a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,5 +1,5 @@
+ [workspace]
+-members = ["crates/rook-image", "crates/rook-layout", "crates/rook-font", "crates/rook-css", "crates/rook-net", "crates/rook-dom", "crates/rook-protocol", "crates/rook-runtime", "crates/rook-worker", "crates/rook-cli", "research/rook-js"]
++members = ["crates/rook-sandbox", "crates/rook-image", "crates/rook-layout", "crates/rook-font", "crates/rook-css", "crates/rook-net", "crates/rook-dom", "crates/rook-protocol", "crates/rook-runtime", "crates/rook-worker", "crates/rook-cli", "research/rook-js"]
+ exclude = ["vendor/reqwest-0.13.5", "vendor/upstream-reqwest-0.13.5", "vendor/url-2.5.9", "vendor/upstream-url-2.5.9"]
+ default-members = ["crates/rook-cli", "crates/rook-worker"]
+ resolver = "3"
+diff --git a/crates/rook-cli/src/worker.rs b/crates/rook-cli/src/worker.rs
+--- a/crates/rook-cli/src/worker.rs
++++ b/crates/rook-cli/src/worker.rs
+@@ -29,28 +29,9 @@
+ fn sandbox_command(worker: &Path) -> Result<Command, String> {
+     #[cfg(target_os = "macos")]
+     {
+-        let worker_path = worker.to_str().ok_or("worker path must be UTF-8")?;
+-        if worker_path.chars().any(char::is_control) {
+-            return Err("unsupported worker path".into());
+-        }
+-        let quoted = serde_json::to_string(worker_path).map_err(|e| e.to_string())?;
+-        let profile = format!(
+-            r#"
+-(version 1)
+-(deny default)
+-(allow process-exec (literal {quoted}))
+-(allow file-read-metadata)
+-(allow file-read* (literal {quoted})
+-    (literal "/")
+-    (subpath "/System/Library") (subpath "/usr/lib")
+-    (subpath "/usr/share/zoneinfo")
+-    (literal "/dev/urandom") (literal "/dev/random") (literal "/dev/null"))
+-(allow sysctl-read)
+-(allow signal (target self))
+-"#
+-        );
+-        let mut command = Command::new("/usr/bin/sandbox-exec");
+-        command.arg("-p").arg(profile).arg(worker);
++        // The fixed sibling binary enters its native deny-default policy at
++        // the start of main, before V8 support or any page/protocol input.
++        let mut command = Command::new(worker);
+         command
+             .env_clear()
+             .env("TZ", "UTC")
+diff --git a/crates/rook-worker/Cargo.toml b/crates/rook-worker/Cargo.toml
+--- a/crates/rook-worker/Cargo.toml
++++ b/crates/rook-worker/Cargo.toml
+@@ -5,6 +5,7 @@
+ rust-version.workspace = true
+ publish.workspace = true
+ [dependencies]
++rook-sandbox = { path = "../rook-sandbox" }
+ rook-protocol = { path = "../rook-protocol" }
+ rook-runtime = { path = "../rook-runtime" }
+ serde_json.workspace = true
+diff --git a/crates/rook-worker/src/main.rs b/crates/rook-worker/src/main.rs
+--- a/crates/rook-worker/src/main.rs
++++ b/crates/rook-worker/src/main.rs
+@@ -6,6 +6,16 @@
+ 
+ fn main() -> ExitCode {
+     rook_protocol::startup_profile::mark("worker.enter");
++    let sandbox = if std::env::args().nth(1).as_deref() == Some("--probe-sandbox-init-failure") {
++        rook_sandbox::activation_failure_probe()
++    } else {
++        rook_sandbox::enter()
++    };
++    if let Err(error) = sandbox {
++        eprintln!("rook worker: {error}");
++        return ExitCode::FAILURE;
++    }
++    rook_protocol::startup_profile::mark("worker.sandbox.applied");
+     match std::env::args().nth(1).as_deref() {
+         Some("--serve") => return serve(false),
+         Some("--serve-prepared") => return serve(true),
+@@ -110,7 +120,7 @@
+     document_complete: bool,
+ }
+ fn serve(prepare: bool) -> ExitCode {
+-    // sandbox-exec has already applied the deny-default policy. Prepare only
++    // Native policy activation in main has already succeeded. Prepare only
+     // process-wide V8 support while the broker fetches the document; page input
+     // is not read and no realm/authority is created here.
+     if prepare && let Err(error) = rook_runtime::prepare_worker() {
+diff --git a/crates/rook-sandbox/Cargo.toml b/crates/rook-sandbox/Cargo.toml
+new file mode 100644
+--- /dev/null
++++ b/crates/rook-sandbox/Cargo.toml
+@@ -0,0 +1,10 @@
++[package]
++name = "rook-sandbox"
++version.workspace = true
++edition.workspace = true
++rust-version.workspace = true
++publish.workspace = true
++[dependencies]
++serde_json.workspace = true
++[lints.rust]
++unsafe_code = "deny"
+diff --git a/crates/rook-sandbox/src/lib.rs b/crates/rook-sandbox/src/lib.rs
+new file mode 100644
+--- /dev/null
++++ b/crates/rook-sandbox/src/lib.rs
+@@ -0,0 +1,66 @@
++//! Worker-only OS policy. Never accepts page-selected profiles or flags.
++use std::path::Path;
++#[cfg(target_os = "macos")]
++#[allow(unsafe_code)]
++mod macos;
++
++fn profile(worker: &Path) -> Result<String, String> {
++    let path = worker.to_str().ok_or("worker path must be UTF-8")?;
++    if !worker.is_absolute() || path.len() > 4096 || path.chars().any(char::is_control) {
++        return Err("unsupported worker path".into());
++    }
++    let quoted = serde_json::to_string(path).map_err(|e| e.to_string())?;
++    Ok(format!(
++        r#"
++(version 1)
++(deny default)
++(allow process-exec (literal {quoted}))
++(allow file-read-metadata)
++(allow file-read* (literal {quoted})
++    (literal "/")
++    (subpath "/System/Library") (subpath "/usr/lib")
++    (subpath "/usr/share/zoneinfo")
++    (literal "/dev/urandom") (literal "/dev/random") (literal "/dev/null"))
++(allow sysctl-read)
++(allow signal (target self))
++"#
++    ))
++}
++/// Must succeed before V8 support, command dispatch, or reading any page input.
++pub fn enter() -> Result<(), String> {
++    #[cfg(target_os = "macos")]
++    {
++        let worker = std::env::current_exe()
++            .map_err(|e| e.to_string())?
++            .canonicalize()
++            .map_err(|e| e.to_string())?;
++        macos::apply(&profile(&worker)?)
++    }
++    #[cfg(not(target_os = "macos"))]
++    Err("OS sandbox backend not implemented; refusing execution".into())
++}
++/// A fixed failure-only diagnostic. It cannot select a weaker valid profile.
++pub fn activation_failure_probe() -> Result<(), String> {
++    #[cfg(target_os = "macos")]
++    {
++        match macos::apply("(") {
++            Err(error) => Err(error),
++            Ok(()) => Err("invalid policy unexpectedly accepted; refusing execution".into()),
++        }
++    }
++    #[cfg(not(target_os = "macos"))]
++    Err("OS sandbox backend not implemented; refusing execution".into())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn path_is_a_quoted_literal_not_profile_source() {
++        let p = profile(Path::new("/tmp/worker\" (allow network*)")).unwrap();
++        assert!(p.contains(r#"(literal "/tmp/worker\" (allow network*)")"#));
++        for p in ["/tmp/a\nb", "/tmp/a\0b", "/tmp/a\rb", "", "relative"] {
++            assert!(profile(Path::new(p)).is_err());
++        }
++    }
++}
+diff --git a/crates/rook-sandbox/src/macos.rs b/crates/rook-sandbox/src/macos.rs
+new file mode 100644
+--- /dev/null
++++ b/crates/rook-sandbox/src/macos.rs
+@@ -0,0 +1,51 @@
++//! The sole native OS FFI scope. Profile/parameter buffers live across the call;
++//! only the system-owned error allocation is read/freed with its matching API.
++use std::ffi::{CStr, CString, c_char, c_int};
++
++#[link(name = "System")]
++unsafe extern "C" {
++    fn sandbox_init_with_parameters(
++        profile: *const c_char,
++        flags: u64,
++        parameters: *const *const c_char,
++        errorbuf: *mut *mut c_char,
++    ) -> c_int;
++    fn sandbox_free_error(errorbuf: *mut c_char);
++    fn sandbox_check(pid: c_int, operation: *const c_char, filter: c_int, ...) -> c_int;
++}
++pub(super) fn apply(profile: &str) -> Result<(), String> {
++    let profile = CString::new(profile).map_err(|_| "invalid sandbox profile bytes")?;
++    let parameters = [std::ptr::null::<c_char>()];
++    let mut error = std::ptr::null_mut();
++    let pid = c_int::try_from(std::process::id()).map_err(|_| "invalid sandbox PID")?;
++    // SAFETY: profile is a live NUL-terminated buffer. The parameter list has
++    // exactly one NULL terminator and no values. `error` is a live output slot;
++    // the API's returned error pointer is NUL-terminated and library allocated.
++    let result = unsafe {
++        let status =
++            sandbox_init_with_parameters(profile.as_ptr(), 0, parameters.as_ptr(), &mut error);
++        let detail = if error.is_null() {
++            None
++        } else {
++            let text = CStr::from_ptr(error)
++                .to_string_lossy()
++                .chars()
++                .take(512)
++                .collect::<String>();
++            sandbox_free_error(error);
++            Some(text)
++        };
++        if status != 0 {
++            return Err(format!(
++                "sandbox activation failed: {}",
++                detail.unwrap_or_else(|| std::io::Error::last_os_error().to_string())
++            ));
++        }
++        // NULL operation/filter0 is the native query for current-process state.
++        sandbox_check(pid, std::ptr::null(), 0)
++    };
++    if result != 1 {
++        return Err("sandbox activation state could not be verified".into());
++    }
++    Ok(())
++}
+diff --git a/build/native-sandbox.json b/build/native-sandbox.json
+new file mode 100644
+--- /dev/null
++++ b/build/native-sandbox.json
+@@ -0,0 +1,15 @@
++{
++  "scope": "Original macOS fixed deny-default worker backend. Private system APIs, local experimental build; no production sandbox/security equivalence claim.",
++  "system_library": "System",
++  "ABI": "macOS aarch64, uint64_t flags=0, NULL-terminated zero-parameter array, matching sandbox_free_error, sandbox_check(current_pid,NULL,0)==1",
++  "upstream_interface_reference": {
++    "url": "https://chromium.googlesource.com/chromium/src/+/main/sandbox/mac/seatbelt.cc?format=TEXT",
++    "decoded_sha256": "ca74d83dfa03acd119d3900ba0c10608df46df21982126c3c0a8832d4d23b08d",
++    "retrieval_date_UTC": "2026-12-16",
++    "scope": "Interface/signature and parameter/error/state-query contract reference only; no copied implementation or proof of release suitability"
++  },
++  "source_files_sha256": {
++    "crates/rook-sandbox/src/lib.rs": "5ee4e525558c696cb06d7e6dc474d6390346fd2dacd8a6bcf9912b70d9f17003",
++    "crates/rook-sandbox/src/macos.rs": "83bd69a03c15df574a1ede123564daf1f61f09b03bddb802ee2bc847d9c84270"
++  }
++}
+diff --git a/scripts/check_native_sandbox.py b/scripts/check_native_sandbox.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/check_native_sandbox.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env python3
++"""Actual early worker activation, fixed failure and quoted-path OS boundary gates."""
++import sys
++sys.dont_write_bytecode=True
++import datetime,hashlib,json,os,subprocess,tempfile
++from pathlib import Path
++R=Path(__file__).resolve().parents[1]
++MARKER=b'__rook_startup_profile_v1__'
++def require(ok,message):
++ if not ok:raise RuntimeError(message)
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++def main():
++ require(len(sys.argv)==2,'Usage: check_native_sandbox.py <rook>');binary=Path(sys.argv[1]).resolve();worker=binary.with_name('rook-worker');rows=[]
++ paths=[Path(__file__),R/'build/native-sandbox.json',R/'Cargo.toml',R/'Cargo.lock',R/'crates/rook-sandbox/src/lib.rs',R/'crates/rook-sandbox/src/macos.rs',R/'crates/rook-worker/src/main.rs',R/'crates/rook-cli/src/worker.rs',binary,worker];pins=lambda:{str(p):sha(p) for p in paths};before=pins()
++ for p in [binary,worker]:
++  require(MARKER not in p.read_bytes(),'Retained build must compile out startup instrumentation');rows.append(dict(name=p.name+' has no startup trace marker',correct=True))
++ env={'TZ':'UTC','LANG':'en_US.UTF-8'}
++ def run(args,data=b''):
++  p=subprocess.run([str(worker),*args],input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=5,env=env,cwd='/');return p
++ with tempfile.TemporaryDirectory(prefix='native-policy-',dir=binary.parent) as temporary:
++  directory=Path(temporary);sentinel=directory/'private.txt';sentinel.write_bytes(b'owned private sentinel')
++  p=run(['--probe-sandbox',str(sentinel)]);actual=json.loads(p.stdout);require(p.returncode==0 and set(actual)=={'read_denied','write_denied','network_denied','process_denied'} and all(x is True for x in actual.values()),('Direct worker native denials',p.stdout,p.stderr));require(sentinel.read_bytes()==b'owned private sentinel' and not Path(str(sentinel)+'.written').exists(),'Private file changed');rows.append(dict(name='direct worker native policy',correct=True,actual=actual))
++  p=run([],b'{"source":"40+2"}');actual=json.loads(p.stdout);require(p.returncode==0 and actual['ok'] and actual['result']=='42' and not p.stderr,'Direct default worker must activate policy and execute');rows.append(dict(name='direct default worker executes after activation',correct=True,actual=actual['result']))
++  p=run(['--probe-sandbox-init-failure'],b'{"source":"console.log(\"MUST_NOT_RUN\"); for(;;){}"}');require(p.returncode!=0 and p.stdout==b'' and b'sandbox activation failed:' in p.stderr and b'MUST_NOT_RUN' not in p.stderr,'Failed policy must stop before page execution');rows.append(dict(name='invalid policy rejects queued page input',correct=True,returncode=p.returncode,stdout=p.stdout.decode(),stderr=p.stderr.decode()))
++  p=subprocess.Popen([str(worker),'--probe-sandbox-init-failure'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,cwd='/')
++  try:
++   # Keep stdin open and send no request or EOF. Failure must not wait for input.
++   p.wait(timeout=3);p.stdin.close();p.stdin=None;stdout,stderr=p.communicate(timeout=1);require(p.returncode!=0 and not stdout and b'sandbox activation failed:' in stderr,'Failed policy waited for or consumed a request');rows.append(dict(name='activation failure exits with stdin held open',correct=True,returncode=p.returncode,stdout=stdout.decode(),stderr=stderr.decode()))
++  finally:
++   if p.poll() is None:p.kill();p.communicate(timeout=2)
++  quoted=directory/'space " quote \\ suffix';quoted.mkdir()
++  for n in ['rook','rook-worker']:os.link(binary.with_name(n),quoted/n)
++  p=subprocess.run([str(quoted/'rook'),'js','--eval','6*7','--json'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=5);actual=json.loads(p.stdout);require(p.returncode==0 and actual['ok'] and actual['result']=='42' and not p.stderr,'Quoted native worker executable path failed');rows.append(dict(name='broker launches quoted worker literal path',correct=True,actual=actual['result']))
++ require(pins()==before,'Native sandbox gate inputs drifted');report=dict(generated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope='Actual native Seatbelt activation before page input/V8; standalone and fixed sibling worker. Failure-only invalid policy, no configurable/bypass policy. Denial probes and startup-trace absence are necessary gates, not a security equivalence or release audit.',input_sha256=before,inputs_unchanged=True,results=rows,limits=['Trusted dyld/static/Rust initialization executes before policy, unlike the previous sandbox-exec launcher; the environment-cleared broker still selects a fixed sibling worker. No security equivalence is inferred.','Private macOS APIs and deny-default policy are a local experimental backend. Signed App Sandbox/multiplatform release, hard native CPU/RSS, V8 heap sandbox, sustained fuzz and independent audit remain open.','The library is not an independent sandbox: production embedding must launch the worker. Policy permits this worker executable and system reads; full escape resistance is not established.']);(R/'reports/latest/native-sandbox.json').write_text(json.dumps(report,indent=2)+'\n');print(str(len(rows))+' native policy/activation/failure/normal-build gates passed')
++if __name__=='__main__':main()
+diff --git a/scripts/verify_native_sandbox.py b/scripts/verify_native_sandbox.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/verify_native_sandbox.py
+@@ -0,0 +1,15 @@
++#!/usr/bin/env python3
++"""Offline byte pins for the small original native OS FFI boundary."""
++import sys
++sys.dont_write_bytecode=True
++import hashlib,json
++from pathlib import Path
++R=Path(__file__).resolve().parents[1]
++def main():
++ if sys.argv[1:]!=['--check']:raise SystemExit('Usage: verify_native_sandbox.py --check')
++ m=json.loads((R/'build/native-sandbox.json').read_text());files=m['source_files_sha256']
++ if set(files)!={'crates/rook-sandbox/src/lib.rs','crates/rook-sandbox/src/macos.rs'}:raise SystemExit('Native sandbox source inventory changed')
++ for n,d in files.items():
++  if hashlib.sha256((R/n).read_bytes()).hexdigest()!=d:raise SystemExit('Native sandbox source pin mismatch: '+n)
++ print('2 original native sandbox source pins verified; private API/release audit remains open')
++if __name__=='__main__':main()

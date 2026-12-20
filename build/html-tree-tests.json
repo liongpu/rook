@@ -1,0 +1,43 @@
+{
+  "repository": "https://github.com/web-platform-tests/wpt.git",
+  "revision": "34606f66d07b707f636765459aa6a9cf2ec165c1",
+  "scope": "Unmodified entire tables01, adoption01/02 and scripted_adoption01 corpora, format README and BSD license. Original parser/runner code; no full WPT/HTML5 claim.",
+  "files": {
+    "crates/rook-dom/data/html5-tables01.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tables01.dat",
+      "bytes": 7041,
+      "sha256": "bfd4a53246e3acc527c8bb214cc743082e19260e72365001aad3f1d8f4bd08dc",
+      "git_blob_sha1": "40798881618870966bce094d37b5ebd158911952"
+    },
+    "crates/rook-dom/data/html5-tree-tests-README.md": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/README.md",
+      "bytes": 4941,
+      "sha256": "4567612328829c9019b1ab0a15447b11135e81f317e960b57d26a7cd63625965",
+      "git_blob_sha1": "0f4be3b4f460437e1a1eab95fc98b9807fd177ae"
+    },
+    "licenses/WPT-LICENSE.txt": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/LICENSE.md",
+      "bytes": 1500,
+      "sha256": "5fac07febb0e2a97fb0d7b0def149ec08b642e1ba4b9c345283ab1cbd2af6570",
+      "git_blob_sha1": "39c46d03ac2988226f949ee7ab3c7347d5481bd8"
+    },
+    "crates/rook-dom/data/html5-adoption01.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/adoption01.dat",
+      "bytes": 6084,
+      "sha256": "b2aba05bd1d832f73a0c6103b3c8b151b283bab7c56887274d81f3a062c4963e",
+      "git_blob_sha1": "38f98efded0ae8a4f096f4c1cebba64a914241ea"
+    },
+    "crates/rook-dom/data/html5-adoption02.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/adoption02.dat",
+      "bytes": 1343,
+      "sha256": "e091e6976f861ae616fe56c527a78e7247ee7562bcafec996d4e4bda657bd9b7",
+      "git_blob_sha1": "880cb505a660efdcacd287d50702d6b68a1c94d7"
+    },
+    "crates/rook-dom/data/html5-scripted_adoption01.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/scripted_adoption01.dat",
+      "bytes": 296,
+      "sha256": "1203be63238a6effc9cc47e3c9b1fa9a0c7e0126a2f78916514afed2d46f42d8",
+      "git_blob_sha1": "5cc0f07496a658ef7a91dbcdb652f88e212e93d1"
+    }
+  }
+}

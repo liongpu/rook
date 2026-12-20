@@ -1,0 +1,192 @@
+[
+  {
+    "name": "default-and-negative-rects",
+    "html": "",
+    "source": "const r=new DOMRect(10,20,-4,-8);return [r.x,r.y,r.width,r.height,r.top,r.right,r.bottom,r.left,Object.prototype.toString.call(r),r instanceof DOMRectReadOnly]",
+    "expected": [
+      10,
+      20,
+      -4,
+      -8,
+      12,
+      10,
+      20,
+      6,
+      "[object DOMRect]",
+      true
+    ]
+  },
+  {
+    "name": "constructor-coercion",
+    "html": "",
+    "source": "const r=new DOMRect(\"2\",true,null,undefined);return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      2,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "readonly-slots",
+    "html": "",
+    "source": "const r=new DOMRectReadOnly(1,2,3,4);try{r.width=99}catch{}return [r.width,Object.prototype.toString.call(r)]",
+    "expected": [
+      3,
+      "[object DOMRectReadOnly]"
+    ]
+  },
+  {
+    "name": "dictionary-sorted-member-get-and-conversion",
+    "html": "",
+    "source": "const log=[];const r=DOMRect.fromRect(new Proxy({}, {get(t,k){log.push(k);return {valueOf(){log.push(\"convert:\"+k);return 3}}}}));return [log,r.x,r.y,r.width,r.height]",
+    "expected": [
+      [
+        "height",
+        "convert:height",
+        "width",
+        "convert:width",
+        "x",
+        "convert:x",
+        "y",
+        "convert:y"
+      ],
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "name": "dictionary-null-and-primitive",
+    "html": "",
+    "source": "let e=\"\";try{DOMRect.fromRect(1)}catch(x){e=x.name}const r=DOMRect.fromRect(null);return [e,r.x,r.y,r.width,r.height]",
+    "expected": [
+      "TypeError",
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "fromRect-types",
+    "html": "",
+    "source": "return [DOMRect.fromRect({x:3}) instanceof DOMRect,DOMRectReadOnly.fromRect({width:2}) instanceof DOMRectReadOnly,DOMRectReadOnly.fromRect({}) instanceof DOMRect]",
+    "expected": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "IDL-enumeration",
+    "html": "",
+    "source": "return [Object.keys(DOMRectReadOnly.prototype),Object.keys(DOMRect.prototype),Object.keys(DOMRectList.prototype),Object.keys(DOMRect)]",
+    "expected": [
+      [
+        "x",
+        "y",
+        "width",
+        "height",
+        "top",
+        "right",
+        "bottom",
+        "left",
+        "toJSON"
+      ],
+      [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      [
+        "length",
+        "item"
+      ],
+      [
+        "fromRect"
+      ]
+    ]
+  },
+  {
+    "name": "toJSON-uses-internal-attributes",
+    "html": "",
+    "source": "const r=new DOMRect(1,2,3,4);Object.defineProperty(r,\"right\",{get(){return 999}});return r.toJSON()",
+    "expected": {
+      "x": 1,
+      "y": 2,
+      "width": 3,
+      "height": 4,
+      "top": 2,
+      "right": 4,
+      "bottom": 6,
+      "left": 1
+    }
+  },
+  {
+    "name": "readonly-receiver-forgery",
+    "html": "",
+    "source": "let count=0;for(const f of [()=>Object.getOwnPropertyDescriptor(DOMRectReadOnly.prototype,\"x\").get.call({}),()=>DOMRectReadOnly.prototype.toJSON.call({})])try{f()}catch(e){if(e instanceof TypeError)count++}return count",
+    "expected": 2
+  },
+  {
+    "name": "native-bounds-and-list",
+    "html": "<div id=x style=\"width:10px;height:20px\"></div>",
+    "source": "const x=document.getElementById(\"x\"),r=x.getBoundingClientRect(),l=x.getClientRects();return [r.x,r.y,r.width,r.height,l.length,l.item(0).width,l.item(1),[...l].length,l instanceof DOMRectList]",
+    "expected": [
+      8,
+      8,
+      10,
+      20,
+      1,
+      10,
+      null,
+      1,
+      true
+    ]
+  },
+  {
+    "name": "list-brand-and-argument",
+    "html": "<div id=x></div>",
+    "source": "const l=document.getElementById(\"x\").getClientRects();let count=0;for(const f of [()=>l.item(),()=>DOMRectList.prototype.item.call({},0),()=>new DOMRectList()])try{f()}catch(e){if(e instanceof TypeError)count++}return count",
+    "expected": 3
+  },
+  {
+    "name": "list-and-rect-are-snapshots",
+    "html": "<div id=x style=\"width:10px;height:20px\"></div>",
+    "source": "const x=document.getElementById(\"x\"),l=x.getClientRects();x.style.width=\"50px\";return [l.item(0).width,x.getBoundingClientRect().width]",
+    "expected": [
+      10,
+      50
+    ]
+  },
+  {
+    "name": "detached-geometry",
+    "html": "",
+    "source": "const x=document.createElement(\"div\");x.style.width=\"50px\";return [x.getClientRects().length,x.getBoundingClientRect().toJSON()]",
+    "expected": [
+      0,
+      {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    ]
+  },
+  {
+    "name": "display-none-descendant",
+    "html": "<div style=\"display:none\"><span id=x>Hidden</span></div>",
+    "source": "const x=document.getElementById(\"x\");return [x.getClientRects().length,x.getBoundingClientRect().width]",
+    "expected": [
+      0,
+      0
+    ]
+  }
+]

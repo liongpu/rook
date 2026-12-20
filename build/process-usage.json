@@ -1,0 +1,37 @@
+{
+  "scope": "Original read-only native usage ABI and broker-side sampled resource budget. No new registry dependencies or redistributed OS code. Not atomic/kernel hard RSS or global browser CPU enforcement.",
+  "supported_host": "macOS; current native/SDK gates must pass. No other OS backend is implemented.",
+  "functions": [
+    "proc_pid_rusage(RUSAGE_INFO_V4)",
+    "mach_timebase_info"
+  ],
+  "ABI": {
+    "rusage_info_v4_bytes": 296,
+    "mach_timebase_info_bytes": 8,
+    "user_offset": 16,
+    "system_offset": 24,
+    "resident_offset": 64,
+    "start_offset": 80,
+    "exit_offset": 88,
+    "task_peak_footprint_offset": 240
+  },
+  "source_files_sha256": {
+    "crates/rook-process/Cargo.toml": "c90d73ad5140c97061e0395e31c6aad6d7bbc5ec55de087099dd729dd2716b2a",
+    "crates/rook-process/src/lib.rs": "20896ee566f0484228a42f5000fee3b995c0e244b3f241b185ced467a423dfe7",
+    "crates/rook-process/src/macos.rs": "5592962879a54b72bcb644f4c9d9983d50cda7e6c48d0259ae827770f8520e8e"
+  },
+  "reference_interfaces": [
+    "SDK sys/resource.h rusage_info_v4",
+    "SDK mach/mach_time.h mach_timebase_info",
+    "SDK libproc.h proc_pid_rusage"
+  ],
+  "policy": {
+    "worker_lifetime_CPU_ns": 30000000000,
+    "worker_resident_bytes": 268435456,
+    "worker_observed_task_peak_footprint_bytes": 268435456,
+    "sampling_interval_ms": 10,
+    "load_reset_does_not_reset_budget": true,
+    "hard_OS_RSS_cap": false,
+    "broker_or_global_browser_quota": false
+  }
+}

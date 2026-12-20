@@ -1,0 +1,221 @@
+--- a/include/v8-array-buffer.h
++++ b/include/v8-array-buffer.h
+@@ -305,6 +305,12 @@
+      */
+     virtual PageAllocator* GetPageAllocator() { return nullptr; }
+ 
++    // Rook embedder extension. Page-backed stores use the isolate's shared
++    // allocator to charge accessible pages against the fixed-store budget.
++    virtual bool TryReservePageBackingStoreBytes(size_t length) { return true; }
++    virtual void ReleasePageBackingStoreBytes(size_t length) {}
++    static void RequireRookPageBudgetV1();
++
+ #if defined(V8_COMPRESS_POINTERS) && \
+     !defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
+     /**
+--- a/src/objects/backing-store.h
++++ b/src/objects/backing-store.h
+@@ -253,6 +253,8 @@
+   BackingStore(const BackingStore&) = delete;
+   BackingStore& operator=(const BackingStore&) = delete;
+   void SetAllocatorFromIsolate(Isolate* isolate);
++  bool CommitAdditionalPages(size_t new_committed_length);
++  void ReleasePageBudget(size_t remaining_bytes);
+ 
+   // Accessors for type-specific data.
+   v8::ArrayBuffer::Allocator* get_v8_api_array_buffer_allocator();
+@@ -305,6 +307,11 @@
+   std::weak_ptr<v8::PageAllocator> page_allocator_;
+ #endif
+ 
++  // The shared owner stays alive until the last alias of this backing store
++  // is gone. The charge is updated under the same synchronization as growth.
++  std::shared_ptr<v8::ArrayBuffer::Allocator> page_budget_allocator_;
++  size_t charged_page_bytes_ = 0;
++
+   union TypeSpecificData {
+     TypeSpecificData() : v8_api_array_buffer_allocator(nullptr) {}
+     ~TypeSpecificData() {}
+--- a/src/objects/backing-store.cc
++++ b/src/objects/backing-store.cc
+@@ -31,6 +31,10 @@
+     if (v8_flags.trace_backing_store) PrintF(__VA_ARGS__); \
+   } while (false)
+ 
++// The embedder links this symbol to verify it is using the extended allocator
++// ABI in both the header and the archive.
++void v8::ArrayBuffer::Allocator::RequireRookPageBudgetV1() {}
++
+ namespace v8::internal {
+ 
+ namespace {
+@@ -40,6 +44,8 @@
+ #endif
+ 
+ std::atomic<uint32_t> next_backing_store_id_{1};
++// A budgeted GSAB must serialize the charge, permissions and length update.
++base::LazyMutex managed_gsab_growth_mutex = LAZY_MUTEX_INITIALIZER;
+ 
+ // Allocation results are reported to UMA
+ //
+@@ -184,6 +190,7 @@
+                 reinterpret_cast<void*>(region.begin()), region.size());
+     }
+ #endif
++    ReleasePageBudget(0);
+   };
+ 
+ #if V8_ENABLE_WEBASSEMBLY
+@@ -383,10 +390,23 @@
+   // Commit the initial pages (allow read/write).
+   //--------------------------------------------------------------------------
+   size_t committed_byte_length = initial_pages * page_size;
++  auto budget_allocator = isolate ? isolate->array_buffer_allocator_shared()
++                                  : nullptr;
+   auto commit_memory = [&] {
+-    return committed_byte_length == 0 ||
+-           SetPermissions(page_allocator, buffer_start, committed_byte_length,
+-                          PageAllocator::kReadWrite);
++    if (committed_byte_length == 0) return true;
++    if (budget_allocator &&
++        !budget_allocator->TryReservePageBackingStoreBytes(committed_byte_length)) {
++      return false;
++    }
++    if (SetPermissions(page_allocator, buffer_start, committed_byte_length,
++                       PageAllocator::kReadWrite)) {
++      return true;
++    }
++    if (budget_allocator) {
++      CHECK(page_allocator->DecommitPages(buffer_start, committed_byte_length));
++      budget_allocator->ReleasePageBackingStoreBytes(committed_byte_length);
++    }
++    return false;
+   };
+   if (!gc_retry(commit_memory)) {
+     TRACE_BS("BSw:try   failed to set permissions (%p, %zu)\n", buffer_start,
+@@ -409,6 +429,10 @@
+       buffer_start, byte_length, max_byte_length, byte_capacity, shared,
+       resizable, ImmutableFlag{false}, wasm_memory, has_guard_regions,
+       CustomDeleter{false}, EmptyDeleter{false});
++  if (budget_allocator) {
++    result->page_budget_allocator_ = std::move(budget_allocator);
++    result->charged_page_bytes_ = committed_byte_length;
++  }
+ #ifdef V8_ENABLE_SANDBOX
+   if (page_allocator_shared_ptr) {
+     result->set_page_allocator(page_allocator_shared_ptr);
+@@ -421,6 +445,38 @@
+       reservation_size);
+ 
+   return std::unique_ptr<BackingStore>(result);
++}
++
++bool BackingStore::CommitAdditionalPages(size_t new_committed_length) {
++  size_t extra = 0;
++  if (page_budget_allocator_) {
++    CHECK_GE(new_committed_length, charged_page_bytes_);
++    extra = new_committed_length - charged_page_bytes_;
++    if (!page_budget_allocator_->TryReservePageBackingStoreBytes(extra)) {
++      return false;
++    }
++  }
++  if (!i::SetPermissions(GetPlatformPageAllocator(), buffer_start_,
++                         new_committed_length, PageAllocator::kReadWrite)) {
++    if (extra != 0) {
++      // A failed permission change can leave parts of its range accessible.
++      // Revoke that range before returning the reserved bytes to the budget.
++      CHECK(GetPlatformPageAllocator()->DecommitPages(
++          static_cast<uint8_t*>(buffer_start_) + charged_page_bytes_, extra));
++      page_budget_allocator_->ReleasePageBackingStoreBytes(extra);
++    }
++    return false;
++  }
++  if (page_budget_allocator_) charged_page_bytes_ = new_committed_length;
++  return true;
++}
++
++void BackingStore::ReleasePageBudget(size_t remaining_bytes) {
++  if (!page_budget_allocator_) return;
++  CHECK_GE(charged_page_bytes_, remaining_bytes);
++  page_budget_allocator_->ReleasePageBackingStoreBytes(charged_page_bytes_ -
++                                                        remaining_bytes);
++  charged_page_bytes_ = remaining_bytes;
+ }
+ 
+ #if V8_ENABLE_WEBASSEMBLY
+@@ -565,8 +621,7 @@
+   size_t new_length = (current_pages + delta_pages) * wasm::kWasmPageSize;
+ 
+   // Try to adjust the permissions on the memory.
+-  if (!i::SetPermissions(GetPlatformPageAllocator(), buffer_start_, new_length,
+-                         PageAllocator::kReadWrite)) {
++  if (!CommitAdditionalPages(new_length)) {
+     // This is a nondeterministic failure; mark as such in the WasmEngine (for
+     // differential fuzzing).
+     wasm::WasmEngine::set_had_nondeterminism();
+@@ -640,19 +695,23 @@
+ 
+     if (new_committed_pages < old_committed_pages) {
+       size_t old_committed_length = old_committed_pages * page_size;
+-      if (!i::SetPermissions(
+-              GetPlatformPageAllocator(),
+-              reinterpret_cast<uint8_t*>(buffer_start_) + new_committed_length,
+-              old_committed_length - new_committed_length,
+-              PageAllocator::kNoAccess)) {
+-        return kFailure;
+-      }
++      void* dropped_pages = static_cast<uint8_t*>(buffer_start_) + new_committed_length;
++      size_t dropped_size = old_committed_length - new_committed_length;
++      // On Darwin SetPermissions(kNoAccess) can fall back to discard-only.
++      // Return charged pages only after the OS has decommitted the mapping.
++      auto allocator = GetPlatformPageAllocator();
++      bool revoked = page_budget_allocator_
++                         ? allocator->DecommitPages(dropped_pages, dropped_size)
++                         : i::SetPermissions(allocator, dropped_pages, dropped_size,
++                                             PageAllocator::kNoAccess);
++      if (!revoked) return kFailure;
+     }
+ 
+     // Changing the byte length wouldn't strictly speaking be needed, since
+     // the JSArrayBuffer already stores the updated length. This is to keep
+     // the BackingStore and JSArrayBuffer in sync.
+     byte_length_ = new_byte_length;
++    ReleasePageBudget(new_committed_length);
+     return kSuccess;
+   }
+   if (new_byte_length == byte_length_) {
+@@ -662,10 +721,7 @@
+   }
+ 
+   // Try to adjust the permissions on the memory.
+-  if (!i::SetPermissions(GetPlatformPageAllocator(), buffer_start_,
+-                         new_committed_length, PageAllocator::kReadWrite)) {
+-    return kFailure;
+-  }
++  if (!CommitAdditionalPages(new_committed_length)) return kFailure;
+ 
+   byte_length_ = new_byte_length;
+   return kSuccess;
+@@ -696,6 +752,10 @@
+   // implementation below doesn't throw in that case - instead, it retries and
+   // succeeds. If the larger grow finishes first though, the smaller grow must
+   // throw.
++  std::optional<base::MutexGuard> budget_guard;
++  if (page_budget_allocator_) {
++    budget_guard.emplace(managed_gsab_growth_mutex.Pointer());
++  }
+   size_t old_byte_length = byte_length_.load(std::memory_order_seq_cst);
+   while (true) {
+     if (new_byte_length < old_byte_length) {
+@@ -711,10 +771,7 @@
+     }
+ 
+     // Try to adjust the permissions on the memory.
+-    if (!i::SetPermissions(GetPlatformPageAllocator(), buffer_start_,
+-                           new_committed_length, PageAllocator::kReadWrite)) {
+-      return kFailure;
+-    }
++    if (!CommitAdditionalPages(new_committed_length)) return kFailure;
+ 
+     // compare_exchange_weak updates old_byte_length.
+     if (byte_length_.compare_exchange_weak(old_byte_length, new_byte_length,

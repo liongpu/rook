@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Parent layout around frames</title>
+<style>
+body { margin: 0; font: 0/0 sans-serif; background-color: white; }
+#row { width: 400px; }
+#port { width: 220px; height: 80px; overflow: auto; scrollbar-width: none; padding: 4px; border: 3px solid red; }
+#gap { height: 140px; }
+#frame { display: block; --edge: 3px solid blue; border: var(--edge); }
+#action { display: block; width: 65px; height: 20px; margin: 0; padding: 0; border: 0; appearance: none; }
+#tail { height: 160px; }
+#css-box { display: block; width: 90px; height: 30px; box-sizing: border-box; padding: 4px; border: 5px solid blue; }
+#hidden { display: none; }
+</style>
+<div id="row"><iframe id="default" title="Default size"></iframe><iframe id="peer" title="Attribute size" width="70" height="40px" frameborder="0" src="/iframe-layout-child.html"></iframe></div>
+<div id="port">
+  <div id="gap"></div>
+  <iframe id="frame" title="Percent width" width="50%" height="24" frameborder="0" srcdoc="&lt;p&gt;Owned local frame&lt;/p&gt;"></iframe>
+  <button id="action">Advance</button>
+  <div id="tail"></div>
+</div>
+<iframe id="css-box" title="CSS override" width="200" height="100"></iframe>
+<iframe id="hidden" title="No box"></iframe>
+<script>
+const framePort = document.getElementById("port");
+const watchedFrame = document.getElementById("frame");
+globalThis.frameEntries = [];
+new IntersectionObserver(([entry]) => {
+  frameEntries.push([entry.isIntersecting, entry.rootBounds.y, entry.rootBounds.height]);
+  framePort.dataset.state = entry.isIntersecting ? "visible" : "outside";
+}, {root: framePort}).observe(watchedFrame);
+document.getElementById("action").addEventListener("click", event => {
+  document.documentElement.dataset.action = event.target.id;
+});
+</script>

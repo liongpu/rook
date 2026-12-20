@@ -1,0 +1,423 @@
+[
+  {
+    "name": "opaque-white-canvas",
+    "html": "",
+    "comparison": "flat"
+  },
+  {
+    "name": "block-background",
+    "html": "<div style=\"width:80px;height:40px;background-color:rgb(255,64,0)\"></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "HTML-canvas-propagation",
+    "html": "<style>html{background-color:#e0f0ff}</style>",
+    "comparison": "flat"
+  },
+  {
+    "name": "body-canvas-propagation",
+    "html": "<style>body{background-color:#e0f0ff;width:100px;height:40px}</style>",
+    "comparison": "flat"
+  },
+  {
+    "name": "separate-root-and-body-background",
+    "html": "<style>html{background-color:#ccc}body{margin:10px;width:100px;height:40px;background-color:blue}</style>",
+    "comparison": "flat"
+  },
+  {
+    "name": "translucent-canvas-over-white",
+    "html": "<style>html{background-color:rgba(40,80,120,.5)}</style>",
+    "comparison": "flat"
+  },
+  {
+    "name": "nested-padding-backgrounds",
+    "html": "<div style=\"width:100px;padding:12px;background-color:blue\"><div style=\"width:40px;height:20px;background-color:red\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "nested-alpha-compositing",
+    "html": "<style>body{background-color:rgba(40,80,120,.5)}</style><div style=\"width:100px;height:40px;background-color:rgba(240,40,80,.5)\"></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "opacity-zero-subtree",
+    "html": "<div style=\"width:100px;height:40px;background-color:red;opacity:0\"><div style=\"height:30px;background-color:blue\">Hidden</div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "visibility-override",
+    "html": "<div style=\"visibility:hidden\"><div style=\"visibility:visible;width:80px;height:40px;background-color:red\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "display-none-subtree",
+    "html": "<div style=\"display:none\"><div style=\"width:100px;height:40px;background-color:red\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "block-negative-margin-background-order",
+    "html": "<div style=\"width:100px;height:60px;background-color:red\"></div><div style=\"width:100px;height:60px;margin-top:-30px;background-color:blue\"></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "inline-atomic-overlap",
+    "html": "<div style=\"font-size:0;line-height:0\"><span style=\"display:inline-block;width:70px;height:50px;margin-right:-30px;background-color:red\"></span><span style=\"display:inline-block;width:70px;height:50px;background-color:blue\"></span></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "flex-overlap",
+    "html": "<div style=\"display:flex;width:100px\"><span style=\"width:70px;height:50px;flex-shrink:0;background-color:red\"></span><span style=\"width:70px;height:50px;flex-shrink:0;margin-left:-40px;background-color:blue\"></span></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "flex-order-modified-paint",
+    "html": "<div style=\"display:flex;width:100px\"><span style=\"width:70px;height:50px;flex-shrink:0;background-color:red\"></span><span style=\"order:-1;width:70px;height:50px;flex-shrink:0;margin-right:-40px;background-color:blue\"></span></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "flex-reverse-paint",
+    "html": "<div style=\"display:flex;flex-direction:row-reverse;width:100px\"><span style=\"width:70px;height:50px;flex-shrink:0;background-color:red\"></span><span style=\"width:70px;height:50px;flex-shrink:0;margin-right:-40px;background-color:blue\"></span></div>",
+    "comparison": "flat",
+    "expected_by_engine": {
+      "rook": {
+        "blue_until_x": 70,
+        "red_until_x": 100,
+        "height": 50
+      },
+      "chrome": {
+        "blue_until_x": 30,
+        "red_until_x": 100,
+        "height": 50
+      }
+    },
+    "reference_note": "Observed Chrome159.0.8154.59 reverses overlap paint/hit in this row-reverse case: A red overlays B blue. Geometry A x30/B x0/order0/z-index:auto was independently read in a fresh Chrome context after two animation frames. Rook keeps order-modified DOM paint traversal, blue B over red A, consistent with the flex-direction note that reverse does not change painting order. Both full decoded pixel expectations are asserted; this case is not a shared parity/performance claim."
+  },
+  {
+    "name": "decoded-PNG-at-intrinsic-size",
+    "html": "<img src=\"images/checker.png\" style=\"display:block\">",
+    "comparison": "flat"
+  },
+  {
+    "name": "decoded-PNG-scaled-up",
+    "html": "<img src=\"images/checker.png\" style=\"display:block;width:160px;height:96px\">",
+    "comparison": "image"
+  },
+  {
+    "name": "decoded-PNG-scaled-down",
+    "html": "<img src=\"images/checker.png\" style=\"display:block;width:20px;height:12px\">",
+    "comparison": "image"
+  },
+  {
+    "name": "decoded-alpha-PNG-over-blue",
+    "html": "<img src=\"images/alpha.png\" style=\"display:block;width:16px;height:16px;background-color:blue\">",
+    "comparison": "flat"
+  },
+  {
+    "name": "inline-image-then-atomic-overlap",
+    "html": "<div style=\"font-size:0;line-height:0\"><img src=\"images/checker.png\" width=80 height=48><span style=\"display:inline-block;width:80px;height:48px;margin-left:-40px;background-color:green\"></span></div>",
+    "comparison": "image"
+  },
+  {
+    "name": "atomic-then-inline-image-overlap",
+    "html": "<div style=\"font-size:0;line-height:0\"><span style=\"display:inline-block;width:80px;height:48px;margin-right:-40px;background-color:green\"></span><img src=\"images/checker.png\" width=80 height=48></div>",
+    "comparison": "image"
+  },
+  {
+    "name": "block-foreground-text-over-later-background",
+    "html": "<div style=\"height:30px;font-size:24px;line-height:30px\">Hello Rook</div><div style=\"height:40px;margin-top:-30px;background-color:#d0e0ff\"></div>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "same-font-Latin",
+    "html": "<div style=\"font-size:24px;line-height:32px;\">Hello Rook</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-Vietnamese",
+    "html": "<div style=\"font-size:24px;line-height:32px;\">\u0110o ch\u1eef th\u1eadt. Xin ch\u00e0o</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-combining",
+    "html": "<div style=\"font-size:24px;line-height:32px;\">A\u0301 e\u0323 o\u0302</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-bold",
+    "html": "<div style=\"font-size:24px;line-height:32px;font-weight:bold\">Rook browser</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-italic",
+    "html": "<div style=\"font-size:24px;line-height:32px;font-style:italic\">Rook browser</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-bold-italic",
+    "html": "<div style=\"font-size:24px;line-height:32px;font-weight:bold;font-style:italic\">Rook browser</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-Arabic",
+    "html": "<div style=\"font-size:24px;line-height:32px;direction:rtl;font-family:&quot;Noto Sans Arabic&quot;\">\u0645\u0631\u062d\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-mixed-bidi",
+    "html": "<div style=\"font-size:24px;line-height:32px;\">Hello \u0645\u0631\u062d\u0628\u0627 Rook</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "same-font-wrapped",
+    "html": "<div style=\"font-size:24px;line-height:32px;width:140px\">Hello Rook. \u0110o ch\u1eef th\u1eadt. Xin ch\u00e0o Rook.</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "decoded-JPEG-above-SVG-normalization-budget",
+    "html": "<img src=\"images/noise.jpg\" style=\"display:block\">",
+    "comparison": "jpeg"
+  },
+  {
+    "name": "root-camera-banded-content",
+    "html": "<div style=\"height:120px;background-color:red\"></div><div style=\"height:160px;background-color:blue\"></div><div style=\"height:200px;background-color:green\"></div>",
+    "comparison": "flat",
+    "source": "window.scrollTo(0,100)"
+  },
+  {
+    "name": "hidden-padding-clip-background",
+    "html": "<div style=\"width:100px;height:60px;padding:10px;overflow:hidden\"><div style=\"width:200px;height:200px;background-color:blue\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "nested-scroll-ports-clip-background",
+    "html": "<div id=a style=\"width:140px;height:100px;overflow:hidden\"><div style=\"height:30px\"></div><div id=b style=\"width:100px;height:60px;overflow:auto\"><div style=\"width:180px;height:300px;background-color:blue\"></div></div><div style=\"height:150px\"></div></div>",
+    "comparison": "flat",
+    "source": "document.getElementById(\"a\").scrollTop=20;document.getElementById(\"b\").scrollTop=50"
+  },
+  {
+    "name": "axis-overflow-clip",
+    "html": "<div style=\"width:80px;height:60px;overflow-x:clip;overflow-y:visible\"><div style=\"width:150px;height:150px;background-color:blue\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "ancestor-clip-blocks-escaped-child",
+    "html": "<div style=\"width:100px;height:60px;overflow:hidden\"><div style=\"width:200px;height:200px;background-color:blue;margin-top:40px\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "scrolled-RGBA-image-clip",
+    "html": "<div id=p style=\"width:80px;height:50px;overflow:hidden\"><img src=\"images/checker.png\" width=\"160\" height=\"96\"></div>",
+    "comparison": "image",
+    "source": "document.getElementById(\"p\").scrollTo(30,20)"
+  },
+  {
+    "name": "scrolled-alpha-image-clip",
+    "html": "<div id=p style=\"width:40px;height:30px;overflow:hidden;background-color:blue\"><img src=\"images/alpha.png\" width=\"100\" height=\"100\"></div>",
+    "comparison": "image",
+    "source": "document.getElementById(\"p\").scrollTo(20,30)"
+  },
+  {
+    "name": "scrolled-glyph-clip",
+    "html": "<div id=p style=\"width:110px;height:25px;overflow:hidden;white-space:nowrap\">Hello Rook. Original font outlines.</div>",
+    "comparison": "glyph",
+    "source": "document.getElementById(\"p\").scrollLeft=30"
+  },
+  {
+    "name": "root-scrolled-glyphs",
+    "html": "<div style=\"height:100px\"></div><div style=\"font:24px/32px 'Noto Sans';height:400px\">Hello Rook</div>",
+    "comparison": "glyph",
+    "source": "window.scrollTo(0,80)"
+  },
+  {
+    "name": "nested-visibility-and-clip",
+    "html": "<div style=\"overflow:hidden;width:80px;height:40px;visibility:hidden\"><div style=\"width:200px;height:200px;background-color:blue;visibility:visible\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "opacity-isolates-overlapping-block-descendants",
+    "html": "<div style=\"width:100px;height:100px;background-color:red;opacity:.5\"><div style=\"width:60px;height:60px;background-color:blue\"></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "opacity-nested-groups",
+    "html": "<div style=\"width:120px;height:100px;background-color:red;opacity:.5\"><div style=\"width:80px;height:80px;background-color:blue;opacity:.5\"><div style=\"width:40px;height:40px;background-color:green\"></div></div></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "opacity-inline-and-later-block-background",
+    "html": "<span style=\"opacity:.5;background-color:blue\">Hello</span><div style=\"width:100px;height:40px;background-color:red;margin-top:-20px\"></div>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "opacity-group-stacks-after-later-inline-text",
+    "html": "<div style=\"width:120px;height:40px;background-color:blue;opacity:.5;margin-bottom:-40px\"></div><span>Hello Rook</span>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "opacity-root-canvas-background",
+    "html": "<style>html{background-color:red;opacity:.5}body{background-color:blue}</style><div style=\"width:100px;height:100px;background-color:green\"></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "opacity-body-propagated-background",
+    "html": "<style>body{background-color:blue;opacity:.5}</style><div style=\"width:100px;height:100px;background-color:red\"></div>",
+    "comparison": "flat"
+  },
+  {
+    "name": "opacity-group-in-scrollport",
+    "html": "<div id=p style=\"width:100px;height:70px;overflow:hidden\"><div style=\"height:200px;background-color:blue;opacity:.5\"><div style=\"height:40px;background-color:red\"></div></div></div>",
+    "comparison": "flat",
+    "source": "document.getElementById(\"p\").scrollTop=20"
+  },
+  {
+    "name": "SVG-solid-rect",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><rect width=\"100\" height=\"80\" fill=\"blue\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-viewBox-letterbox",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 20 20\"><rect x=\"0\" y=\"0\" width=\"20\" height=\"20\" fill=\"red\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-aspect-none",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 20 20\" preserveAspectRatio=\"none\"><rect width=\"20\" height=\"20\" fill=\"blue\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-aspect-max-slice",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 20 20\" preserveAspectRatio=\"xMaxYMax slice\"><rect width=\"20\" height=\"20\" fill=\"blue\"/><rect x=\"10\" width=\"10\" height=\"20\" fill=\"red\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-circle-ellipse",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><circle cx=\"35\" cy=\"40\" r=\"25\" fill=\"blue\"/><ellipse cx=\"110\" cy=\"60\" rx=\"35\" ry=\"20\" fill=\"red\"/></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-lines-caps-joins",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><polyline points=\"10,20 40,80 70,20\" fill=\"none\" stroke=\"blue\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"90\" y1=\"20\" x2=\"140\" y2=\"90\" stroke=\"red\" stroke-width=\"8\" stroke-linecap=\"square\"/></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-fill-evenodd-hole",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><path d=\"M10 10H130V100H10Z M40 30H100V80H40Z\" fill=\"blue\" fill-rule=\"evenodd\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-path-cubic-smooth",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><path d=\"M10 60 C30 0 50 0 70 60 S110 120 150 30\" fill=\"none\" stroke=\"blue\" stroke-width=\"4\"/></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-path-quadratic-smooth",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><path d=\"M10 60 Q45 0 80 60 T150 60\" fill=\"none\" stroke=\"blue\" stroke-width=\"4\"/></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-path-relative-and-implicit-numbers",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><path d=\"m10 10h90v80h-90z m20 20 20 0 0 20-20 0z\" fill=\"blue\" fill-rule=\"evenodd\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-path-arcs",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><path d=\"M20 60 A50 30 20 1 1 120 60 a30 30 0 0 1-60 0\" fill=\"none\" stroke=\"blue\" stroke-width=\"4\"/></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-group-transform",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><g transform=\"translate(70,20) rotate(20) scale(1.2,.8)\"><rect x=\"0\" y=\"0\" width=\"50\" height=\"70\" fill=\"blue\"/></g></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-matrix-skew-transform",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><g transform=\"matrix(1,0.1,.2,1,10,10) skewX(10)\"><rect width=\"90\" height=\"60\" fill=\"blue\"/></g></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-use-inherits-paint",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><defs><path id=q d=\"M0 0H40V40H0Z\"/></defs><use href=\"#q\" x=\"10\" y=\"10\" fill=\"blue\"/><use href=\"#q\" x=\"80\" y=\"50\" fill=\"red\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-source-paint-overrides-use",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><defs><rect id=q width=\"40\" height=\"40\" fill=\"blue\"/></defs><use href=\"#q\" x=\"10\" y=\"10\" fill=\"red\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-HTML-opacity-and-SVG-group-opacity",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\" style=\"opacity:.5\"><g opacity=\".5\"><rect x=\"10\" y=\"10\" width=\"90\" height=\"90\" fill=\"red\"/><rect x=\"40\" y=\"40\" width=\"90\" height=\"70\" fill=\"blue\"/></g></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-fill-stroke-opacity",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><rect x=\"20\" y=\"20\" width=\"90\" height=\"70\" fill=\"red\" fill-opacity=\".5\" stroke=\"blue\" stroke-opacity=\".5\" stroke-width=\"10\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-currentColor-inherits-unresolved",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><g fill=\"currentColor\" style=\"color:red\"><rect width=\"40\" height=\"40\"/><rect x=\"60\" width=\"40\" height=\"40\" style=\"color:blue\"/></g></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-CSS-rule-overrides-presentation",
+    "html": "<style>svg rect{fill:blue!important;stroke:red;stroke-width:4px}</style><svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><rect x=\"10\" y=\"10\" width=\"80\" height=\"70\" fill=\"green\" style=\"fill:yellow\"/></svg>",
+    "comparison": "mixed"
+  },
+  {
+    "name": "SVG-visibility-override",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 160 120\"><g visibility=\"hidden\"><rect width=\"80\" height=\"80\" fill=\"red\"/><rect x=\"90\" width=\"40\" height=\"40\" fill=\"blue\" visibility=\"visible\"/></g></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-root-hidden-child-visible",
+    "html": "<svg width=\"160\" height=\"120\" visibility=\"hidden\"><rect width=\"80\" height=\"80\" fill=\"blue\" visibility=\"visible\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "SVG-scrolled-clipped-and-opacity",
+    "html": "<div id=p style=\"width:100px;height:60px;overflow:hidden\"><svg width=\"160\" height=\"120\" style=\"opacity:.5\"><circle cx=\"80\" cy=\"60\" r=\"50\" fill=\"blue\"/></svg></div>",
+    "comparison": "mixed",
+    "source": "document.getElementById(\"p\").scrollTo(30,20)"
+  },
+  {
+    "name": "SVG-padding-content-viewport-clip",
+    "html": "<svg width=\"100\" height=\"100\" style=\"padding:10px;background-color:red\"><rect x=\"-10\" width=\"30\" height=\"30\" fill=\"blue\"/></svg>",
+    "comparison": "flat"
+  },
+  {
+    "name": "widget-entry-empty",
+    "html": "<style>input,textarea,select{display:block;appearance:none;resize:none;border:0;box-sizing:content-box;width:100px;height:30px;padding:0;margin:0;background-color:blue;font:16px/20px \"Noto Sans\";color:white}</style><input>",
+    "comparison": "flat"
+  },
+  {
+    "name": "widget-area-empty",
+    "html": "<style>input,textarea,select{display:block;appearance:none;resize:none;border:0;box-sizing:content-box;width:100px;height:30px;padding:0;margin:0;background-color:blue;font:16px/20px \"Noto Sans\";color:white}</style><textarea></textarea>",
+    "comparison": "flat"
+  },
+  {
+    "name": "widget-select-empty",
+    "html": "<style>input,textarea,select{display:block;appearance:none;resize:none;border:0;box-sizing:content-box;width:100px;height:30px;padding:0;margin:0;background-color:blue;font:16px/20px \"Noto Sans\";color:white}</style><select><option></option></select>",
+    "comparison": "flat"
+  },
+  {
+    "name": "widget-entry-text",
+    "html": "<style>input,textarea{background-color:white!important;color:black!important}</style><style>input,textarea,select{display:block;appearance:none;resize:none;border:0;box-sizing:content-box;width:100px;height:30px;padding:0;margin:0;background-color:blue;font:16px/20px \"Noto Sans\";color:white}</style><input value=Hello>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "widget-area-text",
+    "html": "<style>input,textarea{background-color:white!important;color:black!important}</style><style>input,textarea,select{display:block;appearance:none;resize:none;border:0;box-sizing:content-box;width:100px;height:30px;padding:0;margin:0;background-color:blue;font:16px/20px \"Noto Sans\";color:white}</style><textarea>One\nTwo</textarea>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "opentype-disabled-ligature-glyphs",
+    "html": "<div style='font:40px/55px \"Noto Sans\";font-feature-settings:\"liga\" 0'>office ffi</div>",
+    "comparison": "glyph"
+  },
+  {
+    "name": "opentype-proportional-digit-glyphs",
+    "html": "<div style='font:40px/55px \"Noto Sans\";font-variant-numeric:proportional-nums'>111 808</div>",
+    "comparison": "glyph"
+  }
+]

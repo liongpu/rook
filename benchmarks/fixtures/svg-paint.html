@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local SVG paint and hit testing</title>
+<style>
+  body { margin: 0; background: white; }
+  #paint { display: block; }
+  #outline { stroke: url('#user-space'); }
+  #dashed { stroke-dashoffset: -2px; }
+</style>
+<svg id="paint" width="240" height="120" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="stops">
+      <stop offset="0" stop-color="red"/>
+      <stop offset="1" stop-color="blue"/>
+    </linearGradient>
+    <linearGradient id="inherited" href="#stops"/>
+    <linearGradient id="user-space" href="#stops" gradientUnits="userSpaceOnUse" x1="0" x2="60"/>
+    <clipPath id="windows">
+      <path clip-rule="evenodd" d="M64 0H124V64H64Z M82 16H106V48H82Z"/>
+      <rect x="130" width="12" height="64"/>
+    </clipPath>
+    <mask id="luminance" fill="white">
+      <rect x="152" width="30" height="64"/>
+      <rect x="182" width="30" height="64" fill="black"/>
+    </mask>
+    <mask id="alpha" mask-type="alpha">
+      <rect x="152" y="70" width="30" height="40" fill="black"/>
+    </mask>
+  </defs>
+  <rect id="gradient" x="0" width="60" height="64" fill="url(#inherited)"/>
+  <g clip-path="url(#windows)">
+    <rect id="clipped" x="64" width="78" height="64" fill="lime"/>
+  </g>
+  <rect id="masked" x="152" width="60" height="64" fill="blue" mask="url(#luminance)"/>
+  <g transform="translate(0 88)">
+    <path id="outline" d="M0 0H60" stroke-width="10" fill="none"/>
+  </g>
+  <g stroke="red" stroke-width="6" stroke-dasharray="8, 6 4">
+    <path id="dashed" d="M70 90H142" fill="none"/>
+  </g>
+  <rect id="alpha-target" x="152" y="70" width="60" height="40" fill="lime" mask="url(#alpha)"/>
+</svg>
+<script>
+  document.getElementById('clipped').addEventListener('click', () => {
+    document.documentElement.dataset.action = 'clipped';
+  });
+</script>
+</html>

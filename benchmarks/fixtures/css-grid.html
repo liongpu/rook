@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rook CSS Grid fixture</title>
+<style>
+  body { margin: 0; background-color: white }
+  .test-grid { display: grid; margin-bottom: 10px }
+  #named {
+    width: 300px;
+    grid-template-columns: 50px minmax(0, 1fr) 2fr;
+    grid-template-rows: 30px 50px;
+    grid-template-areas: "s h h" "s main main";
+    gap: 10px 5px;
+  }
+  #side { grid-area: s; background-color: #e53340 }
+  #heading { grid-area: h; background-color: #245cca }
+  #transparent { display: contents }
+  #action { --place: main; grid-area: var(--place); background-color: #10a05a }
+  #dense {
+    width: 100px;
+    grid-template-columns: repeat(3, 30px);
+    grid-auto-rows: 20px;
+    grid-auto-flow: row dense;
+    gap: 5px;
+  }
+  #wide-first, #wide-next { grid-column: span 2; background-color: #e53340 }
+  #hole { background-color: #245cca }
+  #columns {
+    width: 160px;
+    grid-template-rows: repeat(2, 20px);
+    grid-auto-columns: 35px 45px;
+    grid-auto-flow: column;
+    gap: 5px 10px;
+  }
+  #c0, #c1, #c2 { background-color: #10a05a }
+  #aligned {
+    width: 160px; height: 80px;
+    grid-template-columns: 100px;
+    grid-template-rows: 50px;
+    justify-content: end; align-content: center;
+    background-color: #eeeeee;
+  }
+  #aligned-item {
+    width: 40px; height: 20px;
+    justify-self: center; align-self: end; background-color: #245cca;
+  }
+  #overlap {
+    width: 160px;
+    grid-template-columns: 25px 40px;
+    grid-auto-columns: 15px;
+    grid-auto-rows: 22px;
+  }
+  #pre { grid-column: -4 / -3; grid-row: 1; background-color: #245cca }
+  #upper { grid-column: 1; grid-row: 1; order: 3; background-color: #10a05a }
+  #lower { grid-column: 1; grid-row: 1; background-color: #e53340 }
+  #weighted {
+    width: 141px; height: 40px;
+    grid-template-columns: repeat(2,minmax(0,1fr)) 2fr;
+    grid-template-rows: 1fr;
+    gap: 0px 2px;
+  }
+  #weight-a, #weight-b { background-color: #e53340 }
+  #weight-c { background-color: #245cca }
+</style>
+<div id="named" class="test-grid">
+  <div id="side"></div><div id="heading"></div>
+  <div id="transparent"><div id="action" role="button" aria-label="Activate the grid area" onclick="document.documentElement.dataset.gridAction = this.id"></div></div>
+</div>
+<div id="dense" class="test-grid">
+  <div id="wide-first"></div><div id="wide-next"></div><div id="hole"></div>
+</div>
+<div id="columns" class="test-grid">
+  <div id="c0"></div><div id="c1"></div><div id="c2"></div>
+</div>
+<div id="aligned" class="test-grid"><div id="aligned-item"></div></div>
+<div id="overlap" class="test-grid">
+  <div id="upper"></div><div id="pre"></div><div id="lower"></div>
+</div>
+<div id="weighted" class="test-grid">
+  <div id="weight-a"></div><div id="weight-b"></div><div id="weight-c"></div>
+</div>

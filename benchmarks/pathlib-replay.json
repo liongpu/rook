@@ -1,0 +1,92 @@
+{
+  "classic.css": {
+    "url": "https://docs.python.org/3/_static/classic.css?v=234b1a7c",
+    "bytes": 5290,
+    "sha256": "94a00e0d0665461f189271938d429f1d92f5d5e3d8d54293346280b8144fefb5"
+  },
+  "copybutton.js": {
+    "url": "https://docs.python.org/3/_static/copybutton.js",
+    "bytes": 3055,
+    "sha256": "160f7f5dcd24a45b858a57d6a4141aedc0e65c4b326efae69dac1d7f71ac932a"
+  },
+  "doctools.js": {
+    "url": "https://docs.python.org/3/_static/doctools.js?v=fd6eb6e6",
+    "bytes": 4332,
+    "sha256": "6b2524c2723cc6e06cbf056e0b2861d50ba8fdd082ece13378bfb45d7a090528"
+  },
+  "documentation_options.js": {
+    "url": "https://docs.python.org/3/_static/documentation_options.js?v=a2b7587d",
+    "bytes": 330,
+    "sha256": "f0fe3e97734f914c2dd7c8d4aaf747194977e33e5e39404800e2194a327c89a1"
+  },
+  "menu.js": {
+    "url": "https://docs.python.org/3/_static/menu.js",
+    "bytes": 2137,
+    "sha256": "266aca0f4f3fe828828101f7d80b3d020892895fad8757d922756b9930a28730"
+  },
+  "pydoctheme.css": {
+    "url": "https://docs.python.org/3/_static/pydoctheme.css?v=48df1187",
+    "bytes": 19805,
+    "sha256": "74fa3ad1b5ade44766b5a790da14427620dde3d351b426db2a724ac42f18cdc4"
+  },
+  "pydoctheme_dark.css": {
+    "url": "https://docs.python.org/3/_static/pydoctheme_dark.css",
+    "bytes": 3669,
+    "sha256": "93845fdda186e878dc784565b9dafe5643a34e0ccac6883786d01b6ac7ca57d0"
+  },
+  "pygments.css": {
+    "url": "https://docs.python.org/3/_static/pygments.css?v=b86133f3",
+    "bytes": 4848,
+    "sha256": "1391123c90891f96f975870647f0b2c364fbfda7cd9e9b02bbd84f2077608034"
+  },
+  "pygments_dark.css": {
+    "url": "https://docs.python.org/3/_static/pygments_dark.css?v=0fc419ee",
+    "bytes": 5055,
+    "sha256": "a3f4575ccc3820812c6fe0a38122a3f8ec38fe5a936c21074672843948638616"
+  },
+  "rtd_switcher.js": {
+    "url": "https://docs.python.org/3/_static/rtd_switcher.js",
+    "bytes": 2108,
+    "sha256": "b5fd9ae1a8f1715567139ca088de37decabf4f4ef36ba04edd90a481aa64d480"
+  },
+  "search-focus.js": {
+    "url": "https://docs.python.org/3/_static/search-focus.js",
+    "bytes": 559,
+    "sha256": "0f0595ef5b2c2afaf36a03de9cfef22ef15009dcaa1498ab6c19353c546f5680"
+  },
+  "sidebar.js": {
+    "url": "https://docs.python.org/3/_static/sidebar.js",
+    "bytes": 2395,
+    "sha256": "c369ea07e39afac090a9d3e23921217a83d8aab4e20d27dc847b71807da44e63"
+  },
+  "sphinx_highlight.js": {
+    "url": "https://docs.python.org/3/_static/sphinx_highlight.js?v=6ffebe34",
+    "bytes": 5325,
+    "sha256": "c551409f6bae30d602d5b47676696803554e7ceaa458c1c6eb8367b9d2c4dd31"
+  },
+  "switchers.js": {
+    "url": "https://docs.python.org/3/_static/switchers.js",
+    "bytes": 8091,
+    "sha256": "07f0ae126644126d358fd93358ddf1e060ebc6ec8306d69e4ce019a87fdc55fb"
+  },
+  "themetoggle.js": {
+    "url": "https://docs.python.org/3/_static/themetoggle.js",
+    "bytes": 779,
+    "sha256": "e83d4b134c20f038cf3fbefafcac4f0b15dd224fa0189257e436291c52c6d54c"
+  },
+  "basic.css": {
+    "url": "https://docs.python.org/3/_static/basic.css",
+    "bytes": 14685,
+    "sha256": "656ff1bacd6f260fc7d71b97f9c2f1fcbf692dc84bf469cd952034efcb9eefed"
+  },
+  "pathlib.html": {
+    "url": "https://docs.python.org/3/library/pathlib.html",
+    "sha256": "509fefc126c835bbae2b10b62b6871c0c0161ee4f545fb5abea7d98380e6907d",
+    "bytes": 271233
+  },
+  "analytics.js": {
+    "url": "https://analytics.python.org/js/script.file-downloads.outbound-links.js",
+    "sha256": "d50afd83686304b7893d699a120130acdf21c4e112c94f5501e8248fef284c9a",
+    "bytes": 3960
+  }
+}

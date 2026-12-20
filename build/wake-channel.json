@@ -1,0 +1,53 @@
+{
+  "scope": "Original bounded worker wake queue; no new registry dependency or redistributed OS source. Finite precise timer only for explicit AI waits; no new thread, IO grant, QoS/global scheduling or hard resource/energy claim.",
+  "functions": [
+    "kqueue",
+    "fcntl(F_SETFD,FD_CLOEXEC)",
+    "kevent64"
+  ],
+  "supported_host": "macOS native ABI gated against current SDK and actual worker profile; other OS uses standard channel fallback, not a verified release backend.",
+  "ABI": {
+    "kevent64_bytes": 48,
+    "kevent64_alignment": 8,
+    "offsets": [
+      0,
+      8,
+      10,
+      12,
+      16,
+      24,
+      32
+    ],
+    "constants": [
+      -10,
+      -7,
+      1,
+      2,
+      16,
+      32,
+      16384,
+      4,
+      32,
+      16777216,
+      2,
+      1
+    ]
+  },
+  "policy": {
+    "max_capacity": 512,
+    "max_precise_wait_ms": 2000,
+    "one_kernel_queue_per_worker": true,
+    "fixed_event_IDs": [
+      1,
+      2
+    ],
+    "ordinary_background_receive": "standard bounded channel",
+    "page_or_AI_override": false,
+    "wake_ordering": "Shared mutex for activation, queue rechecks and notification decision. Enqueue/blocking wait never holds it."
+  },
+  "source_files_sha256": {
+    "crates/rook-channel/Cargo.toml": "6c2ff4147806f04fb3d72679ef4834c93a20f38cef2398961bd334b85dca4314",
+    "crates/rook-channel/src/lib.rs": "0c99e5617fc66523801b4eee11e8a4096e4d02d067dc28727b826bb0f1518593",
+    "crates/rook-channel/src/macos.rs": "4e75496ec8f6fcba3f1a2eec743a377231eb1962c7afe5238f77854cc00494ad"
+  }
+}

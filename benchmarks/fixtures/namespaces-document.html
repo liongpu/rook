@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Foreign DOM</title></head><body><div id=host></div><script>
+const H='http://www.w3.org/1999/xhtml',S='http://www.w3.org/2000/svg',M='http://www.w3.org/1998/Math/MathML',X='http://www.w3.org/1999/xlink';
+const host=document.getElementById('host');
+host.innerHTML='<svg viewbox="0 0 10 10"><lineargradient id="gradient"/><foreignobject><p>HTML text</p></foreignobject></svg>';
+const svg=host.firstChild,gradient=svg.firstChild,html=svg.lastChild.firstChild;
+const math=document.createElementNS(M,'math');math.innerHTML='<mtext><b>Math HTML</b><mglyph/></mtext>';host.append(math);
+const use=document.createElementNS(S,'use');use.setAttributeNS(X,'xlink:href','#gradient');svg.append(use);
+globalThis.fixtureOut={svg:svg.namespaceURI,gradient:gradient.localName,box:svg.getAttribute('viewBox'),htmlIntegration:html.namespaceURI===H,math:math.namespaceURI,mathIntegration:math.firstChild.firstChild.namespaceURI===H,glyph:math.firstChild.lastChild.namespaceURI,href:use.getAttributeNS(X,'href'),text:host.textContent};
+</script></body></html>

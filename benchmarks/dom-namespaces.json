@@ -1,0 +1,597 @@
+[
+  {
+    "name": "html-namespace-identity",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");return [document.body.namespaceURI,document.body.localName,document.body.prefix,document.body instanceof HTMLElement,document.body instanceof SVGElement];",
+    "expected": [
+      "http://www.w3.org/1999/xhtml",
+      "body",
+      null,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "create-prefixed-svg",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"p:linearGradient\");return [x.namespaceURI,x.prefix,x.localName,x.tagName,x.nodeName,x instanceof SVGElement,x instanceof HTMLElement,x.outerHTML];",
+    "expected": [
+      "http://www.w3.org/2000/svg",
+      "p",
+      "linearGradient",
+      "p:linearGradient",
+      "p:linearGradient",
+      true,
+      false,
+      "<linearGradient></linearGradient>"
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        "http://www.w3.org/2000/svg",
+        "p",
+        "linearGradient",
+        "p:linearGradient",
+        "p:linearGradient",
+        true,
+        false,
+        "<p:linearGradient></p:linearGradient>"
+      ]
+    },
+    "reference_note": "HTML fragment serialization specifies local name for SVG; Chrome 159 preserves element prefix. Rook keeps the standard expected output; no performance comparison uses this case."
+  },
+  {
+    "name": "create-null-and-custom-namespace",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const a=document.createElementNS(null,\"widget\"),b=document.createElementNS(\"urn:test\",\"p:Widget\");return [a.namespaceURI,a.prefix,a.tagName,a instanceof HTMLElement,b.namespaceURI,b.prefix,b.localName,b.outerHTML];",
+    "expected": [
+      null,
+      null,
+      "widget",
+      false,
+      "urn:test",
+      "p",
+      "Widget",
+      "<p:Widget></p:Widget>"
+    ]
+  },
+  {
+    "name": "html-createelement-svg-is-html",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElement(\"svg\");x.innerHTML=\"<g/>\";return [x.namespaceURI,x instanceof SVGElement,x instanceof HTMLElement,x.firstChild.namespaceURI,x.innerHTML];",
+    "expected": [
+      "http://www.w3.org/1999/xhtml",
+      false,
+      true,
+      "http://www.w3.org/1999/xhtml",
+      "<g></g>"
+    ]
+  },
+  {
+    "name": "namespace-validation-errors",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");return [[\"\",\"p:x\"],[S,\"xml:x\"],[S,\"xmlns\"],[XMLNS,\"p:x\"],[S,\":x\"],[S,\"p:\"]].map(([ns,n])=>{try{document.createElementNS(ns,n);return null}catch(e){return [e.name,e.code]}});",
+    "expected": [
+      [
+        "NamespaceError",
+        14
+      ],
+      [
+        "NamespaceError",
+        14
+      ],
+      [
+        "NamespaceError",
+        14
+      ],
+      [
+        "NamespaceError",
+        14
+      ],
+      [
+        "InvalidCharacterError",
+        5
+      ],
+      [
+        "InvalidCharacterError",
+        5
+      ]
+    ]
+  },
+  {
+    "name": "namespace-empty-normalizes-null",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const a=document.createElementNS(\"\",\"a\");return [a.namespaceURI,a.isDefaultNamespace(null),a.lookupNamespaceURI(null)];",
+    "expected": [
+      null,
+      true,
+      null
+    ]
+  },
+  {
+    "name": "namespace-argument-coercion",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const trace=[];const x=document.createElementNS({toString(){trace.push(\"ns\");return S}},{toString(){trace.push(\"name\");return \"path\"}});return [trace,x.localName];",
+    "expected": [
+      [
+        "ns",
+        "name"
+      ],
+      "path"
+    ]
+  },
+  {
+    "name": "namespace-required-arguments-and-brands",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");return [()=>document.createElementNS(S),()=>Document.prototype.createElementNS.call(host,S,\"svg\"),()=>host.getAttributeNS(null),()=>host.setAttributeNS(null,\"a\"),()=>host.removeAttributeNS(null)].map(f=>{try{f();return false}catch(e){return e instanceof TypeError}});",
+    "expected": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "namespace-symbol-string-conversion",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");return [()=>document.createElementNS(Symbol(),\"x\"),()=>document.createElementNS(S,Symbol()),()=>host.setAttributeNS(null,\"a\",Symbol())].map(f=>{try{f();return false}catch(e){return e instanceof TypeError}});",
+    "expected": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "svg-attribute-case-sensitive",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttribute(\"viewBox\",\"A\");x.setAttribute(\"viewbox\",\"B\");return [x.getAttribute(\"viewBox\"),x.getAttribute(\"viewbox\"),x.getAttributeNames(),x.outerHTML];",
+    "expected": [
+      "A",
+      "B",
+      [
+        "viewBox",
+        "viewbox"
+      ],
+      "<svg viewBox=\"A\" viewbox=\"B\"></svg>"
+    ]
+  },
+  {
+    "name": "html-attributes-case-fold-only-non-NS",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.setAttribute(\"DATA-X\",\"a\");host.setAttributeNS(null,\"DATA-X\",\"b\");return [host.getAttribute(\"DATA-X\"),host.getAttributeNS(null,\"DATA-X\"),host.getAttributeNS(null,\"data-x\"),host.getAttributeNames()];",
+    "expected": [
+      "a",
+      "b",
+      "a",
+      [
+        "id",
+        "data-x",
+        "DATA-X"
+      ]
+    ]
+  },
+  {
+    "name": "same-qualified-attribute-different-namespaces",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttributeNS(\"urn:a\",\"p:x\",\"A\");x.setAttributeNS(\"urn:b\",\"p:x\",\"B\");return [x.getAttributeNames(),x.getAttribute(\"p:x\"),x.getAttributeNS(\"urn:a\",\"x\"),x.getAttributeNS(\"urn:b\",\"x\"),x.hasAttributeNS(null,\"p:x\")];",
+    "expected": [
+      [
+        "p:x",
+        "p:x"
+      ],
+      "A",
+      "A",
+      "B",
+      false
+    ]
+  },
+  {
+    "name": "attribute-prefix-replacement-preserves-order",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttributeNS(\"urn:a\",\"p:x\",\"A\");x.setAttributeNS(\"urn:b\",\"p:x\",\"B\");x.setAttributeNS(\"urn:a\",\"q:x\",\"Q\");return [x.getAttributeNames(),x.getAttribute(\"p:x\"),x.getAttributeNS(\"urn:a\",\"x\")];",
+    "expected": [
+      [
+        "p:x",
+        "p:x"
+      ],
+      "Q",
+      "Q"
+    ]
+  },
+  {
+    "name": "qualified-setter-preserves-old-namespace",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttributeNS(\"urn:a\",\"p:x\",\"A\");x.setAttribute(\"p:x\",\"V\");return [x.getAttributeNS(\"urn:a\",\"x\"),x.getAttributeNS(null,\"p:x\")];",
+    "expected": [
+      "V",
+      null
+    ]
+  },
+  {
+    "name": "qualified-remove-removes-first-only",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttributeNS(\"urn:a\",\"p:x\",\"A\");x.setAttributeNS(\"urn:b\",\"p:x\",\"B\");x.removeAttribute(\"p:x\");return [x.getAttributeNS(\"urn:a\",\"x\"),x.getAttributeNS(\"urn:b\",\"x\"),x.getAttributeNames()];",
+    "expected": [
+      null,
+      "B",
+      [
+        "p:x"
+      ]
+    ]
+  },
+  {
+    "name": "namespaced-remove-matches-local-not-prefix",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttributeNS(X,\"a:href\",\"A\");x.removeAttributeNS(X,\"a:href\");const keep=x.getAttributeNS(X,\"href\");x.removeAttributeNS(X,\"href\");return [keep,x.getAttributeNames()];",
+    "expected": [
+      "A",
+      []
+    ]
+  },
+  {
+    "name": "namespace-serialization-canonical-attribute-prefix",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttributeNS(XML,\"q:lang\",\"en\");x.setAttributeNS(X,\"p:href\",\"#a\");x.setAttributeNS(XMLNS,\"xmlns:z\",\"urn:z\");return [x.getAttributeNames(),x.outerHTML];",
+    "expected": [
+      [
+        "q:lang",
+        "p:href",
+        "xmlns:z"
+      ],
+      "<svg xml:lang=\"en\" xlink:href=\"#a\" xmlns:z=\"urn:z\"></svg>"
+    ]
+  },
+  {
+    "name": "namespaced-id-not-reflected-or-id-selected",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElement(\"div\");x.setAttributeNS(\"urn:x\",\"id\",\"bad\");host.append(x);const before=[x.id,document.getElementById(\"bad\")];x.id=\"good\";return [before,x.id,x.getAttribute(\"id\"),document.getElementById(\"good\")===x,x.getAttributeNames()];",
+    "expected": [
+      [
+        "",
+        null
+      ],
+      "good",
+      "bad",
+      true,
+      [
+        "id",
+        "id"
+      ]
+    ]
+  },
+  {
+    "name": "svg-animated-class-and-classList",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.setAttribute(\"class\",\"a\");const saved=x.className;x.className.baseVal=\"b\";x.classList.add(\"c\");return [saved===x.className,x.className instanceof SVGAnimatedString,x.className.baseVal,x.className.animVal,String(x.className),x.getAttribute(\"class\")];",
+    "expected": [
+      true,
+      true,
+      "b c",
+      "b c",
+      "[object SVGAnimatedString]",
+      "b c"
+    ]
+  },
+  {
+    "name": "namespace-property-brands",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");return [\"namespaceURI\",\"prefix\",\"localName\",\"tagName\"].map(k=>{try{Object.getOwnPropertyDescriptor(Element.prototype,k).get.call({});return false}catch(e){return e instanceof TypeError}});",
+    "expected": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "svg-html-name-adjustments",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg viewbox='0 0 1 1'><lineargradient gradientunits='userSpaceOnUse'/><foreignobject><P id=x>X</P></foreignobject></svg>\";const svg=host.firstChild,g=svg.firstChild,fo=svg.lastChild;return [svg.namespaceURI,svg.getAttributeNames(),g.localName,g.getAttributeNames(),fo.localName,fo.firstChild.namespaceURI,host.querySelectorAll(\"linearGradient\").length,host.querySelectorAll(\"lineargradient\").length];",
+    "expected": [
+      "http://www.w3.org/2000/svg",
+      [
+        "viewBox"
+      ],
+      "linearGradient",
+      [
+        "gradientUnits"
+      ],
+      "foreignObject",
+      "http://www.w3.org/1999/xhtml",
+      1,
+      0
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        "http://www.w3.org/2000/svg",
+        [
+          "viewBox"
+        ],
+        "linearGradient",
+        [
+          "gradientUnits"
+        ],
+        "foreignObject",
+        "http://www.w3.org/1999/xhtml",
+        1,
+        1
+      ]
+    },
+    "reference_note": "HTML selector matching specifies original-case matching for non-HTML elements; Chrome 159 also matches lowercase lineargradient. Rook keeps the standard expected output; see HTML case-sensitivity-of-selectors."
+  },
+  {
+    "name": "svg-self-closing-and-html-slash",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg><path/><circle/></svg><div/><p>P</p>\";const svg=host.firstChild;return [svg.childNodes.length,svg.firstChild.localName,svg.lastChild.localName,host.lastChild.localName,host.lastChild.firstChild.localName];",
+    "expected": [
+      2,
+      "path",
+      "circle",
+      "div",
+      "p"
+    ]
+  },
+  {
+    "name": "unquoted-value-slash-is-not-self-closing",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg><g id=x/><path/></g></svg>\";const x=host.querySelector(\"g\");return [x.id,x.firstChild.localName,x.firstChild.namespaceURI];",
+    "expected": [
+      "x/",
+      "path",
+      "http://www.w3.org/2000/svg"
+    ]
+  },
+  {
+    "name": "svg-innerhtml-context",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.innerHTML=\"<lineargradient/><path/>\";return [x.firstChild.localName,x.firstChild.namespaceURI,x.innerHTML];",
+    "expected": [
+      "linearGradient",
+      "http://www.w3.org/2000/svg",
+      "<linearGradient></linearGradient><path></path>"
+    ]
+  },
+  {
+    "name": "svg-innerhtml-case-context-and-escaping",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"title\");x.innerHTML=\"<b>A &amp; B</b>\";return [x.firstChild.namespaceURI,x.firstChild.localName,x.textContent,x.innerHTML];",
+    "expected": [
+      "http://www.w3.org/1999/xhtml",
+      "b",
+      "A & B",
+      "<b>A &amp; B</b>"
+    ]
+  },
+  {
+    "name": "svg-cdata-and-rawtext-state",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.innerHTML=\"<![CDATA[a<&]]><style><path/></style>\";return [x.firstChild.nodeType,x.firstChild.data,x.lastChild.firstChild.namespaceURI,x.innerHTML];",
+    "expected": [
+      3,
+      "a<&",
+      "http://www.w3.org/2000/svg",
+      "a&lt;&amp;<style><path></path></style>"
+    ]
+  },
+  {
+    "name": "svg-html-integration-points",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.innerHTML=\"<desc><b>B</b></desc><title><i>I</i></title><foreignObject><p>P</p><svg><g/></svg></foreignObject>\";return [...x.children].map(n=>[n.localName,n.firstChild.namespaceURI]);",
+    "expected": [
+      [
+        "desc",
+        "http://www.w3.org/1999/xhtml"
+      ],
+      [
+        "title",
+        "http://www.w3.org/1999/xhtml"
+      ],
+      [
+        "foreignObject",
+        "http://www.w3.org/1999/xhtml"
+      ]
+    ]
+  },
+  {
+    "name": "svg-outerHTML-parent-namespace",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.innerHTML=\"<rect id=r/>\";host.append(x);const old=x.firstChild;old.outerHTML=\"<circle/>\";return [x.firstChild.localName,x.firstChild.namespaceURI,old.parentNode];",
+    "expected": [
+      "circle",
+      "http://www.w3.org/2000/svg",
+      null
+    ]
+  },
+  {
+    "name": "svg-adjacent-context-both-parent-and-target",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.innerHTML=\"<g/>\";const g=x.firstChild;g.insertAdjacentHTML(\"beforebegin\",\"<path/>\");g.insertAdjacentHTML(\"afterbegin\",\"<circle/>\");return [x.firstChild.namespaceURI,g.firstChild.namespaceURI,x.innerHTML];",
+    "expected": [
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/2000/svg",
+      "<path></path><g><circle></circle></g>"
+    ]
+  },
+  {
+    "name": "svg-breakout-reprocesses-html",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg><g><div id=x>X</div></g></svg>\";const x=document.getElementById(\"x\");return [host.children.length,x.namespaceURI,x.parentNode===host,host.firstChild.innerHTML];",
+    "expected": [
+      2,
+      "http://www.w3.org/1999/xhtml",
+      true,
+      "<g></g>"
+    ]
+  },
+  {
+    "name": "svg-context-html-breakout",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"svg\");x.innerHTML=\"<div>D</div><path/>\";return [x.firstChild.namespaceURI,x.lastChild.namespaceURI,x.innerHTML];",
+    "expected": [
+      "http://www.w3.org/1999/xhtml",
+      "http://www.w3.org/2000/svg",
+      "<div>D</div><path></path>"
+    ]
+  },
+  {
+    "name": "mathml-identity-and-adjustment",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<math><mi definitionurl='u'>M</mi></math>\";const x=host.firstChild,mi=x.firstChild;return [x.namespaceURI,x instanceof MathMLElement,mi.namespaceURI,mi.getAttributeNames()];",
+    "expected": [
+      "http://www.w3.org/1998/Math/MathML",
+      true,
+      "http://www.w3.org/1998/Math/MathML",
+      [
+        "definitionURL"
+      ]
+    ]
+  },
+  {
+    "name": "mathml-text-integration-exceptions",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<math><mtext><b>B</b><mglyph/><malignmark/></mtext></math>\";return [...host.firstChild.firstChild.children].map(n=>n.namespaceURI);",
+    "expected": [
+      "http://www.w3.org/1999/xhtml",
+      "http://www.w3.org/1998/Math/MathML",
+      "http://www.w3.org/1998/Math/MathML"
+    ]
+  },
+  {
+    "name": "mathml-annotation-xml-encoded-integration",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<math><annotation-xml encoding='APPLICATION/XHTML+XML'><div>D</div><svg><path/></svg></annotation-xml></math>\";const a=host.firstChild.firstChild;return [a.firstChild.namespaceURI,a.lastChild.namespaceURI,a.lastChild.firstChild.namespaceURI];",
+    "expected": [
+      "http://www.w3.org/1999/xhtml",
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/2000/svg"
+    ]
+  },
+  {
+    "name": "mathml-annotation-xml-svg-exception",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<math><annotation-xml><svg><path/></svg></annotation-xml></math>\";return host.firstChild.firstChild.firstChild.namespaceURI;",
+    "expected": "http://www.w3.org/2000/svg"
+  },
+  {
+    "name": "mathml-fragment-context",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(M,\"mtext\");x.innerHTML=\"<mglyph/><span>H</span>\";return [x.firstChild.namespaceURI,x.lastChild.namespaceURI];",
+    "expected": [
+      "http://www.w3.org/1998/Math/MathML",
+      "http://www.w3.org/1999/xhtml"
+    ]
+  },
+  {
+    "name": "foreign-xmlns-does-not-control-html-parser-namespace",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg xmlns='urn:wrong'><g/></svg>\";const x=host.firstChild;return [x.namespaceURI,x.firstChild.namespaceURI,x.getAttributeNS(XMLNS,\"xmlns\")];",
+    "expected": [
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/2000/svg",
+      "urn:wrong"
+    ]
+  },
+  {
+    "name": "foreign-attribute-namespaces",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg><use xlink:href='#a' xml:lang='en' xmlns:xlink='http://www.w3.org/1999/xlink'/></svg>\";const x=host.firstChild.firstChild;return [x.getAttributeNS(X,\"href\"),x.getAttributeNS(XML,\"lang\"),x.getAttributeNS(XMLNS,\"xlink\"),x.getAttributeNS(null,\"xlink:href\")];",
+    "expected": [
+      "#a",
+      "en",
+      "http://www.w3.org/1999/xlink",
+      null
+    ]
+  },
+  {
+    "name": "namespace-lookup-declarations-and-shadowing",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const a=document.createElementNS(S,\"svg\"),b=document.createElementNS(S,\"g\");a.setAttributeNS(XMLNS,\"xmlns:p\",\"urn:a\");a.append(b);const before=b.lookupNamespaceURI(\"p\");b.setAttributeNS(XMLNS,\"xmlns:p\",\"urn:b\");return [before,b.lookupNamespaceURI(\"p\"),b.lookupPrefix(\"urn:a\"),b.lookupPrefix(\"urn:b\"),b.isDefaultNamespace(S),b.lookupNamespaceURI(\"xml\")];",
+    "expected": [
+      "urn:a",
+      "urn:b",
+      "p",
+      "p",
+      true,
+      "http://www.w3.org/XML/1998/namespace"
+    ]
+  },
+  {
+    "name": "namespace-lookup-node-families",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const a=document.createElementNS(S,\"svg\"),text=new Text(\"T\");a.append(text);return [text.lookupNamespaceURI(null),document.lookupNamespaceURI(null),document.createDocumentFragment().lookupNamespaceURI(null)];",
+    "expected": [
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/1999/xhtml",
+      null
+    ]
+  },
+  {
+    "name": "custom-namespace-serialization-keeps-prefix",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(\"urn:a\",\"p:Root\");x.setAttributeNS(\"urn:b\",\"q:A\",\"V\");return x.outerHTML;",
+    "expected": "<p:Root q:A=\"V\"></p:Root>"
+  },
+  {
+    "name": "svg-tag-named-void-is-not-html-void",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"br\");x.textContent=\"T\";return x.outerHTML;",
+    "expected": "<br>T</br>"
+  },
+  {
+    "name": "svg-template-is-not-html-template",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.createElementNS(S,\"template\");x.innerHTML=\"<g/>\";return [typeof x.content,x.childNodes.length,x.firstChild.namespaceURI];",
+    "expected": [
+      "undefined",
+      1,
+      "http://www.w3.org/2000/svg"
+    ]
+  },
+  {
+    "name": "nested-svg-mathml-in-html-integration",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg><foreignObject><math><mtext><svg><circle/></svg></mtext></math></foreignObject></svg>\";const math=host.firstChild.firstChild.firstChild,svg=math.firstChild.firstChild;return [math.namespaceURI,svg.namespaceURI,svg.firstChild.namespaceURI];",
+    "expected": [
+      "http://www.w3.org/1998/Math/MathML",
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/2000/svg"
+    ]
+  },
+  {
+    "name": "svg-innerHTML-script-stays-inert-on-move",
+    "html": "<div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");host.innerHTML=\"<svg><script>globalThis.namespaceBad=1</script></svg>\";const script=host.firstChild.firstChild;document.body.append(script);return typeof namespaceBad;",
+    "expected": "undefined"
+  },
+  {
+    "name": "full-document-svg-tokenizer-context",
+    "html": "<title>Document title</title><svg id=s><title><b>B</b></title><g><![CDATA[a<&]]></g></svg><div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const svg=document.getElementById(\"s\");return [svg.namespaceURI,svg.firstChild.firstChild.namespaceURI,svg.lastChild.textContent,document.title];",
+    "expected": [
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/1999/xhtml",
+      "a<&",
+      "Document title"
+    ]
+  },
+  {
+    "name": "main-document-mathml-tokenizer",
+    "html": "<math id=m><mtext><span>H</span></mtext><mi>M</mi></math><div id=host></div>",
+    "source": "const H=\"http://www.w3.org/1999/xhtml\",S=\"http://www.w3.org/2000/svg\",M=\"http://www.w3.org/1998/Math/MathML\",X=\"http://www.w3.org/1999/xlink\",XML=\"http://www.w3.org/XML/1998/namespace\",XMLNS=\"http://www.w3.org/2000/xmlns/\";const host=document.getElementById(\"host\");const x=document.getElementById(\"m\");return [x.namespaceURI,x.firstChild.firstChild.namespaceURI,x.lastChild.namespaceURI];",
+    "expected": [
+      "http://www.w3.org/1998/Math/MathML",
+      "http://www.w3.org/1999/xhtml",
+      "http://www.w3.org/1998/Math/MathML"
+    ]
+  },
+  {
+    "name": "html-namespace-uppercase-name-and-selector",
+    "html": "<div id=host></div>",
+    "source": "const x=document.createElementNS(\"http://www.w3.org/1999/xhtml\",\"DIV\");document.getElementById(\"host\").append(x);return [x.localName,document.querySelectorAll(\"DIV\").length,document.querySelectorAll(\"div\").length];",
+    "expected": [
+      "DIV",
+      1,
+      1
+    ]
+  }
+]

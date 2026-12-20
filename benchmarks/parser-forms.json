@@ -1,0 +1,166 @@
+[
+  {
+    "name": "ignored-nested-form-start",
+    "html": "<form id=a><input id=x><form id=b><input id=y></form><input id=z></form>",
+    "expression": "JSON.stringify([Array.from(document.forms,f=>f.id),['x','y','z'].map(id=>document.getElementById(id).form?.id||null),document.body.innerHTML])",
+    "expected": "[[\"a\"],[\"a\",\"a\",null],\"<form id=\\\"a\\\"><input id=\\\"x\\\"><input id=\\\"y\\\"></form><input id=\\\"z\\\">\"]"
+  },
+  {
+    "name": "end-form-removes-only-form-stack-entry",
+    "html": "<form id=a><div id=d></form><input id=x></div>",
+    "expression": "JSON.stringify([document.body.innerHTML,document.getElementById('x').form?.id||null])",
+    "expected": "[\"<form id=\\\"a\\\"><div id=\\\"d\\\"><input id=\\\"x\\\"></div></form>\",\"a\"]"
+  },
+  {
+    "name": "table-form-owner-versus-tree",
+    "html": "<table><form id=f><tr><td><input id=x></table><input id=y></form><input id=z>",
+    "expression": "JSON.stringify([document.body.innerHTML,['x','y','z'].map(id=>document.getElementById(id).form?.id||null),Array.from(document.getElementById('f').elements,e=>e.id)])",
+    "expected": "[\"<table><form id=\\\"f\\\"></form><tbody><tr><td><input id=\\\"x\\\"></td></tr></tbody></table><input id=\\\"y\\\"><input id=\\\"z\\\">\",[\"f\",\"f\",null],[\"x\",\"y\"]]"
+  },
+  {
+    "name": "all-native-listed-classes",
+    "html": "<table><form id=f><tr><td><input id=i><button id=b></button><select id=s></select><textarea id=t></textarea><output id=o></output><fieldset id=fs></fieldset><object id=obj></object></table></form>",
+    "expression": "JSON.stringify((()=>{return ['i','b','s','t','o','fs','obj'].map(x=>document.getElementById(x).form.id)})())",
+    "expected": "[\"f\",\"f\",\"f\",\"f\",\"f\",\"f\",\"f\"]"
+  },
+  {
+    "name": "native-entry-list-non-descendants",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{return [Array.from(new FormData(document.getElementById('f'))),Array.from(document.getElementById('f').elements,e=>e.id)]})())",
+    "expected": "[[[\"x\",\"one\"]],[\"x\",\"submit\"]]"
+  },
+  {
+    "name": "moving-shared-subtree-keeps-magic",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const g=document.getElementById('group'),x=document.getElementById('x'),f=document.getElementById('f');g.remove();let a=x.form===f;document.getElementById('other').append(g);return [a,x.form===f,Array.from(f.elements,e=>e.id)]})())",
+    "expected": "[true,true,[\"x\",\"submit\"]]"
+  },
+  {
+    "name": "moving-control-alone-resets-magic",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById('x'),o=document.getElementById('other');o.append(x);return [x.form===o,Array.from(document.getElementById('f').elements,e=>e.id)]})())",
+    "expected": "[true,[\"submit\"]]"
+  },
+  {
+    "name": "moving-form-alone-resets-with-fallback",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const o=document.getElementById('other'),t=document.getElementById('t'),f=document.getElementById('f'),x=document.getElementById('x');o.append(t);const a=x.form===f;document.getElementById('host').append(f);return [a,x.form===o,Array.from(f.elements,e=>e.id)]})())",
+    "expected": "[true,true,[]]"
+  },
+  {
+    "name": "unrelated-mutation-retains-native-owner",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{document.getElementById('host').append(document.createElement('p'));document.getElementById('x').setAttribute('data-other','v');return document.getElementById('x').form.id})())",
+    "expected": "\"f\""
+  },
+  {
+    "name": "set-form-then-remove-does-not-revive-magic",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById('x');x.setAttribute('form','other');const a=x.form.id;x.removeAttribute('form');return [a,x.form]})())",
+    "expected": "[\"other\",null]"
+  },
+  {
+    "name": "remove-absent-form-keeps-magic",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById('x');x.removeAttribute('form');return x.form.id})())",
+    "expected": "\"f\""
+  },
+  {
+    "name": "namespaced-form-cannot-reset-magic",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById('x');x.setAttributeNS('urn:owned','p:form','other');x.removeAttributeNS('urn:owned','form');return x.form.id})())",
+    "expected": "\"f\""
+  },
+  {
+    "name": "same-null-form-value-resets-parser-state",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById('x');x.setAttribute('form','f');const a=x.form.id;x.setAttribute('form','f');x.removeAttribute('form');return [a,x.form]})())",
+    "expected": "[\"f\",null]"
+  },
+  {
+    "name": "form-ID-mutation-does-not-reset-no-form-attribute",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');f.id='renamed';return x.form===f})())",
+    "expected": "true"
+  },
+  {
+    "name": "text-replacement-splits-owner-roots",
+    "html": "<table id=t><form id=f><tr><td><input id=x></table></form>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById('x'),f=document.getElementById('f');document.getElementById('t').textContent='after';return [x.form,f.elements.length]})())",
+    "expected": "[null,0]"
+  },
+  {
+    "name": "outerHTML-replacement-never-revives-magic",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');f.outerHTML='<form id=f></form>';return [x.form,document.getElementById('f')===f]})())",
+    "expected": "[null,false]"
+  },
+  {
+    "name": "fragment-in-form-ignores-nested-start",
+    "html": "<form id=f><div id=host></div></form>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('host');h.innerHTML='<form id=ignored><input id=x></form><form id=inner><input id=y></form>';return [!!document.getElementById('ignored'),document.getElementById('x').form.id,document.getElementById('y').form.id]})())",
+    "expected": "[false,\"f\",\"inner\"]"
+  },
+  {
+    "name": "adjacent-fragment-form-context",
+    "html": "<form id=f><div id=host></div></form>",
+    "expression": "JSON.stringify((()=>{document.getElementById('host').insertAdjacentHTML('beforebegin','<form id=ignored><input id=x>');return [!!document.getElementById('ignored'),document.getElementById('x').form.id]})())",
+    "expected": "[false,\"f\"]"
+  },
+  {
+    "name": "outer-fragment-form-context",
+    "html": "<form id=f><div id=host></div></form>",
+    "expression": "JSON.stringify((()=>{document.getElementById('host').outerHTML='<form id=ignored><input id=x>';return [!!document.getElementById('ignored'),document.getElementById('x').form.id]})())",
+    "expected": "[false,\"f\"]"
+  },
+  {
+    "name": "fragment-no-historical-association",
+    "html": "<div id=host></div>",
+    "expression": "JSON.stringify((()=>{document.getElementById('host').innerHTML='<table><form id=f><tr><td><input id=x></table>';return [document.getElementById('x').form,document.getElementById('f').elements.length]})())",
+    "expected": "[null,0]"
+  },
+  {
+    "name": "template-form-pointer-is-separate",
+    "html": "<form id=outer><template id=t><form id=one><input id=x><form id=two><input id=y></form></form></template><input id=z></form>",
+    "expression": "JSON.stringify((()=>{const t=document.getElementById('t').content;return [t.querySelector('#x').form.id,t.querySelector('#y').form.id,document.getElementById('z').form.id,Array.from(document.forms,e=>e.id)]})())",
+    "expected": "[\"one\",\"two\",\"outer\",[\"outer\"]]"
+  },
+  {
+    "name": "template-fragment-does-not-inherit-context-form",
+    "html": "<form id=f><template id=t></template></form>",
+    "expression": "JSON.stringify((()=>{const t=document.getElementById('t');t.innerHTML='<form id=one><form id=two><input id=x></form></form>';return [t.content.querySelectorAll('form').length,t.content.querySelector('input').form?.id||null]})())",
+    "expected": "[2,\"two\"]",
+    "expected_chrome": "[0,null]",
+    "reference_note": "Current HTML parsing-template-contents explicitly includes an HTML template fragment context (https://html.spec.whatwg.org/multipage/parsing.html#parsing-template-contents); form pointer is ignored there. Chrome159.0.8154.59 drops both form tags when the template has a form ancestor. Rook follows the current context rule; this case is not a shared output/performance contract."
+  },
+  {
+    "name": "ordinary-fragment-nested-forms-ignored",
+    "html": "<div id=host></div>",
+    "expression": "JSON.stringify((()=>{const h=document.getElementById('host');h.innerHTML='<form id=f><form id=ignored><input id=x></form><input id=y>';return [!!document.getElementById('ignored'),document.getElementById('x').form.id,document.getElementById('y').form]})())",
+    "expected": "[false,\"f\",null]"
+  },
+  {
+    "name": "current-form-names-and-index",
+    "html": "<div id=group><table id=t><form id=f><tr><td><input id=x name=x value=one><button id=submit name=go value=yes>Send</button></table></form></div><form id=other></form><div id=host></div>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f');return [f.x===document.getElementById('x'),f[0]===f.x,f[1]===document.getElementById('submit'),f.submit===document.getElementById('submit'),f.absent===undefined]})())",
+    "expected": "[true,true,true,true,true]"
+  },
+  {
+    "name": "legacy-img-current-group",
+    "html": "<table><form id=f><tr><td><img id=a name=pic><img id=b name=pic></table></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),g=f.pic;const a=[g instanceof RadioNodeList,Array.from(g,e=>e.id),g.value];document.getElementById('a').remove();return [a,Array.from(g,e=>e.id),f.pic.id]})())",
+    "expected": "[[true,[\"a\",\"b\"],\"\"],[\"b\"],\"b\"]"
+  },
+  {
+    "name": "listed-names-precede-image-names",
+    "html": "<table><form id=f><tr><td><img id=a name=pic><input id=x name=pic></table></form>",
+    "expression": "JSON.stringify((()=>{const f=document.getElementById('f'),x=document.getElementById('x');const a=f.pic===x;x.remove();return [a,f.pic.id]})())",
+    "expected": "[true,\"a\"]"
+  },
+  {
+    "name": "innerHTML-replacement-splits-owner-roots",
+    "html": "<table id=t><form id=f><tr><td><input id=x></table></form>",
+    "expression": "JSON.stringify((()=>{const x=document.getElementById('x'),f=document.getElementById('f');document.getElementById('t').innerHTML='<tr><td>new</td></tr>';return [x.form,f.elements.length]})())",
+    "expected": "[null,0]"
+  }
+]

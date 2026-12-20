@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Dynamic document</title></head><body>
+<script id="outer">
+globalThis.state={sync:false,restored:false,microOwner:null,loaded:false};globalThis.order=[];
+window.addEventListener('load',()=>state.loaded=true);
+const inline=document.createElement('script');inline.text="state.sync=true;queueMicrotask(()=>state.microOwner=document.currentScript.id)";
+document.head.appendChild(inline);state.restored=document.currentScript.id==='outer';
+for(const name of ['one','two']){const script=document.createElement('script');script.async=false;script.src='dynamic-'+name+'.js';document.head.appendChild(script)}
+</script></body></html>

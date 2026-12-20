@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Inventory updates</title>
+<script>
+  globalThis.parserSawInventory = false;
+  globalThis.parserTemplates = [];
+  globalThis.parserObserver = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.id === 'inventory') globalThis.parserSawInventory = true;
+      if (node.localName === 'template' || node.id === 'shadow-private') parserTemplates.push(node.id);
+    }
+  });
+  parserObserver.observe(document, {childList: true, subtree: true});
+</script>
+<main id="inventory"><div id="watch"><i id="left"></i><span id="item">Before</span><i id="right"></i></div>
+  <div id="shadow-host"></div>
+  <div id="closed"><template id="shadow-marker" shadowrootmode="closed"><i id="shadow-private"></i></template></div>
+  <template id="regular"><i></i></template>
+  <button id="approve" hidden onclick="document.getElementById('receipt').textContent='Approved stock'">Approve</button>
+  <p id="receipt">Pending</p>
+</main>
+<script>
+  const item = document.getElementById('item');
+  const approve = document.getElementById('approve');
+  globalThis.inventoryObserver = new MutationObserver(records => {
+    if (records.some(record => record.attributeName === 'data-stock') && item.getAttribute('data-stock') === 'ready') {
+      approve.hidden = false;
+      approve.setAttribute('data-state', 'ready');
+    }
+  });
+  inventoryObserver.observe(item, {attributeFilter: ['data-stock']});
+</script>
+<script>
+  globalThis.afterThrow = false;
+  const probe = document.getElementById('watch');
+  const throwObserver = new MutationObserver(() => { globalThis.afterThrow = true; });
+  throwObserver.observe(probe, {attributes: true});
+  probe.setAttribute('data-throw-test', 'changed');
+  throw new Error('intentional observer checkpoint');
+</script>
+<script>globalThis.afterThrowBeforeNextScript = afterThrow;</script>

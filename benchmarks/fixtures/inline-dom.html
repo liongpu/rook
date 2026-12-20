@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Inline DOM baseline</title></head>
+<body>
+  <p id="status">Waiting</p>
+  <script>
+    const total = [1, 2, 3, 4].map(x => x * 2).reduce((a, b) => a + b, 0);
+    document.getElementById('status').textContent = 'Ready ' + total;
+    document.title = 'Ready';
+  </script>
+</body>
+</html>

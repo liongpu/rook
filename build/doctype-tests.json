@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/web-platform-tests/wpt.git",
+  "revision": "34606f66d07b707f636765459aa6a9cf2ec165c1",
+  "scope": "Complete unmodified doctype01 tree corpus,37 cases, original bounded Rust tokenizer/tree runner; errors retained, not error-position conformance. Existing WPT BSD notice applies.",
+  "files": {
+    "crates/rook-dom/data/html5-doctype01.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/doctype01.dat",
+      "bytes": 9076,
+      "sha256": "f3a286c09d729eeed9aa63e0aec13ab12336af04590c169543e6d1e1ef4723b2",
+      "git_blob_sha1": "9efdaf704bc3c55a36db4cad06e1b323d51486bf"
+    }
+  }
+}

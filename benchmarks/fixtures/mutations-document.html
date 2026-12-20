@@ -1,0 +1,11 @@
+<!doctype html><html><head><title>Variadic DOM</title></head><body><div id=source><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=out></div><script>
+const source=document.getElementById('source'),out=document.getElementById('out');
+const a=document.getElementById('a'),b=document.getElementById('b'),c=document.getElementById('c');
+out.prepend('Start',a,b,a);
+b.before('X',b);a.after(c,'Y');b.replaceWith(b,'Z');
+const fragment=document.createDocumentFragment();fragment.append('F',a);
+out.replaceChildren(c,fragment,b,'End');
+const marker=document.createElement('strong');marker.textContent='M';
+const replaced=out.replaceChild(marker,b);
+globalThis.fixtureOut={text:out.textContent,source:source.textContent,identity:out.children[1]===a,removed:replaced===b&&b.parentNode===null,fragmentEmpty:fragment.childNodes.length===0,ids:[...out.children].map(node=>node.id)};
+</script></body></html>

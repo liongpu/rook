@@ -1,0 +1,471 @@
+[
+  {
+    "name": "static-extract",
+    "fixture": "static.html",
+    "expression": "JSON.stringify({title:document.title,heading:document.getElementById('heading').textContent,description:document.getElementById('description').textContent,link_path:document.querySelector('a').getAttribute('href')})",
+    "expected": {
+      "title": "Rook baseline",
+      "heading": "Agent ready",
+      "description": "\u0110\u1ecdc \u0111\u00fang n\u1ed9i dung tr\u01b0\u1edbc khi so t\u1ed1c \u0111\u1ed9.",
+      "link_path": "/next"
+    }
+  },
+  {
+    "name": "inline-dom",
+    "fixture": "inline-dom.html",
+    "expression": "JSON.stringify({title:document.title,status:document.getElementById('status').textContent})",
+    "expected": {
+      "title": "Ready",
+      "status": "Ready 20"
+    }
+  },
+  {
+    "name": "create-query-150-nodes",
+    "fixture": "list-dom.html",
+    "expression": "JSON.stringify({title:document.title,count:document.querySelectorAll('#items > li.item[data-index]').length,last:document.getElementById('items').lastChild.textContent})",
+    "expected": {
+      "title": "DOM list",
+      "count": 150,
+      "last": "Item 149"
+    }
+  },
+  {
+    "name": "fill-click-events",
+    "fixture": "events.html",
+    "expression": "(()=>{const input=document.getElementById('name');input.value='Phuc';input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('go').click();return JSON.stringify({status:document.getElementById('status').textContent,value:input.value,attribute:input.getAttribute('value'),event:input.getAttribute('data-event')});})()",
+    "expected": {
+      "status": "Hello Phuc",
+      "value": "Phuc",
+      "attribute": "initial",
+      "event": "input"
+    }
+  },
+  {
+    "name": "external-blocking-defer",
+    "fixture": "external-order.html",
+    "assets": [
+      "external-block.js",
+      "external-defer.js"
+    ],
+    "expression": "JSON.stringify({trace,title:document.title})",
+    "expected": {
+      "trace": [
+        "start",
+        "blocking:true",
+        "micro:false",
+        "body",
+        "defer:interactive:true",
+        "dom",
+        "load"
+      ],
+      "title": "External order"
+    }
+  },
+  {
+    "name": "timers-fixed-settle",
+    "fixture": "timers.html",
+    "wait_ms": 1000,
+    "expression": "JSON.stringify({text:document.getElementById(\"status\").textContent,ticks,order})",
+    "expected": {
+      "text": "Ready",
+      "ticks": 2,
+      "order": [
+        "inline",
+        "micro",
+        "timer"
+      ]
+    }
+  },
+  {
+    "name": "async-document-load",
+    "fixture": "async-document.html",
+    "assets": [
+      "async-owned.js"
+    ],
+    "expression": "JSON.stringify({asyncReady,asyncId,ready:document.readyState})",
+    "expected": {
+      "asyncReady": true,
+      "asyncId": "async-node",
+      "ready": "complete"
+    }
+  },
+  {
+    "name": "dynamic-inline-ordered",
+    "fixture": "dynamic-document.html",
+    "assets": [
+      "dynamic-one.js",
+      "dynamic-two.js"
+    ],
+    "expression": "JSON.stringify({state,order,ready:document.readyState})",
+    "expected": {
+      "state": {
+        "sync": true,
+        "restored": true,
+        "microOwner": "outer",
+        "loaded": true
+      },
+      "order": [
+        "one",
+        "two"
+      ],
+      "ready": "complete"
+    }
+  },
+  {
+    "name": "fetch-json-dom",
+    "fixture": "fetch-document.html",
+    "assets": [
+      "fetch-owned.json"
+    ],
+    "wait_ms": 1000,
+    "ready_expression": "globalThis.fetchReady===true",
+    "expression": "JSON.stringify({text:document.getElementById('out').textContent,ready:fetchReady,status:fetchMeta.status,type:fetchMeta.type})",
+    "expected": {
+      "text": "Ready from JSON",
+      "ready": true,
+      "status": 200,
+      "type": "basic"
+    }
+  },
+  {
+    "name": "fragment-insertion",
+    "fixture": "fragment-document.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "same": true,
+      "events": 1,
+      "ids": [
+        "before",
+        "old",
+        "after"
+      ],
+      "text": "StartOldEnd",
+      "rows": 2,
+      "cells": 3,
+      "inert": "undefined"
+    }
+  },
+  {
+    "name": "template-fragment-move",
+    "fixture": "template-document.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "hidden": true,
+      "same": true,
+      "empty": true,
+      "children": 0,
+      "moved": 7,
+      "inert": "undefined",
+      "text": "Template link"
+    }
+  },
+  {
+    "name": "variadic-dom-mutations",
+    "fixture": "mutations-document.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "text": "CFAMEnd",
+      "source": "",
+      "identity": true,
+      "removed": true,
+      "fragmentEmpty": true,
+      "ids": [
+        "c",
+        "a",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "svg-mathml-namespaces",
+    "fixture": "namespaces-document.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "svg": "http://www.w3.org/2000/svg",
+      "gradient": "linearGradient",
+      "box": "0 0 10 10",
+      "htmlIntegration": true,
+      "math": "http://www.w3.org/1998/Math/MathML",
+      "mathIntegration": true,
+      "glyph": "http://www.w3.org/1998/Math/MathML",
+      "href": "#gradient",
+      "text": "HTML textMath HTML"
+    }
+  },
+  {
+    "name": "html-character-references",
+    "fixture": "entities-document.html",
+    "expression": "JSON.stringify({title:document.title,text:document.getElementById(\"out\").textContent,ambiguous:document.getElementById(\"out\").getAttribute(\"data-a\"),legacy:document.getElementById(\"out\").getAttribute(\"data-b\"),rcdata:document.getElementById(\"rc\").value,fragment:document.getElementById(\"fragment\").textContent})",
+    "expected": {
+      "title": "Entities \u2242\u0338",
+      "text": "\u00acit; \u20ac \u2233",
+      "ambiguous": "&copycat",
+      "legacy": "\u00a9!",
+      "rcdata": "\u2242\u0338",
+      "fragment": "\u00a9cat &lt; A"
+    }
+  },
+  {
+    "name": "module-graph-live-bindings",
+    "fixture": "module-graph.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "text": "Hello Rook 1",
+      "count": 1,
+      "sharedRuns": 1,
+      "currentScript": true
+    }
+  },
+  {
+    "name": "import-map-json-dom",
+    "fixture": "mapped-json-graph.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "text": "Hello Rook",
+      "marker": "mapped-json"
+    }
+  },
+  {
+    "name": "css-cascade-dom",
+    "fixture": "css-cascade.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "color": "rgb(0, 128, 0)",
+      "padding": "2px 4px",
+      "margin": "3px 2px 1px",
+      "custom": "#123456"
+    }
+  },
+  {
+    "name": "external-css-import-dom",
+    "fixture": "stylesheet-graph.html",
+    "assets": [
+      "external-main.css",
+      "external-theme.css"
+    ],
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "color": "rgb(0, 128, 0)",
+      "padding": "2px 4px",
+      "custom": "#008000"
+    }
+  },
+  {
+    "name": "font-shorthand-dom",
+    "fixture": "font-shorthand.html",
+    "expression": "JSON.stringify(fixtureOut)",
+    "expected": {
+      "style": "italic",
+      "caps": "small-caps",
+      "weight": "700",
+      "stretch": "75%",
+      "size": "20px",
+      "line": "30px",
+      "family": "serif",
+      "kerning": "auto"
+    }
+  },
+  {
+    "name": "normal-flow-geometry",
+    "fixture": "geometry.html",
+    "expression": "JSON.stringify({before:geometryBefore,after:geometryAfter})",
+    "expected": {
+      "before": [
+        90,
+        12,
+        220,
+        40
+      ],
+      "after": [
+        70,
+        12,
+        260,
+        50
+      ]
+    }
+  },
+  {
+    "name": "atomic-inline-geometry",
+    "fixture": "atomic-geometry.html",
+    "expression": "JSON.stringify({before:atomicBefore,after:atomicAfter})",
+    "expected": {
+      "before": [
+        [
+          0,
+          0,
+          60,
+          20
+        ],
+        [
+          0,
+          20,
+          80,
+          30
+        ],
+        [
+          0,
+          0,
+          120,
+          50
+        ]
+      ],
+      "after": [
+        [
+          0,
+          10,
+          60,
+          20
+        ],
+        [
+          60,
+          0,
+          80,
+          30
+        ],
+        [
+          0,
+          0,
+          200,
+          30
+        ]
+      ]
+    }
+  },
+  {
+    "name": "flex-geometry",
+    "fixture": "flex-geometry.html",
+    "expression": "JSON.stringify({before:flexBefore,after:flexAfter})",
+    "expected": {
+      "before": [
+        [
+          0,
+          0,
+          96,
+          20
+        ],
+        [
+          108,
+          0,
+          192,
+          30
+        ],
+        [
+          0,
+          0,
+          300,
+          30
+        ]
+      ],
+      "after": [
+        [
+          0,
+          0,
+          116,
+          20
+        ],
+        [
+          128,
+          0,
+          232,
+          30
+        ],
+        [
+          0,
+          0,
+          360,
+          30
+        ]
+      ]
+    }
+  },
+  {
+    "name": "image-intrinsic-geometry",
+    "fixture": "image-geometry.html",
+    "assets": [
+      "images/checker.png"
+    ],
+    "expression": "JSON.stringify((()=>{const i=document.getElementById(\"picture\"),r=i.getBoundingClientRect();return {complete:i.complete,natural:[i.naturalWidth,i.naturalHeight],rect:[r.x,r.y,r.width,r.height]}})())",
+    "expected": {
+      "complete": true,
+      "natural": [
+        40,
+        24
+      ],
+      "rect": [
+        0,
+        0,
+        80,
+        48
+      ]
+    }
+  },
+  {
+    "name": "history-route-dom",
+    "fixture": "history-router.html",
+    "expression": "JSON.stringify((()=>{document.getElementById(\"name\").value=\"Route Ready\";document.getElementById(\"next\").click();const state=history.state;history.replaceState({label:state.label,nested:state.nested},\"\",\"../three?tab=info#details\");showRoute();return [document.getElementById(\"route\").textContent,history.state.nested.count,location.pathname,location.search,location.hash,document.URL===location.href,document.body===routeBody,history.state===history.state];})())",
+    "expected": [
+      "Route Ready",
+      2,
+      "/three",
+      "?tab=info",
+      "#details",
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "url-route-dom",
+    "fixture": "url-builder.html",
+    "expression": "(()=>{const realm=urlBuilderRealm;document.getElementById(\"name\").value=\"Route Ready\";document.getElementById(\"next\").click();return JSON.stringify([document.getElementById(\"out\").textContent,location.pathname,location.search,urlBuilderTarget.searchParams.get(\"name\"),urlBuilderRealm===realm,history.state.name,new URL(document.getElementById(\"form\").action).pathname]);})()",
+    "expected": [
+      "Hello Route Ready",
+      "/url-builder/review",
+      "?from=AI+%26+Rust&name=Route+Ready",
+      "Route Ready",
+      true,
+      "Route Ready",
+      "/url-builder/save"
+    ]
+  },
+  {
+    "name": "dataset-live-native-view",
+    "fixture": "dataset.html",
+    "expression": "JSON.stringify((()=>{const e=document.getElementById('box'),d=e.dataset;d.userId='Ada';d.lastSeen='2026';d['foo-Bar']='ok';Object.defineProperty(d,'fixed',{value:7,configurable:false});const before=Object.keys(d);delete d.seq;return [document.documentElement.dataset.content_root,d.userId,e.getAttribute('data-last-seen'),d['foo-Bar'],d.fixed,before,Object.keys(d)];})())",
+    "expected": [
+      "/native/",
+      "Ada",
+      "2026",
+      "ok",
+      "7",
+      [
+        "userId",
+        "seq",
+        "lastSeen",
+        "foo-Bar",
+        "fixed"
+      ],
+      [
+        "userId",
+        "lastSeen",
+        "foo-Bar",
+        "fixed"
+      ]
+    ]
+  },
+  {
+    "name": "clone-live-native-state",
+    "fixture": "cloning.html",
+    "expression": "JSON.stringify((()=>{const source=document.getElementById('root'),field=source.querySelector('input');field.value='Hello Rook';source.dataset.state='live';source.extra=7;const copy=source.cloneNode(true);copy.id='copy';copy.querySelector('input').id='copy-i';document.body.append(copy);copy.dataset.state='copied';return [source.dataset.state,copy.dataset.state,copy.querySelector('input').value,copy.querySelector('input').getAttribute('value'),copy.querySelector('input').ownerDocument===document,copy!==source,copy.extra===undefined,document.querySelectorAll('#copy-i').length];})())",
+    "expected": [
+      "live",
+      "copied",
+      "Hello Rook",
+      "seed",
+      true,
+      true,
+      true,
+      1
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Intrinsic Grid sizing of percentage-sized controls</title>
+<style>
+body { margin: 0; background-color: white; }
+.case { display: grid; width: 186px; padding: 0; margin: 0 0 5px; }
+.case > .track { display: block; height: 3px; background-color: rgb(36, 92, 202); }
+.control { display: block; appearance: none; height: 20px; box-sizing: border-box;
+    padding: 2px 40px; margin: 0; border: 1px solid black; background-color: rgb(211, 244, 222);
+    font: 16px sans-serif; }
+.min-track { grid-template-columns: min-content; }
+.max-track { grid-template-columns: max-content; }
+.vector { display: block; }
+</style>
+<div class="case" data-case="natural"><input class="control" placeholder="Filter"><i class="track"></i></div>
+<div class="case" data-case="percent"><input id="pct" class="control" style="width:100%" aria-label="Filter"><i class="track"></i></div>
+<div class="case" data-case="explicit-zero-min"><input class="control" style="width:100%;min-width:0"><i class="track"></i></div>
+<div class="case" data-case="calc"><input class="control" style="width:calc(50% + 50px)"><i class="track"></i></div>
+<div class="case" data-case="percent-max"><input class="control" style="width:260px;max-width:70%"><i class="track"></i></div>
+<div class="case" data-case="obey-min"><input class="control" style="width:85%;min-width:204px"><i class="track"></i></div>
+<div class="case min-track" data-case="border-floor"><input class="control" style="width:75%"><i class="track"></i></div>
+<div class="case min-track" data-case="calc-contribution"><input class="control" style="width:calc(50% + 100px);margin-left:9px;margin-right:9px"><i class="track"></i></div>
+<div class="case min-track" data-case="min-contribution"><input class="control" style="width:75%;min-width:calc(20% + 94px)"><i class="track"></i></div>
+<div class="case" data-case="textarea"><textarea class="control" style="width:100%" aria-label="Notes"></textarea><i class="track"></i></div>
+<div class="case" data-case="select"><select class="control" style="width:100%"><option>Long descriptive value for an entry</option></select><i class="track"></i></div>
+<div class="case min-track" data-case="transferred-min">
+    <svg class="vector" width="180" height="90" viewBox="0 0 180 90" style="width:100%;min-height:50px;overflow:visible"><rect width="180" height="90" fill="blue"/></svg><i class="track"></i>
+</div>
+<div class="case max-track" data-case="intrinsic-max">
+    <svg class="vector" width="180" height="90" viewBox="0 0 180 90" style="width:50%"><rect width="180" height="90" fill="blue"/></svg><i class="track"></i>
+</div>
+<div class="case min-track" data-case="non-replaced">
+    <div style="width:100%"><div style="width:204px;height:10px"></div></div><i class="track"></i>
+</div>
+<div class="case" data-case="svg-max-percent">
+    <svg class="vector" width="220" height="30" viewBox="0 0 220 30" style="max-width:50%;overflow:visible"><rect width="220" height="30" fill="blue"/></svg><i class="track"></i>
+</div>
+<div class="case min-track" data-case="image-transferred-min">
+    <img class="vector" src="/images/checker.png" alt="" style="width:100%;min-height:60px"><i class="track"></i>
+</div>

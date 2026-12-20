@@ -1,0 +1,36 @@
+[package]
+name = "rook-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+v8-heap-sandbox = ["v8/v8_enable_sandbox"]
+
+[dependencies]
+encoding_rs = { version = "=0.8.44", default-features = false, features = ["alloc"] }
+rook-image = { path = "../rook-image" }
+base64 = "=0.23.1"
+aws-lc-rs = { version = "=1.20.0", default-features = false, features = ["aws-lc-sys"] }
+flate2 = "=1.1.11"
+rook-layout = { path = "../rook-layout" }
+rook-font = { path = "../rook-font" }
+rook-css = { path = "../rook-css" }
+serde.workspace = true
+rook-protocol = { path = "../rook-protocol" }
+rook-dom = { path = "../rook-dom" }
+serde_json.workspace = true
+url = "2.5"
+# Upstream published archive, exact version pinned. Pointer compression is
+# enabled; upstream does not publish heap-sandbox archives for this release.
+v8 = { version = "=158.1.0", features = ["v8_enable_pointer_compression"] }
+[build-dependencies]
+cc = "1"
+rook-css = { path = "../rook-css" }
+serde_json.workspace = true
+# Build an original JS-only image and three fallback code caches with the same V8.
+v8 = { version = "=158.1.0", features = ["v8_enable_pointer_compression"] }
+# Runtime code denies unsafe except for explicitly scoped V8 native calls.
+[lints.rust]
+unsafe_code = "deny"

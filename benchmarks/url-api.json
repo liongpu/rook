@@ -1,0 +1,347 @@
+{
+  "scope": "Original public URL/SearchParams live binding/coercion/brand/state tests; standard outputs kept separate from upstream parser data.",
+  "cases": [
+    {
+      "name": "components",
+      "source": "const u=new URL('../p?q=x#f','https://u:p@EXAMPLE.COM:443/a/');return [u.href,u.origin,u.protocol,u.username,u.password,u.host,u.hostname,u.port,u.pathname,u.search,u.hash,String(u),u.toJSON()];",
+      "expected": [
+        "https://u:p@example.com/p?q=x#f",
+        "https://example.com",
+        "https:",
+        "u",
+        "p",
+        "example.com",
+        "example.com",
+        "",
+        "/p",
+        "?q=x",
+        "#f",
+        "https://u:p@example.com/p?q=x#f",
+        "https://u:p@example.com/p?q=x#f"
+      ]
+    },
+    {
+      "name": "explicit-base-only",
+      "source": "return [errorName(()=>new URL('/path')),URL.canParse('/path'),URL.parse('/path'),new URL('/path',location.href).origin===location.origin];",
+      "expected": [
+        "TypeError",
+        false,
+        null,
+        true
+      ]
+    },
+    {
+      "name": "statics-invalid-base",
+      "source": "return [URL.canParse('https://a.test/','bad'),URL.parse('https://a.test/','bad'),errorName(()=>new URL('https://a.test/','bad'))];",
+      "expected": [
+        false,
+        null,
+        "TypeError"
+      ]
+    },
+    {
+      "name": "required-args",
+      "source": "return [errorName(()=>new URL()),errorName(()=>URL.parse()),errorName(()=>URL.canParse()),errorName(()=>URL('https://a.test/'))];",
+      "expected": [
+        "TypeError",
+        "TypeError",
+        "TypeError",
+        "TypeError"
+      ]
+    },
+    {
+      "name": "coercion-order",
+      "source": "const seen=[],a={toString(){seen.push('input');return 'https://a.test/';}},b={toString(){seen.push('base');return 'https://b.test/';}};new URL(a,b);return seen;",
+      "expected": [
+        "input",
+        "base"
+      ]
+    },
+    {
+      "name": "thrown-coercion-identity",
+      "source": "const e={mine:true};let caught;try{new URL({toString(){throw e;}});}catch(x){caught=x;}return caught===e;",
+      "expected": true
+    },
+    {
+      "name": "symbols-rejected",
+      "source": "return [errorName(()=>new URL(Symbol())),errorName(()=>URL.canParse(Symbol())),errorName(()=>new URLSearchParams({[Symbol()]:1}))];",
+      "expected": [
+        "TypeError",
+        "TypeError",
+        "TypeError"
+      ]
+    },
+    {
+      "name": "href-setter-atomic",
+      "source": "const u=new URL('https://a.test/?x=1'),p=u.searchParams;const e=errorName(()=>{u.href='/relative';});return [e,u.href,p.toString(),p===u.searchParams];",
+      "expected": [
+        "TypeError",
+        "https://a.test/?x=1",
+        "x=1",
+        true
+      ]
+    },
+    {
+      "name": "params-to-url",
+      "source": "const u=new URL('https://a.test/?a=b%20~#f'),p=u.searchParams;p.sort();p.append('a','two words');return [u.href,p.getAll('a'),p===u.searchParams];",
+      "expected": [
+        "https://a.test/?a=b+%7E&a=two+words#f",
+        [
+          "b ~",
+          "two words"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "url-to-live-params",
+      "source": "const u=new URL('https://a.test/?a=1'),p=u.searchParams;u.search='?b=2&b=3';const first=p.getAll('b');u.href='https://b.test/new?c=4#f';return [first,p.toString(),p===u.searchParams,u.hostname];",
+      "expected": [
+        [
+          "2",
+          "3"
+        ],
+        "c=4",
+        true,
+        "b.test"
+      ]
+    },
+    {
+      "name": "leading-question-query",
+      "source": "const u=new URL('https://a.test/??x=1');return [u.searchParams.get('?x'),u.searchParams.toString()];",
+      "expected": [
+        "1",
+        "%3Fx=1"
+      ]
+    },
+    {
+      "name": "empty-query-update",
+      "source": "const u=new URL('https://a.test/?#f');const first=u.href;u.searchParams.delete('missing');return [first,u.href];",
+      "expected": [
+        "https://a.test/?#f",
+        "https://a.test/#f"
+      ]
+    },
+    {
+      "name": "iterator-live-url-replacement",
+      "source": "const u=new URL('https://a.test/?a=1&b=2'),it=u.searchParams.entries(),a=it.next().value;u.search='?x=7&y=8';return [a,it.next().value,it.next().done];",
+      "expected": [
+        [
+          "a",
+          "1"
+        ],
+        [
+          "y",
+          "8"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "iterator-brand-immediate",
+      "source": "return [errorName(()=>URLSearchParams.prototype.entries.call({})),URLSearchParams.prototype.entries===URLSearchParams.prototype[Symbol.iterator]];",
+      "expected": [
+        "TypeError",
+        true
+      ]
+    },
+    {
+      "name": "params-reentrant-append",
+      "source": "const u=new URL('https://a.test/?a=1'),p=u.searchParams;p.append({toString(){u.search='?b=2';return 'c';}},'3');return [u.search,p.toString()];",
+      "expected": [
+        "?b=2&c=3",
+        "b=2&c=3"
+      ]
+    },
+    {
+      "name": "url-reentrant-setter",
+      "source": "const u=new URL('https://a.test/old');u.pathname={toString(){u.href='https://b.test/current?z=1';return '/next';}};return u.href;",
+      "expected": "https://b.test/next?z=1"
+    },
+    {
+      "name": "sort-stable-utf16",
+      "source": "const p=new URLSearchParams([['\\uE000','last'],['\\u{10000}','first'],['a','one'],['a','two']]);p.sort();return [...p];",
+      "expected": [
+        [
+          "a",
+          "one"
+        ],
+        [
+          "a",
+          "two"
+        ],
+        [
+          "\ud800\udc00",
+          "first"
+        ],
+        [
+          "\ue000",
+          "last"
+        ]
+      ]
+    },
+    {
+      "name": "record-usv-collision",
+      "source": "const o={'\\ud800':'a','\\udfff':'b'};return [...new URLSearchParams(o)];",
+      "expected": [
+        [
+          "\ufffd",
+          "b"
+        ]
+      ]
+    },
+    {
+      "name": "null-params",
+      "source": "return [String(new URLSearchParams(null)),String(new URLSearchParams(undefined)),String(new URLSearchParams(3))];",
+      "expected": [
+        "null=",
+        "",
+        "3="
+      ]
+    },
+    {
+      "name": "sequence-inner-coercion",
+      "source": "const seen=[],v=n=>({toString(){seen.push(n);return n;}});const e=errorName(()=>new URLSearchParams([[v('a'),v('b'),v('c')]]));return [e,seen];",
+      "expected": [
+        "TypeError",
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ]
+    },
+    {
+      "name": "sequence-string-pair-rejected",
+      "source": "return errorName(()=>new URLSearchParams(['ab']));",
+      "expected": "TypeError"
+    },
+    {
+      "name": "sequence-get-iterator-once",
+      "source": "let n=0;const o={get [Symbol.iterator](){n++;return function*(){yield ['a','1'];};}};return [String(new URLSearchParams(o)),n];",
+      "expected": [
+        "a=1",
+        1
+      ]
+    },
+    {
+      "name": "copy-observes-overridden-iterator",
+      "source": "const p=new URLSearchParams('a=1');p[Symbol.iterator]=function*(){yield ['b','2'];};return String(new URLSearchParams(p));",
+      "expected": "b=2"
+    },
+    {
+      "name": "duplicate-filter-set",
+      "source": "const p=new URLSearchParams('a=1&b=2&a=3&a=1');p.delete('a','1');p.set('b','new');return [String(p),p.size,p.has('a','3'),p.has('a','1')];",
+      "expected": [
+        "b=new&a=3",
+        2,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "foreach-live",
+      "source": "const u=new URL('https://a.test/?a=1&b=2'),seen=[],ctx={};let thisOK=true;u.searchParams.forEach(function(v,k,p){thisOK&&=this===ctx&&p===u.searchParams;seen.push([k,v]);if(k==='a')u.search='?x=7&y=8';},ctx);return [seen,thisOK];",
+      "expected": [
+        [
+          [
+            "a",
+            "1"
+          ],
+          [
+            "y",
+            "8"
+          ]
+        ],
+        true
+      ]
+    },
+    {
+      "name": "url-prototype-brand",
+      "source": "const u=Object.create(URL.prototype);return [errorName(()=>u.href),errorName(()=>URL.prototype.toString.call({})),errorName(()=>URL.prototype.toJSON.call({})),errorName(()=>Object.getOwnPropertyDescriptor(URL.prototype,'searchParams').get.call({}))];",
+      "expected": [
+        "TypeError",
+        "TypeError",
+        "TypeError",
+        "TypeError"
+      ]
+    },
+    {
+      "name": "params-illegal-before-coercion",
+      "source": "let seen=false;const x={toString(){seen=true;return 'x';}};const e=errorName(()=>URLSearchParams.prototype.append.call({},x,'1'));return [e,seen];",
+      "expected": [
+        "TypeError",
+        false
+      ]
+    },
+    {
+      "name": "readonly-origin",
+      "source": "const u=new URL('https://a.test/');return [Reflect.set(u,'origin','evil'),u.origin,Object.prototype.toString.call(u),Object.prototype.toString.call(u.searchParams)];",
+      "expected": [
+        false,
+        "https://a.test",
+        "[object URL]",
+        "[object URLSearchParams]"
+      ]
+    },
+    {
+      "name": "private-getters-ignore-own-properties",
+      "source": "const u=new URL('https://a.test/?a=1');Object.defineProperty(u,'href',{value:'forged'});Object.defineProperty(u,'search',{value:'forged'});u.searchParams.append('b','2');return URL.prototype.toString.call(u);",
+      "expected": "https://a.test/?a=1&b=2"
+    },
+    {
+      "name": "surrogates-and-form-codec",
+      "source": "const u=new URL('https://a.test/');u.searchParams.append('\\ud800','\\udfff +~');return [u.search,u.searchParams.get('\\ud800')];",
+      "expected": [
+        "?%EF%BF%BD=%EF%BF%BD+%2B%7E",
+        "\ufffd +~"
+      ]
+    },
+    {
+      "name": "invalid-component-noop",
+      "source": "const u=new URL('https://a.test:8443/p');u.protocol='file:';u.hostname='bad host';u.port='70000';return u.href;",
+      "expected": "https://a.test:8443/p",
+      "reference_expected": {
+        "chrome": "https://bad%20host:8443/p"
+      },
+      "reference_note": "Installed Chrome159 accepts/escapes a forbidden domain space in hostname setter; standard/Rook/Firefox preserve the previous host. This output is not a shared performance comparison."
+    },
+    {
+      "name": "statics-ignore-this",
+      "source": "return [URL.canParse.call(null,'https://a.test/'),URL.parse.call({},'https://a.test/').href];",
+      "expected": [
+        true,
+        "https://a.test/"
+      ]
+    },
+    {
+      "name": "global-constructor-poisoning",
+      "source": "const U=URL,u=new U('https://a.test/');globalThis.URL=function(){throw Error('poison');};u.searchParams.append('a','1');return [u.href,U.parse('https://b.test/').href];",
+      "expected": [
+        "https://a.test/?a=1",
+        "https://b.test/"
+      ]
+    },
+    {
+      "name": "intrinsic-poisoning",
+      "source": "const u=new URL('https://a.test/?z=2&a=1'),p=u.searchParams,fail=()=>{throw Error('poison');};WeakMap.prototype.get=WeakMap.prototype.set=Array.prototype.sort=String.prototype.startsWith=String.prototype.slice=JSON.stringify=fail;p.sort();u.hash='ok';return [u.href,p.get('a')];",
+      "expected": [
+        "https://a.test/?a=1&z=2#ok",
+        "1"
+      ]
+    },
+    {
+      "name": "params-body-private-serialization",
+      "source": "const u=new URL('https://a.test/?a=1'),p=u.searchParams;p.toString=()=>{throw Error('poison');};const r=new Request(location.href,{method:'POST',body:p});return r.headers.get('content-type');",
+      "expected": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    {
+      "name": "history-platform-object-clone",
+      "source": "return [errorName(()=>history.pushState(new URL('https://a.test/'),'')),errorName(()=>history.pushState(new URLSearchParams('a=1'),''))];",
+      "expected": [
+        "DataCloneError",
+        "DataCloneError"
+      ]
+    }
+  ]
+}

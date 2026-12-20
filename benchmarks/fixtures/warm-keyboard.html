@@ -1,0 +1,17 @@
+<!doctype html><html><head><title>Warm keyboard</title></head><body>
+<label for="name">Name</label><input id="name" aria-label="Name" value="initial">
+<p id="status">Waiting</p>
+<script>
+globalThis.trace=[];
+const nameField=document.getElementById('name');
+nameField.addEventListener('input',()=>trace.push('input'));
+nameField.addEventListener('change',()=>trace.push('change'));
+nameField.addEventListener('keydown',event=>{
+  trace.push('keydown:'+event.key);
+  if(event.key==='Enter'){
+    event.preventDefault();
+    setTimeout(()=>{trace.push('timer');const p=document.getElementById('status');p.textContent='Hello '+nameField.value;p.setAttribute('data-done','1');},25);
+  }
+});
+nameField.addEventListener('keyup',event=>trace.push('keyup:'+event.key));
+</script></body></html>

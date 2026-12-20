@@ -1,0 +1,5 @@
+<!doctype html><html><head><title>Warm CSS</title>
+<style>:root{--idle:rgb(0, 0, 255);--done:rgb(0, 128, 0)}#status{color:var(--idle);padding:2px 4px}.done #status{color:var(--done)}#go{display:inline-block}</style>
+</head><body><label for=name>Name</label><input id=name value=initial><button id=go>Submit</button><p id=status>Waiting</p>
+<script>document.getElementById('go').addEventListener('click',()=>{const value=document.getElementById('name').value;const out=document.getElementById('status');out.textContent='Hello '+value;document.body.className='done';out.style.marginTop='3px';out.setAttribute('data-done','1');});</script>
+</body></html>

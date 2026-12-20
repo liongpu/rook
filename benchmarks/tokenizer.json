@@ -1,0 +1,428 @@
+[
+  {
+    "name": "tag-duplicate-first",
+    "html": "<!doctype html><body><DIV a=1 A=2 b=3>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"div\",[[\"a\",\"1\"],[\"b\",\"3\"]]]"
+  },
+  {
+    "name": "tag-equals-name",
+    "html": "<!doctype html><body><p =foo=bar ==x>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"=foo\",\"bar\"],[\"=\",\"x\"]]]"
+  },
+  {
+    "name": "tag-quoted-name",
+    "html": "<!doctype html><body><p \"q\"=x 'p'=y>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"\\\"q\\\"\",\"x\"],[\"'p'\",\"y\"]]]"
+  },
+  {
+    "name": "tag-less-name",
+    "html": "<!doctype html><body><p <q=x>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"<q\",\"x\"]]]"
+  },
+  {
+    "name": "tag-no-space-after-value",
+    "html": "<!doctype html><body><p a=\"x\"b=\"y\">",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"a\",\"x\"],[\"b\",\"y\"]]]"
+  },
+  {
+    "name": "tag-unexpected-slash",
+    "html": "<!doctype html><body><p a=1/b /foo=bar>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"a\",\"1/b\"],[\"foo\",\"bar\"]]]"
+  },
+  {
+    "name": "tag-html-selfclose",
+    "html": "<!doctype html><body><div x=y/>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"div\",[[\"x\",\"y/\"]]]"
+  },
+  {
+    "name": "tag-name-literals",
+    "html": "<!doctype html><body><a=b id=x>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"a=b\",[[\"id\",\"x\"]]]"
+  },
+  {
+    "name": "tag-null-names-values",
+    "html": "<!doctype html><body><A\u0000É a\u0000=\u0000>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"a�É\",[[\"a�\",\"�\"]]]"
+  },
+  {
+    "name": "tag-unquoted-weird",
+    "html": "<!doctype html><body><p a=x'y b=x\"y c=x`y d=x<y e=x=y>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"a\",\"x'y\"],[\"b\",\"x\\\"y\"],[\"c\",\"x`y\"],[\"d\",\"x<y\"],[\"e\",\"x=y\"]]]"
+  },
+  {
+    "name": "tag-vertical-tab-is-not-space",
+    "html": "<!doctype html><body><p a=x\u000by b=1>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"a\",\"x\\u000by\"],[\"b\",\"1\"]]]"
+  },
+  {
+    "name": "tag-reference-boundary",
+    "html": "<!doctype html><body><p a=\"&notit; &amp; &#0;\" b=&amp=1>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"a\",\"&notit; & �\"],[\"b\",\"&amp=1\"]]]"
+  },
+  {
+    "name": "tag-missing-value",
+    "html": "<!doctype html><body><p a=>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"a\",\"\"]]]"
+  },
+  {
+    "name": "tag-boolean-attributes",
+    "html": "<!doctype html><body><p a b c>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"p\",[[\"a\",\"\"],[\"b\",\"\"],[\"c\",\"\"]]]"
+  },
+  {
+    "name": "tag-utf8-tag",
+    "html": "<!doctype html><body><AÉ x=🦀>",
+    "expression": "JSON.stringify([document.body.firstChild.localName,Array.from(document.body.firstChild.getAttributeNames(),n=>[n,document.body.firstChild.getAttribute(n)])])",
+    "expected": "[\"aÉ\",[[\"x\",\"🦀\"]]]"
+  },
+  {
+    "name": "EOF-name",
+    "html": "<!doctype html><body>before<a",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelectorAll(\"a\").length])",
+    "expected": "[\"before\",0]"
+  },
+  {
+    "name": "EOF-attribute",
+    "html": "<!doctype html><body>before<a x",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelectorAll(\"a\").length])",
+    "expected": "[\"before\",0]"
+  },
+  {
+    "name": "EOF-equals",
+    "html": "<!doctype html><body>before<a x=",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelectorAll(\"a\").length])",
+    "expected": "[\"before\",0]"
+  },
+  {
+    "name": "EOF-quote",
+    "html": "<!doctype html><body>before<a x=\"tail>",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelectorAll(\"a\").length])",
+    "expected": "[\"before\",0]"
+  },
+  {
+    "name": "EOF-unquoted",
+    "html": "<!doctype html><body>before<a x=tail",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelectorAll(\"a\").length])",
+    "expected": "[\"before\",0]"
+  },
+  {
+    "name": "EOF-slash",
+    "html": "<!doctype html><body>before<a /",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelectorAll(\"a\").length])",
+    "expected": "[\"before\",0]"
+  },
+  {
+    "name": "EOF-end-tag-attribute",
+    "html": "<!doctype html><body>before</a x=tail",
+    "expression": "JSON.stringify([document.body.textContent,document.querySelectorAll(\"a\").length])",
+    "expected": "[\"before\",0]"
+  },
+  {
+    "name": "dangling-open",
+    "html": "<!doctype html><body>x<",
+    "expression": "document.body.textContent",
+    "expected": "x<"
+  },
+  {
+    "name": "dangling-end",
+    "html": "<!doctype html><body>x</",
+    "expression": "document.body.textContent",
+    "expected": "x</"
+  },
+  {
+    "name": "empty-close",
+    "html": "<!doctype html><body>x</>y",
+    "expression": "document.body.textContent",
+    "expected": "xy"
+  },
+  {
+    "name": "invalid-open",
+    "html": "<!doctype html><body>x<1>y",
+    "expression": "document.body.textContent",
+    "expected": "x<1>y"
+  },
+  {
+    "name": "comment-empty",
+    "html": "<!doctype html><body><!---->",
+    "expression": "document.body.lastChild.data",
+    "expected": ""
+  },
+  {
+    "name": "comment-abrupt",
+    "html": "<!doctype html><body><!-->",
+    "expression": "document.body.lastChild.data",
+    "expected": ""
+  },
+  {
+    "name": "comment-abrupt-dash",
+    "html": "<!doctype html><body><!--->",
+    "expression": "document.body.lastChild.data",
+    "expected": ""
+  },
+  {
+    "name": "comment-bang",
+    "html": "<!doctype html><body><!--x--!>",
+    "expression": "document.body.lastChild.data",
+    "expected": "x"
+  },
+  {
+    "name": "comment-bang-space",
+    "html": "<!doctype html><body><!--x--! >",
+    "expression": "document.body.lastChild.data",
+    "expected": "x--! >"
+  },
+  {
+    "name": "comment-null",
+    "html": "<!doctype html><body><!--x\u0000y-->",
+    "expression": "document.body.lastChild.data",
+    "expected": "x�y"
+  },
+  {
+    "name": "comment-entity",
+    "html": "<!doctype html><body><!--&amp;-->",
+    "expression": "document.body.lastChild.data",
+    "expected": "&amp;"
+  },
+  {
+    "name": "comment-nested",
+    "html": "<!doctype html><body><!--<!-->",
+    "expression": "document.body.lastChild.data",
+    "expected": "<!"
+  },
+  {
+    "name": "comment-nested-text",
+    "html": "<!doctype html><body><!--a<!--b-->",
+    "expression": "document.body.lastChild.data",
+    "expected": "a<!--b"
+  },
+  {
+    "name": "comment-eof-one-dash",
+    "html": "<!doctype html><body><!--x-",
+    "expression": "document.body.lastChild.data",
+    "expected": "x"
+  },
+  {
+    "name": "comment-eof-two-dash",
+    "html": "<!doctype html><body><!--x--",
+    "expression": "document.body.lastChild.data",
+    "expected": "x"
+  },
+  {
+    "name": "comment-eof-bang",
+    "html": "<!doctype html><body><!--x--!",
+    "expression": "document.body.lastChild.data",
+    "expected": "x"
+  },
+  {
+    "name": "comment-eof-less",
+    "html": "<!doctype html><body><!--x<",
+    "expression": "document.body.lastChild.data",
+    "expected": "x<"
+  },
+  {
+    "name": "comment-eof-bang-dash",
+    "html": "<!doctype html><body><!--x<!-",
+    "expression": "document.body.lastChild.data",
+    "expected": "x<!"
+  },
+  {
+    "name": "comment-unicode",
+    "html": "<!doctype html><body><!--🦀É-->",
+    "expression": "document.body.lastChild.data",
+    "expected": "🦀É"
+  },
+  {
+    "name": "comment-bogus",
+    "html": "<!doctype html><body><!hello>",
+    "expression": "document.body.lastChild.data",
+    "expected": "hello"
+  },
+  {
+    "name": "comment-CDATA-in-HTML",
+    "html": "<!doctype html><body><![CDATA[x]]>",
+    "expression": "document.body.lastChild.data",
+    "expected": "[CDATA[x]]"
+  },
+  {
+    "name": "comment-invalid-end",
+    "html": "<!doctype html><body></123>",
+    "expression": "document.body.lastChild.data",
+    "expected": "123"
+  },
+  {
+    "name": "comment-xml-reserved",
+    "html": "<!doctype html><body><?xml x>",
+    "expression": "document.body.lastChild.data",
+    "expected": "?xml x"
+  },
+  {
+    "name": "comment-empty-bogus",
+    "html": "<!doctype html><body><!>",
+    "expression": "document.body.lastChild.data",
+    "expected": ""
+  },
+  {
+    "name": "raw-double-script",
+    "html": "<!doctype html><script><!--<script></script><input id=ghost></script><p id=real>after",
+    "expression": "JSON.stringify([document.querySelector(\"script\").textContent,!!document.getElementById(\"ghost\"),document.getElementById(\"real\").textContent])",
+    "expected": "[\"<!--<script></script><input id=ghost>\",false,\"after\"]"
+  },
+  {
+    "name": "raw-double-mixed",
+    "html": "<!doctype html><script><!--<SCRIPT a></ScRiPt ><input id=ghost></script><p id=real>after",
+    "expression": "JSON.stringify([document.querySelector(\"script\").textContent,!!document.getElementById(\"ghost\"),document.getElementById(\"real\").textContent])",
+    "expected": "[\"<!--<SCRIPT a></ScRiPt ><input id=ghost>\",false,\"after\"]"
+  },
+  {
+    "name": "raw-double-repeat",
+    "html": "<!doctype html><script><!--<script></script><!--<script></script><input id=ghost></script><p id=real>after",
+    "expression": "JSON.stringify([document.querySelector(\"script\").textContent,!!document.getElementById(\"ghost\"),document.getElementById(\"real\").textContent])",
+    "expected": "[\"<!--<script></script><!--<script></script><input id=ghost>\",false,\"after\"]"
+  },
+  {
+    "name": "raw-double-double-exit",
+    "html": "<!doctype html><script><!--<script>--></script><p id=real>after",
+    "expression": "JSON.stringify([document.querySelector(\"script\").textContent,!!document.getElementById(\"ghost\"),document.getElementById(\"real\").textContent])",
+    "expected": "[\"<!--<script>-->\",false,\"after\"]"
+  },
+  {
+    "name": "raw-EOF-textarea",
+    "html": "<!doctype html><textarea>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"textarea\").textContent",
+    "expected": "a�b&<q>"
+  },
+  {
+    "name": "raw-EOF-title",
+    "html": "<!doctype html><title>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"title\").textContent",
+    "expected": "a�b&<q>"
+  },
+  {
+    "name": "raw-EOF-style",
+    "html": "<!doctype html><style>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"style\").textContent",
+    "expected": "a�b&amp;<q>"
+  },
+  {
+    "name": "raw-EOF-xmp",
+    "html": "<!doctype html><xmp>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"xmp\").textContent",
+    "expected": "a�b&amp;<q>"
+  },
+  {
+    "name": "raw-EOF-iframe",
+    "html": "<!doctype html><iframe>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"iframe\").textContent",
+    "expected": "a�b&amp;<q>"
+  },
+  {
+    "name": "raw-EOF-noembed",
+    "html": "<!doctype html><noembed>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"noembed\").textContent",
+    "expected": "a�b&amp;<q>"
+  },
+  {
+    "name": "raw-EOF-noframes",
+    "html": "<!doctype html><noframes>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"noframes\").textContent",
+    "expected": "a�b&amp;<q>"
+  },
+  {
+    "name": "raw-EOF-noscript",
+    "html": "<!doctype html><noscript>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"noscript\").textContent",
+    "expected": "a�b&amp;<q>"
+  },
+  {
+    "name": "raw-EOF-plaintext",
+    "html": "<!doctype html><plaintext>a\u0000b&amp;<q>",
+    "expression": "document.querySelector(\"plaintext\").textContent",
+    "expected": "a�b&amp;<q>"
+  },
+  {
+    "name": "raw-EOF-script-no-execute",
+    "html": "<!doctype html><script>globalThis.eofRan=true",
+    "expression": "JSON.stringify([typeof eofRan,document.querySelector(\"script\").textContent])",
+    "expected": "[\"undefined\",\"globalThis.eofRan=true\"]"
+  },
+  {
+    "name": "raw-close-attributes",
+    "html": "<!doctype html><script>globalThis.done=true</script ignored=\"x\"><p>after",
+    "expression": "JSON.stringify([done,document.body.textContent])",
+    "expected": "[true,\"after\"]"
+  },
+  {
+    "name": "raw-vertical-tab-is-not-end-delimiter",
+    "html": "<!doctype html><style>x</style\u000b>y</style><p>after",
+    "expression": "JSON.stringify([document.querySelector(\"style\").textContent,document.body.textContent])",
+    "expected": "[\"x</style\\u000b>y\",\"after\"]"
+  },
+  {
+    "name": "NULL-contexts",
+    "html": "<!doctype html><body><p id=x>a\u0000b</p><svg><text id=y>a\u0000b</text></svg><textarea id=z>a\u0000b</textarea>",
+    "expression": "JSON.stringify([\"x\",\"y\",\"z\"].map(id=>document.getElementById(id).textContent))",
+    "expected": "[\"ab\",\"a�b\",\"a�b\"]"
+  },
+  {
+    "name": "NULL-format-reconstruction",
+    "html": "<!doctype html><body><p><b>x</p>\u0000<p id=y>y",
+    "expression": "document.body.innerHTML",
+    "expected": "<p><b>x</b></p><p id=\"y\"><b>y</b></p>"
+  },
+  {
+    "name": "fragment-malformed-div",
+    "html": "<!doctype html><body><div id=x></div>",
+    "expression": "(()=>{const x=document.getElementById(\"x\");x.innerHTML=\"<p =foo=bar a=1 A=2>x<!--z--!><i>after\";const root=x.content||x;return JSON.stringify([root.firstChild.getAttribute(\"=foo\"),root.firstChild.getAttribute(\"a\"),root.firstChild.childNodes[1].data,root.querySelector(\"i\").textContent])})()",
+    "expected": "[\"bar\",\"1\",\"z\",\"after\"]"
+  },
+  {
+    "name": "fragment-malformed-template",
+    "html": "<!doctype html><body><template id=x></template>",
+    "expression": "(()=>{const x=document.getElementById(\"x\");x.innerHTML=\"<p =foo=bar a=1 A=2>x<!--z--!><i>after\";const root=x.content||x;return JSON.stringify([root.firstChild.getAttribute(\"=foo\"),root.firstChild.getAttribute(\"a\"),root.firstChild.childNodes[1].data,root.querySelector(\"i\").textContent])})()",
+    "expected": "[\"bar\",\"1\",\"z\",\"after\"]"
+  },
+  {
+    "name": "fragment-NULL-contexts",
+    "html": "<!doctype html><body><div id=x></div>",
+    "expression": "(()=>{const x=document.getElementById(\"x\");x.innerHTML=\"a\\0b<!--x\\0y--><svg><text>a\\0b</text></svg>\";return x.innerHTML})()",
+    "expected": "ab<!--x�y--><svg><text>a�b</text></svg>"
+  },
+  {
+    "name": "script-execution-double-escape",
+    "html": "<!doctype html><script>\n<!--\nconst raw=\"<script></script><input id=ghost>\";\n// -->\nglobalThis.ready=true\n</script><p id=real>after",
+    "expression": "JSON.stringify([ready,raw,!!document.getElementById(\"ghost\"),document.getElementById(\"real\").textContent])",
+    "expected": "[true,\"<script></script><input id=ghost>\",false,\"after\"]"
+  },
+  {
+    "name": "128-unique-then-duplicate",
+    "html": "<!doctype html><body><p a0=first a1=first a2=first a3=first a4=first a5=first a6=first a7=first a8=first a9=first a10=first a11=first a12=first a13=first a14=first a15=first a16=first a17=first a18=first a19=first a20=first a21=first a22=first a23=first a24=first a25=first a26=first a27=first a28=first a29=first a30=first a31=first a32=first a33=first a34=first a35=first a36=first a37=first a38=first a39=first a40=first a41=first a42=first a43=first a44=first a45=first a46=first a47=first a48=first a49=first a50=first a51=first a52=first a53=first a54=first a55=first a56=first a57=first a58=first a59=first a60=first a61=first a62=first a63=first a64=first a65=first a66=first a67=first a68=first a69=first a70=first a71=first a72=first a73=first a74=first a75=first a76=first a77=first a78=first a79=first a80=first a81=first a82=first a83=first a84=first a85=first a86=first a87=first a88=first a89=first a90=first a91=first a92=first a93=first a94=first a95=first a96=first a97=first a98=first a99=first a100=first a101=first a102=first a103=first a104=first a105=first a106=first a107=first a108=first a109=first a110=first a111=first a112=first a113=first a114=first a115=first a116=first a117=first a118=first a119=first a120=first a121=first a122=first a123=first a124=first a125=first a126=first a127=first a0=second>",
+    "expression": "JSON.stringify([document.body.firstChild.getAttributeNames().length,document.body.firstChild.getAttribute(\"a0\")])",
+    "expected": "[128,\"first\"]"
+  },
+  {
+    "name": "initial-NBSP-is-text",
+    "html": "<!doctype html> ",
+    "expression": "document.body.textContent",
+    "expected": " "
+  },
+  {
+    "name": "initial-vertical-tab-is-text",
+    "html": "<!doctype html>\u000b",
+    "expression": "document.body.textContent",
+    "expected": "\u000b"
+  }
+]

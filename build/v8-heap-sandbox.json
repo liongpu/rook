@@ -1,0 +1,15 @@
+{
+  "target": "aarch64-apple-darwin",
+  "icu": {
+    "url": "https://chromium.googlesource.com/chromium/deps/icu/+/2a51536dfb3b448bdf3dae70c782ea2879c90904/common/icudtl.dat?format=TEXT",
+    "decoded_sha256": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2"
+  },
+  "v8_source": {
+    "sha256": "816919a2b19628e952f1897fb3f341a788254bb53a2df3c579453f178f936c6e"
+  },
+  "chromium_rust": {
+    "url": "https://chromium.googlesource.com/chromium/src/third_party/rust/+archive/12f0fa4c0128c109163f306262e5ec3c364c4bd8/chromium_crates_io.tar.gz",
+    "git_tree": "378c927b389db99506499991558ee9a86906521c",
+    "files_sha256": "e515046a0545f96b25373ee00687c0fd2ad205e6eb82f563af40dcdd40f020a2"
+  }
+}

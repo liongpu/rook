@@ -1,0 +1,57 @@
+diff --git a/crates/rook-worker/src/main.rs b/crates/rook-worker/src/main.rs
+index 2482463..c115042 100644
+--- a/crates/rook-worker/src/main.rs
++++ b/crates/rook-worker/src/main.rs
+@@ -145,23 +145,6 @@ struct Await {
+     document_complete: bool,
+ }
+ fn serve(prepare: bool, prime: bool) -> ExitCode {
+-    // The system sandbox and bootstrap barrier precede this work. The first
+-    // isolate can warm up during the fetch without a context or page authority.
+-    let startup = if prime {
+-        rook_runtime::prepare_isolate().map(Some)
+-    } else if prepare {
+-        rook_runtime::prepare_worker().map(|()| None)
+-    } else {
+-        Ok(None)
+-    };
+-    let prepared = match startup {
+-        Ok(isolate) => isolate,
+-        Err(error) => {
+-            eprintln!("worker preparation failed: {error}");
+-            return ExitCode::FAILURE;
+-        }
+-    };
+-    rook_protocol::startup_profile::mark("worker.prepared");
+     use rook_protocol::read_frame;
+     use std::sync::mpsc;
+     // A synchronous cookie RPC must not be trapped behind asynchronous IO
+@@ -241,7 +224,27 @@ fn serve(prepare: bool, prime: bool) -> ExitCode {
+             }
+         }
+     });
+-    let result = serve_loop(incoming, output.clone(), cookies, history, prepared);
++    rook_protocol::startup_profile::mark("worker.ipc.spawned");
++    // The sandbox and private parent acknowledgement precede both lanes. The
++    // bounded reader can assemble Load frames during V8 preparation. Only the
++    // loop below can consume requests or create a document context.
++    let startup = if prime {
++        rook_runtime::prepare_isolate().map(Some)
++    } else if prepare {
++        rook_runtime::prepare_worker().map(|()| None)
++    } else {
++        Ok(None)
++    };
++    let result = match startup {
++        Ok(prepared) => {
++            rook_protocol::startup_profile::mark("worker.prepared");
++            serve_loop(incoming, output.clone(), cookies, history, prepared)
++        }
++        Err(error) => {
++            eprintln!("worker preparation failed: {error}");
++            ExitCode::FAILURE
++        }
++    };
+     drop(output);
+     let _ = writer.join();
+     result

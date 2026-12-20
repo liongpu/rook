@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/web-platform-tests/wpt.git",
+  "revision": "34606f66d07b707f636765459aa6a9cf2ec165c1",
+  "scope": "Entire unmodified112 tests1 and124 processing-instructions document trees; native and Chrome both honor script-off metadata. Original native/owned HTTP runner; one explicit pre-existing256-byte attribute-name policy rejects the long-name tests1 case and is not a standard pass/shared output. Parse-error metadata retained; no full WPT/HTML5/PI-attribute/frame-context proof.",
+  "files": {
+    "crates/rook-dom/data/html5-tests1.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests1.dat",
+      "bytes": 39460,
+      "sha256": "aada6e3d12d624051bc978694475bd6a12bcedd7758781ba62425314684d23f3",
+      "git_blob_sha1": "c4837b472376b1f95814f4dd58a2cb2f8718065d"
+    },
+    "crates/rook-dom/data/html5-processing-instructions.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/processing-instructions.dat",
+      "bytes": 12487,
+      "sha256": "3d4c6e67b59fda8fa0eb798106a42d244c69a84d7e3a385f9845bfc40071b4f1",
+      "git_blob_sha1": "c516eab0943042edb5cca8562c4087329843814b"
+    }
+  },
+  "resource_policy_cases": {
+    "WPT-tests1-77": {
+      "expected_native_error": "attribute name limit exceeded",
+      "note": "Pinned source has an attribute name longer than the existing256-byte native name quota. Native rejection is a resource-policy contract, not a standard tree pass or shared output."
+    }
+  }
+}

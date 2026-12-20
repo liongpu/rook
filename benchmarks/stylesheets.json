@@ -1,0 +1,616 @@
+[
+  {
+    "name": "parser-inline-waits-for-external-CSS",
+    "html": "<link rel=stylesheet href=\"./a.css\"><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.05
+      }
+    },
+    "request_counts": {
+      "/a.css": 1
+    }
+  },
+  {
+    "name": "import-chain-and-parent-rule-order",
+    "html": "<link rel=stylesheet href=\"./a.css\"><div id=x></div><script>done([getComputedStyle(document.getElementById(\"x\")).color,getComputedStyle(document.getElementById(\"x\")).padding])</script>",
+    "expected": [
+      "rgb(0, 128, 0)",
+      "2px 4px"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "@import \"./b.css\";#x{color:green}",
+        "mime": "text/css;charset=utf-8"
+      },
+      "/b.css": {
+        "source": "@import url( \"./c.css\" );#x{padding:2px 4px}",
+        "mime": "text/css;charset=utf-8"
+      },
+      "/c.css": {
+        "source": "#x{color:blue}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.03
+      }
+    },
+    "request_counts": {
+      "/a.css": 1,
+      "/b.css": 1,
+      "/c.css": 1
+    }
+  },
+  {
+    "name": "inline-style-imports-before-own-rules",
+    "html": "<style>@import \"./a.css\";#x{color:red}</style><div id=x></div><script>done([getComputedStyle(document.getElementById(\"x\")).color,getComputedStyle(document.getElementById(\"x\")).marginTop])</script>",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "3px"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:blue;margin-top:3px}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.03
+      }
+    }
+  },
+  {
+    "name": "DOM-order-between-inline-and-external-sheets",
+    "html": "<style>#x{color:blue}</style><link rel=stylesheet href=\"./a.css\"><style>#x{color:green}</style><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(0, 128, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.04
+      }
+    }
+  },
+  {
+    "name": "independent-sheet-fetches-apply-in-DOM-order",
+    "html": "<link rel=stylesheet href=\"./a.css\"><link rel=stylesheet href=\"./b.css\"><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(0, 0, 255)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.06
+      },
+      "/b.css": {
+        "source": "#x{color:blue}",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "stylesheet-load-before-following-parser-script",
+    "html": "<script>seq=[]</script><link rel=stylesheet href=\"./a.css\" onload=\"seq.push('css')\"><div id=x></div><script>seq.push(\"script\");done([seq,getComputedStyle(document.getElementById(\"x\")).color])</script>",
+    "expected": [
+      [
+        "css",
+        "script"
+      ],
+      "rgb(255, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.05
+      }
+    }
+  },
+  {
+    "name": "CSS-alone-delays-load-but-not-DOMContentLoaded",
+    "html": "",
+    "expected": [
+      [
+        "dom",
+        "css"
+      ],
+      "rgb(255, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.08
+      }
+    },
+    "head": "<script>document.addEventListener(\"DOMContentLoaded\",()=>seq.push(\"dom\"));window.addEventListener(\"load\",()=>done([seq,getComputedStyle(document.body).color]))</script><link rel=stylesheet href=\"./a.css\" onload=\"seq.push('css')\">"
+  },
+  {
+    "name": "defer-waits-CSS-before-DOMContentLoaded",
+    "html": "<script>document.addEventListener(\"DOMContentLoaded\",()=>done(seq))</script><link rel=stylesheet href=\"./a.css\" onload=\"seq.push('css')\"><script defer src=\"./check.js\"></script>",
+    "expected": [
+      "css",
+      "defer:rgb(255, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.08
+      },
+      "/check.js": {
+        "source": "seq.push(\"defer:\"+getComputedStyle(document.body).color)",
+        "mime": "text/javascript"
+      }
+    }
+  },
+  {
+    "name": "async-classic-does-not-wait-CSS",
+    "html": "",
+    "expected": [
+      "async",
+      "css"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.1
+      },
+      "/check.js": {
+        "source": "seq.push(\"async\")",
+        "mime": "text/javascript"
+      }
+    },
+    "head": "<script>window.addEventListener(\"load\",()=>done(seq))</script><link rel=stylesheet href=\"./a.css\" onload=\"seq.push('css')\"><script async src=\"./check.js\"></script>"
+  },
+  {
+    "name": "module-defer-waits-CSS",
+    "html": "<script>document.addEventListener(\"DOMContentLoaded\",()=>done(seq))</script><link rel=stylesheet href=\"./a.css\" onload=\"seq.push('css')\"><script type=module src=\"./check.js\"></script>",
+    "expected": [
+      "css",
+      "module:rgb(255, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.08
+      },
+      "/check.js": {
+        "source": "seq.push(\"module:\"+getComputedStyle(document.body).color)",
+        "mime": "text/javascript"
+      }
+    }
+  },
+  {
+    "name": "redirected-stylesheet-import-uses-final-base",
+    "html": "<link rel=stylesheet href=\"./redirect.css\"><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/redirect.css": {
+        "source": "",
+        "mime": "text/css;charset=utf-8",
+        "status": 302,
+        "location": "./nested/main.css"
+      },
+      "/nested/main.css": {
+        "source": "@import \"./child.css\";",
+        "mime": "text/css;charset=utf-8"
+      },
+      "/nested/child.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    },
+    "request_counts": {
+      "/nested/child.css": 1
+    }
+  },
+  {
+    "name": "CORS-anonymous-cross-origin-CSS",
+    "html": "<link rel=stylesheet crossorigin href=\"__OTHER__/case/11/a.css\"><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "cors": "*"
+      }
+    }
+  },
+  {
+    "name": "cross-origin-no-CORS-CSS-applies",
+    "html": "<link rel=stylesheet href=\"__OTHER__/case/12/a.css\"><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "CORS-link-does-not-impose-CORS-on-imports",
+    "html": "<link rel=stylesheet crossorigin href=\"./a.css\"><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "@import \"__OTHER__/case/13/b.css\";",
+        "mime": "text/css;charset=utf-8"
+      },
+      "/b.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    },
+    "request_origins": {
+      "/a.css": [
+        "__ORIGIN__"
+      ],
+      "/b.css": [
+        null
+      ]
+    }
+  },
+  {
+    "name": "cross-origin-CORS-denial-keeps-default-style",
+    "html": "<link rel=stylesheet crossorigin href=\"__OTHER__/case/14/a.css\" onerror=\"seq.push('error')\"><div id=x></div><script>done([seq,getComputedStyle(document.getElementById(\"x\")).color])</script>",
+    "expected": [
+      [
+        "error"
+      ],
+      "rgb(0, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "root-stylesheet-SRI",
+    "html": "<link rel=stylesheet href=\"./a.css\" integrity=\"sha256-lQVmf+hw/2MfPj/8ZU8QqkjqoNpML/oGgNxEWSycJD0=\"><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "root-stylesheet-SRI-rejection",
+    "html": "<link rel=stylesheet href=\"./a.css\" integrity=\"sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\" onerror=\"seq.push('error')\"><div id=x></div><script>done([seq,getComputedStyle(document.getElementById(\"x\")).color])</script>",
+    "expected": [
+      [
+        "error"
+      ],
+      "rgb(0, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "HTTP-error-unblocks-parser-script",
+    "html": "<link rel=stylesheet href=\"./missing.css\" onerror=\"seq.push('error')\"><div id=x></div><script>done([seq,getComputedStyle(document.getElementById(\"x\")).color])</script>",
+    "expected": [
+      [
+        "error"
+      ],
+      "rgb(0, 0, 0)"
+    ],
+    "files": {}
+  },
+  {
+    "name": "CSS-source-never-executes-as-JavaScript",
+    "html": "<link rel=stylesheet href=\"./a.css\"><script>done(typeof globalThis.ownedCSSLeak)</script>",
+    "expected": "undefined",
+    "files": {
+      "/a.css": {
+        "source": "globalThis.ownedCSSLeak=true;",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "dynamic-link-rel-href-and-load-event",
+    "html": "<div id=x></div><script>const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.href=\"./a.css\";l.onload=()=>done(getComputedStyle(document.getElementById(\"x\")).color);document.head.appendChild(l)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "CSS-link-media-nonmatching-does-not-block-parser",
+    "html": "<script>window.addEventListener(\"load\",()=>done([seq,getComputedStyle(document.body).color]))</script><link rel=stylesheet href=\"./a.css\" media=print onload=\"seq.push('css')\"><script>seq.push(\"inline\")</script>",
+    "expected": [
+      [
+        "inline",
+        "css"
+      ],
+      "rgb(0, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.08
+      }
+    }
+  },
+  {
+    "name": "loaded-link-media-change-reuses-sheet",
+    "html": "<div id=x></div><script>const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.media=\"print\";l.href=\"./a.css\";l.onload=()=>{const before=getComputedStyle(document.getElementById(\"x\")).color;l.media=\"screen\";done([before,getComputedStyle(document.getElementById(\"x\")).color])};document.head.appendChild(l)</script>",
+    "expected": [
+      "rgb(0, 0, 0)",
+      "rgb(255, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    },
+    "request_counts": {
+      "/a.css": 1
+    }
+  },
+  {
+    "name": "CSS-after-non-import-rule-does-not-fetch",
+    "html": "<style>#x{color:green}@import \"./a.css\";</style><div id=x></div><script>done(getComputedStyle(document.getElementById(\"x\")).color)</script>",
+    "expected": "rgb(0, 128, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      }
+    },
+    "request_counts": {
+      "/a.css": 0
+    }
+  },
+  {
+    "name": "import-cycle-is-bounded-and-rules-apply",
+    "html": "<link rel=stylesheet href=\"./a.css\"><div id=x></div><script>done([getComputedStyle(document.getElementById(\"x\")).color,getComputedStyle(document.getElementById(\"x\")).paddingTop])</script>",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "2px"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "@import \"./b.css\";#x{color:red}",
+        "mime": "text/css;charset=utf-8"
+      },
+      "/b.css": {
+        "source": "@import \"./a.css\";#x{padding:2px}",
+        "mime": "text/css;charset=utf-8"
+      }
+    }
+  },
+  {
+    "name": "body-stylesheet-pauses-parser-before-DOMContentLoaded",
+    "html": "<script>document.addEventListener(\"DOMContentLoaded\",()=>seq.push(\"dom\"));window.addEventListener(\"load\",()=>done([seq,getComputedStyle(document.body).color]))</script><link rel=stylesheet href=\"./a.css\" onload=\"seq.push('css')\">",
+    "expected": [
+      [
+        "css",
+        "dom"
+      ],
+      "rgb(255, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.08
+      }
+    }
+  },
+  {
+    "name": "body-stylesheet-pauses-discovery-of-later-async-script",
+    "html": "<script>window.addEventListener(\"load\",()=>done(seq))</script><link rel=stylesheet href=\"./a.css\" onload=\"seq.push('css')\"><script async src=\"./check.js\"></script>",
+    "expected": [
+      "css",
+      "async"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css;charset=utf-8",
+        "delay": 0.1
+      },
+      "/check.js": {
+        "source": "seq.push(\"async\")",
+        "mime": "text/javascript"
+      }
+    }
+  },
+  {
+    "name": "body-CSS-load-sees-parser-paused-before-later-node",
+    "html": "<link rel=stylesheet href=\"./a.css\" onload=\"seq.push(!!document.getElementById('later'))\"><div id=later></div><script>done(seq)</script>",
+    "expected": [
+      false
+    ],
+    "files": {
+      "/a.css": {
+        "source": "body{color:red}",
+        "mime": "text/css",
+        "delay": 0.04
+      }
+    }
+  },
+  {
+    "name": "dynamic-href-replaces-sheet-and-delivers-new-load",
+    "html": "<div id=x></div><script>const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.href=\"a.css\";let count=0;l.onload=()=>{seq.push(getComputedStyle(document.getElementById(\"x\")).color);if(count++===0){l.href=\"b.css\"}else done(seq)};document.head.appendChild(l)</script>",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "rgb(0, 0, 255)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css"
+      },
+      "/b.css": {
+        "source": "#x{color:blue}",
+        "mime": "text/css"
+      }
+    },
+    "request_counts": {
+      "/a.css": 1,
+      "/b.css": 1
+    }
+  },
+  {
+    "name": "removing-loaded-link-removes-style",
+    "html": "<div id=x></div><script>const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.href=\"a.css\";l.onload=()=>{const a=getComputedStyle(document.getElementById(\"x\")).color;l.remove();done([a,getComputedStyle(document.getElementById(\"x\")).color])};document.head.appendChild(l)</script>",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "rgb(0, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css"
+      }
+    }
+  },
+  {
+    "name": "disabling-loaded-link-removes-style",
+    "html": "<div id=x></div><script>const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.href=\"a.css\";l.onload=()=>{const a=getComputedStyle(document.getElementById(\"x\")).color;l.disabled=true;done([a,getComputedStyle(document.getElementById(\"x\")).color])};document.head.appendChild(l)</script>",
+    "expected": [
+      "rgb(255, 0, 0)",
+      "rgb(0, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css"
+      }
+    }
+  },
+  {
+    "name": "stale-href-reply-cannot-issue-imports-or-apply",
+    "html": "<div id=x></div><script>const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.href=\"a.css\";l.onload=()=>{if(l.href.endsWith(\"b.css\"))setTimeout(()=>done(getComputedStyle(document.getElementById(\"x\")).color),180)};document.head.appendChild(l);setTimeout(()=>l.href=\"b.css\",10)</script>",
+    "expected": "rgb(0, 0, 255)",
+    "files": {
+      "/a.css": {
+        "source": "@import \"child.css\";#x{color:red}",
+        "mime": "text/css",
+        "delay": 0.12
+      },
+      "/b.css": {
+        "source": "#x{color:blue}",
+        "mime": "text/css"
+      },
+      "/child.css": {
+        "source": "#x{color:green}",
+        "mime": "text/css"
+      }
+    },
+    "request_counts": {
+      "/child.css": 0
+    }
+  },
+  {
+    "name": "detached-pending-link-does-not-apply-or-import",
+    "html": "<div id=x></div><script>const l=document.createElement(\"link\");l.rel=\"stylesheet\";l.href=\"a.css\";document.head.appendChild(l);setTimeout(()=>l.remove(),10);setTimeout(()=>done(getComputedStyle(document.getElementById(\"x\")).color),180)</script>",
+    "expected": "rgb(0, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "@import \"child.css\";#x{color:red}",
+        "mime": "text/css",
+        "delay": 0.12
+      },
+      "/child.css": {
+        "source": "#x{color:green}",
+        "mime": "text/css"
+      }
+    },
+    "request_counts": {
+      "/child.css": 0
+    }
+  },
+  {
+    "name": "template-stylesheet-starts-only-on-connection",
+    "html": "<div id=x></div><template id=t><link rel=stylesheet href=\"a.css\" onload=\"done(getComputedStyle(document.getElementById('x')).color)\"></template><script>setTimeout(()=>document.head.appendChild(document.getElementById(\"t\").content),10)</script>",
+    "expected": "rgb(255, 0, 0)",
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/css"
+      }
+    },
+    "request_counts": {
+      "/a.css": 1
+    }
+  },
+  {
+    "name": "JavaScript-MIME-blocked-for-CSS",
+    "html": "<link rel=stylesheet href=\"a.css\" onerror=\"seq.push('error')\"><div id=x></div><script>done([seq,getComputedStyle(document.getElementById(\"x\")).color])</script>",
+    "expected": [
+      [
+        "error"
+      ],
+      "rgb(0, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "#x{color:red}",
+        "mime": "text/javascript"
+      }
+    },
+    "expected_by_engine": {
+      "chrome": [
+        [],
+        "rgb(255, 0, 0)"
+      ]
+    },
+    "reference_note": "Rook requires text/css for every stylesheet. Chrome159 applied this same-origin text/javascript response without nosniff. Explicit stricter MIME policy difference, not a conformance or speed win."
+  },
+  {
+    "name": "failed-import-keeps-parent-rules-and-releases-blocker",
+    "html": "<link rel=stylesheet href=\"a.css\" onload=\"seq.push('load')\" onerror=\"seq.push('error')\"><div id=x></div><script>done([seq,getComputedStyle(document.getElementById(\"x\")).color])</script>",
+    "expected": [
+      [
+        "error"
+      ],
+      "rgb(255, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "@import \"missing.css\";#x{color:red}",
+        "mime": "text/css"
+      }
+    }
+  },
+  {
+    "name": "async-observer-before-import-completes",
+    "head": "<script>window.addEventListener(\"load\",()=>done(seq))</script><link rel=stylesheet href=\"a.css\"><script async src=\"observer.js\"></script>",
+    "html": "",
+    "expected": [
+      "rgb(0, 0, 0)"
+    ],
+    "files": {
+      "/a.css": {
+        "source": "@import \"slow.css\";body{color:red}",
+        "mime": "text/css"
+      },
+      "/slow.css": {
+        "source": "body{padding:1px}",
+        "mime": "text/css",
+        "delay": 0.15
+      },
+      "/observer.js": {
+        "source": "seq.push(getComputedStyle(document.body).color)",
+        "mime": "text/javascript",
+        "delay": 0.03
+      }
+    }
+  }
+]

@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Order status</title>
+<style>
+  article:has(> .actions [data-state="ready"], + #missing) { color: rgb(0, 128, 0); }
+  #primary { color: rgb(0, 0, 255); }
+  #primary:has(> .actions [data-state="ready"], :unknown()) { color: rgb(255, 0, 0); }
+</style>
+<main id="catalog">
+  <article class="card" id="primary">
+    <div class="actions"><button id="confirm" data-state="pending">Confirm order</button></div>
+  </article>
+  <!-- The adjacent combinator skips this comment and the intervening text. -->
+  Order options
+  <article class="card" id="secondary">
+    <div class="other"><button id="alternative" data-state="ready">Alternative</button></div>
+  </article>
+  <article class="card" id="later"><div class="actions">Manual review</div></article>
+</main>
+<section id="host"><span id="light" class="light-item"></span></section>
+<script>
+  const host = document.getElementById('host');
+  const orderShadow = host.attachShadow({mode: 'open'});
+  orderShadow.innerHTML = `
+    <style>
+      :host { background-color: rgb(0, 0, 255); }
+      :host:has(> .inside) { background-color: rgb(0, 128, 0); }
+      :host:has(> .light-item) { background-color: rgb(255, 0, 0); }
+      .inside { color: rgb(0, 0, 255); }
+      .inside:has(:is(:host(.hot) > .inside .marker)) { color: rgb(0, 128, 0); }
+    </style>
+    <div id="inside" class="inside"><slot></slot><em class="marker"></em></div>`;
+</script>
