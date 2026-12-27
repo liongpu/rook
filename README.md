@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
   <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
   <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -24,7 +25,7 @@
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#agent-capabilities">Agent Capabilities</a> ·
   <a href="#quick-start">Quick Start</a> ·
-  <a href="#mcp-server">MCP Server</a> ·
+  <a href="#mcp-server">MCP &amp; LLM Setup</a> ·
   <a href="#security-architecture">Security</a> ·
   <a href="#scope-and-limitations">Scope</a>
 </p>
@@ -218,7 +219,33 @@ await browser.close();
 
 ## MCP Server
 
-Rook ships with a built-in stdio MCP server supporting both **`2025-11-25` (32 tools)** and legacy **`2024-11-05` (22 tools)**.
+Rook ships with a built-in stdio MCP server supporting both **`2025-11-25` (32 tools)** and legacy **`2024-11-05` (22 tools)**, plus an installable Agent Skill, `llms.txt`, and ready-to-paste LLM prompt instructions.
+
+### Install Agent Skill & LLM Instructions
+
+```bash
+# Install the Rook Agent Skill (Claude Code, Codex, Cursor, Windsurf, Antigravity)
+npx skills add liongpu/rook
+
+# Or copy/symlink locally into your agent skills directory
+ln -s /path/to/rook/skills/rook-browser ~/.agents/skills/rook-browser
+```
+
+- **Agent Skill**: [`skills/rook-browser/SKILL.md`](skills/rook-browser/SKILL.md)
+- **LLM System Prompt**: [`prompts/rook-agent-prompt.md`](prompts/rook-agent-prompt.md) (copy into Claude Projects, `.cursorrules`, or custom agent prompts)
+- **LLM Context Manifest**: [`llms.txt`](llms.txt)
+
+### Connect to Coding Agents & Clients
+
+```bash
+# Claude Code
+claude mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+
+# OpenAI Codex CLI
+codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+```
+
+**Claude Desktop / Cursor / Windsurf / Antigravity (`mcpServers` JSON):**
 
 ```json
 {
@@ -230,6 +257,10 @@ Rook ships with a built-in stdio MCP server supporting both **`2025-11-25` (32 t
   }
 }
 ```
+
+### Copy-Paste Prompt for Any LLM
+
+> Use the Rook MCP tools (`rook_*`) to browse: read pages with `rook_extract_markdown` (auto-filters hidden prompt injections), extract schemas with `rook_extract_metadata`, interact via live refs from `rook_inspect_a11y(visible_only=true)`, diagnose blocks with `rook_diagnose` (escalate CAPTCHAs/login to the user), and close sessions with `rook_session_close`.
 
 <details>
 <summary>Complete 32-tool MCP reference</summary>
@@ -284,4 +315,6 @@ Rook ships with a built-in stdio MCP server supporting both **`2025-11-25` (32 t
 | `crates/rook-font` · `rook-image` · `rook-channel` · `rook-launch` · `rook-process` | Native glyph shaping, raster decode, kqueue wait channel, isolated spawn & CPU/RSS telemetry |
 | `sdk/python/rook_browser` · `sdk/typescript/rook-browser` | Zero-dependency Python and TypeScript/ESM SDKs |
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/](docs/) for detailed technical specifications.
+## License
+
+Rook is released under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/](docs/) for third-party component notices and technical specifications.

@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
   <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
   <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -84,7 +85,18 @@ rook daemon start &
 rook open https://example.com --daemon --markdown
 ```
 
-### MCP Server (`2025-11-25` · 32 herramientas)
+### MCP Server, Agent Skill e instrucciones para LLMs (32 herramientas)
+
+```bash
+# Instalar Agent Skill (Claude Code / Codex / Cursor / Windsurf / Antigravity)
+npx skills add liongpu/rook
+
+# Conectar con Claude Code / Codex CLI
+claude mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+```
+
+- Agent Skill: [`skills/rook-browser/SKILL.md`](skills/rook-browser/SKILL.md) · Prompt LLM: [`prompts/rook-agent-prompt.md`](prompts/rook-agent-prompt.md) · [`llms.txt`](llms.txt)
 
 ```json
 {
@@ -108,4 +120,4 @@ rook open https://example.com --daemon --markdown
 - **Broker de confianza (`rook`)**: gestiona `rustls` TLS fijado, bloqueo SSRF, proxy, cookies, perfiles AES-256-GCM y watchdog de 10 ms (30 s CPU / 256 MiB RSS / límite 250 ms).
 - **Worker en sandbox (`rook-worker`)**: sin red, sin sistema de archivos y sin subprocesos; cada navegación crea un V8 Isolate limpio (límite 32 MiB).
 
-Consulta [README.md](README.md) y [docs/](docs/) para especificaciones completas y alcance.
+Distribuido bajo [Licencia MIT](LICENSE). Consulta [README.md](README.md) y [docs/](docs/) para especificaciones completas y alcance.

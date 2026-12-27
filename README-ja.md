@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
   <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
   <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -84,7 +85,18 @@ rook daemon start &
 rook open https://example.com --daemon --markdown
 ```
 
-### MCP Server（`2025-11-25` · 32ツール）
+### MCP Server・Agent Skill・LLMプロンプト（32ツール）
+
+```bash
+# Agent Skill をインストール（Claude Code / Codex / Cursor / Windsurf / Antigravity）
+npx skills add liongpu/rook
+
+# Claude Code / Codex CLI へ接続
+claude mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+```
+
+- Agent Skill: [`skills/rook-browser/SKILL.md`](skills/rook-browser/SKILL.md) · LLMプロンプト: [`prompts/rook-agent-prompt.md`](prompts/rook-agent-prompt.md) · [`llms.txt`](llms.txt)
 
 ```json
 {
@@ -108,4 +120,4 @@ rook open https://example.com --daemon --markdown
 - **信頼ブローカー（`rook`）**：固定`rustls` TLS・SSRF防御・プロキシ・Cookie・AES-256-GCMプロファイル・10 ms監視（CPU 30秒 / RSS 256 MiB / 実行期限 250 ms）。
 - **サンドボックスワーカー（`rook-worker`）**：ネットワーク・ファイル・子プロセス権限なし。ナビゲーションごとに新しいV8 Isolate（32 MiB上限）を生成します。
 
-詳細な仕様と適用範囲は [README.md](README.md) と [docs/](docs/) をご参照ください。
+[MITライセンス](LICENSE)で公開されています。詳細な仕様と適用範囲は [README.md](README.md) と [docs/](docs/) をご参照ください。

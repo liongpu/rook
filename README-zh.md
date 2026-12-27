@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
   <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
   <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -84,7 +85,18 @@ rook daemon start &
 rook open https://example.com --daemon --markdown
 ```
 
-### MCP Server（`2025-11-25` · 32 工具）
+### MCP Server、Agent Skill 与 LLM 指令（32 工具）
+
+```bash
+# 安装 Agent Skill（支持 Claude Code / Codex / Cursor / Windsurf / Antigravity）
+npx skills add liongpu/rook
+
+# 接入 Claude Code / Codex CLI
+claude mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+```
+
+- Agent Skill: [`skills/rook-browser/SKILL.md`](skills/rook-browser/SKILL.md) · LLM 提示词: [`prompts/rook-agent-prompt.md`](prompts/rook-agent-prompt.md) · [`llms.txt`](llms.txt)
 
 ```json
 {
@@ -108,4 +120,4 @@ rook open https://example.com --daemon --markdown
 - **受信任 Broker（`rook`）** 独占固定 `rustls` TLS、SSRF 防护、代理、Cookie、AES-256-GCM 加密 Profile 与 10 ms 资源看门狗（30 s CPU / 256 MiB RSS / 250 ms 执行期限）。
 - **OS 沙箱 Worker（`rook-worker`）** 无网络、无磁盘、无子进程权限；每次导航创建全新 V8 Isolate（32 MiB 堆上限）。
 
-完整技术说明与适用范围请参考 [README.md](README.md) 与 [docs/](docs/)。
+本项目采用 [MIT 许可证](LICENSE)。完整技术说明与适用范围请参考 [README.md](README.md) 与 [docs/](docs/)。

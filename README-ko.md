@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
   <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
   <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -84,7 +85,18 @@ rook daemon start &
 rook open https://example.com --daemon --markdown
 ```
 
-### MCP Server (`2025-11-25` · 32개 도구)
+### MCP Server · Agent Skill · LLM 프롬프트 (32개 도구)
+
+```bash
+# Agent Skill 설치 (Claude Code / Codex / Cursor / Windsurf / Antigravity)
+npx skills add liongpu/rook
+
+# Claude Code / Codex CLI 연결
+claude mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+```
+
+- Agent Skill: [`skills/rook-browser/SKILL.md`](skills/rook-browser/SKILL.md) · LLM 프롬프트: [`prompts/rook-agent-prompt.md`](prompts/rook-agent-prompt.md) · [`llms.txt`](llms.txt)
 
 ```json
 {
@@ -108,4 +120,4 @@ rook open https://example.com --daemon --markdown
 - **신뢰 브로커(`rook`)**: 고정 `rustls` TLS, SSRF 차단, 프록시, 쿠키, AES-256-GCM 프로필 및 10 ms 워치독(CPU 30초 / RSS 256 MiB / 실행 제한 250 ms).
 - **OS 샌드박스 워커(`rook-worker`)**: 네트워크·디스크·하위 프로세스 권한 없음; 페이지 탐색마다 새 V8 Isolate(32 MiB 상한) 생성.
 
-자세한 기술 문서와 적용 범위는 [README.md](README.md)와 [docs/](docs/)를 참고하세요.
+[MIT 라이선스](LICENSE)로 배포됩니다. 자세한 기술 문서와 적용 범위는 [README.md](README.md)와 [docs/](docs/)를 참고하세요.

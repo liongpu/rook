@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
   <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
   <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
@@ -186,7 +187,33 @@ await browser.close();
 
 ## MCP Server
 
-Tích hợp trực tiếp với Claude Desktop, Cursor, Windsurf hoặc Antigravity (32 tool trên `2025-11-25`, giữ nguyên 22 tool trên `2024-11-05`):
+Rook tích hợp sẵn MCP server (`2025-11-25` với 32 tool, tương thích ngược `2024-11-05` với 22 tool), đi kèm **Agent Skill**, **`llms.txt`** và **System Prompt chuẩn cho LLM**.
+
+### Cài Agent Skill & Hướng dẫn cho LLM
+
+```bash
+# Cài Agent Skill cho Claude Code, Codex, Cursor, Windsurf, Antigravity
+npx skills add liongpu/rook
+
+# Hoặc gắn trực tiếp vào thư mục skills cục bộ
+ln -s /path/to/rook/skills/rook-browser ~/.agents/skills/rook-browser
+```
+
+- **Agent Skill:** [`skills/rook-browser/SKILL.md`](skills/rook-browser/SKILL.md)
+- **System Prompt cho LLM:** [`prompts/rook-agent-prompt.md`](prompts/rook-agent-prompt.md) (dán thẳng vào Claude Projects, `.cursorrules` hoặc system prompt)
+- **Tệp ngữ cảnh LLM:** [`llms.txt`](llms.txt)
+
+### Câu lệnh kết nối nhanh với các công cụ AI
+
+```bash
+# Claude Code
+claude mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+
+# OpenAI Codex CLI
+codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --compat-profile standard --profile default
+```
+
+**Claude Desktop / Cursor / Windsurf / Antigravity (`mcpServers` JSON):**
 
 ```json
 {
@@ -198,6 +225,10 @@ Tích hợp trực tiếp với Claude Desktop, Cursor, Windsurf hoặc Antigrav
   }
 }
 ```
+
+### Câu lệnh mẫu dán cho LLM bất kỳ
+
+> Dùng các công cụ MCP của Rook (`rook_*`) để duyệt web: đọc bài bằng `rook_extract_markdown` (tự lọc chữ ẩn Prompt Injection), lấy JSON-LD/OpenGraph/RSS bằng `rook_extract_metadata`, tương tác qua `ref` tươi từ `rook_inspect_a11y(visible_only=true)`, kiểm tra lỗi chặn bằng `rook_diagnose` (báo người dùng khi gặp CAPTCHA/đăng nhập) và đóng phiên bằng `rook_session_close`.
 
 ---
 
@@ -220,4 +251,6 @@ Tích hợp trực tiếp với Claude Desktop, Cursor, Windsurf hoặc Antigrav
 - **Phạm vi benchmark**: Kết quả phản ánh các luồng HTTP cục bộ đồng nhất trên Apple Silicon macOS (tái lập bằng `scripts/`). Trình duyệt desktop còn thực hiện thêm nhiều tác vụ hiển thị toàn phần mà Rook chủ động tối giản cho luồng headless.
 - **Các mốc production còn mở**: Ký mã/notarization Apple Developer ID, hạ tầng cập nhật TUF production, kiểm chứng Linux sandbox trên máy Linux thật và kiểm toán bảo mật độc lập bên thứ ba.
 
-Xem thêm [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) và thư mục [docs/](docs/).
+## Giấy phép (License)
+
+Rook phát hành theo [Giấy phép MIT](LICENSE). Xem thêm [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) và thư mục [docs/](docs/).
