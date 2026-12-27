@@ -2,12 +2,16 @@
 //! Keeps a clean pre-sandboxed `rook-worker` alive between one-shot CLI calls
 //! so macOS `/usr/bin/sandbox-exec` startup (~8.9 ms) is amortized while every
 //! request still executes inside a fresh V8 isolate and full OS sandbox.
+#[cfg(unix)]
 use crate::{profiles::ProfileStore, resources::Service, worker};
-use rook_protocol::{MAX_REQUEST_BYTES, MAX_RESPONSE_BYTES, Request, Response, WorkerCommand};
+#[cfg(unix)]
+use rook_protocol::{MAX_REQUEST_BYTES, MAX_RESPONSE_BYTES, WorkerCommand};
+use rook_protocol::{Request, Response};
 use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+#[cfg(unix)]
 use std::{
     io::{BufReader, Write},
-    path::{Path, PathBuf},
     sync::Arc,
 };
 

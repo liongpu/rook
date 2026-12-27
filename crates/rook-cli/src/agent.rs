@@ -13,9 +13,11 @@ use rook_protocol::{
 };
 use serde::{Deserialize, de::DeserializeOwned};
 use serde_json::{Value, json};
+#[cfg(not(target_os = "windows"))]
+use std::io::Read;
 use std::{
     collections::BTreeMap,
-    io::{self, Read, Write},
+    io::{self, Write},
     sync::Arc,
 };
 
@@ -1131,8 +1133,12 @@ impl Agent {
         profile: Option<crate::profiles::ProfileStore>,
     ) -> Result<Self, String> {
         let mut random = [0u8; 16];
+        #[cfg(not(target_os = "windows"))]
         std::fs::File::open("/dev/urandom")
             .and_then(|mut file| file.read_exact(&mut random))
+            .map_err(|e| format!("cannot initialize session identifiers: {e}"))?;
+        #[cfg(target_os = "windows")]
+        rook_launch::fill_random(&mut random)
             .map_err(|e| format!("cannot initialize session identifiers: {e}"))?;
         let run_id: String = random.iter().map(|byte| format!("{byte:02x}")).collect();
         let broker = rook_net::Broker::new(policy)?;

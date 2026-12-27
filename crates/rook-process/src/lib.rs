@@ -2,9 +2,15 @@
 //! This crate never signals a PID or changes host limits.
 use std::io;
 
+#[cfg(target_os = "linux")]
+#[allow(unsafe_code)]
+mod linux;
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
 mod macos;
+#[cfg(target_os = "windows")]
+#[allow(unsafe_code)]
+mod windows;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Usage {
@@ -21,6 +27,8 @@ pub struct Sampler {
     numerator: u32,
     #[cfg(target_os = "macos")]
     denominator: u32,
+    #[cfg(target_os = "linux")]
+    hz: u64,
 }
 
 impl Sampler {
@@ -33,18 +41,27 @@ impl Sampler {
                 denominator,
             })
         }
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(target_os = "linux")]
+        {
+            let hz = linux::ticks_per_second()?;
+            Ok(Self { hz })
+        }
+        #[cfg(target_os = "windows")]
+        {
+            Ok(Self {})
+        }
+        #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
         Err(io::Error::other("native process usage backend unavailable"))
     }
 
     pub fn read(&self, pid: u32) -> io::Result<Usage> {
-        let pid = i32::try_from(pid)
+        let pid_i32 = i32::try_from(pid)
             .ok()
             .filter(|&pid| pid > 0)
             .ok_or_else(|| io::Error::other("invalid process usage PID"))?;
         #[cfg(target_os = "macos")]
         {
-            let raw = macos::read(pid)?;
+            let raw = macos::read(pid_i32)?;
             Ok(Usage {
                 start: raw.start,
                 cpu_ns: ticks_to_ns(raw.user, raw.system, self.numerator, self.denominator)?,
@@ -53,9 +70,32 @@ impl Sampler {
                 exited: raw.exited,
             })
         }
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(target_os = "linux")]
         {
-            let _ = pid;
+            let raw = linux::read(pid_i32, self.hz)?;
+            Ok(Usage {
+                start: raw.start,
+                cpu_ns: raw.cpu_ns,
+                resident_bytes: raw.resident_bytes,
+                peak_footprint_bytes: raw.peak_footprint_bytes,
+                exited: raw.exited,
+            })
+        }
+        #[cfg(target_os = "windows")]
+        {
+            let _ = pid_i32;
+            let raw = windows::read(pid)?;
+            Ok(Usage {
+                start: raw.start,
+                cpu_ns: raw.cpu_ns,
+                resident_bytes: raw.resident_bytes,
+                peak_footprint_bytes: raw.peak_footprint_bytes,
+                exited: raw.exited,
+            })
+        }
+        #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
+        {
+            let _ = pid_i32;
             Err(io::Error::other("native process usage backend unavailable"))
         }
     }
@@ -81,7 +121,7 @@ mod tests {
         assert!(ticks_to_ns(u64::MAX, 1, 1, 1).is_err());
         assert!(ticks_to_ns(1, 1, 1, 0).is_err());
     }
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "linux", target_os = "windows"))]
     #[test]
     fn actual_process_and_invalid_pid() {
         let sampler = Sampler::new().unwrap();

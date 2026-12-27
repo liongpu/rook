@@ -20,7 +20,7 @@ rook-dom = { path = "../rook-dom" }
 url = "2.5"
 rook-net = { path = "../rook-net" }
 
-[target.'cfg(target_os = "macos")'.dependencies]
+[target.'cfg(unix)'.dependencies]
 rustix = { version = "=0.38.44", default-features = false, features = ["event", "fs", "std"] }
 
 [lints]

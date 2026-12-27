@@ -17,8 +17,10 @@
   },
   "source_files_sha256": {
     "crates/rook-process/Cargo.toml": "c90d73ad5140c97061e0395e31c6aad6d7bbc5ec55de087099dd729dd2716b2a",
-    "crates/rook-process/src/lib.rs": "20896ee566f0484228a42f5000fee3b995c0e244b3f241b185ced467a423dfe7",
-    "crates/rook-process/src/macos.rs": "5592962879a54b72bcb644f4c9d9983d50cda7e6c48d0259ae827770f8520e8e"
+    "crates/rook-process/src/lib.rs": "9efe6b98c534bdad8ad6aadec7d66c4edddb7fe82790d31f4129e1ca3b513657",
+    "crates/rook-process/src/macos.rs": "5592962879a54b72bcb644f4c9d9983d50cda7e6c48d0259ae827770f8520e8e",
+    "crates/rook-process/src/linux.rs": "b14e2d450dea15e194532ed7cde8393e9b156caecb868bc95bfc1efec28a5f11",
+    "crates/rook-process/src/windows.rs": "5309448ec393ab93be51f3bd17685b6314c267f08764ed015faadba543c52462"
   },
   "reference_interfaces": [
     "SDK sys/resource.h rusage_info_v4",

@@ -18,6 +18,7 @@ pub struct SockFilter {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[allow(dead_code)]
 pub enum LinuxArch {
     X86_64,
     Aarch64,
@@ -185,6 +186,116 @@ pub fn build_seccomp_filter(arch: LinuxArch) -> Vec<SockFilter> {
 
 #[cfg(target_os = "linux")]
 #[allow(unsafe_code)]
+pub fn cpu_limits() -> std::io::Result<libc::rlimit> {
+    let mut limits = libc::rlimit {
+        rlim_cur: 0,
+        rlim_max: 0,
+    };
+    if unsafe { libc::getrlimit(libc::RLIMIT_CPU, &mut limits) } != 0 {
+        return Err(std::io::Error::last_os_error());
+    }
+    Ok(limits)
+}
+
+#[cfg(target_os = "linux")]
+#[allow(unsafe_code)]
+fn apply_landlock() -> Result<(), String> {
+    use std::{ffi::CString, fs, io, os::unix::ffi::OsStrExt, path::Path};
+
+    const SYS_LANDLOCK_CREATE_RULESET: libc::c_long = 444;
+    const SYS_LANDLOCK_ADD_RULE: libc::c_long = 445;
+    const SYS_LANDLOCK_RESTRICT_SELF: libc::c_long = 446;
+
+    const LANDLOCK_RULE_PATH_BENEATH: u32 = 1;
+    const LANDLOCK_ACCESS_FS_EXECUTE: u64 = 1 << 0;
+    const LANDLOCK_ACCESS_FS_READ_FILE: u64 = 1 << 2;
+    const LANDLOCK_ACCESS_FS_READ_DIR: u64 = 1 << 3;
+    // ABI v1 full filesystem access mask (bits 0..=12).
+    const LANDLOCK_FS_ABI_V1_ALL: u64 = (1 << 13) - 1;
+
+    #[repr(C)]
+    struct LandlockRulesetAttr {
+        handled_access_fs: u64,
+    }
+
+    #[repr(C, packed)]
+    struct LandlockPathBeneathAttr {
+        allowed_access: u64,
+        parent_fd: i32,
+    }
+
+    let attr = LandlockRulesetAttr {
+        handled_access_fs: LANDLOCK_FS_ABI_V1_ALL,
+    };
+    let ruleset_fd = unsafe {
+        libc::syscall(
+            SYS_LANDLOCK_CREATE_RULESET,
+            &attr as *const LandlockRulesetAttr,
+            std::mem::size_of::<LandlockRulesetAttr>(),
+            0u32,
+        )
+    };
+    if ruleset_fd < 0 {
+        return Err(format!(
+            "Linux Landlock ruleset creation failed: {}",
+            io::Error::last_os_error()
+        ));
+    }
+    let ruleset_fd = ruleset_fd as libc::c_int;
+
+    let extra_readonly = ["/proc/cpuinfo", "/proc/self", "/sys/devices/system/cpu"];
+    for path_str in LANDLOCK_READ_ONLY_PATHS.iter().chain(extra_readonly.iter()) {
+        let path = Path::new(path_str);
+        let Ok(meta) = fs::metadata(path) else {
+            continue;
+        };
+        let Ok(cpath) = CString::new(path.as_os_str().as_bytes()) else {
+            continue;
+        };
+        let fd = unsafe { libc::open(cpath.as_ptr(), libc::O_PATH | libc::O_CLOEXEC) };
+        if fd < 0 {
+            continue;
+        }
+        let allowed = if meta.is_dir() {
+            LANDLOCK_ACCESS_FS_READ_FILE | LANDLOCK_ACCESS_FS_READ_DIR | LANDLOCK_ACCESS_FS_EXECUTE
+        } else {
+            LANDLOCK_ACCESS_FS_READ_FILE
+        };
+        let rule = LandlockPathBeneathAttr {
+            allowed_access: allowed,
+            parent_fd: fd,
+        };
+        let _ = unsafe {
+            libc::syscall(
+                SYS_LANDLOCK_ADD_RULE,
+                ruleset_fd,
+                LANDLOCK_RULE_PATH_BENEATH,
+                &rule as *const LandlockPathBeneathAttr,
+                0u32,
+            )
+        };
+        unsafe {
+            libc::close(fd);
+        }
+    }
+
+    let restricted = unsafe { libc::syscall(SYS_LANDLOCK_RESTRICT_SELF, ruleset_fd, 0u32) };
+    let err = if restricted < 0 {
+        Some(io::Error::last_os_error())
+    } else {
+        None
+    };
+    unsafe {
+        libc::close(ruleset_fd);
+    }
+    if let Some(err) = err {
+        return Err(format!("Linux Landlock restrict_self failed: {err}"));
+    }
+    Ok(())
+}
+
+#[cfg(target_os = "linux")]
+#[allow(unsafe_code)]
 pub fn apply_linux_sandbox() -> Result<(), String> {
     use std::io;
     // 1. Kernel RLIMIT_CPU ceiling (hard kernel fallback to broker watchdog).
@@ -206,7 +317,9 @@ pub fn apply_linux_sandbox() -> Result<(), String> {
             io::Error::last_os_error()
         ));
     }
-    // 3. Apply seccomp-bpf syscall filter.
+    // 3. Apply Landlock LSM read-only filesystem allowlist.
+    apply_landlock()?;
+    // 4. Apply seccomp-bpf syscall filter.
     #[cfg(target_arch = "x86_64")]
     let arch = LinuxArch::X86_64;
     #[cfg(target_arch = "aarch64")]

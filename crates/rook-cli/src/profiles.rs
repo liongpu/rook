@@ -64,7 +64,8 @@ impl ProfileStore {
                     PathBuf::from(env_dir)
                 } else {
                     let home = std::env::var("HOME")
-                        .map_err(|_| "HOME not set; pass --profile-dir explicitly")?;
+                        .or_else(|_| std::env::var("USERPROFILE"))
+                        .map_err(|_| "HOME/USERPROFILE not set; pass --profile-dir explicitly")?;
                     PathBuf::from(home)
                         .join(".config")
                         .join("rook")

@@ -12,7 +12,7 @@ mod transport;
 mod wait_wake;
 mod wire;
 mod worker;
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 mod worker_output;
 use rook_protocol::{MAX_SOURCE_BYTES, Request, Response};
 use std::{

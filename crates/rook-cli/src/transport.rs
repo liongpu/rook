@@ -3,24 +3,24 @@ use crate::agent::Agent;
 use std::io;
 pub(crate) enum Frame {
     Data(Vec<u8>),
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     Deadline,
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 pub(crate) type ClientInput = native::Input<io::Stdin>;
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 impl ClientInput {
     pub(crate) fn stdin() -> Result<Self, String> {
         Self::new(io::stdin()).map_err(|e| format!("initialize broker input: {e}"))
     }
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(unix))]
 pub(crate) struct ClientInput(io::BufReader<io::Stdin>);
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(unix))]
 impl ClientInput {
     pub(crate) fn stdin() -> Result<Self, String> {
         Ok(Self(io::BufReader::new(io::stdin())))
@@ -39,7 +39,7 @@ impl ClientInput {
     }
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 mod native {
     use super::{Agent, Frame, io};
     use rook_protocol::MAX_REQUEST_BYTES;

@@ -18,10 +18,11 @@ pub fn execute(request: &Request) -> Result<Response, String> {
 
 fn sibling() -> Result<PathBuf, String> {
     let current = std::env::current_exe().map_err(|e| e.to_string())?;
+    let name = format!("rook-worker{}", std::env::consts::EXE_SUFFIX);
     current
         .parent()
         .ok_or("cannot find executable directory")?
-        .join("rook-worker")
+        .join(name)
         .canonicalize()
         .map_err(|_| "missing rook-worker beside rook; build/package both executables".into())
 }
@@ -94,7 +95,42 @@ fn spawn_sandboxed(worker: &Path, arguments: &[&str]) -> Result<PipedChild, Stri
         )
         .map_err(|e| format!("cannot launch Linux sandboxed worker: {e}"))
     }
-    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
+    #[cfg(target_os = "windows")]
+    {
+        use std::ffi::CString;
+        let worker_path = worker.to_str().ok_or("worker path must be UTF-8")?;
+        if worker_path.chars().any(char::is_control) {
+            return Err("unsupported worker path".into());
+        }
+        let worker_c = CString::new(worker_path).map_err(|e| e.to_string())?;
+        let arguments = arguments
+            .iter()
+            .map(|value| CString::new(*value))
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|e| e.to_string())?;
+        let argv = arguments
+            .iter()
+            .map(|value| value.as_c_str())
+            .chain([c"--broker-handshake"])
+            .collect::<Vec<_>>();
+        rook_launch::spawn(
+            worker_c.as_c_str(),
+            &argv,
+            &[
+                c"LOCALAPPDATA=C:\\",
+                c"PATH=C:\\Windows\\System32",
+                c"SYSTEMDRIVE=C:",
+                c"SYSTEMROOT=C:\\Windows",
+                c"TEMP=C:\\",
+                c"TMP=C:\\",
+                c"TZ=UTC",
+                c"USERPROFILE=C:\\",
+                c"WINDIR=C:\\Windows",
+            ],
+        )
+        .map_err(|e| format!("cannot launch Windows sandboxed worker: {e}"))
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "linux", target_os = "windows")))]
     {
         let _ = (worker, arguments);
         Err(
@@ -131,7 +167,7 @@ impl Drop for Job {
     }
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 fn read_bootstrap_ready(
     stdout: &mut (impl Read + std::os::fd::AsFd),
     timeout: Duration,
@@ -187,7 +223,12 @@ fn read_bootstrap_ready(
     result.and(restore)
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "windows")]
+fn read_bootstrap_ready(stdout: &mut PipeReader, timeout: Duration) -> Result<(), String> {
+    rook_launch::read_bootstrap_prefix(stdout, rook_protocol::WORKER_BOOTSTRAP_READY, timeout)
+}
+
+#[cfg(not(any(unix, target_os = "windows")))]
 fn read_bootstrap_ready(_: &mut PipeReader, _: Duration) -> Result<(), String> {
     Err("OS sandbox bootstrap backend unavailable".into())
 }
@@ -502,9 +543,9 @@ pub fn sandbox_check() -> Result<(), String> {
 }
 
 pub fn resource_check() -> Result<(), String> {
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(not(unix))]
     return Err("native resource guard backend unsupported".into());
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     {
         use std::os::unix::process::ExitStatusExt;
         let service =
@@ -674,7 +715,7 @@ fn check_worker_rust_heap_limit() -> Result<(), String> {
     Ok(())
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 fn check_worker_rust_heap(
     service: &Arc<crate::resources::Service>,
     healthy: &mut Session,
@@ -747,7 +788,7 @@ fn check_worker_rust_heap(
     }))
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 fn check_worker_pool(
     service: &Arc<crate::resources::Service>,
     healthy: &mut Session,
@@ -1062,16 +1103,23 @@ impl Session {
         let storage = Arc::new(std::sync::Mutex::new(crate::storage::Vault::default()));
         let budget_scope = scope.clone();
         let budget_storage = storage.clone();
-        #[cfg(target_os = "macos")]
+        #[cfg(unix)]
         let diagnostic_wait = {
             let mut diagnostics = crate::worker_output::Diagnostics::new(stderr, exceeded.clone())
                 .map_err(|error| format!("cannot initialize worker diagnostics: {error}"))?;
             Some(Box::new(move |deadline| diagnostics.wait_until(deadline))
                 as crate::resource_guard::DiagnosticWait)
         };
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(not(unix))]
         let diagnostic_wait = {
-            drop(stderr);
+            let stderr_exceeded = exceeded.clone();
+            let stderr_job = job.clone();
+            std::thread::spawn(move || {
+                let _ = read_bounded(stderr, 8192, stderr_exceeded.clone());
+                if stderr_exceeded.load(Ordering::Relaxed) {
+                    kill_job(&stderr_job);
+                }
+            });
             None
         };
         let guard = crate::resource_guard::Guard::start(
@@ -1687,6 +1735,7 @@ fn append_console(console: &mut Vec<String>, response: &mut Response) -> Result<
     Ok(())
 }
 impl Session {
+    #[cfg_attr(not(unix), allow(dead_code))]
     pub fn cookies(&self) -> Arc<rook_net::CookieStore> {
         self.scope
             .lock()
@@ -1845,7 +1894,7 @@ impl Session {
 mod prepared_page_tests {
     use super::*;
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn bootstrap_reads_split_ready_and_preserves_the_next_frame() {
         use rustix::fs::fcntl_getfl;
@@ -1865,7 +1914,7 @@ mod prepared_page_tests {
         write.join().unwrap();
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn bootstrap_rejects_invalid_frame_or_truncated_eof() {
         for bytes in [b"bad ready frame\n".as_slice(), b"rook-".as_slice()] {
@@ -1879,7 +1928,7 @@ mod prepared_page_tests {
         }
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn bootstrap_deadline_still_applies_after_a_partial_read() {
         let (mut reader, mut writer) = std::io::pipe().unwrap();

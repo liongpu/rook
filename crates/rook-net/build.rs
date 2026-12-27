@@ -10,15 +10,21 @@ fn main() {
     ] {
         println!("cargo:rerun-if-changed={}", root.join(n).display());
     }
-    assert!(
-        Command::new("python3")
-            .arg(root.join("scripts/verify_psl.py"))
-            .arg("--check")
-            .status()
-            .expect("PSL verifier unavailable")
-            .success(),
-        "PSL provenance gate failed"
-    );
+    println!("cargo:rerun-if-env-changed=ROOK_SKIP_PYTHON_VERIFY");
+    if env::var_os("ROOK_SKIP_PYTHON_VERIFY").is_none() {
+        let script = root.join("scripts/verify_psl.py");
+        let ok = ["python3", "python"].iter().any(|bin| {
+            Command::new(bin)
+                .arg(&script)
+                .arg("--check")
+                .status()
+                .is_ok_and(|s| s.success())
+        });
+        assert!(
+            ok,
+            "PSL provenance gate failed (install python3 or set ROOK_SKIP_PYTHON_VERIFY=1 for pre-verified trees)"
+        );
+    }
     let data =
         fs::read_to_string(root.join("crates/rook-net/data/public_suffix_list.dat")).unwrap();
     let mut groups: [BTreeSet<String>; 3] = Default::default();

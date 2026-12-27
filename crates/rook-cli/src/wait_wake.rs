@@ -10,7 +10,7 @@ pub(crate) struct WaitWake(Arc<Mutex<WakeState>>);
 struct WakeState {
     completed: u64,
     armed: Option<(u64, wire::Sender)>,
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     idle: Option<Arc<std::io::PipeWriter>>,
 }
 
@@ -25,11 +25,11 @@ impl WakeState {
                 |bytes, _| writer.try_send(bytes),
             );
         }
-        #[cfg(target_os = "macos")]
+        #[cfg(unix)]
         self.signal_idle();
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     fn signal_idle(&mut self) {
         if let Some(pipe) = self.idle.take() {
             // A full nonblocking pipe already has a readable wake byte.
@@ -60,7 +60,7 @@ impl WaitWake {
         ArmedWaitWake(&self.0)
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     pub(crate) fn arm_idle(
         &self,
         consumed: u64,
@@ -83,10 +83,10 @@ impl Drop for ArmedWaitWake<'_> {
     }
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 pub(crate) struct ArmedIdleWake<'a>(&'a Mutex<WakeState>);
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 impl Drop for ArmedIdleWake<'_> {
     fn drop(&mut self) {
         self.0.lock().unwrap_or_else(|p| p.into_inner()).idle = None;
@@ -97,7 +97,7 @@ impl Drop for ArmedIdleWake<'_> {
 mod tests {
     use super::*;
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn idle_wakes_cover_pre_arm_events_and_coalesce_until_rearmed() {
         let wake = WaitWake::default();
