@@ -230,6 +230,42 @@ impl Policy {
             .insert(url.origin().ascii_serialization());
         Ok(())
     }
+    pub fn validate_proxy_target(&self, url: &Url) -> Result<()> {
+        checked_url(url.as_str())?;
+        let local = self
+            .loopback_origins
+            .contains(&url.origin().ascii_serialization());
+        if !local && !matches!(url.port_or_known_default(), Some(80 | 443)) {
+            return Err("public navigation port is not allowed in this milestone".into());
+        }
+        match url.host().ok_or("URL host missing")? {
+            Host::Ipv4(ip) => {
+                let ip = canonical_ip(IpAddr::V4(ip));
+                if !(public_ip(ip) || (local && ip.is_loopback())) {
+                    return Err("network policy blocked a non-public address via proxy".into());
+                }
+            }
+            Host::Ipv6(ip) => {
+                let ip = canonical_ip(IpAddr::V6(ip));
+                if !(public_ip(ip) || (local && ip.is_loopback())) {
+                    return Err("network policy blocked a non-public address via proxy".into());
+                }
+            }
+            Host::Domain(domain) => {
+                let lower = domain.trim_end_matches('.').to_ascii_lowercase();
+                let is_local_name = lower == "localhost"
+                    || lower.ends_with(".localhost")
+                    || lower.ends_with(".local")
+                    || lower.ends_with(".internal")
+                    || lower == "metadata.google.internal";
+                if is_local_name && !local {
+                    return Err("network policy blocked local/internal domain via proxy".into());
+                }
+            }
+        }
+        Ok(())
+    }
+
     pub fn validate(&self, url: &Url, addresses: &[SocketAddr]) -> Result<()> {
         checked_url(url.as_str())?;
         if addresses.is_empty() || addresses.len() > 64 {
@@ -816,6 +852,7 @@ impl Broker {
                     .checked_sub(started.elapsed())
                     .ok_or("navigation deadline exceeded")?;
                 let (st, hdrs, body_bytes) = if let Some(proxy) = &self.policy.proxy {
+                    self.policy.validate_proxy_target(&url)?;
                     let pr = proxy_transport::send_via_proxy(
                         proxy,
                         &self.tls,

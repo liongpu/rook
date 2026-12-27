@@ -554,10 +554,31 @@ fn is_statically_excluded(node: &Node) -> bool {
     false
 }
 
+/// Strip invisible Unicode smuggling characters (Unicode Tag block U+E0000..U+E007F,
+/// Bidi override/isolate controls, and zero-width stealth characters) so hidden
+/// prompt injections cannot sneak past layout checks inside visible text nodes.
+fn strip_invisible_unicode(input: &str) -> String {
+    input
+        .chars()
+        .filter(|&c| {
+            !matches!(
+                c,
+                '\u{200B}'..='\u{200F}'
+                    | '\u{202A}'..='\u{202E}'
+                    | '\u{2060}'..='\u{2064}'
+                    | '\u{2066}'..='\u{2069}'
+                    | '\u{FEFF}'
+                    | '\u{E0000}'..='\u{E007F}'
+            )
+        })
+        .collect()
+}
+
 fn normalize_markdown(raw: &str) -> String {
-    let mut out = String::with_capacity(raw.len());
+    let sanitized = strip_invisible_unicode(raw);
+    let mut out = String::with_capacity(sanitized.len());
     let mut blank_run = 0usize;
-    for line in raw.lines() {
+    for line in sanitized.lines() {
         let trimmed_end = line.trim_end();
         if trimmed_end.is_empty() {
             if !out.is_empty() {
@@ -581,6 +602,15 @@ fn normalize_markdown(raw: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn strips_unicode_tag_ascii_smuggling_and_bidi_overrides() {
+        let smuggled =
+            "Hello\u{E0049}\u{E0067}\u{E006E}\u{E006F}\u{E0072}\u{E0065}\u{202E}\u{200B} World";
+        let doc = Document::parse(&format!("<html><body><p>{smuggled}</p></body></html>")).unwrap();
+        let extracted = doc.extract_markdown(None, &BTreeSet::new()).unwrap();
+        assert_eq!(extracted.markdown, "Hello World");
+    }
 
     #[test]
     fn extracts_headings_links_lists_tables_and_strips_hidden() {

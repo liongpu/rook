@@ -58,6 +58,11 @@ pub fn default_socket_path() -> PathBuf {
     {
         return PathBuf::from(path);
     }
+    if let Ok(runtime_dir) = std::env::var("XDG_RUNTIME_DIR")
+        && !runtime_dir.is_empty()
+    {
+        return PathBuf::from(runtime_dir).join("rook").join("daemon.sock");
+    }
     let tmp = std::env::temp_dir();
     let user = std::env::var("USER").unwrap_or_else(|_| "user".into());
     let clean_user: String = user
@@ -65,17 +70,30 @@ pub fn default_socket_path() -> PathBuf {
         .filter(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-')
         .take(32)
         .collect();
-    tmp.join(format!("rook-daemon-{clean_user}.sock"))
+    tmp.join(format!("rook-daemon-{clean_user}"))
+        .join("daemon.sock")
 }
 
 #[cfg(unix)]
 pub fn serve(socket_path: &Path, policy: rook_net::Policy) -> Result<(), String> {
     use std::os::unix::{fs::PermissionsExt, net::UnixListener};
-    if socket_path.exists() {
-        let _ = std::fs::remove_file(socket_path);
-    }
     if let Some(parent) = socket_path.parent() {
+        if let Ok(meta) = std::fs::symlink_metadata(parent)
+            && meta.file_type().is_symlink()
+        {
+            return Err("refusing to bind daemon socket inside a symlink directory".into());
+        }
         std::fs::create_dir_all(parent).map_err(|e| format!("create daemon socket dir: {e}"))?;
+        // Lock parent directory to owner-only (0700) BEFORE binding socket so no
+        // other local user can race bind() -> chmod(0600).
+        std::fs::set_permissions(parent, std::fs::Permissions::from_mode(0o700))
+            .map_err(|e| format!("chmod 0700 daemon socket dir: {e}"))?;
+    }
+    if let Ok(meta) = std::fs::symlink_metadata(socket_path) {
+        if meta.file_type().is_symlink() {
+            return Err("refusing to overwrite symlink at daemon socket path".into());
+        }
+        let _ = std::fs::remove_file(socket_path);
     }
     let listener =
         UnixListener::bind(socket_path).map_err(|e| format!("bind daemon socket: {e}"))?;

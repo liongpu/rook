@@ -85,9 +85,11 @@ impl ProfileStore {
     }
 
     fn load_or_create_key(&self) -> Result<[u8; 32], String> {
+        reject_symlink(&self.dir, "profile directory")?;
         fs::create_dir_all(&self.dir).map_err(|e| format!("create profile dir: {e}"))?;
         set_dir_mode(&self.dir)?;
         let path = self.key_path();
+        reject_symlink(&path, "profile key")?;
         if path.exists() {
             let bytes = fs::read(&path).map_err(|e| format!("read profile key: {e}"))?;
             let key: [u8; 32] = bytes
@@ -107,6 +109,7 @@ impl ProfileStore {
         vault: &mut crate::storage::Vault,
     ) -> Result<bool, String> {
         let path = self.profile_path();
+        reject_symlink(&path, "profile file")?;
         if !path.exists() {
             return Ok(false);
         }
@@ -177,10 +180,23 @@ impl ProfileStore {
     }
 }
 
+fn reject_symlink(path: &Path, label: &str) -> Result<(), String> {
+    if let Ok(meta) = fs::symlink_metadata(path)
+        && meta.file_type().is_symlink()
+    {
+        return Err(format!("refusing symlink for {label}"));
+    }
+    Ok(())
+}
+
 fn atomic_write_0600(path: &Path, data: &[u8]) -> Result<(), String> {
+    reject_symlink(path, "profile target")?;
     let parent = path.parent().ok_or("missing profile parent directory")?;
+    reject_symlink(parent, "profile parent directory")?;
+    let nonce = profile_crypto::generate_key()?;
+    let suffix: String = nonce[..8].iter().map(|b| format!("{b:02x}")).collect();
     let tmp = parent.join(format!(
-        ".{}.tmp.{}",
+        ".{}.tmp.{}.{suffix}",
         path.file_name()
             .and_then(|n| n.to_str())
             .unwrap_or("profile"),
@@ -190,8 +206,7 @@ fn atomic_write_0600(path: &Path, data: &[u8]) -> Result<(), String> {
     {
         use std::os::unix::fs::OpenOptionsExt;
         let mut file = fs::OpenOptions::new()
-            .create(true)
-            .truncate(true)
+            .create_new(true)
             .write(true)
             .mode(0o600)
             .open(&tmp)
@@ -202,8 +217,11 @@ fn atomic_write_0600(path: &Path, data: &[u8]) -> Result<(), String> {
     }
     #[cfg(not(unix))]
     {
-        let mut file =
-            fs::File::create(&tmp).map_err(|e| format!("create profile temp file: {e}"))?;
+        let mut file = fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(&tmp)
+            .map_err(|e| format!("create profile temp file: {e}"))?;
         file.write_all(data)
             .and_then(|_| file.sync_all())
             .map_err(|e| format!("write profile temp file: {e}"))?;
