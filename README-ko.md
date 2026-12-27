@@ -35,12 +35,12 @@ Chromium이나 Playwright 래퍼가 아닌 순수 Rust HTML5 파서, 아레나 D
 ## 벤치마크
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 벤치마크" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 벤치마크" width="100%" />
 </div>
 
 ### 주요 브라우저 비교 (Apple Silicon macOS)
 
-동일한 로컬 HTTP 워크플로우 6종(CSS 캐스케이드, DOM 속성 조회, `MutationObserver`, 브라우저당 288회 실행)에서 `psutil`로 전체 프로세스 트리 CPU와 RSS를 측정했습니다. Rook은 모든 회차에서 macOS `sandbox-exec`와 V8 Heap Sandbox를 활성화했습니다.
+동일한 로컬 HTTP 워크플로우 6종(CSS 캐스케이드, DOM 속성 조회, `MutationObserver`, 브라우저당 288회 실행)에서 전체 프로세스 트리 CPU와 RSS를 측정했습니다. Rook은 모든 회차에서 macOS `sandbox-exec`와 V8 Heap Sandbox를 활성화했습니다.
 
 | 브라우저 | 프로토콜 | 정확도 | 중앙값 p50 | 중앙값 p95 | 중앙값 CPU | 중앙값 RSS | 처리량 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,8 +48,9 @@ Chromium이나 Playwright 래퍼가 아닌 순수 Rust HTML5 파서, 아레나 D
 | **Mozilla Firefox 162.0.2** | WebDriver BiDi | 288 / 288 | 9.34 ms *(1.8배)* | 16.20 ms *(2.6배)* | 23.86 ms *(4.8배)* | 1,824.8 MiB *(60배)* | 128.1 wf/s |
 | **Google Chrome 159.0** | CDP Pipe | 288 / 288 | 10.62 ms *(2.1배)* | 14.06 ms *(2.2배)* | 25.38 ms *(5.2배)* | 1,090.0 MiB *(36배)* | 124.4 wf/s |
 | **Opera 142.0** | CDP Pipe | 288 / 288 | 12.62 ms *(2.5배)* | 17.94 ms *(2.8배)* | 36.91 ms *(7.5배)* | 2,279.0 MiB *(75배)* | 91.7 wf/s |
+| **Apple Safari 27.3.1** | WebDriver (`safaridriver`) | 288 / 288 | 22.55 ms *(4.5배)* | 37.66 ms *(6.0배)* | 50.00 ms *(10.2배)* | 307.5 MiB *(10.1배)* | 39.2 wf/s |
 
-*Safari 참고: Safari 27.3(`safaridriver`)은 Safari 개발자 설정에서 "원격 자동화 허용"을 수동으로 켜야 WebDriver 세션이 생성되므로 무인 자동 측정에서 제외했습니다.*
+*Safari 참고: Safari는 헤드리스 모드가 없어 원격 자동화를 켠 뒤 `safaridriver`로 표시되는 WebKit 창을 측정했습니다(RSS는 `Safari.app`, `safaridriver`, `com.apple.WebKit.*` 합계).*
 
 - **지속 검증**: Rust 테스트 **533/533** · Clippy `-D warnings` **0건** · E2E 통합 **115/115** · MCP `2024-11-05` **65/65** · Fetch/CORS **42/42** · 샌드박스 프로브 **25/25** · 퍼징 **500/500** (크래시 0건).
 

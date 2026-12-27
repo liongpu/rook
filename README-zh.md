@@ -35,12 +35,12 @@
 ## 基准测试
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 基准对比" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 基准对比" width="100%" />
 </div>
 
 ### 主流浏览器对比（Apple Silicon macOS）
 
-在 6 个相同的本地 HTTP 工作流（CSS 级联、DOM 属性查询与 `MutationObserver`，每个浏览器共 288 轮）中，使用 `psutil` 统计完整进程树 CPU 与 RSS 内存；Rook 全程启用 macOS `sandbox-exec` 与 V8 Heap Sandbox：
+在 6 个相同的本地 HTTP 工作流（CSS 级联、DOM 属性查询与 `MutationObserver`，每个浏览器共 288 轮）中统计完整进程树 CPU 与 RSS 内存；Rook 全程启用 macOS `sandbox-exec` 与 V8 Heap Sandbox：
 
 | 浏览器 | 协议 | 正确率 | 中位 p50 | 中位 p95 | 中位进程树 CPU | 中位进程树 RSS | 串行吞吐量 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,8 +48,9 @@
 | **Mozilla Firefox 162.0.2** | WebDriver BiDi | 288 / 288 | 9.34 ms *(1.8×)* | 16.20 ms *(2.6×)* | 23.86 ms *(4.8×)* | 1,824.8 MiB *(60×)* | 128.1 wf/s |
 | **Google Chrome 159.0** | CDP Pipe | 288 / 288 | 10.62 ms *(2.1×)* | 14.06 ms *(2.2×)* | 25.38 ms *(5.2×)* | 1,090.0 MiB *(36×)* | 124.4 wf/s |
 | **Opera 142.0** | CDP Pipe | 288 / 288 | 12.62 ms *(2.5×)* | 17.94 ms *(2.8×)* | 36.91 ms *(7.5×)* | 2,279.0 MiB *(75×)* | 91.7 wf/s |
+| **Apple Safari 27.3.1** | WebDriver (`safaridriver`) | 288 / 288 | 22.55 ms *(4.5×)* | 37.66 ms *(6.0×)* | 50.00 ms *(10.2×)* | 307.5 MiB *(10.1×)* | 39.2 wf/s |
 
-*Safari 说明：Safari 27.3（`safaridriver`）需在 Safari 开发者设置中手动启用“允许远程自动化”，因此未纳入无人值守自动测试。*
+*Safari 说明：Safari 无无头模式，因此 `safaridriver` 在开启远程自动化后驱动可见 WebKit 窗口，RSS 统计涵盖 `Safari.app`、`safaridriver` 及 `com.apple.WebKit.*` 进程。*
 
 - **持续验证**：**533/533** Rust 工作区测试 · **0** Clippy 告警 · **115/115** 端到端集成测试 · **65/65** MCP `2024-11-05` 兼容测试 · **42/42** Fetch/CORS 测试 · **25/25** 沙箱探针 · **500/500** 模糊测试（0 崩溃）。
 

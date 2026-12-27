@@ -49,12 +49,12 @@ Instead of wrapping Chromium, WebKit, or Playwright, Rook implements its own HTM
 ## Benchmarks
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 Benchmark" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 Benchmark" width="100%" />
 </div>
 
 ### Mainstream Browser Comparison (Apple Silicon macOS)
 
-Measured across 6 matched local HTTP workflows covering CSS cascade (`cascade-3`, `cascade-1539`), DOM attribute/inventory queries (`inventory-3`, `inventory-195`), and `MutationObserver` (`observer-3`, `observer-195`). Each browser runs 288 workflows (15 timing trials, 3 RSS memory trials, and 3 throughput batches of 10 per profile) with full process-tree CPU and RSS accounting via `psutil`. Rook runs with macOS `sandbox-exec` and V8 Heap Sandbox active on every trial.
+Measured across 6 matched local HTTP workflows covering CSS cascade (`cascade-3`, `cascade-1539`), DOM attribute/inventory queries (`inventory-3`, `inventory-195`), and `MutationObserver` (`observer-3`, `observer-195`). Each browser runs 288 workflows (15 timing trials, 3 RSS memory trials, and 3 throughput batches of 10 per profile) with full process-tree CPU and RSS accounting. Rook runs with macOS `sandbox-exec` and V8 Heap Sandbox active on every trial.
 
 | Browser | Protocol | Correctness | Median p50 | Median p95 | Median Tree CPU | Median Tree RSS | Throughput |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -62,22 +62,23 @@ Measured across 6 matched local HTTP workflows covering CSS cascade (`cascade-3`
 | **Mozilla Firefox 162.0.2** | WebDriver BiDi | 288 / 288 | 9.34 ms *(1.8×)* | 16.20 ms *(2.6×)* | 23.86 ms *(4.8×)* | 1,824.8 MiB *(60×)* | 128.1 wf/s |
 | **Google Chrome 159.0** | CDP Pipe | 288 / 288 | 10.62 ms *(2.1×)* | 14.06 ms *(2.2×)* | 25.38 ms *(5.2×)* | 1,090.0 MiB *(36×)* | 124.4 wf/s |
 | **Opera 142.0** | CDP Pipe | 288 / 288 | 12.62 ms *(2.5×)* | 17.94 ms *(2.8×)* | 36.91 ms *(7.5×)* | 2,279.0 MiB *(75×)* | 91.7 wf/s |
+| **Apple Safari 27.3.1** | WebDriver (`safaridriver`) | 288 / 288 | 22.55 ms *(4.5×)* | 37.66 ms *(6.0×)* | 50.00 ms *(10.2×)* | 307.5 MiB *(10.1×)* | 39.2 wf/s |
 
 <details>
-<summary>Per-workflow breakdown across all 6 profiles</summary>
+<summary>Per-workflow breakdown across all 6 profiles (5 browsers)</summary>
 
-| Workflow | Rook p50 / RSS / wf/s | Chrome 159 p50 / RSS / wf/s | Firefox 162 p50 / RSS / wf/s | Opera 142 p50 / RSS / wf/s |
-| :--- | :---: | :---: | :---: | :---: |
-| `cascade-3` | **3.83 ms** · **30.1 MiB** · **313.8/s** | 12.04 ms · 1,089.5 MiB · 127.7/s | 9.31 ms · 1,812.7 MiB · 135.3/s | 11.74 ms · 2,371.2 MiB · 97.0/s |
-| `cascade-1539` | **9.83 ms** · **41.3 MiB** · **103.2/s** | 18.45 ms · 1,158.1 MiB · 52.2/s | 12.77 ms · 1,866.1 MiB · 76.9/s | 25.06 ms · 2,373.5 MiB · 39.1/s |
-| `inventory-3` | **3.49 ms** · **27.4 MiB** · **387.3/s** | 8.06 ms · 1,084.0 MiB · 163.9/s | 8.42 ms · 1,751.4 MiB · 166.8/s | 12.58 ms · 2,256.0 MiB · 117.2/s |
-| `inventory-195` | **6.29 ms** · **32.0 MiB** · **170.3/s** | 10.51 ms · 1,105.8 MiB · 117.0/s | 8.60 ms · 1,836.9 MiB · 128.8/s | 13.03 ms · 2,281.8 MiB · 86.4/s |
-| `observer-3` | **3.64 ms** · **27.8 MiB** · **309.7/s** | 10.72 ms · 1,090.6 MiB · 133.0/s | 9.37 ms · 1,879.8 MiB · 127.5/s | 11.68 ms · 2,276.1 MiB · 103.7/s |
-| `observer-195` | **6.77 ms** · **30.7 MiB** · **150.0/s** | 9.46 ms · 950.0 MiB · 121.1/s | 10.60 ms · 1,753.7 MiB · 126.6/s | 12.67 ms · 1,863.6 MiB · 86.1/s |
+| Workflow | Rook p50 / RSS / wf/s | Chrome 159 p50 / RSS / wf/s | Firefox 162 p50 / RSS / wf/s | Opera 142 p50 / RSS / wf/s | Safari 27.3.1 p50 / RSS / wf/s |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `cascade-3` | **3.83 ms** · **30.1 MiB** · **313.8/s** | 12.04 ms · 1,089.5 MiB · 127.7/s | 9.31 ms · 1,812.7 MiB · 135.3/s | 11.74 ms · 2,371.2 MiB · 97.0/s | 23.36 ms · 260.2 MiB · 39.2/s |
+| `cascade-1539` | **9.83 ms** · **41.3 MiB** · **103.2/s** | 18.45 ms · 1,158.1 MiB · 52.2/s | 12.77 ms · 1,866.1 MiB · 76.9/s | 25.06 ms · 2,373.5 MiB · 39.1/s | 32.13 ms · 306.6 MiB · 27.4/s |
+| `inventory-3` | **3.49 ms** · **27.4 MiB** · **387.3/s** | 8.06 ms · 1,084.0 MiB · 163.9/s | 8.42 ms · 1,751.4 MiB · 166.8/s | 12.58 ms · 2,256.0 MiB · 117.2/s | 25.45 ms · 308.4 MiB · 39.9/s |
+| `inventory-195` | **6.29 ms** · **32.0 MiB** · **170.3/s** | 10.51 ms · 1,105.8 MiB · 117.0/s | 8.60 ms · 1,836.9 MiB · 128.8/s | 13.03 ms · 2,281.8 MiB · 86.4/s | 19.07 ms · 318.6 MiB · 41.1/s |
+| `observer-3` | **3.64 ms** · **27.8 MiB** · **309.7/s** | 10.72 ms · 1,090.6 MiB · 133.0/s | 9.37 ms · 1,879.8 MiB · 127.5/s | 11.68 ms · 2,276.1 MiB · 103.7/s | 19.11 ms · 311.0 MiB · 39.3/s |
+| `observer-195` | **6.77 ms** · **30.7 MiB** · **150.0/s** | 9.46 ms · 950.0 MiB · 121.1/s | 10.60 ms · 1,753.7 MiB · 126.6/s | 12.67 ms · 1,863.6 MiB · 86.1/s | 21.74 ms · 281.4 MiB · 35.9/s |
 
 </details>
 
-*Note on Safari: Safari 27.3 (`safaridriver`) requires manually enabling "Allow Remote Automation" in Safari Developer Settings before WebDriver sessions can start, so it was excluded from unattended automated runs.*
+*Note on Safari 27.3.1: Safari has no headless mode, so `safaridriver` drives a visible WebKit window over W3C WebDriver (with Remote Automation enabled); its process-tree RSS sums `Safari.app`, `safaridriver`, and `com.apple.WebKit.*` helpers.*
 
 ### Feature Comparison vs. Playwright + Mainstream Browsers
 
