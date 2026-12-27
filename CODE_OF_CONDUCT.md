@@ -7,4 +7,4 @@ We are committed to providing a welcoming, respectful, and harassment-free commu
 - Focus on verifiable facts, reproducible benchmarks, and sound engineering.
 - Respect maintainers' and contributors' privacy and time.
 
-Unacceptable behavior—including harassment, personal attacks, doxxing, or publishing private information—will result in removal from project spaces. Please report concerns privately to the repository maintainers.
+Unacceptable behavior, including harassment, personal attacks, doxxing, or publishing private information, will result in removal from project spaces. Please report concerns privately to the repository maintainers.

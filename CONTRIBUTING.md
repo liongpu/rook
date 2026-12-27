@@ -1,14 +1,14 @@
 # Contributing to Rook
 
-Thank you for your interest in contributing to Rook. Every change—whether from maintainers or external contributors—follows a pull-request workflow so `main` stays clean, tested, and auditable.
+Thank you for your interest in contributing to Rook. Every change, whether from maintainers or external contributors, follows a pull-request workflow so `main` stays clean, tested, and auditable.
 
 ## Branch & Pull Request Workflow
 
 1. **Fork the repository** (for external contributors) or **create a new branch** from `main`:
-   - `feat/<short-name>` for new features
-   - `fix/<short-name>` for bug fixes
-   - `docs/<short-name>` for documentation updates
-   - `perf/<short-name>` for performance improvements
+  - `feat/<short-name>` for new features
+  - `fix/<short-name>` for bug fixes
+  - `docs/<short-name>` for documentation updates
+  - `perf/<short-name>` for performance improvements
 2. **Never push directly to `main`.** Direct pushes, force-pushes, and branch deletions on `main` are blocked by repository branch protection.
 3. **Keep commits focused and descriptive** using Semantic Versioning (`MAJOR.MINOR.PATCH`) and conventional prefixes (`feat:`, `fix:`, `perf:`, `docs:`, `chore:`).
 4. **Never commit sensitive data**: API keys, tokens, `.env` files, private SSH keys, certificates, or `.rkp` browser profiles must never be tracked.

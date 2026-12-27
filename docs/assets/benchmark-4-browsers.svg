@@ -1,134 +1,134 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 Benchmark">
-  <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#F8FAFC"/>
-    </linearGradient>
-    <linearGradient id="rookBlue" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1A73E8"/>
-      <stop offset="100%" stop-color="#0071E3"/>
-    </linearGradient>
-    <linearGradient id="rookEmerald" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#10B981"/>
-    </linearGradient>
-  </defs>
+ <defs>
+  <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#FFFFFF"/>
+   <stop offset="100%" stop-color="#F8FAFC"/>
+  </linearGradient>
+  <linearGradient id="rookBlue" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0%" stop-color="#1A73E8"/>
+   <stop offset="100%" stop-color="#0071E3"/>
+  </linearGradient>
+  <linearGradient id="rookEmerald" x1="0" y1="0" x2="1" y2="0">
+   <stop offset="0%" stop-color="#059669"/>
+   <stop offset="100%" stop-color="#10B981"/>
+  </linearGradient>
+ </defs>
 
-  <!-- Outer White Card -->
-  <rect x="0.75" y="0.75" width="1118.5" height="558.5" rx="18" fill="url(#cardBg)" stroke="#E5E7EB" stroke-width="1.5"/>
+ <!-- Outer White Card -->
+ <rect x="0.75" y="0.75" width="1118.5" height="558.5" rx="18" fill="url(#cardBg)" stroke="#E5E7EB" stroke-width="1.5"/>
 
-  <!-- Header -->
-  <text x="36" y="44" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">Headless Automation Benchmark — Rook vs. Mainstream Browsers</text>
-  <text x="36" y="67" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Apple Silicon macOS · 6 matched DOM/CSS/MutationObserver workflows (288 runs/browser · 100% pass across all 4 engines)</text>
-  <rect x="926" y="24" width="158" height="30" rx="15" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="1005" y="43.5" text-anchor="middle" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">ROOK 1.0.0 · STRICT</text>
+ <!-- Header -->
+ <text x="36" y="44" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.3">Headless Automation Benchmark: Rook vs. Mainstream Browsers</text>
+ <text x="36" y="67" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Apple Silicon macOS · 6 matched DOM/CSS/MutationObserver workflows (288 runs/browser · 100% pass across all 4 engines)</text>
+ <rect x="926" y="24" width="158" height="30" rx="15" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+ <text x="1005" y="43.5" text-anchor="middle" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">ROOK 1.0.0 · STRICT</text>
 
-  <!-- Panel 1: Memory Footprint (Top Left) -->
-  <rect x="32" y="90" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="52" y="118" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Memory Footprint (Median Tree RSS)</text>
-  <text x="52" y="136" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Lower is better · 36× less than Chrome, 60× less than Firefox, 75× less than Opera</text>
+ <!-- Panel 1: Memory Footprint (Top Left) -->
+ <rect x="32" y="90" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+ <text x="52" y="118" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Memory Footprint (Median Tree RSS)</text>
+ <text x="52" y="136" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Lower is better · 36× less than Chrome, 60× less than Firefox, 75× less than Opera</text>
 
-  <!-- Rook -->
-  <text x="52" y="170" fill="#1A73E8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
-  <rect x="148" y="157" width="8" height="18" rx="4" fill="url(#rookBlue)"/>
-  <text x="166" y="170" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">30.4 MiB</text>
-  <rect x="242" y="156" width="102" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="293" y="170" text-anchor="middle" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">36–75× SMALLER</text>
+ <!-- Rook -->
+ <text x="52" y="170" fill="#1A73E8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
+ <rect x="148" y="157" width="8" height="18" rx="4" fill="url(#rookBlue)"/>
+ <text x="166" y="170" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">30.4 MiB</text>
+ <rect x="242" y="156" width="102" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+ <text x="293" y="170" text-anchor="middle" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">36–75× SMALLER</text>
 
-  <!-- Chrome -->
-  <text x="52" y="206" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
-  <rect x="148" y="193" width="134" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="292" y="206" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">1,090.0 MiB</text>
+ <!-- Chrome -->
+ <text x="52" y="206" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
+ <rect x="148" y="193" width="134" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="292" y="206" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">1,090.0 MiB</text>
 
-  <!-- Firefox -->
-  <text x="52" y="242" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
-  <rect x="148" y="229" width="224" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="382" y="242" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">1,824.8 MiB</text>
+ <!-- Firefox -->
+ <text x="52" y="242" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
+ <rect x="148" y="229" width="224" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="382" y="242" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">1,824.8 MiB</text>
 
-  <!-- Opera -->
-  <text x="52" y="278" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
-  <rect x="148" y="265" width="280" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="438" y="278" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">2,279.0 MiB</text>
+ <!-- Opera -->
+ <text x="52" y="278" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
+ <rect x="148" y="265" width="280" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="438" y="278" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">2,279.0 MiB</text>
 
-  <!-- Panel 2: Median Workflow Latency p50 (Top Right) -->
-  <rect x="572" y="90" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="592" y="118" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Workflow Latency (Median p50)</text>
-  <text x="592" y="136" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Lower is better · 1.8×–2.5× lower median latency across all 6 workflows</text>
+ <!-- Panel 2: Median Workflow Latency p50 (Top Right) -->
+ <rect x="572" y="90" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+ <text x="592" y="118" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Workflow Latency (Median p50)</text>
+ <text x="592" y="136" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Lower is better · 1.8×–2.5× lower median latency across all 6 workflows</text>
 
-  <!-- Rook -->
-  <text x="592" y="170" fill="#1A73E8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
-  <rect x="688" y="157" width="112" height="18" rx="4" fill="url(#rookBlue)"/>
-  <text x="810" y="170" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">5.06 ms</text>
-  <rect x="880" y="156" width="106" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="933" y="170" text-anchor="middle" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">1.8–2.5× FASTER</text>
+ <!-- Rook -->
+ <text x="592" y="170" fill="#1A73E8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
+ <rect x="688" y="157" width="112" height="18" rx="4" fill="url(#rookBlue)"/>
+ <text x="810" y="170" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">5.06 ms</text>
+ <rect x="880" y="156" width="106" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+ <text x="933" y="170" text-anchor="middle" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">1.8–2.5× FASTER</text>
 
-  <!-- Firefox -->
-  <text x="592" y="206" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
-  <rect x="688" y="193" width="207" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="905" y="206" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">9.34 ms</text>
+ <!-- Firefox -->
+ <text x="592" y="206" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
+ <rect x="688" y="193" width="207" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="905" y="206" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">9.34 ms</text>
 
-  <!-- Chrome -->
-  <text x="592" y="242" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
-  <rect x="688" y="229" width="236" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="934" y="242" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">10.62 ms</text>
+ <!-- Chrome -->
+ <text x="592" y="242" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
+ <rect x="688" y="229" width="236" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="934" y="242" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">10.62 ms</text>
 
-  <!-- Opera -->
-  <text x="592" y="278" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
-  <rect x="688" y="265" width="280" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="978" y="278" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">12.62 ms</text>
+ <!-- Opera -->
+ <text x="592" y="278" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
+ <rect x="688" y="265" width="280" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="978" y="278" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">12.62 ms</text>
 
-  <!-- Panel 3: CPU per Workflow (Bottom Left) -->
-  <rect x="32" y="316" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="52" y="344" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">CPU Time per Workflow (Median Tree CPU)</text>
-  <text x="52" y="362" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Lower is better · 4.8×–7.5× lower total process-tree CPU usage</text>
+ <!-- Panel 3: CPU per Workflow (Bottom Left) -->
+ <rect x="32" y="316" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+ <text x="52" y="344" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">CPU Time per Workflow (Median Tree CPU)</text>
+ <text x="52" y="362" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Lower is better · 4.8×–7.5× lower total process-tree CPU usage</text>
 
-  <!-- Rook -->
-  <text x="52" y="396" fill="#059669" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
-  <rect x="148" y="383" width="38" height="18" rx="4" fill="url(#rookEmerald)"/>
-  <text x="196" y="396" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">4.92 ms</text>
-  <rect x="266" y="382" width="110" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="321" y="396" text-anchor="middle" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">5.2× LESS CPU</text>
+ <!-- Rook -->
+ <text x="52" y="396" fill="#059669" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
+ <rect x="148" y="383" width="38" height="18" rx="4" fill="url(#rookEmerald)"/>
+ <text x="196" y="396" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">4.92 ms</text>
+ <rect x="266" y="382" width="110" height="20" rx="10" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+ <text x="321" y="396" text-anchor="middle" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">5.2× LESS CPU</text>
 
-  <!-- Firefox -->
-  <text x="52" y="432" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
-  <rect x="148" y="419" width="181" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="339" y="432" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">23.86 ms</text>
+ <!-- Firefox -->
+ <text x="52" y="432" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
+ <rect x="148" y="419" width="181" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="339" y="432" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">23.86 ms</text>
 
-  <!-- Chrome -->
-  <text x="52" y="468" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
-  <rect x="148" y="455" width="193" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="351" y="468" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">25.38 ms</text>
+ <!-- Chrome -->
+ <text x="52" y="468" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
+ <rect x="148" y="455" width="193" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="351" y="468" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">25.38 ms</text>
 
-  <!-- Opera -->
-  <text x="52" y="504" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
-  <rect x="148" y="491" width="280" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="438" y="504" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">36.91 ms</text>
+ <!-- Opera -->
+ <text x="52" y="504" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
+ <rect x="148" y="491" width="280" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="438" y="504" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">36.91 ms</text>
 
-  <!-- Panel 4: Serial Throughput (Bottom Right) -->
-  <rect x="572" y="316" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
-  <text x="592" y="344" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Serial Throughput (Workflows / sec)</text>
-  <text x="592" y="362" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Higher is better · 1.9×–2.6× higher sustained workflow rate</text>
+ <!-- Panel 4: Serial Throughput (Bottom Right) -->
+ <rect x="572" y="316" width="516" height="206" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+ <text x="592" y="344" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Serial Throughput (Workflows / sec)</text>
+ <text x="592" y="362" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Higher is better · 1.9×–2.6× higher sustained workflow rate</text>
 
-  <!-- Rook -->
-  <text x="592" y="396" fill="#1A73E8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
-  <rect x="688" y="383" width="280" height="18" rx="4" fill="url(#rookBlue)"/>
-  <text x="978" y="396" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">240.0 /s</text>
+ <!-- Rook -->
+ <text x="592" y="396" fill="#1A73E8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Rook 1.0.0</text>
+ <rect x="688" y="383" width="280" height="18" rx="4" fill="url(#rookBlue)"/>
+ <text x="978" y="396" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">240.0 /s</text>
 
-  <!-- Firefox -->
-  <text x="592" y="432" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
-  <rect x="688" y="419" width="149" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="847" y="432" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">128.1 /s</text>
+ <!-- Firefox -->
+ <text x="592" y="432" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Firefox 162</text>
+ <rect x="688" y="419" width="149" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="847" y="432" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">128.1 /s</text>
 
-  <!-- Chrome -->
-  <text x="592" y="468" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
-  <rect x="688" y="455" width="145" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="843" y="468" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">124.4 /s</text>
+ <!-- Chrome -->
+ <text x="592" y="468" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Chrome 159</text>
+ <rect x="688" y="455" width="145" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="843" y="468" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">124.4 /s</text>
 
-  <!-- Opera -->
-  <text x="592" y="504" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
-  <rect x="688" y="491" width="107" height="18" rx="4" fill="#CBD5E1"/>
-  <text x="805" y="504" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">91.7 /s</text>
+ <!-- Opera -->
+ <text x="592" y="504" fill="#374151" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Opera 142</text>
+ <rect x="688" y="491" width="107" height="18" rx="4" fill="#CBD5E1"/>
+ <text x="805" y="504" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">91.7 /s</text>
 
-  <!-- Footer -->
-  <text x="560" y="544" text-anchor="middle" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Measured on matched local HTTP fixtures with Rook macOS sandbox-exec + V8 Heap Sandbox enabled. Safari requires manual Remote Automation toggle.</text>
+ <!-- Footer -->
+ <text x="560" y="544" text-anchor="middle" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Measured on matched local HTTP fixtures with Rook macOS sandbox-exec + V8 Heap Sandbox enabled. Safari requires manual Remote Automation toggle.</text>
 </svg>

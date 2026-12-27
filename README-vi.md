@@ -1,33 +1,33 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook — Trình duyệt Rust cách ly OS sandbox cho AI Agent" width="100%" />
+<img src="docs/assets/rook-hero.svg" alt="Rook: Trình duyệt Rust cách ly OS sandbox cho AI Agent" width="100%" />
 
 <p>
-  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
-  <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
-  <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
-  <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
-  <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
+ <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
+ <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
+ <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
+ <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
+ <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+ <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="README.md">English</a> ·
-  <b>Tiếng Việt</b> ·
-  <a href="README-zh.md">简体中文</a> ·
-  <a href="README-ja.md">日本語</a> ·
-  <a href="README-ko.md">한국어</a> ·
-  <a href="README-es.md">Español</a>
+ <a href="README.md">English</a> ·
+ <b>Tiếng Việt</b> ·
+ <a href="README-zh.md">简体中文</a> ·
+ <a href="README-ja.md">日本語</a> ·
+ <a href="README-ko.md">한국어</a> ·
+ <a href="README-es.md">Español</a>
 </p>
 
 <p>
-  <a href="#tổng-quan">Tổng quan</a> ·
-  <a href="#benchmark">Benchmark</a> ·
-  <a href="#năng-lực-cho-ai-agent">Năng lực AI Agent</a> ·
-  <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
-  <a href="#mcp-server">MCP Server</a> ·
-  <a href="#kiến-trúc-bảo-mật">Bảo mật</a> ·
-  <a href="#phạm-vi-và-giới-hạn">Phạm vi</a>
+ <a href="#tổng-quan">Tổng quan</a> ·
+ <a href="#benchmark">Benchmark</a> ·
+ <a href="#năng-lực-cho-ai-agent">Năng lực AI Agent</a> ·
+ <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
+ <a href="#mcp-server">MCP Server</a> ·
+ <a href="#kiến-trúc-bảo-mật">Bảo mật</a> ·
+ <a href="#phạm-vi-và-giới-hạn">Phạm vi</a>
 </p>
 
 </div>
@@ -36,16 +36,20 @@
 
 ## Tổng quan
 
-**Rook** là trình duyệt headless cách ly OS sandbox, được xây dựng từ đầu bằng Rust kết hợp V8 cho JavaScript và WebAssembly. Rook được thiết kế cho AI Agent, tự động hoá trích xuất dữ liệu, luồng MCP và kiểm thử định sẵn — nơi các trình duyệt desktop như Chromium hay Firefox tiêu tốn quá nhiều RAM và CPU.
+**Rook** là trình duyệt headless cách ly OS sandbox, được xây dựng từ đầu bằng Rust kết hợp V8 cho JavaScript và WebAssembly. Rook được thiết kế cho AI Agent, tự động hoá trích xuất dữ liệu, luồng MCP và kiểm thử định sẵn: nơi các trình duyệt desktop như Chromium hay Firefox tiêu tốn quá nhiều RAM và CPU.
 
 Thay vì bọc lại Chromium, WebKit hay Playwright, Rook tự triển khai parser HTML5, arena DOM, CSS cascade, bộ layout Flex/Grid, cây Accessibility, bộ trích xuất Markdown/Metadata và bộ render PNG/SVG/PDF 1.4 vector hoàn toàn bằng Rust, đồng thời cô lập từng trang trong một V8 isolate mới bên trong OS process sandbox.
+
+<div align="center">
+  <img src="docs/assets/terminal-demo.svg" alt="Demo giao diện CLI Rook" width="100%" />
+</div>
 
 ---
 
 ## Benchmark
 
 <div align="center">
-  <img src="docs/assets/benchmark-4-browsers.svg" alt="So sánh Benchmark Rook vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="So sánh Benchmark Rook vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
 </div>
 
 ### Đối chiếu với các trình duyệt phổ biến (Apple Silicon macOS)
@@ -101,21 +105,27 @@ Thay vì bọc lại Chromium, WebKit hay Playwright, Rook tự triển khai par
 ## Năng lực cho AI Agent
 
 <div align="center">
-  <img src="docs/assets/anti-prompt-injection.svg" alt="Lá chắn chống Prompt Injection theo Layout của Rook" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.svg" alt="Lá chắn chống Prompt Injection theo Layout của Rook" width="100%" />
 </div>
 
 ### 1. Lọc Prompt Injection dựa trên Layout thật
 Vì Rook tự tính CSS cascade và hộp layout bằng Rust, `rook_inspect_a11y` và `rook_extract_markdown` tự động lọc bỏ 6 dạng văn bản tấn công ẩn trước khi nội dung đi vào ngữ cảnh LLM: `opacity: 0`, chữ trùng màu nền, chữ siêu nhỏ (`<= 1px`), đặt ngoài màn hình (`-9999px`), cắt `0×0 overflow: hidden` và `display: none` / `visibility: hidden` / `hidden` / `inert` / `aria-hidden`.
 
 ### 2. Chính sách Transport do người dùng kiểm soát & Chẩn đoán trung thực
-- **Proxy rõ ràng (`--proxy`)**: Hỗ trợ HTTP, HTTPS (`CONNECT`), SOCKS5 và SOCKS5H (phân giải DNS phía proxy `ATYP=0x03`, có user/pass), dùng lại đúng cấu hình `rustls` ghim của Rook — kết nối trực tiếp Cloudflare WARP local proxy (`socks5://127.0.0.1:40000`) hoặc proxy doanh nghiệp.
+- **Proxy rõ ràng (`--proxy`)**: Hỗ trợ HTTP, HTTPS (`CONNECT`), SOCKS5 và SOCKS5H (phân giải DNS phía proxy `ATYP=0x03`, có user/pass), dùng lại đúng cấu hình `rustls` ghim của Rook: kết nối trực tiếp Cloudflare WARP local proxy (`socks5://127.0.0.1:40000`) hoặc proxy doanh nghiệp.
 - **Hồ sơ tương thích (`--compat-profile standard`)**: Gửi bộ header trình duyệt chuẩn và đồng bộ `navigator.userAgent` / `navigator.language` trong V8 từ phía broker.
 - **Cache có điều kiện & Tôn trọng Rate-Limit**: Cache `ETag`/`Last-Modified` trong RAM (`304 Not Modified`, tối đa 32 mục / 2 MiB) và tự động tôn trọng `Retry-After` khi gặp `429`/`503` (giới hạn ≤ 3 s, thử lại 1 lần).
-- **Chẩn đoán trung thực (`rook_diagnose`)**: Phân loại rõ `ok`, `ua_or_header_rejected`, `rate_limited`, `auth_required`, `human_verification_required` (`cloudflare_turnstile`, `recaptcha`, `hcaptcha`, `waf_interstitial`), `geo_or_legal_blocked`, `ip_or_waf_blocked` kèm `recommended_action` — không tự ý vượt CAPTCHA hay WAF.
+- **Chẩn đoán trung thực (`rook_diagnose`)**: Phân loại rõ `ok`, `ua_or_header_rejected`, `rate_limited`, `auth_required`, `human_verification_required` (`cloudflare_turnstile`, `recaptcha`, `hcaptcha`, `waf_interstitial`), `geo_or_legal_blocked`, `ip_or_waf_blocked` kèm `recommended_action`: không tự ý vượt CAPTCHA hay WAF.
 
 ---
 
 ## Bắt đầu nhanh
+
+### Chạy ngay từ bản dựng sẵn (macOS Apple Silicon)
+```bash
+curl -fsSL https://github.com/liongpu/rook/releases/download/v1.0.0/rook-1.0.0-macos-arm64.tar.gz | tar -xz
+./rook sandbox-check && ./rook open https://example.com --markdown
+```
 
 ### Biên dịch từ mã nguồn
 ```bash
@@ -138,10 +148,10 @@ rook open https://example.com --pdf page.pdf
 
 # Chạy qua proxy SOCKS5 người dùng cấu hình + hồ sơ tương thích chuẩn
 rook open https://example.com \
-  --proxy socks5://127.0.0.1:40000 \
-  --compat-profile standard \
-  --accept-language "vi-VN,vi;q=0.9,en-US;q=0.8" \
-  --metadata
+ --proxy socks5://127.0.0.1:40000 \
+ --compat-profile standard \
+ --accept-language "vi-VN,vi;q=0.9,en-US;q=0.8" \
+ --metadata
 
 # Warm Sandboxed CLI Daemon (~5,6–6,2 ms/lệnh, vẫn giữ isolate V8 mới + OS sandbox đầy đủ)
 rook daemon start &
@@ -154,26 +164,26 @@ rook daemon stop
 from rook_browser import RookBrowser, RookPage
 
 with RookBrowser(
-    binary="target/rook-stall-strict/release/rook",
-    compat_profile="standard",
-    proxy="socks5://127.0.0.1:40000",
-    profile="agent-vn",
+  binary="target/rook-stall-strict/release/rook",
+  compat_profile="standard",
+  proxy="socks5://127.0.0.1:40000",
+  profile="agent-vn",
 ) as browser:
-    page = browser.new_page("https://example.com")
-    md = page.markdown()
-    a11y = page.a11y(visible_only=True)
-    meta = page.metadata()
-    diag = page.diagnose()
-    page.pdf("report.pdf")
+  page = browser.new_page("https://example.com")
+  md = page.markdown()
+  a11y = page.a11y(visible_only=True)
+  meta = page.metadata()
+  diag = page.diagnose()
+  page.pdf("report.pdf")
 ```
 
 ```ts
 import { RookBrowser } from "./sdk/typescript/rook-browser/index.mjs";
 
 const browser = new RookBrowser({
-  binary: "target/rook-stall-strict/release/rook",
-  compatProfile: "standard",
-  acceptLanguage: "vi-VN,vi;q=0.9,en-US;q=0.8",
+ binary: "target/rook-stall-strict/release/rook",
+ compatProfile: "standard",
+ acceptLanguage: "vi-VN,vi;q=0.9,en-US;q=0.8",
 });
 await browser.start();
 const page = await browser.newPage("https://example.com");
@@ -217,12 +227,12 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 ```json
 {
-  "mcpServers": {
-    "rook": {
-      "command": "/path/to/rook/target/rook-stall-strict/release/rook",
-      "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
-    }
+ "mcpServers": {
+  "rook": {
+   "command": "/path/to/rook/target/rook-stall-strict/release/rook",
+   "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
   }
+ }
 }
 ```
 
@@ -235,10 +245,10 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## Kiến trúc bảo mật
 
 <div align="center">
-  <img src="docs/assets/architecture.svg" alt="Kiến trúc hai tiến trình Broker và Sandboxed Worker của Rook" width="100%" />
+ <img src="docs/assets/architecture.svg" alt="Kiến trúc hai tiến trình Broker và Sandboxed Worker của Rook" width="100%" />
 </div>
 
-- **Cách ly tiến trình**: `rook-worker` chạy trong `/usr/bin/sandbox-exec` (macOS) với nền tảng Landlock + `seccomp-bpf` cho Linux `x86_64`/`aarch64` — không quyền mạng, không đọc/ghi đĩa, không tạo tiến trình con.
+- **Cách ly tiến trình**: `rook-worker` chạy trong `/usr/bin/sandbox-exec` (macOS) với nền tảng Landlock + `seccomp-bpf` cho Linux `x86_64`/`aarch64`: không quyền mạng, không đọc/ghi đĩa, không tạo tiến trình con.
 - **Isolate V8 mới mỗi trang**: Giới hạn JS heap 32 MiB và Rust heap 224 MiB bên trong V8 Heap Sandbox.
 - **Quyền hạn chỉ nằm ở Broker**: `rustls` TLS ghim chứng chỉ gốc Mozilla, chặn SSRF IP nội bộ, proxy, cookie và profile mã hoá AES-256-GCM (`0600`).
 - **Giám sát tài nguyên 10 ms**: Giới hạn cứng 30 s CPU, 256 MiB RSS và hạn thực thi 250 ms.
@@ -247,7 +257,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 ## Phạm vi và giới hạn
 
-- **Định hướng sử dụng**: Chuyên cho AI Agent, tự động hoá headless, trích xuất dữ liệu và MCP — không thay thế Chrome hay Safari cho WebGL/WebGPU hay phát video DRM.
+- **Định hướng sử dụng**: Chuyên cho AI Agent, tự động hoá headless, trích xuất dữ liệu và MCP: không thay thế Chrome hay Safari cho WebGL/WebGPU hay phát video DRM.
 - **Phạm vi benchmark**: Kết quả phản ánh các luồng HTTP cục bộ đồng nhất trên Apple Silicon macOS (tái lập bằng `scripts/`). Trình duyệt desktop còn thực hiện thêm nhiều tác vụ hiển thị toàn phần mà Rook chủ động tối giản cho luồng headless.
 - **Các mốc production còn mở**: Ký mã/notarization Apple Developer ID, hạ tầng cập nhật TUF production, kiểm chứng Linux sandbox trên máy Linux thật và kiểm toán bảo mật độc lập bên thứ ba.
 

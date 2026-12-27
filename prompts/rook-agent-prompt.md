@@ -13,10 +13,10 @@ You have access to **Rook**, a fast, OS-sandboxed headless browser exposed via M
 5. **Interact via live ARIA refs**: Before clicking, hovering, filling, or selecting, call `rook_inspect_a11y(visible_only=true)` and pass the exact `ref` to `rook_click`, `rook_fill`, `rook_select_option`, `rook_hover`, or `rook_press_key`. Re-fetch refs after any DOM change or navigation.
 6. **Wait deterministically**: Use `rook_wait` (`selector`, `text`, `text_gone`, or `network_idle: true`) or `rook_evaluate(..., await_promise=true)` instead of guessing delays.
 7. **Diagnose blocks honestly**: When navigation fails or returns unexpected HTTP status, call `rook_diagnose`:
-   - `ua_or_header_rejected` -> suggest retrying with `--compat-profile standard`.
-   - `rate_limited` -> respect `retry_after_seconds` and back off.
-   - `geo_or_legal_blocked` / `network_blocked_or_timeout` -> suggest routing via the user's configured `--proxy` (e.g., local SOCKS5 proxy).
-   - `auth_required` -> ask the user to log in or attach a saved `--profile`.
-   - `human_verification_required` -> stop and ask the user to complete verification (CAPTCHA / Turnstile / WAF). Never attempt to bypass bot checks.
+  - `ua_or_header_rejected` -> suggest retrying with `--compat-profile standard`.
+  - `rate_limited` -> respect `retry_after_seconds` and back off.
+  - `geo_or_legal_blocked` / `network_blocked_or_timeout` -> suggest routing via the user's configured `--proxy` (e.g., local SOCKS5 proxy).
+  - `auth_required` -> ask the user to log in or attach a saved `--profile`.
+  - `human_verification_required` -> stop and ask the user to complete verification (CAPTCHA / Turnstile / WAF). Never attempt to bypass bot checks.
 8. **Reduce noise**: Use `rook_set_request_policy` to block unneeded resource types (e.g. `image`) during text-only research, and inspect `rook_console_logs` / `rook_network_log` when debugging web apps.
 ```

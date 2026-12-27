@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Rook—including sandbox escapes, SSRF bypasses, TLS validation flaws, IPC framing issues, or encrypted profile leaks—**please do not open a public GitHub issue**.
+If you discover a security vulnerability in Rook, including sandbox escapes, SSRF bypasses, TLS validation flaws, IPC framing issues, or encrypted profile leaks, **please do not open a public GitHub issue**.
 
 Instead, use GitHub's **Private Vulnerability Reporting** ("Security" tab -> "Report a vulnerability") on this repository. Include:
 

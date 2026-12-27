@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook — Navegador Rust con sandbox de SO para agentes de IA" width="100%" />
+<img src="docs/assets/rook-hero.svg" alt="Rook: Navegador Rust con sandbox de SO para agentes de IA" width="100%" />
 
 <p>
-  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
-  <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
-  <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
-  <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
-  <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
+ <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
+ <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
+ <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
+ <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
+ <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+ <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="README.md">English</a> ·
-  <a href="README-vi.md">Tiếng Việt</a> ·
-  <a href="README-zh.md">简体中文</a> ·
-  <a href="README-ja.md">日本語</a> ·
-  <a href="README-ko.md">한국어</a> ·
-  <b>Español</b>
+ <a href="README.md">English</a> ·
+ <a href="README-vi.md">Tiếng Việt</a> ·
+ <a href="README-zh.md">简体中文</a> ·
+ <a href="README-ja.md">日本語</a> ·
+ <a href="README-ko.md">한국어</a> ·
+ <b>Español</b>
 </p>
 
 </div>
@@ -35,7 +35,7 @@ En lugar de envolver Chromium o Playwright, Rook implementa en Rust puro su prop
 ## Benchmarks
 
 <div align="center">
-  <img src="docs/assets/benchmark-4-browsers.svg" alt="Benchmark Rook vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Benchmark Rook vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
 </div>
 
 ### Comparativa frente a navegadores convencionales (Apple Silicon macOS)
@@ -58,7 +58,7 @@ Medido en 6 flujos HTTP locales idénticos (cascada CSS, consultas DOM y `Mutati
 ## Capacidades para agentes
 
 <div align="center">
-  <img src="docs/assets/anti-prompt-injection.svg" alt="Escudo anti-Prompt-Injection consciente del layout en Rook" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.svg" alt="Escudo anti-Prompt-Injection consciente del layout en Rook" width="100%" />
 </div>
 
 - **Filtrado anti-Prompt-Injection consciente del layout**: Elimina automáticamente 6 vectores de texto oculto (`opacity: 0`, mismo color que el fondo, micro-fuente `<= 1px`, fuera de pantalla `-9999px`, `0×0 overflow:hidden`, `hidden`/`inert`/`aria-hidden`) durante el cálculo de layout en Rust.
@@ -100,12 +100,12 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 ```json
 {
-  "mcpServers": {
-    "rook": {
-      "command": "/path/to/rook/target/rook-stall-strict/release/rook",
-      "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
-    }
+ "mcpServers": {
+  "rook": {
+   "command": "/path/to/rook/target/rook-stall-strict/release/rook",
+   "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
   }
+ }
 }
 ```
 
@@ -114,7 +114,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## Arquitectura de seguridad
 
 <div align="center">
-  <img src="docs/assets/architecture.svg" alt="Arquitectura de dos procesos con sandbox de Rook" width="100%" />
+ <img src="docs/assets/architecture.svg" alt="Arquitectura de dos procesos con sandbox de Rook" width="100%" />
 </div>
 
 - **Broker de confianza (`rook`)**: gestiona `rustls` TLS fijado, bloqueo SSRF, proxy, cookies, perfiles AES-256-GCM y watchdog de 10 ms (30 s CPU / 256 MiB RSS / límite 250 ms).

@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook — AI 에이전트를 위한 Rust 기반 OS 샌드박스 브라우저" width="100%" />
+<img src="docs/assets/rook-hero.svg" alt="Rook: AI 에이전트를 위한 Rust 기반 OS 샌드박스 브라우저" width="100%" />
 
 <p>
-  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
-  <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
-  <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
-  <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
-  <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
+ <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
+ <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
+ <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
+ <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
+ <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+ <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="README.md">English</a> ·
-  <a href="README-vi.md">Tiếng Việt</a> ·
-  <a href="README-zh.md">简体中文</a> ·
-  <a href="README-ja.md">日本語</a> ·
-  <b>한국어</b> ·
-  <a href="README-es.md">Español</a>
+ <a href="README.md">English</a> ·
+ <a href="README-vi.md">Tiếng Việt</a> ·
+ <a href="README-zh.md">简体中文</a> ·
+ <a href="README-ja.md">日本語</a> ·
+ <b>한국어</b> ·
+ <a href="README-es.md">Español</a>
 </p>
 
 </div>
@@ -35,7 +35,7 @@ Chromium이나 Playwright 래퍼가 아닌 순수 Rust HTML5 파서, 아레나 D
 ## 벤치마크
 
 <div align="center">
-  <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 벤치마크" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 벤치마크" width="100%" />
 </div>
 
 ### 주요 브라우저 비교 (Apple Silicon macOS)
@@ -58,7 +58,7 @@ Chromium이나 Playwright 래퍼가 아닌 순수 Rust HTML5 파서, 아레나 D
 ## AI 에이전트 기능
 
 <div align="center">
-  <img src="docs/assets/anti-prompt-injection.svg" alt="Rook 레이아웃 기반 프롬프트 인젝션 필터링" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.svg" alt="Rook 레이아웃 기반 프롬프트 인젝션 필터링" width="100%" />
 </div>
 
 - **레이아웃 기반 프롬프트 인젝션 필터링**: Rust CSS/레이아웃 단계에서 6가지 숨김 공격 텍스트(`opacity: 0`, 배경 동일 색상, `<= 1px` 초소형 폰트, 화면 밖 `-9999px`, `0×0 overflow:hidden`, `hidden`/`inert`/`aria-hidden`)를 자동 제거하고 감사 신호를 제공합니다.
@@ -100,12 +100,12 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 ```json
 {
-  "mcpServers": {
-    "rook": {
-      "command": "/path/to/rook/target/rook-stall-strict/release/rook",
-      "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
-    }
+ "mcpServers": {
+  "rook": {
+   "command": "/path/to/rook/target/rook-stall-strict/release/rook",
+   "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
   }
+ }
 }
 ```
 
@@ -114,7 +114,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## 보안 아키텍처
 
 <div align="center">
-  <img src="docs/assets/architecture.svg" alt="Rook 2-프로세스 샌드박스 아키텍처" width="100%" />
+ <img src="docs/assets/architecture.svg" alt="Rook 2-프로세스 샌드박스 아키텍처" width="100%" />
 </div>
 
 - **신뢰 브로커(`rook`)**: 고정 `rustls` TLS, SSRF 차단, 프록시, 쿠키, AES-256-GCM 프로필 및 10 ms 워치독(CPU 30초 / RSS 256 MiB / 실행 제한 250 ms).
