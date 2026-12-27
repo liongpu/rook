@@ -35,12 +35,12 @@ En lugar de envolver Chromium o Playwright, Rook implementa en Rust puro su prop
 ## Benchmarks
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Benchmark Rook vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Benchmark Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
 </div>
 
 ### Comparativa frente a navegadores convencionales (Apple Silicon macOS)
 
-Medido en 6 flujos HTTP locales idénticos (cascada CSS, consultas DOM y `MutationObserver`, 288 ejecuciones por navegador) con contabilidad completa de CPU y RSS del árbol de procesos mediante `psutil`. Rook ejecuta macOS `sandbox-exec` y V8 Heap Sandbox en cada corrida.
+Medido en 6 flujos HTTP locales idénticos (cascada CSS, consultas DOM y `MutationObserver`, 288 ejecuciones por navegador) con contabilidad completa de CPU y RSS del árbol de procesos. Rook ejecuta macOS `sandbox-exec` y V8 Heap Sandbox en cada corrida.
 
 | Navegador | Protocolo | Exactitud | Mediana p50 | Mediana p95 | Mediana CPU | Mediana RSS | Rendimiento |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,8 +48,9 @@ Medido en 6 flujos HTTP locales idénticos (cascada CSS, consultas DOM y `Mutati
 | **Mozilla Firefox 162.0.2** | WebDriver BiDi | 288 / 288 | 9.34 ms *(1.8×)* | 16.20 ms *(2.6×)* | 23.86 ms *(4.8×)* | 1,824.8 MiB *(60×)* | 128.1 wf/s |
 | **Google Chrome 159.0** | CDP Pipe | 288 / 288 | 10.62 ms *(2.1×)* | 14.06 ms *(2.2×)* | 25.38 ms *(5.2×)* | 1,090.0 MiB *(36×)* | 124.4 wf/s |
 | **Opera 142.0** | CDP Pipe | 288 / 288 | 12.62 ms *(2.5×)* | 17.94 ms *(2.8×)* | 36.91 ms *(7.5×)* | 2,279.0 MiB *(75×)* | 91.7 wf/s |
+| **Apple Safari 27.3.1** | WebDriver (`safaridriver`) | 288 / 288 | 22.55 ms *(4.5×)* | 37.66 ms *(6.0×)* | 50.00 ms *(10.2×)* | 307.5 MiB *(10.1×)* | 39.2 wf/s |
 
-*Nota sobre Safari: Safari 27.3 (`safaridriver`) requiere activar manualmente "Allow Remote Automation" en los ajustes de desarrollador de Safari, por lo que no se incluyó en las ejecuciones automáticas desatendidas.*
+*Nota sobre Safari 27.3.1: Safari no dispone de modo headless, por lo que `safaridriver` controla una ventana visible de WebKit vía W3C WebDriver (con Remote Automation habilitado); el RSS suma `Safari.app`, `safaridriver` y los procesos `com.apple.WebKit.*`.*
 
 - **Verificación continua**: **533/533** pruebas Rust · **0** advertencias Clippy · **115/115** pruebas E2E · **65/65** compatibilidad MCP `2024-11-05` · **42/42** Fetch/CORS · **25/25** sondas sandbox · **500/500** pruebas fuzz (0 fallos).
 

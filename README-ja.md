@@ -35,12 +35,12 @@ ChromiumやPlaywrightのラッパーではなく、HTML5パーサ・アリーナ
 ## ベンチマーク
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 ベンチマーク" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 ベンチマーク" width="100%" />
 </div>
 
 ### 主要ブラウザ比較（Apple Silicon macOS）
 
-同一のローカルHTTPフィクスチャ6種（CSSカスケード・DOM属性検索・`MutationObserver`、各ブラウザ288回実行）で、`psutil` によりプロセスツリー全体のCPUとRSSを計測。Rookは全試行で macOS `sandbox-exec` と V8 Heap Sandbox を有効化しています。
+同一のローカルHTTPフィクスチャ6種（CSSカスケード・DOM属性検索・`MutationObserver`、各ブラウザ288回実行）でプロセスツリー全体のCPUとRSSを計測。Rookは全試行で macOS `sandbox-exec` と V8 Heap Sandbox を有効化しています。
 
 | ブラウザ | プロトコル | 正答率 | 中央値 p50 | 中央値 p95 | 中央値CPU | 中央値RSS | スループット |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -48,8 +48,9 @@ ChromiumやPlaywrightのラッパーではなく、HTML5パーサ・アリーナ
 | **Mozilla Firefox 162.0.2** | WebDriver BiDi | 288 / 288 | 9.34 ms *(1.8倍)* | 16.20 ms *(2.6倍)* | 23.86 ms *(4.8倍)* | 1,824.8 MiB *(60倍)* | 128.1 wf/s |
 | **Google Chrome 159.0** | CDP Pipe | 288 / 288 | 10.62 ms *(2.1倍)* | 14.06 ms *(2.2倍)* | 25.38 ms *(5.2倍)* | 1,090.0 MiB *(36倍)* | 124.4 wf/s |
 | **Opera 142.0** | CDP Pipe | 288 / 288 | 12.62 ms *(2.5倍)* | 17.94 ms *(2.8倍)* | 36.91 ms *(7.5倍)* | 2,279.0 MiB *(75倍)* | 91.7 wf/s |
+| **Apple Safari 27.3.1** | WebDriver (`safaridriver`) | 288 / 288 | 22.55 ms *(4.5倍)* | 37.66 ms *(6.0倍)* | 50.00 ms *(10.2倍)* | 307.5 MiB *(10.1倍)* | 39.2 wf/s |
 
-*Safariについて：Safari 27.3（`safaridriver`）はSafari開発設定で「リモートオートメーションを許可」を手動有効化する必要があるため、無人自動計測からは除外しています。*
+*Safariについて：Safariはヘッドレスモードを持たないため、リモートオートメーションを有効にしたうえで `safaridriver` 経由の通常WebKitウィンドウを計測しています（RSSは `Safari.app`・`safaridriver`・`com.apple.WebKit.*` の合計）。*
 
 - **継続的検証**：Rustテスト **533/533** · Clippy `-D warnings` **0件** · 統合E2E **115/115** · MCP `2024-11-05` **65/65** · Fetch/CORS **42/42** · サンドボックスプローブ **25/25** · ファズテスト **500/500**（クラッシュ0件）。
 
