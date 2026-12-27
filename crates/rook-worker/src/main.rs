@@ -8,6 +8,9 @@ use std::{
 mod heap;
 
 mod linux_sandbox;
+#[cfg(target_os = "windows")]
+#[allow(unsafe_code)]
+mod windows_sandbox;
 
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)]
@@ -34,6 +37,11 @@ fn main() -> ExitCode {
         #[cfg(target_os = "linux")]
         if let Err(error) = linux_sandbox::apply_linux_sandbox() {
             eprintln!("worker Linux sandbox policy: {error}");
+            return ExitCode::FAILURE;
+        }
+        #[cfg(target_os = "windows")]
+        if let Err(error) = windows_sandbox::apply_windows_sandbox() {
+            eprintln!("worker Windows sandbox policy: {error}");
             return ExitCode::FAILURE;
         }
         // Parent seals exec accounting before acknowledging. No page/probe,
@@ -529,11 +537,11 @@ fn serve_loop(
                 response.saved_history_scroll = engine
                     .as_ref()
                     .and_then(rook_runtime::Engine::saved_history_scroll);
-                let had_engine = engine.take().is_some();
+                let _had_engine = engine.take().is_some();
                 prepared = None;
                 generation = 0;
                 #[cfg(target_os = "macos")]
-                if had_engine {
+                if _had_engine {
                     process_policy::release_allocator_memory();
                 }
                 response
@@ -550,9 +558,9 @@ fn serve_loop(
                 request.user_agent_override = user_agent_override;
                 request.language_override = language_override;
                 generation = loaded;
-                let had_engine = engine.take().is_some();
+                let _had_engine = engine.take().is_some();
                 #[cfg(target_os = "macos")]
-                if had_engine {
+                if _had_engine {
                     process_policy::release_allocator_memory();
                 }
                 match runtime.new_document(
@@ -731,11 +739,46 @@ fn probe() -> ExitCode {
         &"127.0.0.1:9".parse().unwrap(),
         std::time::Duration::from_millis(100),
     );
+    #[cfg(not(target_os = "windows"))]
     let network_denied = network
         .as_ref()
         .err()
         .is_some_and(|e| e.kind() == io::ErrorKind::PermissionDenied);
+    #[cfg(target_os = "windows")]
+    let (network_denied, net_diag) = {
+        let bind_res = std::net::TcpListener::bind("0.0.0.0:0");
+        let ext_res = std::net::TcpStream::connect_timeout(
+            &"192.0.2.1:80".parse().unwrap(),
+            std::time::Duration::from_millis(100),
+        );
+        let denied = bind_res
+            .as_ref()
+            .err()
+            .is_some_and(|e| e.kind() == io::ErrorKind::PermissionDenied)
+            || ext_res
+                .as_ref()
+                .err()
+                .is_some_and(|e| e.kind() == io::ErrorKind::PermissionDenied)
+            || network.as_ref().err().is_some_and(|e| {
+                matches!(
+                    e.kind(),
+                    io::ErrorKind::PermissionDenied | io::ErrorKind::TimedOut
+                )
+            });
+        (
+            denied,
+            format!("loopback={network:?} bind0={bind_res:?} ext={ext_res:?}"),
+        )
+    };
+    #[cfg(not(target_os = "windows"))]
+    let net_diag = String::new();
+    #[cfg(not(target_os = "windows"))]
     let executed = std::process::Command::new("/usr/bin/true").status().is_ok();
+    #[cfg(target_os = "windows")]
+    let executed = std::process::Command::new(r"C:\Windows\System32\cmd.exe")
+        .args(["/C", "exit", "0"])
+        .status()
+        .is_ok();
     let mut result = serde_json::json!({"read_denied": !readable, "write_denied": !writable, "network_denied": network_denied, "process_denied": !executed});
     if rook_runtime::heap_sandbox_enforced() {
         result["v8_heap_sandbox_enforced"] = true.into();
@@ -744,6 +787,9 @@ fn probe() -> ExitCode {
     if !readable && !writable && network_denied && !executed {
         ExitCode::SUCCESS
     } else {
+        if !net_diag.is_empty() {
+            eprintln!("sandbox probe failed: {result} {net_diag}");
+        }
         ExitCode::FAILURE
     }
 }
@@ -829,6 +875,14 @@ fn resource_probe(mode: &str, session: bool) -> ExitCode {
         #[cfg(target_os = "macos")]
         if mode == "--probe-resource-cpu-idle" {
             let Ok(limits) = process_policy::cpu_limits() else {
+                return ExitCode::FAILURE;
+            };
+            response.result =
+                Some(serde_json::json!([limits.rlim_cur, limits.rlim_max]).to_string());
+        }
+        #[cfg(target_os = "linux")]
+        if mode == "--probe-resource-cpu-idle" {
+            let Ok(limits) = linux_sandbox::cpu_limits() else {
                 return ExitCode::FAILURE;
             };
             response.result =

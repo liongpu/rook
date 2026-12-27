@@ -200,13 +200,13 @@ mod enabled {
     }
 
     pub fn cpu_mark(name: &'static str, layout: bool) {
-        #[cfg(target_os = "macos")]
+        #[cfg(unix)]
         let cpu_us = {
             use rustix::time::{ClockId, clock_gettime};
             let ticks = clock_gettime(ClockId::ThreadCPUTime);
             Some(ticks.tv_sec as u64 * 1_000_000 + ticks.tv_nsec as u64 / 1000)
         };
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(not(unix))]
         let cpu_us = None;
         mark(name, cpu_us, layout);
     }

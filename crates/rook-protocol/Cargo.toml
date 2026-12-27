@@ -9,7 +9,7 @@ serde.workspace = true
 serde_json.workspace = true
 url = "2.5"
 rook-dom = { path = "../rook-dom" }
-[target.'cfg(target_os = "macos")'.dependencies]
+[target.'cfg(unix)'.dependencies]
 rustix = { version = "=0.38.44", default-features = false, features = ["time"], optional = true }
 
 [lints]

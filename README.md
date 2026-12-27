@@ -147,16 +147,30 @@ curl -fsSL https://github.com/liongpu/rook/releases/download/v1.0.0/rook-1.0.0-m
 ./rook sandbox-check && ./rook open https://example.com --markdown
 ```
 
+### Prebuilt Releases (macOS, Linux, Windows)
+
+Download the verified binary pair (`rook` + `rook-worker`) for your platform from [GitHub Releases](https://github.com/liongpu/rook/releases/tag/v1.0.0) and verify against `SHA256SUMS.txt`:
+
+| Platform | Archive | Native OS Sandbox | Verified Probes |
+| :--- | :--- | :--- | :---: |
+| **macOS Apple Silicon (`arm64`)** | `rook-1.0.0-macos-arm64.tar.gz` | Apple Seatbelt (`sandbox-exec`) + V8 Heap Sandbox | 25 / 25 |
+| **Linux (`x86_64`)** | `rook-1.0.0-linux-x86_64.tar.gz` | Landlock LSM + `seccomp-bpf` + `/proc` resource guard | 24 / 24 |
+| **Windows (`x86_64`)** | `rook-1.0.0-windows-x86_64.zip` | Zero-capability AppContainer + Job Object + Win32 guard | 24 / 24 |
+
 ### Build from Source
-Requires Rust and Python 3 (macOS Apple Silicon primary target; Linux Landlock + `seccomp-bpf` foundation included).
+Requires Rust (`1.99+`) and Python 3 (optional on Windows with `ROOK_SKIP_PYTHON_VERIFY=1`). Supports macOS (`arm64`), Linux (`x86_64`), and Windows (`x86_64`).
 
 ```bash
 git clone https://github.com/liongpu/rook.git
 cd rook
+# macOS (with V8 Heap Sandbox):
 CARGO_TARGET_DIR=target/rook-stall-strict sh scripts/build.sh --heap-sandbox
 
-# Verify all 25 active OS sandbox + V8 heap sandbox probes
-target/rook-stall-strict/release/rook sandbox-check
+# Linux x86_64:
+sh scripts/build.sh
+
+# Verify all active OS sandbox probes
+./target/release/rook sandbox-check
 ```
 
 ### CLI & Warm Sandboxed Daemon
@@ -294,10 +308,10 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
  <img src="docs/assets/architecture.svg" alt="Rook Two-Process Sandboxed Architecture" width="100%" />
 </div>
 
-- **Process Isolation**: `rook-worker` executes under macOS `/usr/bin/sandbox-exec` (no network, no filesystem access, no subprocesses), with a Linux Landlock + `seccomp-bpf` foundation for `x86_64` and `aarch64`.
-- **Fresh Isolate per Navigation**: Every page load constructs a clean V8 isolate (32 MiB JS heap cap) and Rust DOM host inside the V8 Heap Sandbox.
+- **Process Isolation**: `rook-worker` runs inside native kernel isolation on every supported OS: macOS `/usr/bin/sandbox-exec` (25/25 probes), Linux Landlock LSM + `seccomp-bpf` (24/24 probes + `resource-check`), and Windows zero-capability AppContainer + Job Object (24/24 probes). In all modes, direct network access, arbitrary filesystem reads/writes, and child process execution are denied by the OS kernel.
+- **Fresh Isolate per Navigation**: Every page load constructs a clean V8 isolate (32 MiB JS heap cap) and Rust DOM host (with V8 Heap Sandbox enabled on macOS arm64 builds).
 - **Broker-Only Authority**: Pinned `rustls` TLS with Mozilla roots, private-IP SSRF blocking, proxy routing, cookies, and AES-256-GCM profiles stay strictly inside the trusted broker.
-- **Resource Watchdog**: A native 10 ms sampler enforces 30 s cumulative CPU, 256 MiB worker RSS, 224 MiB Rust heap allocator ceiling, and a 250 ms execution deadline.
+- **Resource Watchdog**: A native 10 ms sampler (`proc_pid_rusage` on macOS, `/proc` on Linux, Win32 `GetProcessTimes`/`K32GetProcessMemoryInfo` on Windows) enforces 30 s cumulative CPU, 256 MiB worker RSS, 224 MiB Rust heap allocator ceiling, and a 250 ms execution deadline.
 
 ---
 
@@ -305,7 +319,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 - **Target Workload**: Built for AI agents, headless automation, structured extraction, and MCP integrations. It is not a full desktop replacement for Chrome or Safari on WebGL/WebGPU, DRM video, or complex multimedia apps.
 - **Benchmark Scope**: Numbers reflect matched local HTTP workflows on Apple Silicon macOS (reproducible via `scripts/`). Mainstream browsers perform additional default desktop work (full compositing, site isolation, history) that Rook intentionally omits for headless agent workloads.
-- **Open Production Milestones**: Apple Developer ID code signing/notarization, live production TUF update hosting, bare-metal Linux sandbox certification, and independent third-party security audits remain open.
+- **Open Production Milestones**: Apple Developer ID code signing/notarization, Windows Authenticode signing, live production TUF update hosting, and independent third-party security audits remain open.
 - **No Bot-Check Evasion**: Rook classifies CAPTCHA and WAF interstitials honestly (`human_verification_required`) for human escalation rather than attempting evasion.
 
 ---

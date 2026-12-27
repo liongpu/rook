@@ -98,9 +98,23 @@ fn build_array_buffer_allocator() {
             let cargo_home = env::var_os("CARGO_HOME")
                 .map(PathBuf::from)
                 .unwrap_or_else(|| {
-                    PathBuf::from(env::var_os("HOME").expect("Cargo home")).join(".cargo")
+                    PathBuf::from(
+                        env::var_os("HOME")
+                            .or_else(|| env::var_os("USERPROFILE"))
+                            .expect("Cargo home"),
+                    )
+                    .join(".cargo")
                 });
-            cargo_home.join("registry/src/index.crates.io-1949cf8c6b5b557f/v8-158.1.0/v8/include")
+            let registry_src = cargo_home.join("registry/src");
+            if let Ok(entries) = fs::read_dir(&registry_src) {
+                for entry in entries.flatten() {
+                    let candidate = entry.path().join("v8-158.1.0/v8/include");
+                    if candidate.join("v8-array-buffer.h").is_file() {
+                        return candidate;
+                    }
+                }
+            }
+            registry_src.join("index.crates.io-1949cf8c6b5b557f/v8-158.1.0/v8/include")
         });
     let header = include.join("v8-array-buffer.h");
     assert!(
@@ -131,9 +145,14 @@ fn build_array_buffer_allocator() {
     native
         .cpp(true)
         .std("c++20")
-        .include_external(include)
-        .define("V8_COMPRESS_POINTERS", None)
-        .define("V8_COMPRESS_POINTERS_IN_SHARED_CAGE", None)
+        .flag_if_supported("/Zc:__cplusplus")
+        .include_external(include);
+    if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
+        native
+            .define("V8_COMPRESS_POINTERS", None)
+            .define("V8_COMPRESS_POINTERS_IN_SHARED_CAGE", None);
+    }
+    native
         .file("src/array_buffer_allocator.cc")
         .compile("rook_array_buffer_allocator");
 }

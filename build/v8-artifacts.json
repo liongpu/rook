@@ -9,6 +9,24 @@
       "url": "https://github.com/denoland/rusty_v8/releases/download/v158.1.0/librusty_v8_ptrcomp_release_aarch64-apple-darwin.a.gz",
       "bytes": 41242080,
       "sha256": "b41518dff96cd58a4c1e4ba4671a8e05cbdf8e2354518d39b0b2eef1b2734eab"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "filename": "librusty_v8_ptrcomp_release_x86_64-unknown-linux-gnu.a.gz",
+      "url": "https://github.com/denoland/rusty_v8/releases/download/v158.1.0/librusty_v8_ptrcomp_release_x86_64-unknown-linux-gnu.a.gz",
+      "bytes": 42304915,
+      "sha256": "9e33787aba63df9abe2e25ab879b110861abb58dfd063228b2abe8a621897375"
+    },
+    "aarch64-pc-windows-msvc": {
+      "filename": "rusty_v8_release_aarch64-pc-windows-msvc.lib.gz",
+      "url": "https://github.com/denoland/rusty_v8/releases/download/v158.1.0/rusty_v8_release_aarch64-pc-windows-msvc.lib.gz",
+      "bytes": 40030591,
+      "sha256": "3a16e7a71e5dc109ed8717370cb75b5d4867664892fae5ed04dfd09da76c98eb"
+    },
+    "x86_64-pc-windows-msvc": {
+      "filename": "rusty_v8_release_x86_64-pc-windows-msvc.lib.gz",
+      "url": "https://github.com/denoland/rusty_v8/releases/download/v158.1.0/rusty_v8_release_x86_64-pc-windows-msvc.lib.gz",
+      "bytes": 41460378,
+      "sha256": "6eda664328789d105601de0388a136ab603c291a1ae2b77e6be99faae0b71745"
     }
   }
 }

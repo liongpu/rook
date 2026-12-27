@@ -483,6 +483,7 @@ pub fn serve(
         let Some(frame) = frame else {
             break;
         };
+        #[cfg_attr(not(unix), allow(irrefutable_let_patterns))]
         let crate::transport::Frame::Data(frame) = frame else {
             continue;
         };

@@ -5,7 +5,7 @@ use rook_protocol::{
 };
 use std::time::{Duration, Instant};
 
-#[cfg(target_os = "macos")]
+#[cfg(unix)]
 const IDLE_MESSAGE_BATCH: u64 = 8;
 
 #[derive(Clone, PartialEq, Eq)]
@@ -24,12 +24,12 @@ impl Page {
 }
 
 impl Agent {
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     pub(crate) fn frame_message_wake(&self) -> crate::wait_wake::WaitWake {
         self.service.frame_message_wake.clone()
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     pub(crate) fn frame_message_cursor(&self) -> u64 {
         self.frame_message_cursor
     }
@@ -203,7 +203,7 @@ impl Agent {
         self.run_frame_messages(rook_protocol::MAX_FRAME_MESSAGES, false);
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     pub(crate) fn pump_idle_frame_messages(&mut self) {
         self.run_frame_messages(IDLE_MESSAGE_BATCH, true);
         drop(self.retire_detached_frames(Vec::new()));

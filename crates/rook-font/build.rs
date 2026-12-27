@@ -18,14 +18,21 @@ fn main() {
     ] {
         println!("cargo:rerun-if-changed={path}");
     }
-    assert!(
-        Command::new("python3")
-            .arg(root.join("scripts/verify_fonts.py"))
-            .arg("--check")
-            .status()
-            .expect("font verifier")
-            .success()
-    );
+    println!("cargo:rerun-if-env-changed=ROOK_SKIP_PYTHON_VERIFY");
+    if std::env::var_os("ROOK_SKIP_PYTHON_VERIFY").is_none() {
+        let script = root.join("scripts/verify_fonts.py");
+        let ok = ["python3", "python"].iter().any(|bin| {
+            Command::new(bin)
+                .arg(&script)
+                .arg("--check")
+                .status()
+                .is_ok_and(|s| s.success())
+        });
+        assert!(
+            ok,
+            "font verifier failed (install python3 or set ROOK_SKIP_PYTHON_VERIFY=1 for pre-verified trees)"
+        );
+    }
 
     let alphabet: Vec<_> = (b' '..=b'~').map(|ascii| [ascii]).collect();
     assert_eq!(alphabet.len(), ASCII_COUNT);

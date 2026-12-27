@@ -109,6 +109,7 @@ impl Budget {
         }
         Ok(())
     }
+    #[cfg_attr(not(unix), allow(dead_code))]
     pub(crate) fn last(&self) -> Option<Usage> {
         self.last
     }
@@ -488,6 +489,7 @@ impl Guard {
         drop(state);
         result
     }
+    #[cfg_attr(not(unix), allow(dead_code))]
     pub(crate) fn last(&self) -> Option<Usage> {
         self.core
             .state
@@ -680,7 +682,7 @@ mod tests {
         .unwrap();
         assert_eq!(b.last().unwrap().cpu_ns, 102);
     }
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn no_resource_grant_precedes_bootstrap_sealing() {
         let child = rook_launch::spawn(c"/bin/sleep", &[c"30"], &[])
@@ -834,7 +836,7 @@ mod tests {
             "worker CPU budget exceeded"
         );
     }
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn failed_accounting_kills_only_owned_child_and_revokes() {
         use std::os::unix::process::ExitStatusExt;
@@ -857,7 +859,7 @@ mod tests {
         assert_eq!(job.lock().unwrap().0.wait().unwrap().signal(), Some(9));
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn a_reaped_child_revokes_once_without_sampling_or_signalling() {
         use std::sync::atomic::{AtomicUsize, Ordering};
@@ -884,7 +886,7 @@ mod tests {
         assert!(job.lock().unwrap().0.try_wait().unwrap().unwrap().success());
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(unix)]
     #[test]
     fn retirement_and_grant_creation_cannot_cross() {
         use std::sync::{
