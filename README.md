@@ -147,15 +147,33 @@ curl -fsSL https://github.com/liongpu/rook/releases/download/v1.0.0/rook-1.0.0-m
 ./rook sandbox-check && ./rook open https://example.com --markdown
 ```
 
-### Prebuilt Releases (macOS, Linux, Windows)
+### One-Line Install (macOS, Linux, Windows, Docker)
 
-Download the verified binary pair (`rook` + `rook-worker`) for your platform from [GitHub Releases](https://github.com/liongpu/rook/releases/tag/v1.0.0) and verify against `SHA256SUMS.txt`:
+```bash
+# macOS (Apple Silicon) & Linux (x86_64) - downloads, verifies SHA-256, and runs sandbox-check
+curl -fsSL https://raw.githubusercontent.com/liongpu/rook/main/scripts/install.sh | sh
+```
+
+```powershell
+# Windows (x86_64 PowerShell) - downloads, verifies SHA-256, and runs sandbox-check
+irm https://raw.githubusercontent.com/liongpu/rook/main/scripts/install.ps1 | iex
+```
+
+```bash
+# Docker (stdio MCP server or headless CLI on any container host)
+docker build -t rook:1.0.0 https://github.com/liongpu/rook.git
+docker run --rm -i rook:1.0.0 mcp --compat-profile standard
+```
+
+### Prebuilt Release Archives
+
+Download the verified binary pair (`rook` + `rook-worker`) directly from [GitHub Releases](https://github.com/liongpu/rook/releases/tag/v1.0.0) and verify against `SHA256SUMS.txt`:
 
 | Platform | Archive | Native OS Sandbox | Verified Probes |
 | :--- | :--- | :--- | :---: |
 | **macOS Apple Silicon (`arm64`)** | `rook-1.0.0-macos-arm64.tar.gz` | Apple Seatbelt (`sandbox-exec`) + V8 Heap Sandbox | 25 / 25 |
-| **Linux (`x86_64`)** | `rook-1.0.0-linux-x86_64.tar.gz` | Landlock LSM + `seccomp-bpf` + `/proc` resource guard | 24 / 24 |
-| **Windows (`x86_64`)** | `rook-1.0.0-windows-x86_64.zip` | Zero-capability AppContainer + Job Object + Win32 guard | 24 / 24 |
+| **Linux (`x86_64`)** | `rook-1.0.0-linux-x86_64.tar.gz` | Landlock LSM + hardened `seccomp-bpf` + `/proc` guard | 24 / 24 |
+| **Windows (`x86_64`)** | `rook-1.0.0-windows-x86_64.zip` | Zero-capability AppContainer + Job Object + Exploit Mitigations | 24 / 24 |
 
 ### Build from Source
 Requires Rust (`1.99+`) and Python 3 (optional on Windows with `ROOK_SKIP_PYTHON_VERIFY=1`). Supports macOS (`arm64`), Linux (`x86_64`), and Windows (`x86_64`).

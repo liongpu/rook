@@ -29,12 +29,14 @@ const BPF_W: u16 = 0x00;
 const BPF_ABS: u16 = 0x20;
 const BPF_JMP: u16 = 0x05;
 const BPF_JEQ: u16 = 0x10;
+const BPF_JGE: u16 = 0x30;
 const BPF_K: u16 = 0x00;
 const BPF_RET: u16 = 0x06;
 
 const SECCOMP_RET_KILL_PROCESS: u32 = 0x8000_0000;
 const SECCOMP_RET_ERRNO_EPERM: u32 = 0x0005_0001; // SECCOMP_RET_ERRNO | EPERM(1)
 const SECCOMP_RET_ALLOW: u32 = 0x7fff_0000;
+const X32_SYSCALL_BIT: u32 = 0x4000_0000;
 
 const OFFSET_NR: u32 = 0; // offsetof(struct seccomp_data, nr)
 const OFFSET_ARCH: u32 = 4; // offsetof(struct seccomp_data, arch)
@@ -61,24 +63,64 @@ pub const LANDLOCK_READ_ONLY_PATHS: &[&str] = &[
 pub fn denied_syscalls(arch: LinuxArch) -> &'static [u32] {
     match arch {
         LinuxArch::X86_64 => &[
+            // Networking (all socket creation, connection, send/recv, sockopt)
             41,  // socket
             42,  // connect
             43,  // accept
             44,  // sendto
             45,  // recvfrom
+            46,  // sendmsg
+            47,  // recvmsg
+            48,  // shutdown
             49,  // bind
             50,  // listen
             53,  // socketpair
+            54,  // setsockopt
+            55,  // getsockopt
+            288, // accept4
+            299, // recvmmsg
+            307, // sendmmsg
+            // Process execution & debugging
             57,  // fork
             58,  // vfork
             59,  // execve
             101, // ptrace
+            322, // execveat
+            310, // process_vm_readv
+            311, // process_vm_writev
+            // Namespaces, mount, chroot, kernel modules, privilege & ASLR changes
+            103, // syslog
+            105, // setuid
+            106, // setgid
+            117, // setresuid
+            119, // setresgid
+            126, // capset
+            135, // personality
+            155, // pivot_root
+            161, // chroot
             165, // mount
             166, // umount2
-            161, // chroot
-            155, // pivot_root
-            288, // accept4
-            322, // execveat
+            169, // reboot
+            175, // init_module
+            176, // delete_module
+            246, // kexec_load
+            248, // add_key
+            249, // request_key
+            250, // keyctl
+            272, // unshare
+            298, // perf_event_open
+            303, // name_to_handle_at
+            304, // open_by_handle_at
+            308, // setns
+            313, // finit_module
+            319, // memfd_create
+            320, // kexec_file_load
+            321, // bpf
+            323, // userfaultfd
+            425, // io_uring_setup
+            426, // io_uring_enter
+            427, // io_uring_register
+            // Filesystem mutation
             82,  // rename
             83,  // mkdir
             84,  // rmdir
@@ -91,22 +133,62 @@ pub fn denied_syscalls(arch: LinuxArch) -> &'static [u32] {
             316, // renameat2
         ],
         LinuxArch::Aarch64 => &[
+            // Networking
             198, // socket
-            203, // connect
-            202, // accept
-            206, // sendto
-            207, // recvfrom
+            199, // socketpair
             200, // bind
             201, // listen
-            199, // socketpair
-            221, // execve
-            117, // ptrace
-            40,  // mount
-            39,  // umount2
-            51,  // chroot
-            41,  // pivot_root
+            202, // accept
+            203, // connect
+            206, // sendto
+            207, // recvfrom
+            208, // setsockopt
+            209, // getsockopt
+            210, // shutdown
+            211, // sendmsg
+            212, // recvmsg
             242, // accept4
+            243, // recvmmsg
+            269, // sendmmsg
+            // Process execution & debugging
+            117, // ptrace
+            221, // execve
+            270, // process_vm_readv
+            271, // process_vm_writev
             281, // execveat
+            // Namespaces, mount, chroot, kernel attack surface
+            39,  // umount2
+            40,  // mount
+            41,  // pivot_root
+            51,  // chroot
+            91,  // capset
+            92,  // personality
+            97,  // unshare
+            104, // kexec_load
+            105, // init_module
+            106, // delete_module
+            116, // syslog
+            142, // reboot
+            144, // setgid
+            146, // setuid
+            147, // setresuid
+            149, // setresgid
+            217, // add_key
+            218, // request_key
+            219, // keyctl
+            241, // perf_event_open
+            264, // name_to_handle_at
+            265, // open_by_handle_at
+            268, // setns
+            273, // finit_module
+            279, // memfd_create
+            280, // bpf
+            282, // userfaultfd
+            294, // kexec_file_load
+            425, // io_uring_setup
+            426, // io_uring_enter
+            427, // io_uring_register
+            // Filesystem mutation
             34,  // mkdirat
             35,  // unlinkat
             36,  // symlinkat
@@ -119,6 +201,7 @@ pub fn denied_syscalls(arch: LinuxArch) -> &'static [u32] {
 
 /// Build the classic BPF seccomp filter program for `arch`.
 /// - Verifies `seccomp_data.arch` matches `arch` (kills process on mismatch).
+/// - On `x86_64`, kills any `x32` ABI syscall (`nr >= 0x4000_0000`).
 /// - Denies every syscall in `denied_syscalls(arch)` with `EPERM`.
 /// - Allows remaining memory/futex/pipe/clock/stdio syscalls required by V8.
 pub fn build_seccomp_filter(arch: LinuxArch) -> Vec<SockFilter> {
@@ -127,7 +210,7 @@ pub fn build_seccomp_filter(arch: LinuxArch) -> Vec<SockFilter> {
         LinuxArch::Aarch64 => AUDIT_ARCH_AARCH64,
     };
     let denied = denied_syscalls(arch);
-    let mut prog = Vec::with_capacity(denied.len() + 6);
+    let mut prog = Vec::with_capacity(denied.len() + 9);
     // Load arch
     prog.push(SockFilter {
         code: BPF_LD | BPF_W | BPF_ABS,
@@ -155,6 +238,21 @@ pub fn build_seccomp_filter(arch: LinuxArch) -> Vec<SockFilter> {
         jf: 0,
         k: OFFSET_NR,
     });
+    // On x86_64, kill x32 ABI syscalls (nr >= 0x4000_0000) which share AUDIT_ARCH_X86_64.
+    if arch == LinuxArch::X86_64 {
+        prog.push(SockFilter {
+            code: BPF_JMP | BPF_JGE | BPF_K,
+            jt: 0,
+            jf: 1,
+            k: X32_SYSCALL_BIT,
+        });
+        prog.push(SockFilter {
+            code: BPF_RET | BPF_K,
+            jt: 0,
+            jf: 0,
+            k: SECCOMP_RET_KILL_PROCESS,
+        });
+    }
     // Check each denied syscall; if match, jump to EPERM at the end.
     for (idx, &nr) in denied.iter().enumerate() {
         let remaining = denied.len() - idx;
@@ -243,7 +341,9 @@ fn apply_landlock() -> Result<(), String> {
     }
     let ruleset_fd = ruleset_fd as libc::c_int;
 
-    let extra_readonly = ["/proc/cpuinfo", "/proc/self", "/sys/devices/system/cpu"];
+    // Anchor CWD at `/` so worker retains no directory handle to caller workspace.
+    let _ = std::env::set_current_dir("/");
+    let extra_readonly = ["/proc/cpuinfo", "/sys/devices/system/cpu"];
     for path_str in LANDLOCK_READ_ONLY_PATHS.iter().chain(extra_readonly.iter()) {
         let path = Path::new(path_str);
         let Ok(meta) = fs::metadata(path) else {
@@ -378,6 +478,9 @@ mod tests {
                 c if c == (BPF_JMP | BPF_JEQ | BPF_K) => {
                     pc += 1 + usize::from(if acc == ins.k { ins.jt } else { ins.jf });
                 }
+                c if c == (BPF_JMP | BPF_JGE | BPF_K) => {
+                    pc += 1 + usize::from(if acc >= ins.k { ins.jt } else { ins.jf });
+                }
                 c if c == (BPF_RET | BPF_K) => return ins.k,
                 other => panic!("unexpected opcode {other:#x}"),
             }
@@ -398,6 +501,9 @@ mod tests {
             for &nr in denied_syscalls(arch) {
                 assert_eq!(eval_bpf(&prog, audit_arch, nr), SECCOMP_RET_ERRNO_EPERM);
             }
+            // High-risk kernel attack surface syscalls are explicitly blocked
+            assert_eq!(eval_bpf(&prog, audit_arch, 425), SECCOMP_RET_ERRNO_EPERM); // io_uring_setup
+            assert_eq!(eval_bpf(&prog, audit_arch, 426), SECCOMP_RET_ERRNO_EPERM); // io_uring_enter
             // Benign read/write/futex syscall (e.g. 0 on x86_64, 63 on aarch64) is allowed
             let benign = match arch {
                 LinuxArch::X86_64 => 0,
@@ -405,6 +511,20 @@ mod tests {
             };
             assert_eq!(eval_bpf(&prog, audit_arch, benign), SECCOMP_RET_ALLOW);
         }
+        // x86_64 x32 ABI syscalls (nr >= 0x4000_0000) must kill the process
+        let x64_prog = build_seccomp_filter(LinuxArch::X86_64);
+        assert_eq!(
+            eval_bpf(&x64_prog, AUDIT_ARCH_X86_64, X32_SYSCALL_BIT | 59),
+            SECCOMP_RET_KILL_PROCESS
+        );
+        assert_eq!(
+            eval_bpf(&x64_prog, AUDIT_ARCH_X86_64, 321), // bpf
+            SECCOMP_RET_ERRNO_EPERM
+        );
+        assert_eq!(
+            eval_bpf(&x64_prog, AUDIT_ARCH_X86_64, 323), // userfaultfd
+            SECCOMP_RET_ERRNO_EPERM
+        );
         assert!(LANDLOCK_READ_ONLY_PATHS.contains(&"/usr/lib"));
         assert!(LANDLOCK_READ_ONLY_PATHS.contains(&"/dev/urandom"));
     }

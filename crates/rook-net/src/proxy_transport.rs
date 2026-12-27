@@ -168,12 +168,50 @@ fn proxy_basic_auth(proxy: &ProxyConfig) -> Option<String> {
     Some(format!("Basic {encoded}"))
 }
 
+fn is_http_token(s: &str) -> bool {
+    !s.is_empty()
+        && s.bytes().all(|b| {
+            b.is_ascii_alphanumeric()
+                || matches!(
+                    b,
+                    b'!' | b'#'
+                        | b'$'
+                        | b'%'
+                        | b'&'
+                        | b'\''
+                        | b'*'
+                        | b'+'
+                        | b'-'
+                        | b'.'
+                        | b'^'
+                        | b'_'
+                        | b'`'
+                        | b'|'
+                        | b'~'
+                )
+        })
+}
+
+fn validate_header_value(value: &str) -> Result<()> {
+    if value.bytes().any(|b| b == b'\r' || b == b'\n' || b == 0) {
+        return Err("proxy HTTP header contains forbidden control character".into());
+    }
+    Ok(())
+}
+
 fn http_connect_tunnel(
     stream: &mut TcpStream,
     proxy: &ProxyConfig,
     target_host: &str,
     target_port: u16,
 ) -> Result<()> {
+    if target_host.is_empty()
+        || target_host
+            .bytes()
+            .any(|b| b <= 0x20 || b == 0x7f || b == b'/' || b == b'\\')
+    {
+        return Err("invalid target host for proxy CONNECT".into());
+    }
     let host_port = format!("{target_host}:{target_port}");
     let mut req = format!("CONNECT {host_port} HTTP/1.1\r\nHost: {host_port}\r\n");
     if let Some(auth) = proxy_basic_auth(proxy) {
@@ -342,17 +380,36 @@ fn http1_exchange<S: Read + Write>(
         }
         path
     };
+    if !is_http_token(method) {
+        return Err("invalid HTTP method for proxy transport".into());
+    }
+    if target.bytes().any(|b| b <= 0x20 || b == 0x7f) {
+        return Err("invalid HTTP request-target for proxy transport".into());
+    }
     let host_header = match (url.host_str(), url.port()) {
         (Some(h), Some(p)) => format!("{h}:{p}"),
         (Some(h), None) => h.to_owned(),
         _ => return Err("missing target host".into()),
     };
+    if host_header.bytes().any(|b| b <= 0x20 || b == 0x7f) {
+        return Err("invalid Host header for proxy transport".into());
+    }
     let mut req = format!("{method} {target} HTTP/1.1\r\nHost: {host_header}\r\n");
     let mut has_ua = false;
     let mut has_accept_enc = false;
     let mut has_conn = false;
     for (k, v) in headers {
-        if k.eq_ignore_ascii_case("host") {
+        if !is_http_token(k) {
+            return Err("invalid HTTP header name for proxy transport".into());
+        }
+        validate_header_value(v)?;
+        if k.eq_ignore_ascii_case("host")
+            || k.eq_ignore_ascii_case("content-length")
+            || k.eq_ignore_ascii_case("transfer-encoding")
+        {
+            continue;
+        }
+        if k.eq_ignore_ascii_case("proxy-authorization") && !absolute_form {
             continue;
         }
         if k.eq_ignore_ascii_case("user-agent") {
@@ -590,5 +647,36 @@ mod tests {
 
         assert!(ProxyConfig::parse("ftp://127.0.0.1:21").is_err());
         assert!(ProxyConfig::parse("not-a-url").is_err());
+    }
+
+    #[test]
+    fn rejects_crlf_header_smuggling_and_proxy_ssrf_targets() {
+        assert!(!is_http_token("X-Bad\r\nInjected"));
+        assert!(!is_http_token("GET / HTTP/1.1"));
+        assert!(is_http_token("X-Custom-Header"));
+        assert!(validate_header_value("ok; q=0.9").is_ok());
+        assert!(validate_header_value("bad\r\nX-Smuggled: 1").is_err());
+        assert!(validate_header_value("bad\0nul").is_err());
+
+        let policy = crate::Policy::default();
+        for blocked in [
+            "http://169.254.169.254/latest/meta-data/",
+            "http://127.0.0.1:8080/",
+            "http://[::1]/",
+            "http://[::ffff:127.0.0.1]/",
+            "http://10.0.0.1/",
+            "http://192.168.1.1/",
+            "http://localhost/",
+            "http://metadata.google.internal/",
+            "http://example.com:8443/",
+        ] {
+            let u = Url::parse(blocked).unwrap();
+            assert!(
+                policy.validate_proxy_target(&u).is_err(),
+                "expected proxy SSRF block for {blocked}"
+            );
+        }
+        let public = Url::parse("https://example.com/path").unwrap();
+        assert!(policy.validate_proxy_target(&public).is_ok());
     }
 }

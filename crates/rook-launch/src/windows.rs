@@ -21,7 +21,19 @@ const EXTENDED_STARTUPINFO_PRESENT: u32 = 0x0008_0000;
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 const PROC_THREAD_ATTRIBUTE_HANDLE_LIST: usize = 0x0002_0002;
+const PROC_THREAD_ATTRIBUTE_MITIGATION_POLICY: usize = 0x0002_0007;
 const PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES: usize = 0x0002_0009;
+
+// Chromium-grade Windows process exploit mitigation flags for untrusted renderers.
+const MITIGATION_POLICY_WORKER: u64 = 0x0000_0001 // DEP_ENABLE
+    | 0x0000_0004 // SEHOP_ENABLE
+    | (0x1u64 << 12) // HEAP_TERMINATE_ALWAYS_ON
+    | (0x1u64 << 16) // BOTTOM_UP_ASLR_ALWAYS_ON
+    | (0x1u64 << 20) // HIGH_ENTROPY_ASLR_ALWAYS_ON
+    | (0x1u64 << 24) // STRICT_HANDLE_CHECKS_ALWAYS_ON
+    | (0x1u64 << 32) // EXTENSION_POINT_DISABLE_ALWAYS_ON
+    | (0x1u64 << 52) // IMAGE_LOAD_NO_REMOTE_ALWAYS_ON
+    | (0x1u64 << 56); // IMAGE_LOAD_NO_LOW_LABEL_ALWAYS_ON
 
 const JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS: i32 = 9;
 const JOB_OBJECT_BASIC_UI_RESTRICTIONS_CLASS: i32 = 4;
@@ -483,9 +495,10 @@ pub(super) fn spawn(
         reserved: 0,
     };
 
+    let mut mitigation_policy: u64 = MITIGATION_POLICY_WORKER;
     let mut attr_size: usize = 0;
     unsafe {
-        let _ = InitializeProcThreadAttributeList(ptr::null_mut(), 2, 0, &mut attr_size);
+        let _ = InitializeProcThreadAttributeList(ptr::null_mut(), 3, 0, &mut attr_size);
     }
     if attr_size == 0 {
         return Err(io::Error::other(format!(
@@ -495,7 +508,7 @@ pub(super) fn spawn(
     }
     let mut attr_buf = vec![0u64; attr_size.div_ceil(8)];
     let attr_list = attr_buf.as_mut_ptr().cast::<c_void>();
-    if unsafe { InitializeProcThreadAttributeList(attr_list, 2, 0, &mut attr_size) } == 0 {
+    if unsafe { InitializeProcThreadAttributeList(attr_list, 3, 0, &mut attr_size) } == 0 {
         return Err(io::Error::other(format!(
             "InitializeProcThreadAttributeList(init): {}",
             io::Error::last_os_error()
@@ -542,6 +555,23 @@ pub(super) fn spawn(
     {
         return Err(io::Error::other(format!(
             "UpdateProcThreadAttribute(SECURITY_CAPABILITIES): {}",
+            io::Error::last_os_error()
+        )));
+    }
+    if unsafe {
+        UpdateProcThreadAttribute(
+            attr_list,
+            0,
+            PROC_THREAD_ATTRIBUTE_MITIGATION_POLICY,
+            (&mut mitigation_policy as *mut u64).cast(),
+            std::mem::size_of::<u64>(),
+            ptr::null_mut(),
+            ptr::null_mut(),
+        )
+    } == 0
+    {
+        return Err(io::Error::other(format!(
+            "UpdateProcThreadAttribute(MITIGATION_POLICY): {}",
             io::Error::last_os_error()
         )));
     }

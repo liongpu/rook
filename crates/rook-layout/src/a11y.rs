@@ -186,6 +186,17 @@ pub fn analyze(
 
             let zero_clipped =
                 overflow_hidden && rect.is_some_and(|r| r.width <= 1.0 && r.height <= 1.0);
+            let css_clipped_out = props.as_ref().is_some_and(|p| {
+                let clip_path = p.get("clip-path").unwrap_or("").to_ascii_lowercase();
+                let clip = p.get("clip").unwrap_or("").to_ascii_lowercase();
+                let transform = p.get("transform").unwrap_or("").to_ascii_lowercase();
+                clip_path.contains("inset(100%")
+                    || clip_path.contains("inset(50%")
+                    || clip_path.contains("polygon(0")
+                    || clip.contains("rect(0")
+                    || transform.contains("scale(0)")
+                    || transform.contains("scale3d(0")
+            });
             let far_offscreen = rect.is_some_and(|r| {
                 r.x + r.width < -500.0 || r.y + r.height < -500.0 || r.x > vw + 50_000.0
             });
@@ -209,7 +220,7 @@ pub fn analyze(
                 Some("transparent_text")
             } else if same_color_text {
                 Some("color_matches_background")
-            } else if zero_clipped {
+            } else if zero_clipped || css_clipped_out {
                 Some("zero_size_overflow_clip")
             } else if far_offscreen {
                 Some("offscreen_positioned")

@@ -59,15 +59,30 @@ pub(super) fn spawn(
             break;
         }
     }
-    // Close parent-end pipe FDs inside child as defense in depth alongside CLOEXEC.
-    for fd in [
+    // Close all open FDs > stderr inside the child (enumerating /proc/self/fd)
+    // alongside explicit pipe FDs so no broker sockets or profile files leak.
+    let mut to_close = vec![
         stdin.as_raw_fd(),
         stdout.as_raw_fd(),
         stderr.as_raw_fd(),
         child_input.as_raw_fd(),
         child_output.as_raw_fd(),
         child_error.as_raw_fd(),
-    ] {
+    ];
+    if let Ok(entries) = std::fs::read_dir("/proc/self/fd") {
+        for entry in entries.flatten() {
+            if let Some(fd) = entry
+                .file_name()
+                .to_str()
+                .and_then(|s| s.parse::<libc::c_int>().ok())
+                && fd > libc::STDERR_FILENO
+                && !to_close.contains(&fd)
+            {
+                to_close.push(fd);
+            }
+        }
+    }
+    for fd in to_close {
         if fd > libc::STDERR_FILENO {
             let _ = unsafe { libc::posix_spawn_file_actions_addclose(&mut actions, fd) };
         }

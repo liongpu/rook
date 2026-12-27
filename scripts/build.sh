@@ -15,6 +15,10 @@ python3 scripts/verify_script_fixtures.py --check
 python3 scripts/verify_raster.py --check
 python3 scripts/generate_entities.py --check
 python3 scripts/generate_unicode_editing.py --check
+# Strip local host and workspace paths from compiled binaries for reproducibility and privacy.
+rook_cargo_home="${CARGO_HOME:-$HOME/.cargo}"
+RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$PWD=/rook --remap-path-prefix=$rook_cargo_home=/cargo --remap-path-prefix=$HOME=/build"
+export RUSTFLAGS
 if [ "${1-}" = "--heap-sandbox" ]; then
     shift
     rook_v8_sandbox="$(python3 scripts/prepare_v8_heap_sandbox.py)"
