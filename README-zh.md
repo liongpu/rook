@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook — 面向 AI Agent 的 Rust 原生沙箱浏览器" width="100%" />
+<img src="docs/assets/rook-hero.svg" alt="Rook: 面向 AI Agent 的 Rust 原生沙箱浏览器" width="100%" />
 
 <p>
-  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
-  <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
-  <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
-  <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
-  <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
+ <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
+ <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
+ <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
+ <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
+ <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+ <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="README.md">English</a> ·
-  <a href="README-vi.md">Tiếng Việt</a> ·
-  <b>简体中文</b> ·
-  <a href="README-ja.md">日本語</a> ·
-  <a href="README-ko.md">한국어</a> ·
-  <a href="README-es.md">Español</a>
+ <a href="README.md">English</a> ·
+ <a href="README-vi.md">Tiếng Việt</a> ·
+ <b>简体中文</b> ·
+ <a href="README-ja.md">日本語</a> ·
+ <a href="README-ko.md">한국어</a> ·
+ <a href="README-es.md">Español</a>
 </p>
 
 </div>
@@ -35,7 +35,7 @@
 ## 基准测试
 
 <div align="center">
-  <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 基准对比" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 基准对比" width="100%" />
 </div>
 
 ### 主流浏览器对比（Apple Silicon macOS）
@@ -58,7 +58,7 @@
 ## Agent 核心能力
 
 <div align="center">
-  <img src="docs/assets/anti-prompt-injection.svg" alt="Rook 布局感知提示词注入过滤" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.svg" alt="Rook 布局感知提示词注入过滤" width="100%" />
 </div>
 
 - **布局感知防提示词注入**：在 Rust CSS 与布局计算阶段自动过滤 6 类隐藏攻击文本（`opacity: 0`、与背景同色、超小字号 `<= 1px`、屏外偏移 `-9999px`、`0×0 overflow:hidden`、`hidden`/`inert`/`aria-hidden`），并输出结构化审计信号。
@@ -100,12 +100,12 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 ```json
 {
-  "mcpServers": {
-    "rook": {
-      "command": "/path/to/rook/target/rook-stall-strict/release/rook",
-      "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
-    }
+ "mcpServers": {
+  "rook": {
+   "command": "/path/to/rook/target/rook-stall-strict/release/rook",
+   "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
   }
+ }
 }
 ```
 
@@ -114,7 +114,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## 安全架构
 
 <div align="center">
-  <img src="docs/assets/architecture.svg" alt="Rook 双进程沙箱安全架构" width="100%" />
+ <img src="docs/assets/architecture.svg" alt="Rook 双进程沙箱安全架构" width="100%" />
 </div>
 
 - **受信任 Broker（`rook`）** 独占固定 `rustls` TLS、SSRF 防护、代理、Cookie、AES-256-GCM 加密 Profile 与 10 ms 资源看门狗（30 s CPU / 256 MiB RSS / 250 ms 执行期限）。

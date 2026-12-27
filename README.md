@@ -1,33 +1,33 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook — Rust-native sandboxed browser for AI agents" width="100%" />
+<img src="docs/assets/rook-hero.svg" alt="Rook: Rust-native sandboxed browser for AI agents" width="100%" />
 
 <p>
-  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
-  <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
-  <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
-  <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
-  <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
+ <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
+ <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
+ <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
+ <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
+ <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+ <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
-  <b>English</b> ·
-  <a href="README-vi.md">Tiếng Việt</a> ·
-  <a href="README-zh.md">简体中文</a> ·
-  <a href="README-ja.md">日本語</a> ·
-  <a href="README-ko.md">한국어</a> ·
-  <a href="README-es.md">Español</a>
+ <b>English</b> ·
+ <a href="README-vi.md">Tiếng Việt</a> ·
+ <a href="README-zh.md">简体中文</a> ·
+ <a href="README-ja.md">日本語</a> ·
+ <a href="README-ko.md">한국어</a> ·
+ <a href="README-es.md">Español</a>
 </p>
 
 <p>
-  <a href="#overview">Overview</a> ·
-  <a href="#benchmarks">Benchmarks</a> ·
-  <a href="#agent-capabilities">Agent Capabilities</a> ·
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#mcp-server">MCP &amp; LLM Setup</a> ·
-  <a href="#security-architecture">Security</a> ·
-  <a href="#scope-and-limitations">Scope</a>
+ <a href="#overview">Overview</a> ·
+ <a href="#benchmarks">Benchmarks</a> ·
+ <a href="#agent-capabilities">Agent Capabilities</a> ·
+ <a href="#quick-start">Quick Start</a> ·
+ <a href="#mcp-server">MCP &amp; LLM Setup</a> ·
+ <a href="#security-architecture">Security</a> ·
+ <a href="#scope-and-limitations">Scope</a>
 </p>
 
 </div>
@@ -40,12 +40,16 @@
 
 Instead of wrapping Chromium, WebKit, or Playwright, Rook implements its own HTML5 parser, arena DOM, CSS cascade, Flex/Grid layout engine, accessibility tree, Markdown/metadata extractors, and native PNG/SVG/PDF 1.4 renderers directly in Rust, while isolating every page inside a fresh V8 isolate and an OS process sandbox.
 
+<div align="center">
+  <img src="docs/assets/terminal-demo.svg" alt="Rook CLI Terminal Demo" width="100%" />
+</div>
+
 ---
 
 ## Benchmarks
 
 <div align="center">
-  <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 Benchmark" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 Benchmark" width="100%" />
 </div>
 
 ### Mainstream Browser Comparison (Apple Silicon macOS)
@@ -109,7 +113,7 @@ Measured across 6 matched local HTTP workflows covering CSS cascade (`cascade-3`
 ## Agent Capabilities
 
 <div align="center">
-  <img src="docs/assets/anti-prompt-injection.svg" alt="Rook Layout-Aware Prompt-Injection Shield" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.svg" alt="Rook Layout-Aware Prompt-Injection Shield" width="100%" />
 </div>
 
 ### 1. Layout-Aware Prompt-Injection Filtering
@@ -137,6 +141,12 @@ Every filtered node is counted and reported via structured `hidden_text_signals`
 
 ## Quick Start
 
+### Install Prebuilt Binary (macOS Apple Silicon)
+```bash
+curl -fsSL https://github.com/liongpu/rook/releases/download/v1.0.0/rook-1.0.0-macos-arm64.tar.gz | tar -xz
+./rook sandbox-check && ./rook open https://example.com --markdown
+```
+
 ### Build from Source
 Requires Rust and Python 3 (macOS Apple Silicon primary target; Linux Landlock + `seccomp-bpf` foundation included).
 
@@ -162,10 +172,10 @@ rook open https://example.com --pdf page.pdf
 
 # Route through a user-configured SOCKS5 proxy + standard compatibility headers
 rook open https://example.com \
-  --proxy socks5://127.0.0.1:40000 \
-  --compat-profile standard \
-  --accept-language "en-US,en;q=0.9" \
-  --metadata
+ --proxy socks5://127.0.0.1:40000 \
+ --compat-profile standard \
+ --accept-language "en-US,en;q=0.9" \
+ --metadata
 
 # Warm Sandboxed CLI Daemon (~5.6–6.2 ms p50 per call, fresh V8 isolate + full OS sandbox)
 rook daemon start &
@@ -178,22 +188,22 @@ rook daemon stop
 from rook_browser import RookBrowser, RookPage
 
 with RookBrowser(
-    binary="target/rook-stall-strict/release/rook",
-    compat_profile="standard",
-    proxy="socks5://127.0.0.1:40000",  # Optional user-configured proxy
-    profile="research-agent",          # Optional AES-256-GCM encrypted profile
+  binary="target/rook-stall-strict/release/rook",
+  compat_profile="standard",
+  proxy="socks5://127.0.0.1:40000", # Optional user-configured proxy
+  profile="research-agent",     # Optional AES-256-GCM encrypted profile
 ) as browser:
-    page = browser.new_page("https://example.com")
+  page = browser.new_page("https://example.com")
 
-    md = page.markdown()
-    a11y = page.a11y(visible_only=True)
-    btn = RookPage.find_ref(a11y, role="button", name="Submit")
-    page.hover(btn)
-    page.click(btn)
+  md = page.markdown()
+  a11y = page.a11y(visible_only=True)
+  btn = RookPage.find_ref(a11y, role="button", name="Submit")
+  page.hover(btn)
+  page.click(btn)
 
-    meta = page.metadata()
-    diag = page.diagnose()
-    page.pdf("report.pdf")
+  meta = page.metadata()
+  diag = page.diagnose()
+  page.pdf("report.pdf")
 ```
 
 ### TypeScript / ESM SDK (Zero Dependencies)
@@ -201,9 +211,9 @@ with RookBrowser(
 import { RookBrowser } from "./sdk/typescript/rook-browser/index.mjs";
 
 const browser = new RookBrowser({
-  binary: "target/rook-stall-strict/release/rook",
-  compatProfile: "standard",
-  acceptLanguage: "en-US,en;q=0.9",
+ binary: "target/rook-stall-strict/release/rook",
+ compatProfile: "standard",
+ acceptLanguage: "en-US,en;q=0.9",
 });
 
 await browser.start();
@@ -249,12 +259,12 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 ```json
 {
-  "mcpServers": {
-    "rook": {
-      "command": "/path/to/rook/target/rook-stall-strict/release/rook",
-      "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
-    }
+ "mcpServers": {
+  "rook": {
+   "command": "/path/to/rook/target/rook-stall-strict/release/rook",
+   "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
   }
+ }
 }
 ```
 
@@ -281,7 +291,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## Security Architecture
 
 <div align="center">
-  <img src="docs/assets/architecture.svg" alt="Rook Two-Process Sandboxed Architecture" width="100%" />
+ <img src="docs/assets/architecture.svg" alt="Rook Two-Process Sandboxed Architecture" width="100%" />
 </div>
 
 - **Process Isolation**: `rook-worker` executes under macOS `/usr/bin/sandbox-exec` (no network, no filesystem access, no subprocesses), with a Linux Landlock + `seccomp-bpf` foundation for `x86_64` and `aarch64`.

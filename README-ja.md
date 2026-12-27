@@ -1,23 +1,23 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook — AIエージェント向けRust製OSサンドボックスブラウザ" width="100%" />
+<img src="docs/assets/rook-hero.svg" alt="Rook: AIエージェント向けRust製OSサンドボックスブラウザ" width="100%" />
 
 <p>
-  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
-  <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
-  <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
-  <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
-  <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
+ <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
+ <img src="https://img.shields.io/badge/JS%2FWasm-V8%20Heap%20Sandbox-EFF6FF?style=flat-square&labelColor=FFFFFF&color=1A73E8" alt="V8 Heap Sandbox" />
+ <img src="https://img.shields.io/badge/MCP-2025--11--25%20%C2%B7%2032%20Tools-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="MCP 2025-11-25" />
+ <img src="https://img.shields.io/badge/Tests-533%20Rust%20%C2%B7%20115%20E2E-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="Tests" />
+ <img src="https://img.shields.io/badge/Sandbox-25%2F25%20Probes-ECFDF5?style=flat-square&labelColor=FFFFFF&color=059669" alt="Sandbox Probes" />
+ <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F3F4F6?style=flat-square&labelColor=FFFFFF&color=374151" alt="MIT License" /></a>
 </p>
 
 <p>
-  <a href="README.md">English</a> ·
-  <a href="README-vi.md">Tiếng Việt</a> ·
-  <a href="README-zh.md">简体中文</a> ·
-  <b>日本語</b> ·
-  <a href="README-ko.md">한국어</a> ·
-  <a href="README-es.md">Español</a>
+ <a href="README.md">English</a> ·
+ <a href="README-vi.md">Tiếng Việt</a> ·
+ <a href="README-zh.md">简体中文</a> ·
+ <b>日本語</b> ·
+ <a href="README-ko.md">한국어</a> ·
+ <a href="README-es.md">Español</a>
 </p>
 
 </div>
@@ -35,7 +35,7 @@ ChromiumやPlaywrightのラッパーではなく、HTML5パーサ・アリーナ
 ## ベンチマーク
 
 <div align="center">
-  <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 ベンチマーク" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Chrome 159 vs Firefox 162 vs Opera 142 ベンチマーク" width="100%" />
 </div>
 
 ### 主要ブラウザ比較（Apple Silicon macOS）
@@ -58,7 +58,7 @@ ChromiumやPlaywrightのラッパーではなく、HTML5パーサ・アリーナ
 ## AIエージェント向け機能
 
 <div align="center">
-  <img src="docs/assets/anti-prompt-injection.svg" alt="Rook レイアウト認識型プロンプトインジェクション対策" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.svg" alt="Rook レイアウト認識型プロンプトインジェクション対策" width="100%" />
 </div>
 
 - **レイアウト認識型プロンプトインジェクション除去**：RustのCSS・レイアウト計算段階で6種類の隠しテキスト（`opacity: 0`・背景同色・`<= 1px`極小文字・画面外`-9999px`・`0×0 overflow:hidden`・`hidden`/`inert`/`aria-hidden`）を自動除外し、監査シグナルを返します。
@@ -100,12 +100,12 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 
 ```json
 {
-  "mcpServers": {
-    "rook": {
-      "command": "/path/to/rook/target/rook-stall-strict/release/rook",
-      "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
-    }
+ "mcpServers": {
+  "rook": {
+   "command": "/path/to/rook/target/rook-stall-strict/release/rook",
+   "args": ["mcp", "--compat-profile", "standard", "--profile", "default"]
   }
+ }
 }
 ```
 
@@ -114,7 +114,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## セキュリティアーキテクチャ
 
 <div align="center">
-  <img src="docs/assets/architecture.svg" alt="Rook 2プロセスサンドボックスアーキテクチャ" width="100%" />
+ <img src="docs/assets/architecture.svg" alt="Rook 2プロセスサンドボックスアーキテクチャ" width="100%" />
 </div>
 
 - **信頼ブローカー（`rook`）**：固定`rustls` TLS・SSRF防御・プロキシ・Cookie・AES-256-GCMプロファイル・10 ms監視（CPU 30秒 / RSS 256 MiB / 実行期限 250 ms）。

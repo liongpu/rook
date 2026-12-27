@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 356" width="1120" height="356" role="img" aria-label="Rook CLI Terminal Demo">
+  <defs>
+    <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAFAFB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- macOS Light Terminal Window -->
+  <rect x="0.75" y="0.75" width="1118.5" height="354.5" rx="16" fill="url(#termBg)" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <!-- Title Bar -->
+  <rect x="1" y="1" width="1118" height="40" rx="15" fill="#F3F4F6"/>
+  <rect x="1" y="25" width="1118" height="16" fill="#F3F4F6"/>
+  <line x1="1" y1="41" x2="1119" y2="41" stroke="#E5E7EB" stroke-width="1"/>
+  <circle cx="24" cy="21" r="6" fill="#FF5F56" stroke="#E0443E" stroke-width="0.6"/>
+  <circle cx="44" cy="21" r="6" fill="#FFBD2E" stroke="#DEA123" stroke-width="0.6"/>
+  <circle cx="64" cy="21" r="6" fill="#27C93F" stroke="#1AAB29" stroke-width="0.6"/>
+  <text x="560" y="25" text-anchor="middle" fill="#4B5563" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">rook 1.0.0 · macOS sandbox-exec + V8 Heap Sandbox</text>
+
+  <!-- Left Column: Markdown + Prompt Injection Shield -->
+  <text x="32" y="74" fill="#1A73E8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="13" font-weight="700">$</text>
+  <text x="48" y="74" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="13" font-weight="600">rook open https://example.com/report --daemon --markdown</text>
+
+  <rect x="32" y="88" width="512" height="114" rx="10" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="48" y="112" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12.5" font-weight="700"># Q4 Revenue Summary</text>
+  <text x="48" y="134" fill="#374151" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12">Operating margin reached 28.4% in Q4.</text>
+  <text x="48" y="154" fill="#374151" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12">| Region | Growth |   | APAC | +19.2% |</text>
+  <text x="48" y="182" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5" font-weight="600">stripped_hidden_nodes: 4  (opacity:0, white-on-white, 0.5px, offscreen)</text>
+
+  <!-- Left Bottom: Metadata -->
+  <text x="32" y="232" fill="#1A73E8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="13" font-weight="700">$</text>
+  <text x="48" y="232" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="13" font-weight="600">rook open https://example.com/report --daemon --metadata</text>
+
+  <rect x="32" y="246" width="512" height="86" rx="10" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="48" y="269" fill="#1F2937" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.8">{"canonical": "https://example.com/report",</text>
+  <text x="48" y="289" fill="#1F2937" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.8"> "json_ld": [{"@type": "Report", "name": "Q4 Summary"}],</text>
+  <text x="48" y="309" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.8"> "feeds": ["/rss.xml"], "modal_overlay_suspected": true}</text>
+
+  <!-- Right Column: Sandbox Check + Transport Policy -->
+  <text x="576" y="74" fill="#1A73E8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="13" font-weight="700">$</text>
+  <text x="592" y="74" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="13" font-weight="600">rook sandbox-check</text>
+
+  <rect x="576" y="88" width="512" height="114" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="592" y="112" fill="#065F46" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12" font-weight="700">25/25 active OS sandbox + V8 heap sandbox probes passed</text>
+  <text x="592" y="135" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5">read_denied: true          write_denied: true</text>
+  <text x="592" y="155" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5">network_denied: true       process_denied: true</text>
+  <text x="592" y="175" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5">v8_heap_sandbox: true      worker_rust_heap_enforced: true</text>
+
+  <!-- Right Bottom: Proxy + Compat + MCP -->
+  <text x="576" y="232" fill="#1A73E8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12" font-weight="700">$</text>
+  <text x="590" y="232" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5" font-weight="600">rook mcp --compat-profile standard --proxy socks5://127.0.0.1:40000</text>
+
+  <rect x="576" y="246" width="512" height="86" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="592" y="269" fill="#1E40AF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="12" font-weight="700">MCP 2025-11-25 ready (32 native tools, 30.4 MiB RSS)</text>
+  <text x="592" y="290" fill="#1D4ED8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5">transport: socks5 proxy + pinned rustls + ETag/304 cache</text>
+  <text x="592" y="310" fill="#374151" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="11.5">diagnostics: honest triage (never evades CAPTCHAs or WAFs)</text>
+</svg>
