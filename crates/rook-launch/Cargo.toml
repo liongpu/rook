@@ -1,0 +1,12 @@
+[package]
+name = "rook-launch"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "=0.2.191"
+
+[lints.rust]
+unsafe_code = "deny"

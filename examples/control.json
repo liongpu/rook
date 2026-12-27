@@ -1,0 +1,8 @@
+{
+  "url": "https://rook.invalid/demo",
+  "html": "<!doctype html><html><head><title>AI form</title></head><body><input id='name'><button id='go' onclick=\"document.getElementById('status').textContent='Hello '+document.getElementById('name').value\">Go</button><p id='status'>Waiting</p></body></html>",
+  "actions": [
+    {"type":"fill","selector":"#name","value":"Rook"},
+    {"type":"click","selector":"#go"}
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rook CSS variable resolution</title>
+<style>
+  body { margin: 0; background-color: white }
+  #host {
+    --v320: 56px;
+    --v000: initial;
+    --a: var(--b) var(--c);
+    --b: var(--a);
+    --c: var(--b, #5247a1);
+    --after-cycle: var(--a, #245cca);
+  }
+  #target { display: block; width: var(--Size); height: 26px; background-color: var(--brand) }
+  #fallback { width: var(--v000, 20px); height: 18px; background-color: var(--after-cycle) }
+</style>
+<script>
+  const authorSheet = document.createElement('style');
+  const name = i => '--v' + String(i).padStart(3, '0');
+  const declarations = Array.from({length: 320}, (_, i) => `${name(i)}:var(${name(i + 1)})`);
+  declarations.push('--v320:42px', '--Size:var(--v000)', '--brand:#13a15a');
+  authorSheet.textContent = `:root{${declarations.join(';')}}`;
+  document.head.appendChild(authorSheet);
+</script>
+<div id="host">
+  <div id="target" role="button" aria-label="Activate CSS variables box"
+       onclick="document.documentElement.dataset.variableClick = this.id"></div>
+  <div id="fallback"></div>
+</div>

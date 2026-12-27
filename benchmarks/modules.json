@@ -1,0 +1,527 @@
+[
+  {
+    "name": "inline-deferred-strict-private-currentScript",
+    "html": "<script type=module >const local=2;done([seq,typeof local,typeof window.local,this===undefined,document.currentScript===null,document.readyState,import.meta.url.endsWith(\"/index.html\")])</script><script>seq.push(\"classic\")</script>",
+    "expected": [
+      [
+        "classic"
+      ],
+      "number",
+      "undefined",
+      true,
+      true,
+      "interactive",
+      true
+    ],
+    "files": {}
+  },
+  {
+    "name": "static-live-exports",
+    "html": "<script type=module >import value,{count,inc} from \"./dep.js\";inc();done([value,count])</script>",
+    "expected": [
+      "hello",
+      2
+    ],
+    "files": {
+      "/dep.js": "export let count=1;export function inc(){count++}export default \"hello\";"
+    }
+  },
+  {
+    "name": "diamond-single-fetch-evaluation",
+    "html": "<script type=module >import {a} from \"./a.js\";import {b} from \"./b.js\";done([a,b,globalThis.executions])</script>",
+    "expected": [
+      4,
+      5,
+      1
+    ],
+    "files": {
+      "/a.js": "import {x} from \"./shared.js\";export const a=x+1",
+      "/b.js": "import {x} from \"./shared.js\";export const b=x+2",
+      "/shared.js": "globalThis.executions=(globalThis.executions||0)+1;export const x=3"
+    },
+    "request_counts": {
+      "/shared.js": 1
+    }
+  },
+  {
+    "name": "cyclic-live-bindings",
+    "html": "<script type=module >import {read} from \"./a.js\";done(read())</script>",
+    "expected": 7,
+    "files": {
+      "/a.js": "import {other} from \"./b.js\";export const value=3;export function read(){return value+other()}",
+      "/b.js": "import {value} from \"./a.js\";export function other(){return value+1}"
+    }
+  },
+  {
+    "name": "external-module-and-classic-defer-order",
+    "html": "<script type=module src=\"./first.js\"></script><script defer src=\"./classic.js\"></script><script type=module>seq.push(\"third\");done(seq)</script><p id=later>Later</p>",
+    "expected": [
+      "first:true",
+      "classic",
+      "third"
+    ],
+    "files": {
+      "/first.js": {
+        "source": "seq.push(\"first:\"+!!document.getElementById(\"later\"))",
+        "delay": 0.03
+      },
+      "/classic.js": "seq.push(\"classic\")"
+    }
+  },
+  {
+    "name": "top-level-await-does-not-delay-lifecycle",
+    "html": "<script>document.addEventListener(\"DOMContentLoaded\",()=>seq.push(\"dcl\"));addEventListener(\"load\",()=>seq.push(\"load\"))</script><script type=module >seq.push(\"start\");await new Promise(r=>setTimeout(r,40));seq.push(\"end\");done(seq)</script>",
+    "expected": [
+      "start",
+      "dcl",
+      "load",
+      "end"
+    ],
+    "files": {}
+  },
+  {
+    "name": "awaited-dependency",
+    "html": "<script type=module >import {value} from \"./await.js\";done(value)</script>",
+    "expected": 9,
+    "files": {
+      "/await.js": "await new Promise(r=>setTimeout(r,20));export const value=9"
+    }
+  },
+  {
+    "name": "dynamic-import-namespaces-identity",
+    "html": "<script type=module >const [a,b]=await Promise.all([import(\"./dep.js\"),import(\"./dep.js\")]);done([a===b,a.value,globalThis.n])</script>",
+    "expected": [
+      true,
+      4,
+      1
+    ],
+    "files": {
+      "/dep.js": "globalThis.n=(globalThis.n||0)+1;export const value=4"
+    },
+    "request_counts": {
+      "/dep.js": 1
+    }
+  },
+  {
+    "name": "dynamic-import-from-classic-async",
+    "html": "<script>seq.push(\"before\");import(\"./dep.js\").then(m=>done([seq,m.default]));seq.push(\"after\")</script>",
+    "expected": [
+      [
+        "before",
+        "after"
+      ],
+      8
+    ],
+    "files": {
+      "/dep.js": "export default 8"
+    }
+  },
+  {
+    "name": "dynamic-import-from-native-click",
+    "html": "<button id=go onclick=\"import('./dep.js').then(m=>done(m.default))\">Load</button>",
+    "expected": 12,
+    "files": {
+      "/dep.js": "export default 12"
+    },
+    "action": true
+  },
+  {
+    "name": "repeated-dynamic-import-TLA-pending",
+    "html": "<script type=module >const a=import(\"./await.js\");await new Promise(r=>setTimeout(r,10));const b=import(\"./await.js\");const [x,y]=await Promise.all([a,b]);done([x===y,x.value])</script>",
+    "expected": [
+      true,
+      6
+    ],
+    "files": {
+      "/await.js": "await new Promise(r=>setTimeout(r,40));export const value=6"
+    },
+    "request_counts": {
+      "/await.js": 1
+    }
+  },
+  {
+    "name": "static-then-dynamic-shared-module",
+    "html": "<script type=module >import * as a from \"./dep.js\";const b=await import(\"./dep.js\");done([a===b,a.value])</script>",
+    "expected": [
+      true,
+      5
+    ],
+    "files": {
+      "/dep.js": "export const value=5"
+    },
+    "request_counts": {
+      "/dep.js": 1
+    }
+  },
+  {
+    "name": "redirected-module-base-and-meta",
+    "html": "<script type=module src=\"./entry.js\"></script>",
+    "expected": [
+      15,
+      true,
+      true
+    ],
+    "files": {
+      "/entry.js": {
+        "status": 302,
+        "location": "./folder/main.js"
+      },
+      "/folder/main.js": "import {x} from \"./dep.js\";done([x,import.meta.url.endsWith(\"/folder/main.js\"),import.meta.resolve(\"./next.js\").endsWith(\"/folder/next.js\")])",
+      "/folder/dep.js": "export const x=15"
+    },
+    "request_counts": {
+      "/folder/dep.js": 1
+    }
+  },
+  {
+    "name": "redirected-classic-dynamic-import-base",
+    "html": "<script src=\"./entry.js\"></script>",
+    "expected": 16,
+    "files": {
+      "/entry.js": {
+        "status": 302,
+        "location": "./folder/classic.js"
+      },
+      "/folder/classic.js": "import(\"./dep.js\").then(m=>done(m.value))",
+      "/folder/dep.js": "export const value=16"
+    }
+  },
+  {
+    "name": "inline-base-element-resolution",
+    "html": "<base href=\"./folder/\"><script type=module >import {value} from \"./dep.js\";done([value,import.meta.url.endsWith(\"/folder/\")])</script>",
+    "expected": [
+      17,
+      true
+    ],
+    "files": {
+      "/folder/dep.js": "export const value=17"
+    }
+  },
+  {
+    "name": "import-meta-resolve-captured-base",
+    "html": "<script type=module >const resolve=import.meta.resolve;document.querySelector(\"base\").href=\"https://other.example/\";done([resolve(\"./x\").includes(\"/case/\"),Object.getPrototypeOf(import.meta)===null])</script><base href=\"./folder/\">",
+    "expected": [
+      true,
+      true
+    ],
+    "files": {}
+  },
+  {
+    "name": "module-url-fragment-identity",
+    "html": "<script type=module >const a=await import(\"./dep.js#a\");const b=await import(\"./dep.js#b\");done([a===b,a.value,b.value])</script>",
+    "expected": [
+      false,
+      1,
+      2
+    ],
+    "files": {
+      "/dep.js": "globalThis.n=(globalThis.n||0)+1;export const value=globalThis.n"
+    },
+    "request_counts": {
+      "/dep.js": 2
+    }
+  },
+  {
+    "name": "module-runtime-failure-cached",
+    "html": "<script type=module >let a,b;try{await import(\"./throw.js\")}catch(e){a=e}try{await import(\"./throw.js\")}catch(e){b=e}done([a===b,a.message,globalThis.n])</script>",
+    "expected": [
+      true,
+      "owned",
+      1
+    ],
+    "files": {
+      "/throw.js": "globalThis.n=(globalThis.n||0)+1;throw new Error(\"owned\")"
+    },
+    "request_counts": {
+      "/throw.js": 1
+    }
+  },
+  {
+    "name": "module-syntax-failure-cached",
+    "html": "<script type=module >const errors=[];for(let i=0;i<2;i++)try{await import(\"./bad.js\")}catch(e){errors.push(e.name)}done(errors)</script>",
+    "expected": [
+      "SyntaxError",
+      "SyntaxError"
+    ],
+    "files": {
+      "/bad.js": "export const = ;"
+    },
+    "request_counts": {
+      "/bad.js": 1
+    }
+  },
+  {
+    "name": "module-link-failure",
+    "html": "<script type=module >try{await import(\"./main.js\")}catch(e){done(e.name)}</script>",
+    "expected": "SyntaxError",
+    "files": {
+      "/main.js": "import {missing} from \"./dep.js\";export {missing}",
+      "/dep.js": "export const value=2"
+    }
+  },
+  {
+    "name": "module-fetch-error-cached",
+    "html": "<script type=module >const errors=[];for(let i=0;i<2;i++)try{await import(\"./missing.js\")}catch(e){errors.push(e.name)}done(errors)</script>",
+    "expected": [
+      "TypeError",
+      "TypeError"
+    ],
+    "files": {},
+    "request_counts": {
+      "/missing.js": 1
+    },
+    "request_counts_by_engine": {
+      "rook": {
+        "/missing.js": 1
+      },
+      "chrome": {
+        "/missing.js": 2
+      }
+    },
+    "transport_reference_difference": "Owned Chrome 159 retries the failed 404 import, while Rook caches the failed document module entry. JS rejection names agree; request counts differ. No shared-work or broad conformance claim."
+  },
+  {
+    "name": "module-strict-MIME",
+    "html": "<script type=module >try{await import(\"./wrong.js\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/wrong.js": {
+        "source": "export const value=3",
+        "mime": "text/plain"
+      }
+    }
+  },
+  {
+    "name": "module-CORS-allowed",
+    "html": "<script type=module >const m=await import(\"__OTHER__/case/22/cross.js\");done(m.value)</script>",
+    "expected": 23,
+    "files": {
+      "/cross.js": {
+        "source": "export const value=23",
+        "cors": "__ORIGIN__"
+      }
+    }
+  },
+  {
+    "name": "module-CORS-denied",
+    "html": "<script type=module >try{await import(\"__OTHER__/case/23/cross.js\")}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/cross.js": "export const value=23"
+    }
+  },
+  {
+    "name": "nomodule-skipped",
+    "html": "<script nomodule>seq.push(\"wrong\")</script><script type=module >done(seq)</script>",
+    "expected": [],
+    "files": {}
+  },
+  {
+    "name": "dynamic-script-element-module",
+    "html": "<script>const script=document.createElement(\"script\");script.type=\"module\";script.textContent=\"done([document.currentScript===null,this===undefined])\";document.body.appendChild(script)</script>",
+    "expected": [
+      true,
+      true
+    ],
+    "files": {}
+  },
+  {
+    "name": "foreign-fragment-module-inert",
+    "html": "<div id=target></div><script>document.getElementById(\"target\").innerHTML='<script type=\"module\">globalThis.bad=1<\\/script>';setTimeout(()=>done(typeof globalThis.bad),20)</script>",
+    "expected": "undefined",
+    "files": {}
+  },
+  {
+    "name": "namespace-object-descriptors",
+    "html": "<script type=module >const m=await import(\"./dep.js\");const d=Object.getOwnPropertyDescriptor(m,\"value\");done([Object.isExtensible(m),Object.getPrototypeOf(m)===null,d.enumerable,d.configurable,d.writable,Object.prototype.toString.call(m)])</script>",
+    "expected": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      "[object Module]"
+    ],
+    "files": {
+      "/dep.js": "export const value=2"
+    }
+  },
+  {
+    "name": "dynamic-import-in-eval",
+    "html": "<script>eval(\"import('./dep.js').then(m=>done(m.default))\")</script>",
+    "expected": 19,
+    "files": {
+      "/dep.js": "export default 19"
+    }
+  },
+  {
+    "name": "dynamic-import-in-newFunction",
+    "html": "<script>new Function(\"import('./dep.js').then(m=>done(m.default))\")()</script>",
+    "expected": 20,
+    "files": {
+      "/dep.js": "export default 20"
+    }
+  },
+  {
+    "name": "dynamic-module-from-load-event",
+    "html": "<script>addEventListener(\"load\",()=>{const s=document.createElement(\"script\");s.type=\"module\";s.text=\"done(21)\";document.body.appendChild(s)})</script>",
+    "expected": 21,
+    "files": {}
+  },
+  {
+    "name": "dynamic-module-from-module-load-event",
+    "html": "<script type=module src=\"./one.js\" onload=\"const s=document.createElement('script');s.type='module';s.text='done(22)';document.body.appendChild(s)\"></script>",
+    "expected": 22,
+    "files": {
+      "/one.js": "export const x=1"
+    }
+  },
+  {
+    "name": "external-module-load-before-await",
+    "html": "<script>document.addEventListener(\"DOMContentLoaded\",()=>seq.push(\"dcl\"));addEventListener(\"load\",()=>seq.push(\"load\"))</script><script type=module src=\"./main.js\" onload=\"seq.push('element-load')\"></script>",
+    "expected": [
+      "element-load",
+      "dcl",
+      "load",
+      "end"
+    ],
+    "files": {
+      "/main.js": "await new Promise(r=>setTimeout(r,40));seq.push(\"end\");done(seq)"
+    }
+  },
+  {
+    "name": "external-module-runtime-throw-load",
+    "html": "<script>addEventListener(\"load\",()=>{seq.push(\"load\");done(seq)})</script><script type=module src=\"./main.js\" onload=\"seq.push('element-load')\" onerror=\"seq.push('element-error')\"></script>",
+    "expected": [
+      "element-load",
+      "load"
+    ],
+    "files": {
+      "/main.js": "throw new Error(\"owned\")"
+    }
+  },
+  {
+    "name": "external-module-syntax-error-load",
+    "html": "<script>addEventListener(\"load\",()=>{seq.push(\"load\");done(seq)})</script><script type=module src=\"./main.js\" onload=\"seq.push('element-load')\" onerror=\"seq.push('element-error')\"></script>",
+    "expected": [
+      "element-load",
+      "load"
+    ],
+    "files": {
+      "/main.js": "export const = ;"
+    }
+  },
+  {
+    "name": "external-module-dependency-fetch-error",
+    "html": "<script>addEventListener(\"load\",()=>{seq.push(\"load\");done(seq)})</script><script type=module src=\"./missing.js\" onload=\"seq.push('element-load')\" onerror=\"seq.push('element-error')\"></script>",
+    "expected": [
+      "element-error",
+      "load"
+    ],
+    "files": {}
+  },
+  {
+    "name": "two-deferred-modules-do-not-wait-for-TLA",
+    "html": "<script>addEventListener(\"load\",()=>seq.push(\"load\"))</script><script type=module>seq.push(\"first\");await new Promise(r=>setTimeout(r,40));seq.push(\"end\");done(seq)</script><script type=module>seq.push(\"second\")</script>",
+    "expected": [
+      "first",
+      "second",
+      "load",
+      "end"
+    ],
+    "files": {}
+  },
+  {
+    "name": "padded-module-type-is-inert",
+    "html": "<script type=\" module \">globalThis.padded=1</script><script type=module>done(typeof globalThis.padded)</script>",
+    "expected": "undefined",
+    "files": {}
+  },
+  {
+    "name": "module-keyword-ASCII-case-insensitive",
+    "html": "<script type=\"MoDuLe\">done(this===undefined)</script>",
+    "expected": true,
+    "files": {}
+  },
+  {
+    "name": "nomodule-does-not-disable-module",
+    "html": "<script type=module nomodule>done(40)</script>",
+    "expected": 40,
+    "files": {}
+  },
+  {
+    "name": "module-root-SRI-valid",
+    "html": "<script type=module src=\"./integrity.js\" integrity=\"sha256-kMSSk3lhgZx3wFyWv/2mFhJuYfdOmbcFHQkXs6aK0yY=\"></script>",
+    "expected": 41,
+    "files": {
+      "/integrity.js": "done(41);"
+    }
+  },
+  {
+    "name": "module-root-SRI-invalid",
+    "html": "<script type=module src=\"./integrity.js\" integrity=\"sha256-YmFk\" onerror=\"done('blocked')\"></script>",
+    "expected": "blocked",
+    "files": {
+      "/integrity.js": "done(41);"
+    }
+  },
+  {
+    "name": "module-cross-origin-wildcard",
+    "html": "<script type=module src=\"__OTHER__/case/42/wild.js\"></script>",
+    "expected": 43,
+    "files": {
+      "/wild.js": {
+        "source": "done(43)",
+        "cors": "*"
+      }
+    }
+  },
+  {
+    "name": "module-credential-wildcard-rejected",
+    "html": "<script type=module crossorigin=use-credentials src=\"__OTHER__/case/43/wild.js\" onerror=\"done('blocked')\"></script>",
+    "expected": "blocked",
+    "files": {
+      "/wild.js": {
+        "source": "done(44)",
+        "cors": "*",
+        "credentials": true
+      }
+    }
+  },
+  {
+    "name": "module-credential-explicit-permission",
+    "html": "<script type=module crossorigin=use-credentials src=\"__OTHER__/case/44/cred.js\"></script>",
+    "expected": 45,
+    "files": {
+      "/cred.js": {
+        "source": "done(45)",
+        "cors": "__ORIGIN__",
+        "credentials": true
+      }
+    }
+  },
+  {
+    "name": "module-meta-fragment-URL",
+    "html": "<script type=module>const m=await import(\"./meta.js#value\");done(m.url.endsWith(\"/meta.js#value\"))</script>",
+    "expected": true,
+    "files": {
+      "/meta.js": "export const url=import.meta.url"
+    }
+  },
+  {
+    "name": "module-rejects-unknown-static-attribute-before-fetching-dependencies",
+    "html": "<script>import('./invalid.js').then(() => done('loaded'), error => done(error.name))</script>",
+    "expected": "SyntaxError",
+    "request_counts_by_engine": {
+      "rook": {
+        "/first.js": 0,
+        "/second.js": 0
+      }
+    },
+    "files": {
+      "/invalid.js": "import './first.js'; import './second.js' with { unknown: 'value' };",
+      "/first.js": "export const first = 1;",
+      "/second.js": "export const second = 2;"
+    }
+  }
+]

@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>External CSS masks</title>
+<link rel="stylesheet" href="/entry.css">
+<style>
+html, body { margin: 0; padding: 0; background-color: white; }
+#tiles { display: flex; }
+.tile { display: block; width: 40px; height: 40px; flex-shrink: 0; background-color: #f00; }
+#hero { background-color: #0f0; }
+#hero::after { display: block; width: 40px; height: 40px; content: ""; background-color: #000; mask-image: url(/left.svg); mask-size: cover; }
+#group { mask-image: url(/wide.svg); mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
+#group b { display: block; width: 40px; height: 40px; background-color: #00f; }
+#repeat { mask-image: url(/left.svg); mask-size: 20px 20px; }
+#luma { mask-image: url(/luma.svg); mask-mode: luminance; mask-size: cover; }
+#bad { mask-image: url(/bad.svg); }
+#private { mask-image: url(/cross-redirect.svg); }
+#hidden { display: none; mask-image: url(/hidden.svg); }
+#empty { mask-image: url(""); }
+</style>
+<div id=tiles>
+<div class=tile id=hero></div><div class=tile id=base></div><div class=tile id=group><b></b></div>
+<div class=tile id=repeat></div><div class=tile id=luma></div><div class=tile id=bad></div>
+<div class=tile id=private></div><div class=tile id=hidden></div><div class=tile id=empty></div>
+</div>
+<script>
+document.querySelector('#hero').addEventListener('click', event => {
+    document.body.dataset.clicked = event.target.id;
+});
+</script>

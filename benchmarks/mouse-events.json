@@ -1,0 +1,214 @@
+[
+  {
+    "name": "MouseEvent-default-brand",
+    "html": "<div id=a></div>",
+    "source": "const e=new MouseEvent(\"click\");return [e instanceof MouseEvent,e instanceof UIEvent,e instanceof Event,Object.prototype.toString.call(e),e.type,e.bubbles,e.cancelable,e.composed,e.view,e.detail,e.isTrusted]",
+    "expected": [
+      true,
+      true,
+      true,
+      "[object MouseEvent]",
+      "click",
+      false,
+      false,
+      false,
+      null,
+      0,
+      false
+    ]
+  },
+  {
+    "name": "MouseEvent-initial-coordinates",
+    "html": "<div id=a></div>",
+    "source": "const e=new MouseEvent(\"click\",{screenX:10,screenY:20,clientX:30,clientY:40,button:2,buttons:5,detail:3,view:window,bubbles:true,cancelable:true,composed:true});return [e.screenX,e.screenY,e.clientX,e.clientY,e.x,e.y,e.offsetX,e.offsetY,e.button,e.buttons,e.which,e.detail,e.view===window,e.bubbles,e.cancelable,e.composed]",
+    "expected": [
+      10,
+      20,
+      30,
+      40,
+      30,
+      40,
+      30,
+      40,
+      2,
+      5,
+      3,
+      3,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "MouseEvent-basic-modifiers",
+    "html": "<div id=a></div>",
+    "source": "const e=new MouseEvent(\"click\",{ctrlKey:true,altKey:true,metaKey:true});return [e.ctrlKey,e.shiftKey,e.altKey,e.metaKey,...[\"Control\",\"Shift\",\"Alt\",\"Meta\",\"Unsupported\"].map(s=>e.getModifierState(s))]",
+    "expected": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "MouseEvent-related-native-target",
+    "html": "<div id=a></div>",
+    "source": "const a=document.getElementById(\"a\"),e=new MouseEvent(\"probe\",{relatedTarget:a});return [e.relatedTarget===a,e.target,e.currentTarget,e.eventPhase]",
+    "expected": [
+      true,
+      null,
+      null,
+      0
+    ]
+  },
+  {
+    "name": "MouseEvent-readonly-state",
+    "html": "<div id=a></div>",
+    "source": "const e=new MouseEvent(\"click\",{clientX:3});return [Reflect.set(e,\"clientX\",99),e.clientX,Reflect.set(e,\"isTrusted\",true),e.isTrusted]",
+    "expected": [
+      false,
+      3,
+      false,
+      false
+    ]
+  },
+  {
+    "name": "MouseEvent-forged-receivers",
+    "html": "<div id=a></div>",
+    "source": "return [()=>Object.getOwnPropertyDescriptor(MouseEvent.prototype,\"clientX\").get.call({}),()=>MouseEvent.prototype.getModifierState.call(Object.create(MouseEvent.prototype),\"Alt\")].map(f=>{try{f();return false}catch(e){return e instanceof TypeError}})",
+    "expected": [
+      true,
+      true
+    ]
+  },
+  {
+    "name": "MouseEvent-type-and-finite-coordinate-errors",
+    "html": "<div id=a></div>",
+    "source": "return [()=>new MouseEvent(),()=>new MouseEvent(\"click\",{clientX:Infinity}),()=>new MouseEvent(\"click\",{screenY:NaN})].map(f=>{try{f();return false}catch(e){return e instanceof TypeError}})",
+    "expected": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "MouseEvent-null-dictionary",
+    "html": "<div id=a></div>",
+    "source": "const e=new MouseEvent(\"click\",null);return [e.clientX,e.clientY,e.button,e.buttons,e.relatedTarget]",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      null
+    ]
+  },
+  {
+    "name": "MouseEvent-numeric-coercion",
+    "html": "<div id=a></div>",
+    "source": "const e=new MouseEvent(\"click\",{clientX:\"7\",clientY:true,screenX:null,button:\"2\",buttons:\"3\",detail:\"4\"});return [e.clientX,e.clientY,e.screenX,e.button,e.buttons,e.detail]",
+    "expected": [
+      7,
+      1,
+      0,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "MouseEvent-bubble-cancellation",
+    "html": "<div id=a></div>",
+    "source": "const a=document.getElementById(\"a\"),trace=[];a.addEventListener(\"probe\",e=>{trace.push([e.target===a,e.clientX,e.eventPhase]);e.preventDefault()});document.body.addEventListener(\"probe\",e=>trace.push([e.target===a,e.clientX,e.eventPhase]));const e=new MouseEvent(\"probe\",{clientX:12,bubbles:true,cancelable:true});return [a.dispatchEvent(e),e.defaultPrevented,e.currentTarget,e.eventPhase,trace]",
+    "expected": [
+      false,
+      true,
+      null,
+      0,
+      [
+        [
+          true,
+          12,
+          2
+        ],
+        [
+          true,
+          12,
+          3
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "MouseEvent-public-button-values",
+    "html": "<div id=a></div>",
+    "source": "return [0,1,2,3,4].map(button=>{const e=new MouseEvent(\"click\",{button});return [e.button,e.which]})",
+    "expected": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "MouseEvent-dispatched-offsets",
+    "html": "<style>body{margin:0}#a{width:100px;height:100px}</style><div id=a></div>",
+    "source": "const a=document.getElementById(\"a\"),e=new MouseEvent(\"probe\",{clientX:25,clientY:35,bubbles:true});a.dispatchEvent(e);return [e.clientX,e.clientY,e.x,e.y,e.offsetX,e.offsetY]",
+    "expected": [
+      25,
+      35,
+      25,
+      35,
+      25,
+      35
+    ]
+  },
+  {
+    "name": "MouseEvent-no-button-sentinel",
+    "html": "",
+    "source": "const e=new MouseEvent(\"click\",{button:-1});return [e.button,e.which]",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "MouseEvent-native-offsets-during-dispatch",
+    "html": "<style>body{margin:0}#a{width:100px;height:100px;margin-left:10px;margin-top:5px}</style><div id=a></div>",
+    "source": "const a=document.getElementById(\"a\"),e=new MouseEvent(\"probe\",{clientX:25,clientY:35});let inside;a.addEventListener(\"probe\",e=>inside=[e.offsetX,e.offsetY]);a.dispatchEvent(e);return [inside,[e.offsetX,e.offsetY,e.pageX,e.pageY]]",
+    "expected": [
+      [
+        15,
+        30
+      ],
+      [
+        15,
+        30,
+        25,
+        35
+      ]
+    ]
+  }
+]

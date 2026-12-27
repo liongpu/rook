@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rook-browser"
+version = "1.0.0"
+description = "Zero-dependency Python SDK for Rook (isolated sandboxed agent-native browser)"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rook_browser*"]

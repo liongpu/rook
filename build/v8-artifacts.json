@@ -1,0 +1,14 @@
+{
+  "crate_version": "158.1.0",
+  "v8_commit": "297f7771e10071f09a77a53b3d1955957e4ceca5",
+  "pointer_compression": true,
+  "v8_heap_sandbox": false,
+  "artifacts": {
+    "aarch64-apple-darwin": {
+      "filename": "librusty_v8_ptrcomp_release_aarch64-apple-darwin.a.gz",
+      "url": "https://github.com/denoland/rusty_v8/releases/download/v158.1.0/librusty_v8_ptrcomp_release_aarch64-apple-darwin.a.gz",
+      "bytes": 41242080,
+      "sha256": "b41518dff96cd58a4c1e4ba4671a8e05cbdf8e2354518d39b0b2eef1b2734eab"
+    }
+  }
+}

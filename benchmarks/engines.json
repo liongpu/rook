@@ -1,0 +1,749 @@
+{
+  "status": "0.61.0: Native Rust cloning and document ownership, strict worker bootstrap accounting with overlapping HTTP Fetch, and actual clone-backed AI POST. The sealed benchmark retains 26 earlier tasks and 42 HTTP bodies; a rejected Chrome teardown measurement stays in a separate verified archive. 353 Cargo/176 commands; full goal active.",
+  "baseline_date": "2026-12-17",
+  "obscura": {
+    "repository": "https://github.com/h4ckf0r0day/obscura",
+    "release": "v0.2.9",
+    "benchmark_repository": "https://github.com/h4ckf0r0day/obscura-benchmark",
+    "benchmark_commit": "2d7bc304fbb7ebefc44f770938192e3cede87dbd",
+    "artifact_manifest": "benchmarks/obscura-artifact.json"
+  },
+  "rook": {
+    "milestone": "0.61.0",
+    "javascript": "rusty_v8 158.1.0",
+    "implemented_profile": "Rust bounded HTML/DOM/namespaces/character references/fragment/template/mutation core + V8 classic/ES/JSON modules/import maps and private events/control/form/Fetch APIs; typed HTTP(S) broker with TLS/origin/DNS/redirect/CORS/CSP/SRI policy and idle IO; native NDJSON/MCP20 tools with session/generation/revision/snapshot and camera epochs; original Rust CSS83 longhands/ten shorthands/cascade/variables/CSSOM and typed stylesheet/import lifecycle, virtual viewport/media/MQL; pinned immutable Noto fonts/shaping/metrics, native block/inline/atomic/flex/replaced layout and geometry; typed HTTP raster images and pinned Rust codecs; original native CPU glyph/RGBA/shape paint and PNG/frame/chunk/point APIs; native root/nested right-down scroll and rectangular clips; typed solid inline SVG shapes/path curves/arcs/transforms/viewBox/local-use, CSS presentation/currentColor/paint and precise shape/instance hits; bounded whole-group HTML/SVG opacity layers and matching level-zero hit contexts; native current-focus Tab/Shift+Tab, signed tabindex/radio/CSS focus order, per-press modifiers/Shift selection extension/macOS Meta+A, revision/frame/session and lifetime focus accounting; native current-value widget layout/paint, password masking, closed single select and checkbox/radio theme, appearance auto/none, bounded text clipping, point focus and Space defaults; native same-tree label/control association and cancellable semantic/point activation with native focus, revalidation and interactive-descendant suppression; embedded build-only V8 code caches for three original bootstraps with version/flags gate and source fallback, fresh isolates/native worlds; native-backed bounded live childNodes/children/labels and static querySelectorAll NodeList/HTMLCollection with readonly indices, generic iteration and lazy named metadata; native live document.forms/form.elements/RadioNodeList/select.options/selectedOptions with bounded specialized mutations, index mirrors and nonforwarding private wrapper factories; broker-owned ephemeral origin/session Web Storage with UTF16 current-document mirrors, ordered generation/sequence deltas and Reset revocation; context-private Rust HTTP cookie jar, pinned ICANN/PRIVATE PSL, HttpOnly/SameSite/CHIPS, checked document.cookie RPC and credentialed Fetch/CORS; original incremental table/template document construction, native foster locations across script suspension, pinned WPT table corpus and current select body rules; shared native document/fragment active formatting, original token snapshots and bounded adoption agency; native parser form pointer and exceptional native owner map, current form indexed/named facade and bounded atomic reassociation; Native form past names, readonly form properties and live descendant views; standard and Chrome differences are explicit.; Native DOCTYPE states, DocumentType and document modes shared by selectors, CSS and fragment parsing.; Native tag/comment/EOF recovery, contextual NULL and script escape boundaries shared by document and fragment parsing.; Native outer document insertion phases, inert PI and separate per-session scripting mode.; Shared native Ruby recovery, inert frameset context fragments and complete body/context scripting-mode references.; Bounded Rust document charset selection, native metadata and legacy scalar form wire encoding with pinned Rust codecs; 326 HTTP contracts including 228 independent labels, 324 shared Chrome outputs, 40 form captures and 28 authority probes.; Rust classic/module/JSON/CSS/import charset selection with private preparation and stylesheet metadata; SRI verifies representation bytes before character decoding.141 HTTP graphs,140 shared Chrome outputs,34 authority probes and an actual AI legacy-resource POST; existing codec pins reused.; Native Chrome CDP and Firefox BiDi references cover all 23 existing navigation/evaluate tasks. Two complete independent runs retain 11,730 correct workflows and per-metric eligibility. Inclusive descendant CPU accounting and bounded protocol clients have owned gates; Rust core behavior stays at 0.52.; Native same-document History/Location with Rust entry bounds, V8 cloned state and broker-authorized URL commits. 50 cases across three engines retain two explicit Firefox getter-exception differences; 40 native authority/quota checks include idle action freshness, invalid-realm revocation and a deterministic Reset FIFO drain. Two complete 24-task reference runs are correct; original 23 tasks and 39 dependency pins are preserved. This extends route behavior, not full SPA/browser parity or an isolated speed optimization.; Public URL component APIs and live URLSearchParams use a shared pinned Rust parser with four explicit source corrections. Complete unmodified upstream data1274 cases plus36 owned API cases run through three native browser APIs; all1310 Rook standard expectations match, with128 Chrome and105 Firefox differences retained separately.24 native authority/quota checks and the AI URL-builder POST pass. A private owner reference fixes linked params lifetime by source inspection; deterministic GC conformance is not claimed. The previous24 tasks/40 body pins are preserved alongside one new URL route task. This feature checkpoint is not an isolated speed optimization or full browser/security parity.; Compile-time bounded startup phase diagnostics with a separate source-matched feature pair; normal trace bytes absent. Native activation prototype rejected after exploratory latency/RSS/boundary review, original pre-exec sandbox retained. No isolated speed or production-security claim.; Broker-owned sampled lifetime CPU/RSS/observed task-peak budgets now retire idle native/page workers and serialize grant creation with revocation. Fixed30 CPU seconds/256MiB/10ms; independent public-SDK ABI/native fork/accounting and actual page isolation gates pass. Guard overhead and sampling/exec gaps remain; no isolated performance win, atomic kernel hard RSS, broker/global quota or production claim.; Finite explicit AI waits now use an owned native timer with reduced coalescing; existing bounded FIFO/backpressure, default background blocking, pre-exec sandbox and parent resource guard remain. One close-on-exec kernel queue/two event IDs, no extra thread or QoS/global setting. Independent SDK and actual page/Fetch/ref/descriptor/isolation gates pass. Superseded startup/Chrome teardown failures remain documented and are not claimed fixed; energy/release/security and full browser parity remain open.; Finite document waits now report a healthy unfinished parser while CSS is pending; commands and cumulative loading/resource bounds remain. Four Chrome cases, five authority/recovery checks and four public documentation read/click workflows pass. Reference helper actual-focus readiness and strict natural-exit gates are explicit. Superseded History/focus and nonclean Chrome stress attempts, plus earlier0.58 startup/watchdog failures, remain diagnostic concerns; later passing runs do not establish their root causes.; Native Rust/V8 dataset and bounded8192-node DOM capacity.333 Rust tests and172 formal commands pass;183 explicit three-engine dataset outputs/cleanups,27 authority gates,2048 deterministic names,9 capacity/recovery gates and255 Rook-only cost workflows. Python Introduction reads4147 connected nodes through real HTTPS/native link navigation. Prior25 tasks/41 HTTP pins preserved alongside a new shared dataset task. Existing UTF16 surrogate limitation, installed reference differences and historical diagnostics remain explicit; the full goal stays active.; Native Rust cloning and document ownership, strict worker bootstrap accounting with overlapping HTTP Fetch, and actual clone-backed AI POST. The sealed benchmark retains 26 earlier tasks and 42 HTTP bodies; a rejected Chrome teardown measurement stays in a separate verified archive.",
+    "browser_profiles": "Partial HTML5/WebIDL/headless and bounded CSS/layout/image/font/paint/SVG/scroll subsets. General positioning/advanced SVG/full origins/interaction/site fidelity/desktop and production gates pending."
+  },
+  "firefox": {
+    "status": "Two scoped 27-task navigation/evaluate performance runs, not browser/render/security parity",
+    "version": "162.0",
+    "build_id": "20261202184225",
+    "pin_manifest": "benchmarks/reference-browsers.json"
+  },
+  "chrome": {
+    "status": "Two scoped 27-task navigation/evaluate performance runs, not browser/render/security parity",
+    "version": "Google Chrome 159.0.8154.59",
+    "build_id": null,
+    "pin_manifest": "benchmarks/reference-browsers.json"
+  },
+  "latest_local_report": "reports/latest/browser-benchmark.json",
+  "latest_report_sha256": "85f60149ba6d6a7cfb95b2e1f68f8ecf1e05bc12e47ebc9061261ca642470143",
+  "chrome_correctness_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "cases": 16,
+    "scope": "output oracle only, not performance comparison",
+    "local_report": "reports/latest/chrome-correctness.json"
+  },
+  "chrome_fragment_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "cases": 60,
+    "rook_specific_checks": 2,
+    "scope": "owned output/refs/quotas oracle, not full conformance or performance",
+    "local_report": "reports/latest/fragments-correctness.json"
+  },
+  "memory_sampling": "Darwin libproc continued child-PID discovery with delayed-descendant probe; sampled RSS, not exact peak/PSS",
+  "warm_version_ab": {
+    "old": "0.60.0",
+    "new": "0.61.0",
+    "correct_operations_each": 6000,
+    "scope": "serial public AI DOM mutation/read, not Obscura or concurrency",
+    "local_report": "reports/latest/reuse-ab.json",
+    "sha256": "af33e99a773b5f6aa1c69eb5b822a66ee5d6ae1f55dc134e3b444af0f4f2e7df",
+    "profiles": [
+      "text-replace",
+      "text-append"
+    ]
+  },
+  "chrome_navigator_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "cases": 19,
+    "scope": "owned standard-facing output cases, not full WebIDL",
+    "local_report": "reports/latest/navigator-correctness.json"
+  },
+  "chrome_mutation_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "cases": 55,
+    "shared_standard_output_cases": 51,
+    "declared_differences": 4,
+    "rook_standard_expected_correct": 55,
+    "chrome_standard_expected_correct": 51,
+    "scope": "owned corpus with explicit reference differences, not WPT or performance comparison",
+    "local_report": "reports/latest/mutations-correctness.json"
+  },
+  "chrome_interaction_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "cases": 33,
+    "shared_standard_outputs": 31,
+    "declared_rook_policy_cases": 2,
+    "scope": "owned after-load active-document output oracle, not WPT/security/performance parity",
+    "local_report": "reports/latest/interaction-correctness.json"
+  },
+  "warm_obscura": {
+    "version": "v0.2.9",
+    "independent_runs": 2,
+    "profiles": 16,
+    "correct_workflows": 3740,
+    "local_report": "reports/latest/warm-browser-benchmark.json",
+    "sha256": "5a8d5ec41cfc17107542a6a5a744c42fb3700c15f2c329224bb20fe485298501",
+    "scope": "common semantic result, keyboard selector/ref/focus differences explicit; serial only",
+    "shared_comparative_profiles": 6,
+    "shared_correct_workflows": 2040,
+    "total_measured_workflows": 5440,
+    "capability_diagnostic": "selection-typing,fetch-post-preflight,import-map-json-sri,css-cascade-inline,external-css-import,font-shorthand-cascade,normal-flow-geometry,atomic-inline-geometry,flex-geometry,native-raster-decode: wrong outputs disable every comparative metric"
+  },
+  "chrome_text_controls_reference": {
+    "cases": 34,
+    "shared_standard_outputs": 33,
+    "declared_differences": 1,
+    "local_report": "reports/latest/text-controls-correctness.json"
+  },
+  "chrome_native_keyboard_reference": {
+    "cases": 35,
+    "shared_outputs": 35,
+    "scope": "actual CDP input defaults vs native MCP; trust/keypress/IME/physical equivalence excluded; correctness only",
+    "local_report": "reports/latest/editing-correctness.json"
+  },
+  "chrome_forms_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "cases": 38,
+    "shared_outputs": 36,
+    "declared_reference_differences": 2,
+    "local_report": "reports/latest/forms-correctness.json",
+    "scope": "owned scalar form contracts, not full HTML5/WebIDL/validity"
+  },
+  "actual_form_http_reference": {
+    "engines": [
+      "rook",
+      "chrome"
+    ],
+    "navigation_cases_each": 11,
+    "native_policy_and_recovery_checks": 21,
+    "total_checks": 43,
+    "local_report": "reports/latest/form-navigation.json",
+    "scope": "actual local requests/encodings/redirect/origin, no public POST or performance comparison"
+  },
+  "chrome_fetch_request_reference": {
+    "version": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.59",
+      "revision": "@feb46ee808abee961e9321277b70b55697d3f8ad",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.52"
+    },
+    "cases": 32,
+    "scope": "owned API/body/Headers/URLSearchParams output only, not full Fetch/WebIDL",
+    "local_report": "reports/latest/fetch-requests-correctness.json"
+  },
+  "chrome_fetch_transport_reference": {
+    "version": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.59",
+      "revision": "@feb46ee808abee961e9321277b70b55697d3f8ad",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.52"
+    },
+    "rook_cases": 43,
+    "chrome_recorded": 39,
+    "shared_contracts": 38,
+    "reference_differences": 1,
+    "rook_only_policy_isolation": 4,
+    "scope": "actual owned HTTP captures, not audit or performance",
+    "local_report": "reports/latest/fetch-transport-correctness.json"
+  },
+  "chrome_modules_reference": {
+    "version": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.59",
+      "revision": "@feb46ee808abee961e9321277b70b55697d3f8ad",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.52"
+    },
+    "javascript_outputs": 46,
+    "transport_differences": 1,
+    "native_isolation_assertions": 44,
+    "scope": "owned actual HTTP module contracts, not WPT or security/performance parity",
+    "local_report": "reports/latest/modules-correctness.json"
+  },
+  "warm_module_http_evidence": [
+    {
+      "expected_graphs": 172,
+      "actual_graphs": 172,
+      "expected_files": [
+        "warm-module-format.js",
+        "warm-module-main.js",
+        "warm-module-shared.js",
+        "warm-module-store.js"
+      ],
+      "verified": true
+    },
+    {
+      "expected_graphs": 172,
+      "actual_graphs": 172,
+      "expected_files": [
+        "warm-module-format.js",
+        "warm-module-main.js",
+        "warm-module-shared.js",
+        "warm-module-store.js"
+      ],
+      "verified": true
+    }
+  ],
+  "chrome_import_maps_reference": {
+    "version": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.59",
+      "revision": "@feb46ee808abee961e9321277b70b55697d3f8ad",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.52"
+    },
+    "recorded_each": 49,
+    "shared_outputs": 48,
+    "declared_UTF16_bare_key_difference": 1,
+    "scope": "owned real HTTP/output/order oracle, not WPT/performance/security parity",
+    "local_report": "reports/latest/import-maps-correctness.json"
+  },
+  "chrome_JSON_modules_reference": {
+    "version": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.59",
+      "revision": "@feb46ee808abee961e9321277b70b55697d3f8ad",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.52"
+    },
+    "recorded_each": 24,
+    "shared_outputs": 24,
+    "shared_resource_work": 23,
+    "declared_CSS_type_transport_difference": 1,
+    "scope": "owned HTTP oracle; unsupported CSS rejected before fetch vs Chrome MIME failure after fetch",
+    "local_report": "reports/latest/json-modules-correctness.json"
+  },
+  "warm_mapped_JSON_http_evidence": [
+    {
+      "expected_graphs": 172,
+      "actual_graphs": 172,
+      "expected_files": [
+        "mapped-config.json",
+        "mapped-format.js",
+        "mapped-main.js"
+      ],
+      "verified": true
+    },
+    {
+      "expected_graphs": 172,
+      "actual_graphs": 172,
+      "expected_files": [
+        "mapped-config.json",
+        "mapped-format.js",
+        "mapped-main.js"
+      ],
+      "verified": true
+    }
+  ],
+  "chrome_CSS_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "recorded_each": 54,
+    "shared_outputs": 52,
+    "explicit_reference_differences": 2,
+    "native_state_quota_ref_noIO_assertions": 17,
+    "scope": "owned CSSOM/computed-property subset; not full CSSOM/WebIDL/WPT/render/geometry/performance/security parity",
+    "local_report": "reports/latest/css-correctness.json"
+  },
+  "chrome_stylesheet_reference": {
+    "recorded_each": 36,
+    "shared_outputs": 35,
+    "strict_MIME_policy_difference": 1,
+    "native_network_quota_ref_assertions": 23,
+    "local_report": "reports/latest/stylesheets-correctness.json",
+    "scope": "actual owned HTTP output/order/resource policy oracle, not full CSS/WPT/render/audit/performance"
+  },
+  "warm_stylesheet_http_evidence": [
+    {
+      "expected_graphs": 172,
+      "actual_graphs": 172,
+      "expected_files": [
+        "external-main.css",
+        "external-theme.css"
+      ],
+      "verified": true
+    },
+    {
+      "expected_graphs": 172,
+      "actual_graphs": 172,
+      "expected_files": [
+        "external-main.css",
+        "external-theme.css"
+      ],
+      "verified": true
+    }
+  ],
+  "chrome_viewport_reference": {
+    "version": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/159.0.8154.59",
+      "revision": "@feb46ee808abee961e9321277b70b55697d3f8ad",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "jsVersion": "15.9.128.52"
+    },
+    "recorded_each": 65,
+    "shared_outputs": 65,
+    "native_authority_quota_checks": 25,
+    "scope": "configured virtual CSS context only; no geometry/render/performance/audit parity",
+    "local_report": "reports/latest/viewport-correctness.json"
+  },
+  "chrome_font_reference": {
+    "recorded_each": 56,
+    "shared_outputs": 54,
+    "native_state_quota_checks": 19,
+    "scope": "declaration/computed metadata only; no font IO/shaping/layout/render/performance/audit parity",
+    "local_report": "reports/latest/font-correctness.json"
+  },
+  "chrome_text_metrics_reference": {
+    "version": "Google Chrome 159.0.8154.59",
+    "cases": 74,
+    "tolerance_css_px": 0.005,
+    "scope": "same pinned TTF bytes and canonical font state, owned numeric metrics only; not pixels/performance/full conformance",
+    "local_report": "reports/latest/text-metrics-correctness.json"
+  },
+  "native_layout_reference": {
+    "cases": 126,
+    "shared_outputs": 124,
+    "geometry_API_cases": 14,
+    "native_authority_quota_checks": 43,
+    "decoder_checks": 42,
+    "scope": "same pinned fonts/viewport; empty-br and border-box basis differences explicit, not full WPT/paint/performance/audit",
+    "local_report": "reports/latest/layout-correctness.json"
+  },
+  "native_vector_preview": {
+    "local_report": "reports/latest/render-preview.json",
+    "artifacts": {
+      "reports/latest/preview.svg": {
+        "bytes": 43017,
+        "sha256": "ba1037d7c43d4b796dc71f10df9b5f3fdf502e576f69ef1a7070d205761013a9"
+      },
+      "reports/latest/preview.png": {
+        "bytes": 94016,
+        "sha256": "d7f879ec9861444fc0c88460153f7a03869b61d62f524b9321374b6efc426783"
+      }
+    },
+    "scope": "native passive SVG glyph outlines and normalized decoded PNG; OS rasterized PNG review, not native PNG/GUI/full paint"
+  },
+  "native_image_reference": {
+    "cases": 37,
+    "authority_checks": 52,
+    "decoder_checks": 42,
+    "local_report": "reports/latest/image-correctness.json",
+    "isolation_report": "reports/latest/image-isolation.json",
+    "scope": "owned real HTTP four-format native DOM/replaced geometry and policy/quota probes, not WPT/full image/security/pixel/performance parity"
+  },
+  "warm_image_http_evidence": [
+    {
+      "expected_page_loads": 172,
+      "actual_page_loads": 172,
+      "complete_graphs": 86,
+      "expected_files": [
+        "checker.png",
+        "portrait.png"
+      ]
+    },
+    {
+      "expected_page_loads": 172,
+      "actual_page_loads": 172,
+      "complete_graphs": 86,
+      "expected_files": [
+        "checker.png",
+        "portrait.png"
+      ]
+    }
+  ],
+  "native_CPU_PNG_reference": {
+    "cases": 78,
+    "shared": 77,
+    "frame_authority_checks": 34,
+    "PNG_client_checks": 106,
+    "MouseEvent_cases": 14,
+    "artifacts": {
+      "reports/latest/native-preview.png": {
+        "bytes": 108793,
+        "sha256": "90fd86be3974a3a307b23331967cfebba3ac455ec8f0d8a937d001fe3c533257"
+      },
+      "reports/latest/raster-reverse-rook.png": {
+        "bytes": 2107,
+        "sha256": "eb4ebfe3fd045e6362875cb08aa45cb07f4e2a6f4d38ed10d129bb9848423774"
+      },
+      "reports/latest/raster-reverse-chrome.png": {
+        "bytes": 810,
+        "sha256": "fefa76e2ce7291e2a38b1b410ec42cd3558bfa5f376222fb481d1d9e06949bec"
+      }
+    },
+    "local_report": "reports/latest/raster-correctness.json",
+    "benchmark": "reports/latest/raster-benchmark.json",
+    "scope": "owned correctness and Rook-only capture costs; no cross-engine render win/full paint/GUI/production claim"
+  },
+  "native_scroll_reference": {
+    "cases": 29,
+    "authority_checks": 32,
+    "local_report": "reports/latest/scroll-correctness.json",
+    "preview": {
+      "reports/latest/scroll-preview.png": {
+        "bytes": 19523,
+        "sha256": "486ca267fe4ef07d4f2bcc24728c7d7306d21603f53979b7020bb8cb55704b6b"
+      }
+    },
+    "public_native_paint_probe": {
+      "classification": "rendered",
+      "ok": true,
+      "page_dom_sha256": "2f2978c8d960c918c03790fbd89471b97a2683b49bf6f2963942c239af406300",
+      "observed_features": {
+        "SVG": 1,
+        "paragraphs": 6
+      },
+      "native_scroll": {
+        "client_height": 240.0,
+        "client_width": 320.0,
+        "height": 1074.0,
+        "left": 0.0,
+        "top": 834.0,
+        "width": 320.0
+      },
+      "artifacts": {
+        "reports/latest/live-scroll.png": {
+          "bytes": 30399,
+          "sha256": "e4e033979d8a83bf6acf9863ee97b9411c93ea89637840503a3fd3d8814eacde"
+        }
+      }
+    },
+    "scope": "owned right/down view/clip/API/pixel/authority references, not complete CSSOM/platform/site or comparative render proof"
+  },
+  "native_inline_SVG_reference": {
+    "API_cases": 31,
+    "authority_checks": 45,
+    "local_report": "reports/latest/vector-api-correctness.json",
+    "isolation_report": "reports/latest/vector-isolation.json",
+    "preview": {
+      "reports/latest/vector-preview.png": {
+        "bytes": 21846,
+        "sha256": "d9ac35f6178036ab6c4462eb1651a54a05cb1f925cbc09ce407911fe3f66c372"
+      }
+    },
+    "benchmark": "reports/latest/raster-benchmark.json",
+    "scope": "owned typed native paths/paint/cascade/use/geometry/hit/layers; fourth Rook-only capture profile, not full SVG/CSS/paint/audit/comparative rendering or production"
+  },
+  "native_keyboard_navigation_reference": {
+    "cases": 27,
+    "authority_checks": 17,
+    "local_report": "reports/latest/focus-navigation-correctness.json",
+    "authority_report": "reports/latest/focus-isolation.json",
+    "scope": "actual isolated Chrome input with macOS selectAll command adapter, native HTTP Tab/type/Tab/Enter ->POST example and authority/quota probes; no full browser chrome/frame/IME/OS shortcuts/trusted-gesture/platform/performance parity"
+  },
+  "native_widget_reference": {
+    "geometry_cases": 6,
+    "authority_checks": 16,
+    "local_report": "reports/latest/widgets-correctness.json",
+    "authority_report": "reports/latest/widget-isolation.json",
+    "preview": {
+      "reports/latest/widget-preview.png": {
+        "bytes": 8431,
+        "sha256": "ff7c3da08806520a30c3fbf9f45322539bc8fd4d451f21cb9bc94b3c81e73164"
+      }
+    },
+    "scope": "owned same-authored CSS box/pixel/glyph references, own theme native masking/frame/point/value state and HTTP POST probes; no default OS/UA/theme/caret/popup/widget-performance or production parity"
+  },
+  "native_label_reference": {
+    "Chrome_cases": 33,
+    "native_authority_checks": 20,
+    "local_report": "reports/latest/labels-correctness.json",
+    "sha256": "5f35f29d25fb617221ff93227a5ac7149fc6af39dfee3665008e1ca088e99881",
+    "authority_report": "reports/latest/label-isolation.json",
+    "scope": "current built-in label associations, cancellable semantic/point activation, actual AI text/checkable form HTTP POST and scoped guard/recovery probes. No full labels NodeList/accessibility/platform/security or label-specific performance claim."
+  },
+  "native_bootstrap_cache_reference": {
+    "cache_bytes": 297464,
+    "checks": 12,
+    "local_report": "reports/latest/bootstrap-cache.json",
+    "sha256": "ff40cc9567c8939ac4c07347809bbe4ef85bc98ed365ecfaf99d62c73165e784",
+    "scope": "exact trusted code-cache blobs in actual worker and fresh native worlds; V8 acceptance/incompatible-tag fallback units, equal-output version A/B and separate current Obscura metrics. No serialized page/DOM/host state or overall browser/security win."
+  },
+  "native_collection_reference": {
+    "cases": 49,
+    "shared": 44,
+    "authority_checks": 18,
+    "local_report": "reports/latest/collections-correctness.json",
+    "sha256": "fcb24568fc9b5717f3141bba278df60b20329ee554ddf444d15bd000dadb1c7c",
+    "authority_report": "reports/latest/collection-isolation.json",
+    "scope": "owned live/static collection/label identity, generic iteration, named/namespace/readonly and resource/native-default checks; five Chrome reference differences; actual timer/HTTP AI form example. No all-collection/full WebIDL/accessibility/security or collection-specific performance claim."
+  },
+  "native_form_collection_reference": {
+    "cases": 42,
+    "shared": 40,
+    "authority_checks": 19,
+    "local_report": "reports/latest/form-collections-correctness.json",
+    "sha256": "dabc6ca8d13b1ff617486343cf906c50376ef1cbb0fe9ab172f6313e19ddb82e",
+    "authority_report": "reports/latest/form-collection-isolation.json",
+    "scope": "owned live form/radio/select views/mutations/index mirrors and nonforwarding private factory regressions; two declared Chrome differences. No legacy form clobbering/past names/all selectedness/WebIDL or production claim."
+  },
+  "native_storage_reference": {
+    "cases": 35,
+    "shared": 33,
+    "authority_checks": 26,
+    "native_worker_forgery_checks": 3,
+    "local_report": "reports/latest/storage-correctness.json",
+    "sha256": "270c7cff3734f165399526e61a0895193970a7d9e1549b6837dfd62bf35b11d3",
+    "authority_report": "reports/latest/storage-isolation.json",
+    "scope": "actual HTTP API/UTF16/StorageEvent/brands and broker origin/session/provenance/quota/FIFO/Reset checks. Two declared Proxy differences. Ephemeral contexts only; no disk/shared-window broadcast/full WebIDL/site-process isolation or production claim."
+  },
+  "native_cookie_reference": {
+    "cases": 43,
+    "shared": 41,
+    "authority_checks": 34,
+    "native_worker_forgery_checks": 3,
+    "local_report": "reports/latest/cookies-correctness.json",
+    "authority_report": "reports/latest/cookie-isolation.json",
+    "public_suffix_source": "build/public-suffix.json",
+    "scope": "owned actual HTTP cookie and credentials/CORS corpus, two explicit nonshared UTF8 reference differences; private native broker provenance, IPC/session/idle/redirect/site/CHIPS/resource/cancel/quota checks. Ephemeral contexts only; no disk/frames/third-party privacy configuration/full WPT/audit/production claim.",
+    "sha256": "4d0ad2f79e42e4c1aa870b3a0372e38f57f4695e9bd156ae3a5621723ded64f1"
+  },
+  "native_HTML_tree_reference": {
+    "cases": 130,
+    "pinned_WPT_cases": 42,
+    "owned_cases": 88,
+    "authority_checks": 18,
+    "malformed_native_smoke_samples": 2000,
+    "local_report": "reports/latest/html-tree-correctness.json",
+    "authority_report": "reports/latest/html-tree-isolation.json",
+    "source_manifest": "build/html-tree-tests.json",
+    "sha256": "792782aeebfaec3547864c4e34cc5ef817f48287a077cf2f46eee4b412316992",
+    "scope": "Entire unmodified pinned table/adoption/scripted corpora and owned document/fragment trees, independent Chrome; not full WPT/HTML5 or performance."
+  },
+  "native_formatting_reference": {
+    "cases": 130,
+    "authority_checks": 27,
+    "malformed_native_smoke_samples": 4000,
+    "local_report": "reports/latest/html-tree-correctness.json",
+    "authority_report": "reports/latest/formatting-isolation.json",
+    "scope": "shared original Rust native reconstruction/adoption and immutable token snapshots; structural convergence/full HTML5/security still pending"
+  },
+  "native_parser_form_reference": {
+    "upstream_files": 5,
+    "upstream_synchronous_groups": 17,
+    "upstream_assertions": 66,
+    "owned_cases": 27,
+    "shared_file_owned_outputs": 31,
+    "Chrome_reference_differences": 1,
+    "authority_checks": 16,
+    "malformed_native_samples": 3000,
+    "local_report": "reports/latest/parser-form-correctness.json",
+    "authority_report": "reports/latest/parser-form-isolation.json",
+    "sha256": "abed4478c61e3579de18e3979601822badbbf660d5e8524beaa31a76ceaf7994",
+    "scope": "Original Rust parser pointers and historical owners; five complete upstream files use a reduced synchronous shim. Current form names/indices are partial; no past names/full legacy WebIDL/full HTML5/security claim. Template-context difference excluded from shared/performance outputs."
+  },
+  "native_form_names_reference": {
+    "upstream_files": 3,
+    "native_standard_groups": 20,
+    "Chrome_standard_groups": 17,
+    "owned_cases": 39,
+    "shared_file_owned_outputs": 30,
+    "authority_checks": 16,
+    "local_report": "reports/latest/form-names-correctness.json",
+    "authority_report": "reports/latest/form-name-isolation.json",
+    "sha256": "8c2021d6dd28ad488cdf284940de206b1688a622303d74703bfa0f1de62926d6",
+    "scope": "Native past names and scoped readonly form rules; complete upstream sources through reduced sync shim. All Chrome differences retained and excluded from performance. Typed name wrappers/live descendant views do not complete frames/shadow/quirks/all WebIDL/security."
+  },
+  "native_doctype_reference": {
+    "upstream_trees": 37,
+    "owned_cases": 118,
+    "shared_outputs": 155,
+    "authority_checks": 17,
+    "local_report": "reports/latest/doctype-correctness.json",
+    "authority_report": "reports/latest/doctype-isolation.json",
+    "sha256": "67fd2e8bc839b7d7911a9be2a6e3572a017ff837a37bd32aaba6dba142ad1082",
+    "scope": "Original bounded DOCTYPE/native node and immutable document modes; owned HTTP/Chrome, selector/CSS/live classes and fragment inheritance. No full HTML5/quirks layout/XML/all DOMImplementation/UTF16/security claim."
+  },
+  "native_tokenizer_reference": {
+    "upstream_trees": 16,
+    "owned_cases": 71,
+    "shared_outputs": 87,
+    "authority_checks": 18,
+    "local_report": "reports/latest/tokenizer-correctness.json",
+    "authority_report": "reports/latest/tokenizer-isolation.json",
+    "sha256": "13a05a817d000d003e03d53ad1675001c4dceb313aaa62596fdd2c5bf35d15f7",
+    "scope": "Original tag/comment/raw-script and EOF recovery with contextual NULL. Owned HTTP/Chrome documents/fragments and actual script/AI POST. No full HTML5/PI/encoding/lifecycle/UTF16/security claim."
+  },
+  "native_document_reference": {
+    "upstream_trees": 236,
+    "owned_cases": 36,
+    "shared_outputs": 270,
+    "native_standard_outputs": 271,
+    "resource_rejections": 1,
+    "authority_checks": 20,
+    "local_report": "reports/latest/document-correctness.json",
+    "authority_report": "reports/latest/document-isolation.json",
+    "sha256": "719756ce31634c953f0a2e647e3415111729e83dad6a1ce0fcd1404447304848",
+    "scope": "Original outer document phases/lazy roots/head pointer/EOF/LF and inert PI; fixed per-session scripting independent of CSP. One quota rejection and one installed-Chrome constructor difference excluded from shared outputs. No full HTML5/frame-context/PI-attribute/UTF16/security claim."
+  },
+  "native_body_reference": {
+    "upstream_source_cases": 327,
+    "upstream_script_settings": 634,
+    "upstream_fragment_settings": 46,
+    "owned_cases": 31,
+    "shared_outputs": 665,
+    "authority_checks": 18,
+    "local_report": "reports/latest/body-correctness.json",
+    "authority_report": "reports/latest/body-isolation.json",
+    "sha256": "ff58712024af7a58ffb3281889b1acc06fa5c7adafed0952e3ef220572a7997f",
+    "scope": "Shared Ruby implied-end/reconstruction and inert frameset fragment DOM; full12 raw sources honor context/descriptions/both requested scripting modes.665 shared outputs, no new reference difference. No Ruby annotation layout/frame-context/IO/full HTML5/encoding/production claim."
+  },
+  "native_encoding_reference": {
+    "HTTP_documents": 326,
+    "shared_outputs": 324,
+    "independent_labels": 228,
+    "form_wire_cases": 40,
+    "authority_checks": 28,
+    "local_report": "reports/latest/encoding-correctness.json",
+    "authority_report": "reports/latest/encoding-isolation.json",
+    "sha256": "36d53945b85aafc558ae73c1635a713b5c4fc433e683aded426bfe1a5af8bb0b",
+    "scope": "Owned buffered byte selection, pinned encoding_rs codecs, native metadata and legacy scalar form wire bytes; two duplicate-meta Chrome differences excluded from shared claims. No full byte prescan/streaming restarts/document.write/Encoding/HTML/hard native limits/production claim."
+  },
+  "native_text_resource_encoding_reference": {
+    "HTTP_graphs": 141,
+    "shared_outputs": 140,
+    "authority_checks": 34,
+    "local_report": "reports/latest/resource-encoding-correctness.json",
+    "authority_report": "reports/latest/resource-encoding-isolation.json",
+    "sha256": "d79402202b61f46ca01426a3f587a47bc342a688947809b74a98216c6384f525",
+    "scope": "Owned classic/ES/JSON/CSS/import decoding, preparation capture, broker-selected environments, byte integrity and encoded/decoded bounds. One controlled Chrome pending-child difference is not shared/performance output. No full CSSOM/cache/cycle/HTTP/HTML/Encoding/WPT, sustained fuzz/audit or production claim."
+  },
+  "native_browser_references": {
+    "local_report": "reports/latest/reference-browser-benchmark.json",
+    "sha256": "049cf2689a94b57e247324b729ee9ec71f750690a5914ba95bfa395092fc8012",
+    "tasks": 27,
+    "measured_workflows": 13770,
+    "correct": 13770,
+    "independent_runs": 2,
+    "scope": "Same outputs/configuration and required HTTP bodies. Public protocol/internal rendering work differ. Per-metric eligibility and every outlier/coverage gap retained. No isolated optimization, full browser or security claim."
+  },
+  "native_history_reference": {
+    "cases": 50,
+    "three_engine_outputs": 150,
+    "shared_standard_cases": 48,
+    "Firefox_getter_exception_differences": 2,
+    "authority_checks": 40,
+    "local_report": "reports/latest/history-correctness.json",
+    "authority_report": "reports/latest/history-isolation.json",
+    "sha256": "dc36d39b417f9a2074807fdbe3177eb932e21db1a52f010dd7cd7155c033056a",
+    "scope": "Native same-document History/Location, V8 local cloned state and broker URL/grant checks. Idle metadata invalidates action refs; Reset FIFO drain never restores resource IO. No joint/cross-document history, full platform serialization/SPA, hard native quotas or production claim."
+  },
+  "native_URL_reference": {
+    "upstream_parser_cases": 987,
+    "upstream_JS_surrogate_cases": 3,
+    "upstream_setter_cases": 284,
+    "owned_cases": 36,
+    "three_engine_outputs": 3930,
+    "standard_matches": {
+      "rook": 1310,
+      "chrome": 1182,
+      "firefox": 1205
+    },
+    "authority_checks": 24,
+    "source_manifest": "build/url-source.json",
+    "local_report": "reports/latest/url-correctness.json",
+    "authority_report": "reports/latest/url-isolation.json",
+    "sha256": "cfc04720f8e840c9fd31c587658dcba619d9c9906ae3c6216bd0c794bc2d369a",
+    "scope": "Native shared URL parser, public component API and live query association; unchanged full pinned upstream data plus owned API/IO/quota cases. Explicit installed reference differences do not qualify as performance wins. No full WPT/URL/IDNA/WebIDL, hard native quotas, broad SPA or production claim."
+  },
+  "startup_phase_diagnostics": {
+    "local_report": "reports/latest/startup-profile.json",
+    "sha256": "69a96baefbd5d4771db182429bb28a567ce03624e805bf63ef952f447ffbe9be",
+    "correct_workflows": 180,
+    "cases": 3,
+    "normal_trace_bytes_absent": true,
+    "instrumented_not_benchmark": true,
+    "scope": "Separate compile-time feature pair with matching frozen source/build proof. Original pre-exec sandbox remains. Phase intervals overlap and cross-process wall alignment is approximate; no speed/security equivalence claim. Native activation research was rejected as default and remains unlinked."
+  },
+  "native_worker_resource_budgets": {
+    "local_report": "reports/latest/resource-budgets.json",
+    "sha256": "bbe8d08ee4788afdfffb3912ea4dcf65f433ff3bbb65988f7662a4932c938f07",
+    "native_kill_cases": 3,
+    "normal_page_accounting_authority_cases": 5,
+    "default_policy": {
+      "cpu_ns": 30000000000,
+      "interval_ms": 10,
+      "peak_footprint_bytes": 268435456,
+      "resident_bytes": 268435456
+    },
+    "source_manifest": "build/process-usage.json",
+    "scope": "Broker-owned sampled lifetime CPU/RSS/observed task-peak budgets, including idle native work and real page ArrayBuffers; grant retirement is serialized with grant creation. Sampling/exec/scheduling gaps and guard overhead remain. Not atomic kernel hard RSS, broker/global quota, sustained fuzz/audit or production proof."
+  },
+  "finite_AI_wait_reference": {
+    "local_report": "reports/latest/wake-channel.json",
+    "sha256": "fe12214bd2fc1d406b01c84843009593e4b1eb7d8569cd12cf6722394ee4f249",
+    "actual_gates": 6,
+    "repeated_descriptor_stable_waits": 128,
+    "source_manifest": "build/wake-channel.json",
+    "scope": "Original bounded FIFO plus one close-on-exec native queue/two event IDs. Precise timer only during explicit AI Wait<=2s; background path, parent resource guard and IO authority remain. No new thread/QoS/global setting; energy/release/fuzz/audit and full browser parity remain open."
+  },
+  "document_loading_wait_reference": {
+    "local_report": "reports/latest/loading-wait.json",
+    "sha256": "da7d4b2edade1e366606d96c3dc8d38f031cb4c841befa3a1f146d9ce7d6e35f",
+    "Chrome_cases": 4,
+    "authority_checks": 5,
+    "feature_doc": "docs/LOADING-WAIT.md",
+    "scope": "Report unfinished parser state across finite waits; commands remain blocked during loading and cumulative loading/resource limits stay unchanged. No new IO/OS authority or general site compatibility claim."
+  },
+  "public_documentation_reference": {
+    "local_report": "reports/latest/live-docs.json",
+    "sha256": "ec9b61527b7589ccffe62045921e32816b5c86c288c0a1ca9e29565afff98d45",
+    "workflows": 4,
+    "scope": "Mutable public GET-only Rust/Python/GNU bounded text reading and native Python tutorial link click. Warnings retained, observed text-prefix hashes are not pinned HTTP bodies; no script/render/performance parity."
+  },
+  "reference_helper_readiness": {
+    "local_report": "reports/latest/chrome-focus.json",
+    "sha256": "23cb1a2db563555f6b101c888037b863c35e8f48879a9ff4409a7c359d4cde1e",
+    "checks": 23,
+    "actual_contexts": 16,
+    "scope": "Actual focus readiness<=1s with remaining CDP budget, controlled negative/transport/cleanup gates and bounded15s natural teardown grace. Strict exit0/profile removal retained. Historical focus and nonclean stress attempts remain diagnostics; no Chrome engine root-cause/fix claim."
+  },
+  "native_dataset_reference": {
+    "local_report": "reports/latest/dataset-correctness.json",
+    "sha256": "069138973090c66f6a9285cc4bd8cf550bac8afbb3cfeee1bd88c30ee3083c9e",
+    "cases_per_engine": 61,
+    "three_engine_outputs": 183,
+    "standard_matches": {
+      "rook": 60,
+      "chrome": 54,
+      "firefox": 51
+    },
+    "authority_checks": 27,
+    "feature_doc": "docs/DATASET.md",
+    "scope": "Original Rust attributes/native V8 legacy property callbacks; explicit installed reference differences and existing lone-UTF16-surrogate replacement limitation. No full WebIDL/DOM or performance/security parity."
+  },
+  "bounded_DOM_capacity": {
+    "local_report": "reports/latest/dom-capacity-benchmark.json",
+    "sha256": "0e29bdfa3480a0670d963c6a5c1a586472bd9ccf7fa1343f7f8feefa13fa2580",
+    "nodes": 8192,
+    "boundary_checks": 9,
+    "measured_workflows": 255,
+    "scope": "Explicit arena4096->8192 increase; body256KiB and mutation4096 arguments remain independent. Rook-only CPU/RSS/serial cost tracks, not competitive wins or hard native memory proof."
+  },
+  "native_node_cloning": {
+    "local_report": "reports/latest/cloning-correctness.json",
+    "authority_report": "reports/latest/cloning-isolation.json",
+    "sha256": "2e6a8e3b4c573122aa59d23b2d0c0e40d75163066a57945b6d5bc148995aaf2a",
+    "cases_per_engine": 59,
+    "three_engine_outputs": 177,
+    "standard_matches": {
+      "rook": 59,
+      "chrome": 59,
+      "firefox": 53
+    },
+    "authority_checks": 36,
+    "feature_doc": "docs/CLONING.md",
+    "scope": "Original Rust clone and adoption with native owner identity, inert template documents, fresh control/listener state and active-document IO checks. Explicit Firefox variants remain separate. No complete DOM, renderer or security parity."
+  },
+  "guarded_worker_bootstrap": {
+    "local_report": "reports/latest/worker-bootstrap.json",
+    "sha256": "b280cefe1b48f87ef507e21057507a091fc98e618cfac37ef5bb0f7e4d04d570",
+    "checks": 38,
+    "feature_doc": "docs/PROCESS-RESOURCES.md",
+    "scope": "Private native pre-input acknowledgement and one-way accounting seal, conservative startup CPU charge, strict post-seal identity/counter checks. Guarded launch overlaps authorized HTTP Fetch. Existing sampled CPU/RSS policy remains; no hard quotas or production audit."
+  }
+}

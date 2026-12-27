@@ -1,0 +1,19 @@
+[package]
+name = "rook-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+url = "2.5"
+rook-dom = { path = "../rook-dom" }
+[target.'cfg(target_os = "macos")'.dependencies]
+rustix = { version = "=0.38.44", default-features = false, features = ["time"], optional = true }
+
+[lints]
+workspace = true
+
+[features]
+startup-profile = ["dep:rustix"]

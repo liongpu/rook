@@ -1,0 +1,578 @@
+{
+  "scope": "Owned same-document History/Location state, URL, clone/coercion, async traversal/hash and realm contracts. Not full joint/cross-document history, BFCache, Navigation API, all structured-clone platform types or WPT.",
+  "cases": [
+    {
+      "name": "initial-components",
+      "source": "return [location===document.location,location===window.location,location.origin===ORIGIN,location.protocol,location.hostname,location.port.length>0,location.pathname,location.search,location.hash,history.state,Object.prototype.toString.call(history),Object.prototype.toString.call(location)];",
+      "expected": [
+        true,
+        true,
+        true,
+        "http:",
+        "127.0.0.1",
+        true,
+        "/history/start",
+        "",
+        "",
+        null,
+        "[object History]",
+        "[object Location]"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "push-clone-and-identity",
+      "source": "let n=history.length,s={x:1,nested:{x:2}};history.pushState(s,'','next?q=1#one');let a=history.state;s.nested.x=9;a.x=3;return [path(),history.length-n,a===history.state,a!==s,history.state.x,history.state.nested.x,document.URL===location.href,document.baseURI===location.href];",
+      "expected": [
+        "/history/next?q=1#one",
+        1,
+        true,
+        true,
+        3,
+        2,
+        true,
+        true
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "replace-no-new-entry",
+      "source": "let n=history.length;history.replaceState({x:2},'ignored','/replaced');return [path(),history.length-n,history.state.x];",
+      "expected": [
+        "/replaced",
+        0,
+        2
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "empty-null-omitted-URL-ignore-base",
+      "source": "let b=document.createElement('base');b.setAttribute('href','/base/');document.head.append(b);history.pushState(1,'');history.replaceState(2,'',null);history.pushState(3,'','');return [path(),history.state];",
+      "expected": [
+        "/history/start",
+        3
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "relative-URL-uses-base",
+      "source": "let b=document.createElement('base');b.setAttribute('href','/base/');document.head.append(b);history.pushState(null,'','item');return [path(),document.baseURI.slice(ORIGIN.length)];",
+      "expected": [
+        "/base/item",
+        "/base/"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "cross-origin",
+      "source": "let old=location.href,n=history.length;let e=errorName(()=>history.pushState(1,'',\"https://other.invalid/x\"));return [e,location.href===old,history.length===n,history.state];",
+      "expected": [
+        "SecurityError",
+        true,
+        true,
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "cross-port",
+      "source": "let old=location.href,n=history.length;let e=errorName(()=>history.pushState(1,'',\"http://127.0.0.1:1/x\"));return [e,location.href===old,history.length===n,history.state];",
+      "expected": [
+        "SecurityError",
+        true,
+        true,
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "credential-change",
+      "source": "let old=location.href,n=history.length;let e=errorName(()=>history.pushState(1,'',\"http://user@127.0.0.1/x\"));return [e,location.href===old,history.length===n,history.state];",
+      "expected": [
+        "SecurityError",
+        true,
+        true,
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "protocol-change",
+      "source": "let old=location.href,n=history.length;let e=errorName(()=>history.pushState(1,'',\"https://127.0.0.1/x\"));return [e,location.href===old,history.length===n,history.state];",
+      "expected": [
+        "SecurityError",
+        true,
+        true,
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "invalid-URL",
+      "source": "let old=location.href,n=history.length;let e=errorName(()=>history.pushState(1,'',\"http://[bad\"));return [e,location.href===old,history.length===n,history.state];",
+      "expected": [
+        "SecurityError",
+        true,
+        true,
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "function-state",
+      "source": "let e=errorName(()=>history.pushState(()=>1,'','/bad'));return [e,path(),history.state];",
+      "expected": [
+        "DataCloneError",
+        "/history/start",
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "symbol-state",
+      "source": "let e=errorName(()=>history.pushState(Symbol(\"x\"),'','/bad'));return [e,path(),history.state];",
+      "expected": [
+        "DataCloneError",
+        "/history/start",
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "proxy-state",
+      "source": "let e=errorName(()=>history.pushState(new Proxy({}, {}),'','/bad'));return [e,path(),history.state];",
+      "expected": [
+        "DataCloneError",
+        "/history/start",
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "node-state",
+      "source": "let e=errorName(()=>history.pushState(document.body,'','/bad'));return [e,path(),history.state];",
+      "expected": [
+        "DataCloneError",
+        "/history/start",
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "event-state",
+      "source": "let e=errorName(()=>history.pushState(new Event(\"x\"),'','/bad'));return [e,path(),history.state];",
+      "expected": [
+        "DataCloneError",
+        "/history/start",
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "cycle-and-shared-graph",
+      "source": "let a={v:1},b={a,a2:a};a.self=a;a.b=b;history.pushState(b,'');let s=history.state;return [s!==b,s.a===s.a2,s.a.self===s.a,s.a.b===s];",
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "builtins-structured-clone",
+      "source": "let a=new Uint8Array([3,4,5]),r=/ab/gi;r.lastIndex=2;history.pushState({d:new Date(1234),r,m:new Map([[1,{a:2}]]),s:new Set([1,2]),a,view:new DataView(a.buffer),big:1234567890123456789n},'');let x=history.state;return [x.d.getTime(),x.r.source,x.r.flags,x.r.lastIndex,x.m.get(1).a,[...x.s],[...x.a],x.a.buffer===x.view.buffer,String(x.big)];",
+      "expected": [
+        1234,
+        "ab",
+        "gi",
+        0,
+        2,
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        true,
+        "1234567890123456789"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "special-primitives-and-holes",
+      "source": "let a=[];a[2]=undefined;history.pushState({a,n:NaN,i:Infinity,z:-0,u:undefined},'');let s=history.state;return [s.a.length,0 in s.a,2 in s.a,Number.isNaN(s.n),s.i===Infinity,Object.is(s.z,-0),Object.hasOwn(s,'u')];",
+      "expected": [
+        3,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "undefined-state",
+      "source": "history.pushState(undefined,'');return [history.state===undefined,path()];",
+      "expected": [
+        true,
+        "/history/start"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "getter-runs-once",
+      "source": "let n=0;history.pushState({get x(){n++;return 7;}},'');return [n,history.state.x,Object.getOwnPropertyDescriptor(history.state,'x').get===undefined];",
+      "expected": [
+        1,
+        7,
+        true
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "throwing-getter-identity",
+      "source": "let marker=new Error('getter'),caught;try{history.pushState({get x(){throw marker;}},'','/bad');}catch(e){caught=e;}return [caught===marker,path(),history.state];",
+      "expected": [
+        true,
+        "/history/start",
+        null
+      ],
+      "asynchronous": false,
+      "reference_expected": {
+        "firefox": [
+          false,
+          "/history/start",
+          null
+        ]
+      },
+      "reference_note": "Installed Firefox162 replaces a getter-thrown exception with DataCloneError. HTML StructuredSerializeInternal propagates abrupt property reads; Rook and Chrome preserve exception identity. Kept as a declared reference difference, never a shared performance output."
+    },
+    {
+      "name": "throwing-getter-native-prefix-identity",
+      "source": "let marker=new Error('SecurityError: user'),caught;try{history.pushState({get x(){throw marker;}},'','/bad');}catch(e){caught=e;}return [caught===marker,path()];",
+      "expected": [
+        true,
+        "/history/start"
+      ],
+      "asynchronous": false,
+      "reference_expected": {
+        "firefox": [
+          false,
+          "/history/start"
+        ]
+      },
+      "reference_note": "Installed Firefox162 replaces a getter-thrown exception with DataCloneError. HTML StructuredSerializeInternal propagates abrupt property reads; Rook and Chrome preserve exception identity. Kept as a declared reference difference, never a shared performance output."
+    },
+    {
+      "name": "reentrant-getter",
+      "source": "let n=history.length;history.pushState({get x(){history.pushState({inner:1},'','/nested/inner');return document.URL.slice(ORIGIN.length);}},'','outer');return [path(),history.length-n,history.state.x];",
+      "expected": [
+        "/nested/outer",
+        2,
+        "/nested/inner"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "IDL-conversion-order",
+      "source": "let log=[];history.pushState({get x(){log.push('clone');return 1;}},{toString(){log.push('unused');return '';}},{toString(){log.push('url');return '/order';}});return [log,path()];",
+      "expected": [
+        [
+          "unused",
+          "url",
+          "clone"
+        ],
+        "/order"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "clone-error-before-URL-error",
+      "source": "return errorName(()=>history.pushState(()=>0,'','http://[bad'));",
+      "expected": "DataCloneError",
+      "asynchronous": false
+    },
+    {
+      "name": "required-unused-argument",
+      "source": "return [errorName(()=>history.pushState(1)),errorName(()=>history.replaceState(1))];",
+      "expected": [
+        "TypeError",
+        "TypeError"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "custom-prototype-is-plain-clone",
+      "source": "class A{method(){}}let a=new A();a.x=1;history.pushState(a,'');return [history.state.x,Object.getPrototypeOf(history.state)===Object.prototype];",
+      "expected": [
+        1,
+        true
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "event-constructors",
+      "source": "let s={x:1},p=new PopStateEvent('popstate',{state:s}),h=new HashChangeEvent('hashchange',{oldURL:'old',newURL:'new'});return [p.state===s,p.bubbles,p.cancelable,p instanceof Event,h.oldURL,h.newURL,Object.prototype.toString.call(p),Object.prototype.toString.call(h)];",
+      "expected": [
+        true,
+        false,
+        false,
+        true,
+        "old",
+        "new",
+        "[object PopStateEvent]",
+        "[object HashChangeEvent]"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "illegal-receivers",
+      "source": "return [errorName(()=>History.prototype.pushState.call({},null,'')),errorName(()=>Object.getOwnPropertyDescriptor(History.prototype,'state').get.call({})),errorName(()=>location.assign.call({},'/bad')),errorName(()=>new History()),errorName(()=>new Location())];",
+      "expected": [
+        "TypeError",
+        "TypeError",
+        "TypeError",
+        "TypeError",
+        "TypeError"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "push-hash-no-events",
+      "source": "let log=[];onhashchange=()=>log.push('hash');onpopstate=()=>log.push('pop');history.pushState({x:1},'','#a');setTimeout(()=>finish([location.hash,log,history.state.x]),20);",
+      "expected": [
+        "#a",
+        [],
+        1
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "back-forward-same-realm",
+      "source": "let node=document.body,log=[];history.pushState({x:1},'','/one');history.pushState({x:2},'','/two');onpopstate=e=>{log.push([path(),e.state.x,history.state===e.state,document.body===node]);if(log.length===1)history.forward();else finish(log);};history.back();",
+      "expected": [
+        [
+          "/one",
+          1,
+          true,
+          true
+        ],
+        [
+          "/two",
+          2,
+          true,
+          true
+        ]
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "back-pop-before-hash",
+      "source": "let log=[];history.pushState({x:1},'','#one');history.pushState({x:2},'','#two');onpopstate=e=>log.push(['pop',location.hash,e.state.x]);onhashchange=e=>{log.push(['hash',e.oldURL.slice(ORIGIN.length),e.newURL.slice(ORIGIN.length)]);finish(log);};history.back();",
+      "expected": [
+        [
+          "pop",
+          "#one",
+          1
+        ],
+        [
+          "hash",
+          "/history/start#two",
+          "/history/start#one"
+        ]
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "replace-keeps-forward",
+      "source": "history.pushState(1,'','/one');history.pushState(2,'','/two');let count=0;onpopstate=()=>{if(++count===1){history.replaceState(3,'','/three');history.forward();}else finish([path(),history.state]);};history.back();",
+      "expected": [
+        "/two",
+        2
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "push-truncates-forward",
+      "source": "let n=history.length;history.pushState(1,'','/one');history.pushState(2,'','/two');onpopstate=()=>{onpopstate=null;history.pushState(3,'','/three');history.forward();setTimeout(()=>finish([path(),history.state,history.length-n]),20);};history.back();",
+      "expected": [
+        "/three",
+        3,
+        2
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "out-of-range-go",
+      "source": "let log=[];onpopstate=()=>log.push('pop');onhashchange=()=>log.push('hash');history.go(2147483647);setTimeout(()=>finish([path(),log]),20);",
+      "expected": [
+        "/history/start",
+        []
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "hash-setter",
+      "source": "let n=history.length,node=document.body;history.replaceState(7,'');onhashchange=e=>finish([location.hash,history.length-n,history.state,document.body===node,e.oldURL.slice(ORIGIN.length),e.newURL.slice(ORIGIN.length)]);location.hash='a b';",
+      "expected": [
+        "#a%20b",
+        1,
+        null,
+        true,
+        "/history/start",
+        "/history/start#a%20b"
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "hash-href-replace",
+      "source": "let n=history.length;onhashchange=e=>finish([path(),history.length-n,history.state]);location.replace('#replace');",
+      "expected": [
+        "/history/start#replace",
+        0,
+        null
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "repeated-same-hash",
+      "source": "let count=0,n=history.length;onhashchange=()=>count++;location.hash='same';location.hash='same';setTimeout(()=>finish([location.hash,history.length-n,count]),30);",
+      "expected": [
+        "#same",
+        1,
+        1
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "remove-hash",
+      "source": "history.replaceState(1,'','#old');onhashchange=e=>finish([location.hash,path(),history.state,e.oldURL.slice(ORIGIN.length),e.newURL.slice(ORIGIN.length)]);location.hash='';",
+      "expected": [
+        "",
+        "/history/start#",
+        null,
+        "/history/start#old",
+        "/history/start#"
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "restoration-property",
+      "source": "let a=history.scrollRestoration;history.scrollRestoration='manual';let b=history.scrollRestoration;history.scrollRestoration='auto';return [a,b,history.scrollRestoration,errorName(()=>history.scrollRestoration='bad')];",
+      "expected": [
+        "auto",
+        "manual",
+        "auto",
+        "no error"
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "restoration-after-popstate",
+      "source": "document.body.style.margin='0';document.body.style.height='2500px';scrollTo(0,150);history.pushState(1,'','/one');scrollTo(0,350);onpopstate=()=>{let atEvent=scrollY;setTimeout(()=>finish([atEvent,scrollY,history.scrollRestoration]),20);};history.back();",
+      "expected": [
+        350,
+        150,
+        "auto"
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "manual-restoration",
+      "source": "document.body.style.margin='0';document.body.style.height='2500px';history.scrollRestoration='manual';scrollTo(0,150);history.pushState(1,'','/one');scrollTo(0,350);onpopstate=()=>setTimeout(()=>finish([scrollY,history.scrollRestoration]),20);history.back();",
+      "expected": [
+        350,
+        "manual"
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "history-back-ignores-go-override",
+      "source": "history.pushState(1,'','/one');history.pushState(2,'','/two');history.go=()=>{throw new Error('override');};onpopstate=()=>finish([path(),history.state]);history.back();",
+      "expected": [
+        "/one",
+        1
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "IDL-property-shape",
+      "source": "return [Object.getOwnPropertyDescriptor(History.prototype,'pushState').enumerable,Object.getOwnPropertyDescriptor(History.prototype,'state').enumerable,Object.getOwnPropertyDescriptor(PopStateEvent.prototype,'state').enumerable,Object.getOwnPropertyDescriptor(HashChangeEvent.prototype,'oldURL').enumerable,Object.getOwnPropertyDescriptor(location,'href').configurable,Object.getOwnPropertyDescriptor(window,'location').configurable];",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "same-document-link-click",
+      "source": "let node=document.body;onhashchange=e=>finish([location.hash,document.body===node,e.oldURL.slice(ORIGIN.length),e.newURL.slice(ORIGIN.length)]);document.getElementById('link').click();",
+      "expected": [
+        "#linked",
+        true,
+        "/history/start",
+        "/history/start#linked"
+      ],
+      "asynchronous": true
+    },
+    {
+      "name": "cross-origin-base-rejected",
+      "source": "let b=document.createElement('base');b.setAttribute('href','https://other.invalid/');document.head.append(b);return [errorName(()=>history.pushState(1,'','relative')),path(),history.state];",
+      "expected": [
+        "SecurityError",
+        "/history/start",
+        null
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "global-prototype-poison-does-not-invoke-clone-authority",
+      "source": "const win=globalThis,descriptor=Object.getOwnPropertyDescriptor(win,'globalThis');let touched=0;try{Object.defineProperty(win,'globalThis',{configurable:true,get(){touched++;throw new Error('page global getter');}});history.pushState({x:1},'','/safe');return [history.state.x,path(),touched];}finally{Object.defineProperty(win,'globalThis',descriptor);}",
+      "expected": [
+        1,
+        "/safe",
+        0
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "unpaired-UTF16-state-is-lossless",
+      "source": "history.pushState('\\ud800','');return [history.state.length,history.state.charCodeAt(0)];",
+      "expected": [
+        1,
+        55296
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "hash-event-DOMString-null-and-once",
+      "source": "let n=0;const e=new HashChangeEvent('x',{get oldURL(){n++;return null;},newURL:null});return [e.oldURL,e.newURL,n];",
+      "expected": [
+        "null",
+        "null",
+        1
+      ],
+      "asynchronous": false
+    },
+    {
+      "name": "document-location-unforgeable",
+      "source": "return [Object.hasOwn(document,'location'),Object.getOwnPropertyDescriptor(document,'location').configurable,Object.getOwnPropertyDescriptor(Document.prototype,'location')===undefined];",
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "asynchronous": false
+    }
+  ]
+}

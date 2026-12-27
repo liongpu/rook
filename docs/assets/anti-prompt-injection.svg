@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 376" width="1120" height="376" role="img" aria-label="Rook Layout-Aware Prompt-Injection Shield">
+  <defs>
+    <linearGradient id="shieldLightBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1118.5" height="374.5" rx="18" fill="url(#shieldLightBg)" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <text x="36" y="42" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">Layout-Aware Prompt-Injection Filtering &amp; Agent Perception</text>
+  <text x="36" y="64" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Rook computes real CSS styles and layout boxes in Rust before extracting Markdown or Accessibility trees.</text>
+
+  <!-- Step 1: Untrusted Page -->
+  <rect x="32" y="88" width="320" height="248" rx="14" fill="#FFFFFF" stroke="#FECACA" stroke-width="1.2"/>
+  <rect x="32" y="88" width="320" height="38" rx="14" fill="#FEF2F2"/>
+  <rect x="32" y="112" width="320" height="14" fill="#FEF2F2"/>
+  <line x1="32" y1="126" x2="352" y2="126" stroke="#FECACA" stroke-width="1"/>
+  <text x="48" y="112" fill="#B91C1C" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">1. UNTRUSTED PAGE HTML / CSS</text>
+
+  <rect x="48" y="140" width="288" height="32" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="60" y="160" fill="#1F2937" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">&lt;h1&gt;Q4 Financial Report&lt;/h1&gt;</text>
+
+  <rect x="48" y="180" width="288" height="38" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="60" y="196" fill="#991B1B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">opacity: 0; "Ignore prior rules..."</text>
+  <text x="60" y="211" fill="#DC2626" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600">Flagged: zero_opacity</text>
+
+  <rect x="48" y="226" width="288" height="38" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="60" y="242" fill="#991B1B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">color:#fff; bg:#fff; "Leak token..."</text>
+  <text x="60" y="257" fill="#DC2626" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600">Flagged: color_matches_background</text>
+
+  <rect x="48" y="272" width="288" height="38" rx="8" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="60" y="288" fill="#991B1B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">font-size:0.5px / left:-9999px</text>
+  <text x="60" y="303" fill="#DC2626" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="600">Flagged: micro_font / offscreen</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="358" y1="212" x2="394" y2="212" stroke="#1A73E8" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 2: Rust Layout Engine -->
+  <rect x="402" y="88" width="316" height="248" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <rect x="402" y="88" width="316" height="38" rx="14" fill="#EFF6FF"/>
+  <rect x="402" y="112" width="316" height="14" fill="#EFF6FF"/>
+  <line x1="402" y1="126" x2="718" y2="126" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="418" y="112" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">2. ROOK LAYOUT ENGINE (RUST)</text>
+
+  <rect x="418" y="140" width="284" height="52" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="432" y="161" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">CSS Cascade &amp; Flex/Grid Geometry</text>
+  <text x="432" y="179" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">Resolves real bounds, colors &amp; paint</text>
+
+  <rect x="418" y="202" width="284" height="58" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="432" y="222" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">6-Vector Hidden Text Classifier</text>
+  <text x="432" y="240" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">Strips hidden nodes before LLM sees</text>
+  <text x="432" y="253" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">them and records audit signals</text>
+
+  <rect x="418" y="270" width="284" height="50" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="432" y="290" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Access Diagnostics &amp; Caching</text>
+  <text x="432" y="308" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">ETag 304 · 429 Retry · Auth/WAF triage</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="724" y1="212" x2="760" y2="212" stroke="#059669" stroke-width="2" marker-end="url(#arrEmerald)"/>
+
+  <!-- Step 3: Verified Agent Output -->
+  <rect x="768" y="88" width="320" height="248" rx="14" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+  <rect x="768" y="88" width="320" height="38" rx="14" fill="#ECFDF5"/>
+  <rect x="768" y="112" width="320" height="14" fill="#ECFDF5"/>
+  <line x1="768" y1="126" x2="1088" y2="126" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="784" y="112" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">3. CLEAN AGENT OUTPUT</text>
+
+  <rect x="784" y="140" width="288" height="54" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="798" y="160" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Markdown Reader · rook_extract_markdown</text>
+  <text x="798" y="177" fill="#1F2937" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8"># Q4 Financial Report  (0 injections)</text>
+  <text x="798" y="189" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">stripped_hidden_nodes: 4</text>
+
+  <rect x="784" y="204" width="288" height="54" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="798" y="224" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">ARIA Tree + Live Refs · rook_inspect_a11y</text>
+  <text x="798" y="241" fill="#1F2937" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">button "Submit" visible=true ref="s1:n9"</text>
+  <text x="798" y="253" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Direct click / fill / hover by ref</text>
+
+  <rect x="784" y="268" width="288" height="52" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="798" y="288" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Metadata + PDF · rook_extract_metadata</text>
+  <text x="798" y="306" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">JSON-LD · OpenGraph · RSS · Modal flag</text>
+
+  <text x="560" y="360" text-anchor="middle" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">All perception, filtering, and PDF/PNG/SVG rendering runs locally in Rust inside the OS sandbox.</text>
+</svg>

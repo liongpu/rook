@@ -1,0 +1,28 @@
+# Build outputs & benchmark/validation artifacts
+/target/
+/artifacts/
+/artifacts.*/
+/reports/
+--output
+
+# Sensitive credentials, keys, profiles & local sockets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.rkp
+*.sock
+credentials*.json
+secrets*
+*.log
+
+# Python / OS / IDE noise
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.idea/
+.vscode/

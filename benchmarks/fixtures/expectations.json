@@ -1,0 +1,10 @@
+{
+  "static.html": {
+    "title": "Rook baseline",
+    "heading": "Agent ready",
+    "description": "Đọc đúng nội dung trước khi so tốc độ.",
+    "link_path": "/next"
+  },
+  "inline-dom.html": {"title": "Ready", "status": "Ready 20"},
+  "rook_current_status": "unsupported; fixtures prepared for R1, not counted as passed"
+}

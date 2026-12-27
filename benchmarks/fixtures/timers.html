@@ -1,0 +1,7 @@
+<!doctype html><title>Timers</title><p id="status">Waiting</p>
+<script>
+globalThis.order=['inline'];globalThis.ticks=0;
+queueMicrotask(()=>order.push('micro'));
+const interval=setInterval(()=>{if(++ticks===2)clearInterval(interval)},5);
+setTimeout(()=>{document.getElementById('status').textContent='Ready';order.push('timer')},15);
+</script>

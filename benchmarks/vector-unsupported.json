@@ -1,0 +1,8 @@
+[
+  {
+    "name": "SVG-root-attribute-transform",
+    "html": "<svg width=\"160\" height=\"120\" viewBox=\"0 0 80 60\" transform=\"translate(20,10)\"><rect width=\"50\" height=\"50\" fill=\"blue\"/></svg>",
+    "comparison": "flat",
+    "expected_error": "SVG root transform / CSS transform box"
+  }
+]

@@ -1,0 +1,365 @@
+[
+  {
+    "name": "GET-application/x-www-form-urlencoded-None",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "GET-application/x-www-form-urlencoded-",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "GET-application/x-www-form-urlencoded-UTF-8",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "GET-application/x-www-form-urlencoded-windows-1251",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "windows-1251",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "GET-application/x-www-form-urlencoded-unknown",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "unknown",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "GET-application/x-www-form-urlencoded-windows-1251 utf-8",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "windows-1251 utf-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "GET-application/x-www-form-urlencoded-unknown UTF-8",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "unknown UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "GET-application/x-www-form-urlencoded-UTF-16LE",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "UTF-16LE",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-None",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-UTF-8",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-windows-1251",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "windows-1251",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-unknown",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "unknown",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-windows-1251 utf-8",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "windows-1251 utf-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-unknown UTF-8",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "unknown UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-application/x-www-form-urlencoded-UTF-16LE",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": "UTF-16LE",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-None",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": null,
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": "",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-UTF-8",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": "UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-windows-1251",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": "windows-1251",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-unknown",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": "unknown",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-windows-1251 utf-8",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": "windows-1251 utf-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-unknown UTF-8",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": "unknown UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-text/plain-UTF-16LE",
+    "method": "POST",
+    "enctype": "text/plain",
+    "accept_charset": "UTF-16LE",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-None",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": null,
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": "",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-UTF-8",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": "UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-windows-1251",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": "windows-1251",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-unknown",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": "unknown",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-windows-1251 utf-8",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": "windows-1251 utf-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-unknown UTF-8",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": "unknown UTF-8",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "POST-multipart/form-data-UTF-16LE",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "accept_charset": "UTF-16LE",
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "capture-before-formdata",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": "document.getElementById(\"f\").setAttribute(\"accept-charset\",\"UTF-8\");",
+    "poison": false
+  },
+  {
+    "name": "retain-formdata-charset-edit",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": "e.formData.set(\"_charset_\",\"changed\");",
+    "poison": false
+  },
+  {
+    "name": "readonly-getter-poison",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "windows-1252",
+    "value": "é 😀",
+    "script": "",
+    "poison": true
+  },
+  {
+    "name": "document-windows-1251",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "windows-1251",
+    "value": "Привет 😀",
+    "script": ""
+  },
+  {
+    "name": "document-Shift_JIS",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "Shift_JIS",
+    "value": "日本 😀",
+    "script": ""
+  },
+  {
+    "name": "document-ISO-2022-JP",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "ISO-2022-JP",
+    "value": "日本 😀",
+    "script": ""
+  },
+  {
+    "name": "document-UTF-16LE",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "UTF-16LE",
+    "value": "é 😀",
+    "script": ""
+  },
+  {
+    "name": "document-UTF-8",
+    "method": "POST",
+    "enctype": "application/x-www-form-urlencoded",
+    "accept_charset": null,
+    "document_charset": "UTF-8",
+    "value": "Việt Nam 😀",
+    "script": ""
+  }
+]

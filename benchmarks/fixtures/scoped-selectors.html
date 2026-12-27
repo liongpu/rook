@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scoped delegation</title>
+<style>
+  :scope > body #status { color: rgb(0, 128, 0); }
+</style>
+<main id="orders">
+  <article id="order" class="item">
+    <button id="approve" data-state="pending"><span id="caption">Approve</span></button>
+    <button id="cancel" data-state="pending">Cancel</button>
+  </article>
+  <article id="second" class="item"><button id="queue" data-state="pending">Queue</button></article>
+  <p id="status">Waiting</p>
+</main>
+<section id="host" class="outside"><span id="light">Light</span></section>
+<script>
+  const orderShadow = document.getElementById('host').attachShadow({mode: 'open'});
+  orderShadow.innerHTML = '<div id="inside"><slot></slot><button id="inside-button">Inner</button></div>';
+  document.getElementById('orders').addEventListener('click', event => {
+    const control = event.target.closest('button[data-state="pending"]');
+    if (!control || !control.matches('#approve')) return;
+    control.setAttribute('data-state', 'ready');
+    const order = control.closest('.item');
+    document.getElementById('status').textContent = order.id + ' approved';
+  });
+</script>

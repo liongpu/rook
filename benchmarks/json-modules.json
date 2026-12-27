@@ -1,0 +1,331 @@
+[
+  {
+    "name": "JSON-static-default-import",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done(data.value)</script>",
+    "expected": 7,
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-dynamic-default-import",
+    "html": "<script type=module>const m=await import(\"./data.json\",{with:{type:\"json\"}});done([m.default.value,Object.keys(m)])</script>",
+    "expected": [
+      7,
+      [
+        "default"
+      ]
+    ],
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-primitive-null",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done(data)</script>",
+    "expected": null,
+    "files": {
+      "/data.json": {
+        "source": "null",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-primitive-number",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done(data)</script>",
+    "expected": 3.5,
+    "files": {
+      "/data.json": {
+        "source": "3.5",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-array",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done(data)</script>",
+    "expected": [
+      1,
+      "x",
+      false
+    ],
+    "files": {
+      "/data.json": {
+        "source": "[1,\"x\",false]",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-UTF16-surrogate-value",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done([data.value.length,data.value.charCodeAt(0)])</script>",
+    "expected": [
+      1,
+      55296
+    ],
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":\"\\ud800\"}",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-cached-object-identity",
+    "html": "<script type=module>const a=await import(\"./data.json\",{with:{type:\"json\"}});a.default.value++;const b=await import(\"./data.json\",{with:{type:\"json\"}});done([a===b,a.default===b.default,b.default.value])</script>",
+    "expected": [
+      true,
+      true,
+      8
+    ],
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    },
+    "request_counts": {
+      "/data.json": 1
+    }
+  },
+  {
+    "name": "JSON-static-and-dynamic-share-cache",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};const m=await import(\"./data.json\",{with:{type:\"json\"}});done(data===m.default)</script>",
+    "expected": true,
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    },
+    "request_counts": {
+      "/data.json": 1
+    }
+  },
+  {
+    "name": "JSON-and-JS-use-distinct-cache-keys",
+    "html": "<script type=module>const out=[];try{await import(\"./data.json\")}catch(e){out.push(e.name)}out.push((await import(\"./data.json\",{with:{type:\"json\"}})).default.value);done(out)</script>",
+    "expected": [
+      "TypeError",
+      7
+    ],
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    },
+    "request_counts": {
+      "/data.json": 2
+    }
+  },
+  {
+    "name": "JSON-reject-JavaScript-MIME",
+    "html": "<script type=module>try{await import(\"./data.json\",{with:{type:\"json\"}})}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "text/javascript"
+      }
+    }
+  },
+  {
+    "name": "JSON-reject-plain-MIME",
+    "html": "<script type=module>try{await import(\"./data.json\",{with:{type:\"json\"}})}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "text/plain"
+      }
+    }
+  },
+  {
+    "name": "JSON-accept-vendor-MIME",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done(data.value)</script>",
+    "expected": 7,
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/owned+json"
+      }
+    }
+  },
+  {
+    "name": "JSON-accept-text-json",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done(data.value)</script>",
+    "expected": 7,
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "text/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-syntax-error-cached",
+    "html": "<script type=module>const out=[];for(let i=0;i<2;i++)try{await import(\"./data.json\",{with:{type:\"json\"}})}catch(e){out.push(e.name)}done(out)</script>",
+    "expected": [
+      "SyntaxError",
+      "SyntaxError"
+    ],
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":",
+        "mime": "application/json"
+      }
+    },
+    "request_counts": {
+      "/data.json": 1
+    }
+  },
+  {
+    "name": "JSON-not-executed-as-JavaScript",
+    "html": "<script type=module>try{await import(\"./data.json\",{with:{type:\"json\"}})}catch(e){done([e.name,typeof globalThis.jsonLeak])}</script>",
+    "expected": [
+      "SyntaxError",
+      "undefined"
+    ],
+    "files": {
+      "/data.json": {
+        "source": "globalThis.jsonLeak=1",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-named-import-link-error",
+    "html": "<script type=module>try{await import(\"./main.js\")}catch(e){done(e.name)}</script>",
+    "expected": "SyntaxError",
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      },
+      "/main.js": "import {value} from \"./data.json\" with {type:\"json\"};export {value}"
+    }
+  },
+  {
+    "name": "JSON-proto-key-is-data",
+    "html": "<script type=module>import data from \"./data.json\" with {type:\"json\"};done([Object.hasOwn(data,\"__proto__\"),data.__proto__.polluted,typeof Object.prototype.polluted])</script>",
+    "expected": [
+      true,
+      1,
+      "undefined"
+    ],
+    "files": {
+      "/data.json": {
+        "source": "{\"__proto__\":{\"polluted\":1}}",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-parser-ignores-page-global-override",
+    "html": "<script type=module>JSON.parse=()=>{throw Error(\"page JSON\")};const m=await import(\"./data.json\",{with:{type:\"json\"}});done(m.default.value)</script>",
+    "expected": 7,
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-CSS-type-policy-difference",
+    "html": "<script type=module>try{await import(\"./data.json\",{with:{type:\"css\"}})}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    },
+    "request_counts": {
+      "/data.json": 0
+    },
+    "request_counts_by_engine": {
+      "rook": {
+        "/data.json": 0
+      },
+      "chrome": {
+        "/data.json": 1
+      }
+    },
+    "transport_reference_difference": "Rook does not implement CSS module types and rejects before transport; Chrome supports CSS types, fetches this JSON-MIME resource and then rejects. Matching TypeError is not shared resource work."
+  },
+  {
+    "name": "JSON-unknown-attribute-before-network",
+    "html": "<script type=module>try{await import(\"./data.json\",{with:{unknown:\"x\"}})}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    },
+    "request_counts": {
+      "/data.json": 0
+    }
+  },
+  {
+    "name": "JSON-through-import-map-integrity",
+    "html": "<script type=importmap>{\"imports\": {\"config\": \"./data.json\"}, \"integrity\": {\"./data.json\": \"sha256-nXCbugNY2o/fVgC7NpL6MtCqKhmggVLPQwfgtCQOcaw=\"}}</script><script type=module>import data from \"config\" with {type:\"json\"};done(data.value)</script>",
+    "expected": 7,
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-wrong-import-map-integrity",
+    "html": "<script type=importmap>{\"imports\": {\"config\": \"./data.json\"}, \"integrity\": {\"./data.json\": \"sha256-YmFk\"}}</script><script type=module>try{await import(\"config\",{with:{type:\"json\"}})}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    }
+  },
+  {
+    "name": "JSON-static-diamond-cache",
+    "html": "<script type=module>import {a} from \"./a.js\";import {b} from \"./b.js\";done(a===b)</script>",
+    "expected": true,
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      },
+      "/a.js": "import data from \"./data.json\" with {type:\"json\"};export const a=data",
+      "/b.js": "import data from \"./data.json\" with {type:\"json\"};export const b=data"
+    },
+    "request_counts": {
+      "/data.json": 1
+    }
+  },
+  {
+    "name": "JSON-unknown-type-before-network",
+    "html": "<script type=module>try{await import(\"./data.json\",{with:{type:\"owned-unsupported\"}})}catch(e){done(e.name)}</script>",
+    "expected": "TypeError",
+    "files": {
+      "/data.json": {
+        "source": "{\"value\":7}",
+        "mime": "application/json"
+      }
+    },
+    "request_counts": {
+      "/data.json": 0
+    }
+  }
+]

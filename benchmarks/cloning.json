@@ -1,0 +1,643 @@
+{
+  "scope": "Owned actual-HTTP Node.cloneNode/native state/template ownership/inactive HTML Document cases. Current standard expectations are separate from installed-engine differences. No complete DOM/WebIDL/custom-elements/shadow/XML/bitmap or security/browser parity claim.",
+  "cases": [
+    {
+      "name": "method-descriptor",
+      "source": "const d=Object.getOwnPropertyDescriptor(Node.prototype,'cloneNode');return [d.enumerable,d.writable,d.configurable,d.value.length,d.value.name];",
+      "expected": [
+        true,
+        true,
+        true,
+        0,
+        "cloneNode"
+      ]
+    },
+    {
+      "name": "receiver-native-brand",
+      "source": "return [err(()=>Node.prototype.cloneNode.call({})),err(()=>Node.prototype.cloneNode.call(Object.create(Node.prototype))),err(()=>Node.prototype.cloneNode.call(null))];",
+      "expected": [
+        "TypeError",
+        "TypeError",
+        "TypeError"
+      ]
+    },
+    {
+      "name": "default-is-shallow",
+      "source": "const n=document.getElementById('root'),c=n.cloneNode();return [c.childNodes.length,c.parentNode,c.ownerDocument===document,c!==n,c.id];",
+      "expected": [
+        0,
+        null,
+        true,
+        true,
+        "root"
+      ]
+    },
+    {
+      "name": "boolean-coercion-no-page-call",
+      "source": "const n=document.createElement('div');n.innerHTML='<b>X</b>';let calls=0;const flag={valueOf(){calls++;throw 1},toString(){calls++;throw 1}};return [n.cloneNode(flag).childNodes.length,calls,n.cloneNode(0).childNodes.length,n.cloneNode('false').childNodes.length,n.cloneNode(Symbol()).childNodes.length];",
+      "expected": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "deep-structure-independent",
+      "source": "const n=document.getElementById('root'),c=n.cloneNode(true);c.querySelector('p').textContent='Changed';return [n.querySelector('p').textContent,c.querySelector('p').textContent,c.querySelector('input')!==n.querySelector('input'),c.parentNode,c.isConnected];",
+      "expected": [
+        "A",
+        "Changed",
+        true,
+        null,
+        false
+      ]
+    },
+    {
+      "name": "ordered-attributes",
+      "source": "const n=document.createElement('div');n.setAttribute('data-z','1');n.setAttribute('id','n');n.setAttribute('data-a','2');const c=n.cloneNode();n.setAttribute('data-z','old');return [c.getAttributeNames(),c.getAttribute('data-z'),c.id];",
+      "expected": [
+        [
+          "data-z",
+          "id",
+          "data-a"
+        ],
+        "1",
+        "n"
+      ]
+    },
+    {
+      "name": "qualified-namespaces",
+      "source": "const n=document.createElementNS('urn:owned','p:Widget');n.setAttributeNS('urn:attr','a:item','X');const c=n.cloneNode();return [c.namespaceURI,c.localName,c.prefix,c.nodeName,c.getAttributeNames(),c.getAttributeNS('urn:attr','item'),c.ownerDocument===document];",
+      "expected": [
+        "urn:owned",
+        "Widget",
+        "p",
+        "p:Widget",
+        [
+          "a:item"
+        ],
+        "X",
+        true
+      ]
+    },
+    {
+      "name": "two-attribute-namespaces",
+      "source": "const n=document.createElement('div');n.setAttributeNS('urn:first','a:x','one');n.setAttributeNS('urn:second','b:x','two');const c=n.cloneNode();return [c.getAttributeNames(),c.getAttributeNS('urn:first','x'),c.getAttributeNS('urn:second','x')];",
+      "expected": [
+        [
+          "a:x",
+          "b:x"
+        ],
+        "one",
+        "two"
+      ]
+    },
+    {
+      "name": "svg-subtree",
+      "source": "const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'linearGradient');s.append(p);const c=s.cloneNode(true);return [c.namespaceURI,c.firstChild.localName,c.firstChild.namespaceURI,c.firstChild!==p];",
+      "expected": [
+        "http://www.w3.org/2000/svg",
+        "linearGradient",
+        "http://www.w3.org/2000/svg",
+        true
+      ]
+    },
+    {
+      "name": "mathml-subtree",
+      "source": "const s=document.createElementNS('http://www.w3.org/1998/Math/MathML','math');s.append(document.createElementNS(s.namespaceURI,'mi'));const c=s.cloneNode(true);return [c.namespaceURI,c.firstChild.localName,c.firstChild.namespaceURI];",
+      "expected": [
+        "http://www.w3.org/1998/Math/MathML",
+        "mi",
+        "http://www.w3.org/1998/Math/MathML"
+      ]
+    },
+    {
+      "name": "character-text",
+      "source": "const n=document.createTextNode('A<&\ud83d\ude00');const c=n.cloneNode(true);c.data=\"new\";return [n.data,c.data,c.nodeType,c.ownerDocument===document,c.parentNode];",
+      "expected": [
+        "A<&\ud83d\ude00",
+        "new",
+        3,
+        true,
+        null
+      ]
+    },
+    {
+      "name": "character-comment",
+      "source": "const n=document.createComment(' C<& ') ;const c=n.cloneNode(true);c.data=\"new\";return [n.data,c.data,c.nodeType,c.ownerDocument===document,c.parentNode];",
+      "expected": [
+        " C<& ",
+        "new",
+        8,
+        true,
+        null
+      ]
+    },
+    {
+      "name": "character-processing-instruction",
+      "source": "const n=document.createProcessingInstruction('target','payload');const c=n.cloneNode(true);c.data=\"new\";return [n.data,c.data,c.nodeType,c.ownerDocument===document,c.parentNode];",
+      "expected": [
+        "payload",
+        "new",
+        7,
+        true,
+        null
+      ]
+    },
+    {
+      "name": "doctype-fields",
+      "source": "const n=document.implementation.createDocumentType('html','public','system'),c=n.cloneNode();return [c.name,c.publicId,c.systemId,c.nodeType,c.ownerDocument===document,c!==n];",
+      "expected": [
+        "html",
+        "public",
+        "system",
+        10,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "fragment-shallow-deep",
+      "source": "const f=document.createDocumentFragment();f.append(document.createElement('b'),document.createTextNode('T'));const a=f.cloneNode(),b=f.cloneNode(true);return [a.childNodes.length,b.childNodes.length,b.firstChild!==f.firstChild,b.ownerDocument===document,b.isConnected,b.parentNode];",
+      "expected": [
+        0,
+        2,
+        true,
+        true,
+        false,
+        null
+      ]
+    },
+    {
+      "name": "expando-event-property-not-copied",
+      "source": "const n=document.createElement('button');n.extra={x:1};n.onclick=()=>1;const c=n.cloneNode();return [Object.hasOwn(c,'extra'),c.onclick===null,Reflect.ownKeys(c).includes('extra')];",
+      "expected": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "event-listeners-not-copied",
+      "source": "let calls=0;const n=document.createElement('button');n.addEventListener('x',()=>calls++);const c=n.cloneNode();c.dispatchEvent(new Event('x'));n.dispatchEvent(new Event('x'));return calls;",
+      "expected": 1
+    },
+    {
+      "name": "constructor-super-not-called",
+      "source": "let calls=0;const n=document.createElement('div');Object.setPrototypeOf(HTMLElement,class{constructor(){calls++}});const c=n.cloneNode();return [calls,c.localName,c!==n];",
+      "expected": [
+        0,
+        "div",
+        true
+      ]
+    },
+    {
+      "name": "public-getters-cannot-select-clone-data",
+      "source": "const n=document.createElement('div');n.setAttribute('data-x','owned');n.append(document.createTextNode('Native'));Object.defineProperty(n,'attributes',{get(){throw 1}});Object.defineProperty(n,'childNodes',{get(){throw 2}});Object.defineProperty(n,'nodeType',{get(){throw 3}});n.getAttribute=()=>{throw 4};const c=Node.prototype.cloneNode.call(n,true);return [c.textContent,c.getAttribute('data-x'),c.localName];",
+      "expected": [
+        "Native",
+        "owned",
+        "div"
+      ]
+    },
+    {
+      "name": "dataset-view-is-fresh-and-native",
+      "source": "const n=document.createElement('div');n.dataset.userId='old';const c=n.cloneNode();c.dataset.userId='new';return [n.dataset.userId,c.dataset.userId,c.dataset!==n.dataset,c.dataset===c.dataset,c.getAttribute('data-user-id')];",
+      "expected": [
+        "old",
+        "new",
+        true,
+        true,
+        "new"
+      ]
+    },
+    {
+      "name": "style-view-is-fresh",
+      "source": "const n=document.createElement('div');n.style.color='red';const c=n.cloneNode();c.style.color='blue';return [n.style.color,c.style.color,c.style!==n.style];",
+      "expected": [
+        "red",
+        "blue",
+        true
+      ]
+    },
+    {
+      "name": "input-dirty-value-and-utf16",
+      "source": "const n=document.createElement('input');n.value='X\\ud800Y';const c=n.cloneNode();c.setAttribute('value','default');return [c.value.charCodeAt(1),c.value.length,n.value===c.value,c.defaultValue];",
+      "expected": [
+        55296,
+        3,
+        true,
+        "default"
+      ]
+    },
+    {
+      "name": "input-clean-value-follows-attribute",
+      "source": "const n=document.createElement('input');n.setAttribute('value','A');const c=n.cloneNode();c.setAttribute('value','B');return [n.value,c.value,c.defaultValue];",
+      "expected": [
+        "A",
+        "B",
+        "B"
+      ]
+    },
+    {
+      "name": "input-selection-and-validity-reset",
+      "source": "const n=document.createElement('input');n.value='XYZ';n.setSelectionRange(1,2,'backward');n.setCustomValidity('bad');const c=n.cloneNode();return [c.value,c.selectionStart,c.selectionEnd,c.selectionDirection,c.validationMessage,c.validity.valid];",
+      "expected": [
+        "XYZ",
+        0,
+        0,
+        "none",
+        "",
+        true
+      ],
+      "engine_expected": {
+        "firefox": [
+          "XYZ",
+          0,
+          0,
+          "forward",
+          "",
+          true
+        ]
+      },
+      "reference_note": "Installed Firefox reports forward at the collapsed selection of the clone; Chrome and Rook report none. Explicit platform/reference output, not a performance or full WebIDL conformance claim."
+    },
+    {
+      "name": "checkbox-checked-indeterminate",
+      "source": "const n=document.createElement('input');n.type='checkbox';n.checked=true;n.indeterminate=true;const c=n.cloneNode();return [c.checked,c.defaultChecked,c.indeterminate,n.indeterminate];",
+      "expected": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "clone-checkbox-activation-clears-indeterminate",
+      "source": "const n=document.createElement('input');n.type='checkbox';n.indeterminate=true;const c=n.cloneNode();document.body.append(c);c.click();return [c.checked,c.indeterminate,n.checked,n.indeterminate];",
+      "expected": [
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "clone-cancelled-checkbox-activation-restores",
+      "source": "const n=document.createElement('input');n.type='checkbox';n.indeterminate=true;const c=n.cloneNode();document.body.append(c);c.addEventListener('click',e=>e.preventDefault());c.click();return [c.checked,c.indeterminate];",
+      "expected": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "radio-resolved-checkedness",
+      "source": "const n=document.createElement('div');n.innerHTML='<input type=radio name=g checked><input type=radio name=g checked>';document.body.append(n);const a=n.firstChild,b=n.lastChild,c=a.cloneNode();return [a.checked,b.checked,c.checked,c.defaultChecked];",
+      "expected": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "engine_expected": {
+        "firefox": [
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "reference_note": "Installed Firefox clone retains checked=true for the checked attribute while source checkedness resolves false in the radio group. HTML input cloning steps propagate current checkedness; Chrome and Rook retain false. This difference is excluded from performance comparisons."
+    },
+    {
+      "name": "option-current-selectedness-not-copied",
+      "source": "const n=document.createElement('option');n.text='X';n.selected=true;const c=n.cloneNode(true);return [c.selected,c.defaultSelected,c.text];",
+      "expected": [
+        false,
+        false,
+        "X"
+      ]
+    },
+    {
+      "name": "select-current-selection-not-copied",
+      "source": "const n=document.createElement('select');n.innerHTML='<option>A</option><option>B</option>';n.selectedIndex=1;const c=n.cloneNode(true);return [c.selectedIndex,c.value,c.options[1].selected];",
+      "expected": [
+        0,
+        "A",
+        false
+      ]
+    },
+    {
+      "name": "textarea-clean-shallow-raw-value",
+      "source": "const n=document.createElement('textarea');n.textContent='ABC';const c=n.cloneNode();return [c.value,c.defaultValue,c.selectionStart];",
+      "expected": [
+        "ABC",
+        "",
+        0
+      ],
+      "engine_expected": {
+        "firefox": [
+          "",
+          "",
+          0
+        ]
+      },
+      "reference_note": "Installed Firefox resets the nondirty shallow textarea raw value; current HTML cloning steps copy raw value and dirty flag. Rook retains the standard/Chrome raw value."
+    },
+    {
+      "name": "textarea-clean-child-mutation",
+      "source": "const n=document.createElement('textarea');n.textContent='ABC';const c=n.cloneNode();c.textContent='DEF';return [c.value,c.defaultValue];",
+      "expected": [
+        "DEF",
+        "DEF"
+      ]
+    },
+    {
+      "name": "textarea-dirty-value-independent",
+      "source": "const n=document.createElement('textarea');n.textContent='ABC';n.value='XYZ';const c=n.cloneNode();c.textContent='DEF';return [n.value,c.value,c.defaultValue,c.selectionStart];",
+      "expected": [
+        "XYZ",
+        "XYZ",
+        "DEF",
+        0
+      ]
+    },
+    {
+      "name": "template-shallow-empty-content",
+      "source": "const n=document.getElementById('templ'),c=n.cloneNode();return [c.childNodes.length,c.content.childNodes.length,c.content!==n.content,c.content.ownerDocument===n.content.ownerDocument];",
+      "expected": [
+        0,
+        0,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "template-deep-owner-and-host",
+      "source": "const n=document.getElementById('templ'),c=n.cloneNode(true);return [c.content.childNodes.length,c.content.firstChild.ownerDocument===n.content.ownerDocument,c.content.ownerDocument!==document,c.content.parentNode,c.content.isConnected,c.content.firstChild!==n.content.firstChild];",
+      "expected": [
+        2,
+        true,
+        true,
+        null,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "nested-template-owner-reused",
+      "source": "const n=document.createElement('template');n.innerHTML='<template><b>X</b></template>';const c=n.cloneNode(true);return [c.content.ownerDocument===n.content.ownerDocument,c.content.firstChild.content.ownerDocument===n.content.ownerDocument,c.content.firstChild.ownerDocument===n.content.ownerDocument];",
+      "expected": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "template-content-clone-removes-host",
+      "source": "const n=document.getElementById('templ'),c=n.content.cloneNode(true);return [c.parentNode,c.ownerDocument===n.content.ownerDocument,c.childNodes.length,c.isConnected];",
+      "expected": [
+        null,
+        true,
+        2,
+        false
+      ]
+    },
+    {
+      "name": "template-inert-document-url",
+      "source": "const d=document.getElementById('templ').content.ownerDocument;return [d.URL===document.URL?'source':d.URL,d.defaultView,d.characterSet,d.contentType];",
+      "expected": [
+        "about:blank",
+        null,
+        "UTF-8",
+        "text/html"
+      ],
+      "engine_expected": {
+        "firefox": [
+          "source",
+          null,
+          "UTF-8",
+          "text/html"
+        ]
+      },
+      "reference_note": "Installed Firefox template-owner URL inherits the source URL. Current HTML creates an inert document with the default about:blank URL; no performance comparison uses this difference."
+    },
+    {
+      "name": "parser-template-clone-script-executes-on-insertion",
+      "source": "const n=document.getElementById('templ');const c=n.content.cloneNode(true);const before=typeof templateRuns;document.body.append(c);return [before,templateRuns,typeof n.content.firstChild];",
+      "expected": [
+        "undefined",
+        1,
+        "object"
+      ]
+    },
+    {
+      "name": "innerHTML-script-clone-remains-inert",
+      "source": "const n=document.createElement('div');n.innerHTML='<script>globalThis.innerCloneRan=1;</script>';document.body.append(n.firstChild.cloneNode(true));return typeof innerCloneRan;",
+      "expected": "undefined"
+    },
+    {
+      "name": "template-innerHTML-script-clone-remains-inert",
+      "source": "const n=document.createElement('template');n.innerHTML='<script>globalThis.innerCloneRan=1;</script>';document.body.append(n.content.cloneNode(true));return typeof innerCloneRan;",
+      "expected": "undefined"
+    },
+    {
+      "name": "script-clone-force-async-fresh",
+      "source": "const n=document.createElement('script');n.async=false;return [n.async,n.cloneNode().async];",
+      "expected": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "unstarted-script-clone-executes-only-on-insertion",
+      "source": "const n=document.createElement('script');n.textContent='globalThis.cloneRuns=(globalThis.cloneRuns||0)+1';const c=n.cloneNode(true);const before=typeof cloneRuns;document.body.append(c);const after=cloneRuns;document.body.append(n);return [before,after,cloneRuns];",
+      "expected": [
+        "undefined",
+        1,
+        2
+      ]
+    },
+    {
+      "name": "started-script-clone-does-not-reexecute",
+      "source": "const n=document.createElement('script');n.textContent='globalThis.cloneRuns=(globalThis.cloneRuns||0)+1';document.body.append(n);const c=n.cloneNode(true);document.body.append(c);return cloneRuns;",
+      "expected": 1
+    },
+    {
+      "name": "document-deep-native-ownership",
+      "source": "const c=document.cloneNode(true);return [c!==document,c.ownerDocument,c.nodeType,c.isConnected,c.documentElement.isConnected,c.documentElement.ownerDocument===c,c.defaultView,c.documentElement!==document.documentElement,c.doctype.name];",
+      "expected": [
+        true,
+        null,
+        9,
+        true,
+        true,
+        true,
+        null,
+        true,
+        "html"
+      ]
+    },
+    {
+      "name": "document-shallow-metadata",
+      "source": "const c=document.cloneNode();return [c.childNodes.length,c.documentElement,c.head,c.body,c.activeElement,c.defaultView,c.URL===document.URL,c.characterSet===document.characterSet,c.compatMode===document.compatMode,c.title];",
+      "expected": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        true,
+        true,
+        true,
+        ""
+      ]
+    },
+    {
+      "name": "document-readiness-reference",
+      "source": "return document.cloneNode(true).readyState;",
+      "expected": "complete",
+      "engine_expected": {
+        "firefox": "uninitialized"
+      },
+      "reference_note": "Installed Firefox reports uninitialized, outside the current HTML DocumentReadyState enum, for this inactive clone. Rook retains complete; no performance claim uses the difference."
+    },
+    {
+      "name": "document-title-and-id-scope",
+      "source": "const c=document.cloneNode(true);c.title='Clone title';c.getElementById('i').value='new';return [document.title,c.title,document.getElementById('i').value,c.getElementById('i').value,c.getElementById('i')===c.querySelector('input')];",
+      "expected": [
+        "Cloning contract",
+        "Clone title",
+        "seed",
+        "new",
+        true
+      ]
+    },
+    {
+      "name": "document-collections-and-form-owners",
+      "source": "const c=document.cloneNode(true);return [c.forms.length,c.forms[0]===c.querySelector('form'),c.forms[0].elements[0]===c.getElementById('i'),c.getElementById('i').form===c.forms[0],c.getElementsByName('q')[0]===c.getElementById('i')];",
+      "expected": [
+        1,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "document-creators-own-native-document",
+      "source": "const c=document.cloneNode(),nodes=[c.createElement('div'),c.createElementNS('urn:owned','x'),c.createTextNode('T'),c.createComment('C'),c.createProcessingInstruction('t','d'),c.createDocumentFragment(),c.implementation.createDocumentType('html','','')];return nodes.map(n=>n.ownerDocument===c);",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "document-implementation-identity",
+      "source": "const c=document.cloneNode();return [c.implementation===c.implementation,c.implementation!==document.implementation,err(()=>DOMImplementation.prototype.createDocumentType.call({},'html','',''))];",
+      "expected": [
+        true,
+        true,
+        "TypeError"
+      ]
+    },
+    {
+      "name": "document-cookie-averse-clone",
+      "source": "document.cookie='owned=yes; path=/';const c=document.cloneNode(true);c.cookie='owned=no; path=/';return [document.cookie.includes('owned=yes'),c.cookie,c.defaultView];",
+      "expected": [
+        true,
+        "",
+        null
+      ]
+    },
+    {
+      "name": "document-template-owner-is-distinct",
+      "source": "const c=document.cloneNode(true),a=document.getElementById('templ'),b=c.getElementById('templ');return [b.ownerDocument===c,b.content.ownerDocument!==c,b.content.ownerDocument!==a.content.ownerDocument,b.content.firstChild.ownerDocument===b.content.ownerDocument];",
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "adoption-back-to-active-document",
+      "source": "const c=document.cloneNode(true),n=c.getElementById('root');document.body.append(n);return [n.ownerDocument===document,n.querySelector('input').ownerDocument===document,c.getElementById('root'),n.isConnected];",
+      "expected": [
+        true,
+        true,
+        null,
+        true
+      ]
+    },
+    {
+      "name": "adoption-into-inactive-document",
+      "source": "const c=document.cloneNode(true),n=document.createElement('div');n.append(document.createElement('span'));c.body.append(n);return [n.ownerDocument===c,n.firstChild.ownerDocument===c,n.isConnected,c.contains(n),document.contains(n)];",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "name": "template-adoption-rehomes-contents",
+      "source": "const c=document.cloneNode(true),n=document.getElementById('templ').cloneNode(true),old=n.content.ownerDocument;c.body.append(n);return [n.ownerDocument===c,n.content.ownerDocument!==old,n.content.ownerDocument!==c,n.content.firstChild.ownerDocument===n.content.ownerDocument];",
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "engine_expected": {
+        "firefox": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      "reference_note": "Installed Firefox reuses the old template-content owner after adopting the template into an inactive cloned Document. HTML template adopting steps retarget to the new document appropriate inert template owner. Chrome and Rook rehome it; this difference is not a performance win."
+    },
+    {
+      "name": "canvas-context-state-is-not-copied",
+      "source": "const n=document.createElement('canvas');n.width=41;n.height=23;n.getContext('2d').font='20px serif';const c=n.cloneNode();return [c.width,c.height,c.getContext('2d')!==n.getContext('2d'),c.getContext('2d').font!==n.getContext('2d').font];",
+      "expected": [
+        41,
+        23,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "clone-does-not-inherit-active-focus",
+      "source": "const n=document.getElementById('i');n.focus();const c=n.cloneNode();return [document.activeElement===n,c!==document.activeElement,c.selectionStart];",
+      "expected": [
+        true,
+        true,
+        0
+      ]
+    },
+    {
+      "name": "duplicate-qualified-attributes-preserve-namespace-list",
+      "source": "const n=document.createElement('div');n.setAttributeNS('urn:first','data-x','one');n.setAttributeNS(null,'data-x','two');const c=n.cloneNode();return [c.getAttributeNames(),c.getAttributeNS('urn:first','data-x'),c.getAttributeNS(null,'data-x')];",
+      "expected": [
+        [
+          "data-x",
+          "data-x"
+        ],
+        "one",
+        "two"
+      ]
+    }
+  ]
+}

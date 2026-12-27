@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Activation fixture</title>
+<style>
+  body { margin: 0 }
+  #link, #submitter { display:block; width:160px; height:60px; border:0; padding:0 }
+  #label { display:block; width:65px; height:60px }
+</style>
+<div id="surface"></div>
+<script>
+const mode = location.search.slice(1);
+const surface = document.getElementById("surface");
+const label = '<span id="label">Go</span>';
+if (mode === "submit") {
+  surface.innerHTML = '<form action="/submit" method="post"><button id="submitter" name="go" value="1">' +
+    label + '</button></form>';
+} else if (mode === "slotted") {
+  surface.innerHTML = label;
+  const root = surface.attachShadow({mode:"closed"});
+  root.innerHTML = '<style>a {display:block;width:160px;height:60px}</style>' +
+    '<a id="link" href="/destination?target=label"><slot></slot></a>';
+} else {
+  surface.innerHTML = '<a id="link" href="/destination">' + label +
+    '</a><a id="other" href="/wrong">Other</a>';
+}
+document.addEventListener("click", event => {
+  const source = event.target.id;
+  document.body.dataset.clickTarget = source;
+  if (mode === "cancel") event.preventDefault();
+  if (mode !== "slotted" && mode !== "submit") {
+    document.getElementById("link").href = "/destination?target=" + source;
+    if (mode === "move") document.getElementById("other").append(event.target);
+  }
+});
+</script>

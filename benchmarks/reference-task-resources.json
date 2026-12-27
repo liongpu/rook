@@ -1,0 +1,1516 @@
+{
+  "scope": "Complete owned HTTP dependency set for26 tasks, retaining all25 previous task/output contracts and41 body pins, plus one native dataset workflow/body. Every required successful full-body transfer is verified; unsupported outputs do not qualify for comparative metrics.",
+  "tasks": {
+    "static-extract": [
+      "static.html"
+    ],
+    "inline-dom": [
+      "inline-dom.html"
+    ],
+    "create-query-150-nodes": [
+      "list-dom.html"
+    ],
+    "fill-click-events": [
+      "events.html"
+    ],
+    "external-blocking-defer": [
+      "external-order.html",
+      "external-block.js",
+      "external-defer.js"
+    ],
+    "timers-fixed-settle": [
+      "timers.html"
+    ],
+    "async-document-load": [
+      "async-document.html",
+      "async-owned.js"
+    ],
+    "dynamic-inline-ordered": [
+      "dynamic-document.html",
+      "dynamic-one.js",
+      "dynamic-two.js"
+    ],
+    "fetch-json-dom": [
+      "fetch-document.html",
+      "fetch-owned.json"
+    ],
+    "fragment-insertion": [
+      "fragment-document.html"
+    ],
+    "template-fragment-move": [
+      "template-document.html"
+    ],
+    "variadic-dom-mutations": [
+      "mutations-document.html"
+    ],
+    "svg-mathml-namespaces": [
+      "namespaces-document.html"
+    ],
+    "html-character-references": [
+      "entities-document.html"
+    ],
+    "module-graph-live-bindings": [
+      "module-graph.html",
+      "module-graph-main.js",
+      "warm-module-store.js",
+      "warm-module-format.js",
+      "warm-module-shared.js"
+    ],
+    "import-map-json-dom": [
+      "mapped-json-graph.html",
+      "mapped-json-graph-main.js",
+      "mapped-config.json",
+      "mapped-format.js"
+    ],
+    "css-cascade-dom": [
+      "css-cascade.html"
+    ],
+    "external-css-import-dom": [
+      "stylesheet-graph.html",
+      "external-main.css",
+      "external-theme.css"
+    ],
+    "font-shorthand-dom": [
+      "font-shorthand.html"
+    ],
+    "normal-flow-geometry": [
+      "geometry.html"
+    ],
+    "atomic-inline-geometry": [
+      "atomic-geometry.html"
+    ],
+    "flex-geometry": [
+      "flex-geometry.html"
+    ],
+    "image-intrinsic-geometry": [
+      "image-geometry.html",
+      "images/checker.png"
+    ],
+    "history-route-dom": [
+      "history-router.html"
+    ],
+    "url-route-dom": [
+      "url-builder.html"
+    ],
+    "dataset-live-native-view": [
+      "dataset.html"
+    ],
+    "clone-live-native-state": [
+      "cloning.html"
+    ]
+  },
+  "files": {
+    "async-document.html": {
+      "bytes": 237,
+      "sha256": "f7f51f1688849bdb0e272e5f78407c95b6166509cf21c4505f2fc22d73a85d34"
+    },
+    "async-owned.js": {
+      "bytes": 73,
+      "sha256": "5e716cfcba0d22dcbb7eb3ba1375ab217ce8f990d6f3af8c4d0942ba644a554b"
+    },
+    "atomic-geometry.html": {
+      "bytes": 605,
+      "sha256": "bd49ebd29e5a8d85fa6592c87002d5a55403f798c9841a6841a33acbf66dc8d0"
+    },
+    "css-cascade.html": {
+      "bytes": 491,
+      "sha256": "4c82f18c06b7dce60090196639564a8f497c7e445b94101b7e0aecec7c72e231"
+    },
+    "dynamic-document.html": {
+      "bytes": 658,
+      "sha256": "da8c12707c9adb32523349e56f4815e27a165b61163bbc6f178d0216c77127bd"
+    },
+    "dynamic-one.js": {
+      "bytes": 19,
+      "sha256": "8b9aeb09e3d181a7d2be2f3132426564b9f3a10dd73f983eb498414cb4f138f7"
+    },
+    "dynamic-two.js": {
+      "bytes": 19,
+      "sha256": "941833e5be13501ba5e7f2b4766acd7d29151e68f15a5894901433e180e89376"
+    },
+    "entities-document.html": {
+      "bytes": 336,
+      "sha256": "2456652116424df90cc241b7cdbdcaac6126a36ab6ea0342369c6d591b97603b"
+    },
+    "events.html": {
+      "bytes": 437,
+      "sha256": "915fbd54a9878e57d3400886f47e2347f646e00c22bc4b7815ad7946e05eb852"
+    },
+    "external-block.js": {
+      "bytes": 140,
+      "sha256": "8159caffcfc363beaf5fdd62959921e1dd1ba54c4d5f869072d0b43fdbe35103"
+    },
+    "external-defer.js": {
+      "bytes": 87,
+      "sha256": "ef8dabf22c7680ea214bc8efaf56c0e535d84468f207a4ebf7bbac9788dbcbb6"
+    },
+    "external-main.css": {
+      "bytes": 76,
+      "sha256": "6c7df4875f38c26a567152fd263465f1a659849585409f917eed902b5d5b6865"
+    },
+    "external-order.html": {
+      "bytes": 400,
+      "sha256": "28b31be124eacba2bac8b84b2ae3a1c4e0b072d81d2617dbebe650e3d56b17d6"
+    },
+    "external-theme.css": {
+      "bytes": 23,
+      "sha256": "1df69cf98d819322955517c9c80edb4baf5ab57387fb41ba5d13f8083ba63bc6"
+    },
+    "fetch-document.html": {
+      "bytes": 421,
+      "sha256": "c97e55dde99acb715a5015c0615b831c43688d5108bd021997b4f3848c024f8c"
+    },
+    "fetch-owned.json": {
+      "bytes": 46,
+      "sha256": "3cc2e08434661196bae9c6a681458ee742c14a6cedd76e3b508ca0c6825d8e46"
+    },
+    "flex-geometry.html": {
+      "bytes": 533,
+      "sha256": "6613b22be42e360eeef76ecd4f203a411f23892df4303cca464d3014647ad5f1"
+    },
+    "font-shorthand.html": {
+      "bytes": 466,
+      "sha256": "43c393fcf185c41604d11d351c2c54ee35478ddcdd1fddcd4497490cae0c1f53"
+    },
+    "fragment-document.html": {
+      "bytes": 1003,
+      "sha256": "0b83900d65c0030624928be540180710db079250d6b3fc793c9c35c77ea947db"
+    },
+    "geometry.html": {
+      "bytes": 498,
+      "sha256": "73b1e83e2ac42af93b4098766bc64a84cc9ed49a3ed71266c1bc37ca89c60491"
+    },
+    "image-geometry.html": {
+      "bytes": 197,
+      "sha256": "9fef66c0d3541e1709647f3913c805bf74450aa12ffe660c851016cfa048215f"
+    },
+    "images/checker.png": {
+      "bytes": 522,
+      "sha256": "f921d644d9429d6ac4d04594593003e9913d01d9b1d86656c1d33182f7d83eff"
+    },
+    "inline-dom.html": {
+      "bytes": 353,
+      "sha256": "5512244aba1df47bb0228c5cae9525af850376f0c0d454c64a3117f2ab3d9b58"
+    },
+    "list-dom.html": {
+      "bytes": 406,
+      "sha256": "dbc7bd1469261d1f77aaaa33352374b469262ab90e62eff1479061b4a4082235"
+    },
+    "mapped-config.json": {
+      "bytes": 43,
+      "sha256": "1e765d2a01da864a5dc7275f533286e5906b93913c4ea1b4b94c0991f2aca0a2"
+    },
+    "mapped-format.js": {
+      "bytes": 57,
+      "sha256": "2960411ee56046193939418039d09fbbf6507c7e868f2017cd818939b6776c5d"
+    },
+    "mapped-json-graph-main.js": {
+      "bytes": 252,
+      "sha256": "db83cb2bc069f1f718c614cd74c797cd3d2228165f086a38f2ab4a2af8d7cce6"
+    },
+    "mapped-json-graph.html": {
+      "bytes": 250,
+      "sha256": "c08599b15db925c5cdf6e720edd77b703fd99d2b7e9d1856f8abc02cb19460fc"
+    },
+    "module-graph-main.js": {
+      "bytes": 344,
+      "sha256": "0da738c165cde5a0bbca8939d9bd62a5a24acdedd9e523d2a428469a7e18a3d4"
+    },
+    "module-graph.html": {
+      "bytes": 130,
+      "sha256": "fa487dec565f827318e4c03ef6fc73bd87b4f068d45a1f1052f7fffe625ce467"
+    },
+    "mutations-document.html": {
+      "bytes": 898,
+      "sha256": "ddcf402b535272a3f21fe2c14b294cc9dea8da36d1ff71a3544f2a31589606a9"
+    },
+    "namespaces-document.html": {
+      "bytes": 1073,
+      "sha256": "cd72cb1062c310b82a492f03b840f4523d65730f792d46f08e9977a2244353f7"
+    },
+    "static.html": {
+      "bytes": 263,
+      "sha256": "79f663f43708a03c202fd0dbf0157c04505d3b40d612be4beaa2049655b1d9d0"
+    },
+    "stylesheet-graph.html": {
+      "bytes": 319,
+      "sha256": "708c26f9e13721f8091fbc5dae21fa70e53df281e05bdf830d0ae8645fc491bd"
+    },
+    "template-document.html": {
+      "bytes": 768,
+      "sha256": "b6e0b0f24be9b3028d4f1c33f69b238aab38eaa52881f22af63f3769c77302bf"
+    },
+    "timers.html": {
+      "bytes": 343,
+      "sha256": "bbc26337642c27db438d529c4ef2a2af2d9a872ca22331a9f17b729c724453a8"
+    },
+    "warm-module-format.js": {
+      "bytes": 114,
+      "sha256": "d35d829efd110fc14dfce74ed6bee6697dea9a0d35af102c6d9bd25886b1292c"
+    },
+    "warm-module-shared.js": {
+      "bytes": 118,
+      "sha256": "e9dcc37b9bb826953faffead2da1be659f77febd7cd9c196eddbca1ffa3728fe"
+    },
+    "warm-module-store.js": {
+      "bytes": 113,
+      "sha256": "314a0b5011e6a2a44dc9f72ba2a18effc0dc9f17e89c4aeb2f2fad2b4695559b"
+    },
+    "history-router.html": {
+      "bytes": 812,
+      "sha256": "2dcea3e2855d1ca21bd8d201a4a7e2a124502670d1a29e34492628f0ef00224d"
+    },
+    "url-builder.html": {
+      "bytes": 862,
+      "sha256": "35d27584ccb3b972652d936954263fc7c2ee7851a4e453a3b27c31fb955a32bc"
+    },
+    "dataset.html": {
+      "bytes": 218,
+      "sha256": "651364a2094986e29cf358c9827a3b2ed92f1e12d44cdd21c273a1f37c467227"
+    },
+    "cloning.html": {
+      "bytes": 329,
+      "sha256": "467c15172310a2924c6fbfa3840e8e73cb7f7104e191253bf45c67c6631b53b2"
+    }
+  },
+  "preserved_0_53": {
+    "task_count": 23,
+    "tasks_semantic_sha256": "e68b0a0b2c8e2de247768a9a9547c55db8d27a8da8fbac7fcac2075a3231cc77",
+    "dependency_files": 39,
+    "dependency_files_semantic_sha256": "aec32e7de6a863e18ecbb9f07b0f3bb7f799ec4e1dd55ff17e70e4c6849e9c61"
+  },
+  "preserved_0_54": {
+    "task_count": 24,
+    "tasks_semantic_sha256": "de78f6d5b3efc0a959449e5b7e9c70f9e912734cd45fa323d3d3afd5a754569f",
+    "dependency_files": 40,
+    "dependency_files_semantic_sha256": "da12587065f086ded0ee0ff0c903e91de920f38672d2f6381488c37571b9cc01"
+  },
+  "preserved_0_59": {
+    "tasks_json_sha256_before": "3df2b417aa367129339bb0647ae97460f58456741f4452d6305801ed8ee38ee1",
+    "tasks": [
+      {
+        "name": "static-extract",
+        "fixture": "static.html",
+        "expression": "JSON.stringify({title:document.title,heading:document.getElementById('heading').textContent,description:document.getElementById('description').textContent,link_path:document.querySelector('a').getAttribute('href')})",
+        "expected": {
+          "title": "Rook baseline",
+          "heading": "Agent ready",
+          "description": "\u0110\u1ecdc \u0111\u00fang n\u1ed9i dung tr\u01b0\u1edbc khi so t\u1ed1c \u0111\u1ed9.",
+          "link_path": "/next"
+        }
+      },
+      {
+        "name": "inline-dom",
+        "fixture": "inline-dom.html",
+        "expression": "JSON.stringify({title:document.title,status:document.getElementById('status').textContent})",
+        "expected": {
+          "title": "Ready",
+          "status": "Ready 20"
+        }
+      },
+      {
+        "name": "create-query-150-nodes",
+        "fixture": "list-dom.html",
+        "expression": "JSON.stringify({title:document.title,count:document.querySelectorAll('#items > li.item[data-index]').length,last:document.getElementById('items').lastChild.textContent})",
+        "expected": {
+          "title": "DOM list",
+          "count": 150,
+          "last": "Item 149"
+        }
+      },
+      {
+        "name": "fill-click-events",
+        "fixture": "events.html",
+        "expression": "(()=>{const input=document.getElementById('name');input.value='Phuc';input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('go').click();return JSON.stringify({status:document.getElementById('status').textContent,value:input.value,attribute:input.getAttribute('value'),event:input.getAttribute('data-event')});})()",
+        "expected": {
+          "status": "Hello Phuc",
+          "value": "Phuc",
+          "attribute": "initial",
+          "event": "input"
+        }
+      },
+      {
+        "name": "external-blocking-defer",
+        "fixture": "external-order.html",
+        "assets": [
+          "external-block.js",
+          "external-defer.js"
+        ],
+        "expression": "JSON.stringify({trace,title:document.title})",
+        "expected": {
+          "trace": [
+            "start",
+            "blocking:true",
+            "micro:false",
+            "body",
+            "defer:interactive:true",
+            "dom",
+            "load"
+          ],
+          "title": "External order"
+        }
+      },
+      {
+        "name": "timers-fixed-settle",
+        "fixture": "timers.html",
+        "wait_ms": 1000,
+        "expression": "JSON.stringify({text:document.getElementById(\"status\").textContent,ticks,order})",
+        "expected": {
+          "text": "Ready",
+          "ticks": 2,
+          "order": [
+            "inline",
+            "micro",
+            "timer"
+          ]
+        }
+      },
+      {
+        "name": "async-document-load",
+        "fixture": "async-document.html",
+        "assets": [
+          "async-owned.js"
+        ],
+        "expression": "JSON.stringify({asyncReady,asyncId,ready:document.readyState})",
+        "expected": {
+          "asyncReady": true,
+          "asyncId": "async-node",
+          "ready": "complete"
+        }
+      },
+      {
+        "name": "dynamic-inline-ordered",
+        "fixture": "dynamic-document.html",
+        "assets": [
+          "dynamic-one.js",
+          "dynamic-two.js"
+        ],
+        "expression": "JSON.stringify({state,order,ready:document.readyState})",
+        "expected": {
+          "state": {
+            "sync": true,
+            "restored": true,
+            "microOwner": "outer",
+            "loaded": true
+          },
+          "order": [
+            "one",
+            "two"
+          ],
+          "ready": "complete"
+        }
+      },
+      {
+        "name": "fetch-json-dom",
+        "fixture": "fetch-document.html",
+        "assets": [
+          "fetch-owned.json"
+        ],
+        "wait_ms": 1000,
+        "ready_expression": "globalThis.fetchReady===true",
+        "expression": "JSON.stringify({text:document.getElementById('out').textContent,ready:fetchReady,status:fetchMeta.status,type:fetchMeta.type})",
+        "expected": {
+          "text": "Ready from JSON",
+          "ready": true,
+          "status": 200,
+          "type": "basic"
+        }
+      },
+      {
+        "name": "fragment-insertion",
+        "fixture": "fragment-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "same": true,
+          "events": 1,
+          "ids": [
+            "before",
+            "old",
+            "after"
+          ],
+          "text": "StartOldEnd",
+          "rows": 2,
+          "cells": 3,
+          "inert": "undefined"
+        }
+      },
+      {
+        "name": "template-fragment-move",
+        "fixture": "template-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "hidden": true,
+          "same": true,
+          "empty": true,
+          "children": 0,
+          "moved": 7,
+          "inert": "undefined",
+          "text": "Template link"
+        }
+      },
+      {
+        "name": "variadic-dom-mutations",
+        "fixture": "mutations-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "text": "CFAMEnd",
+          "source": "",
+          "identity": true,
+          "removed": true,
+          "fragmentEmpty": true,
+          "ids": [
+            "c",
+            "a",
+            ""
+          ]
+        }
+      },
+      {
+        "name": "svg-mathml-namespaces",
+        "fixture": "namespaces-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "svg": "http://www.w3.org/2000/svg",
+          "gradient": "linearGradient",
+          "box": "0 0 10 10",
+          "htmlIntegration": true,
+          "math": "http://www.w3.org/1998/Math/MathML",
+          "mathIntegration": true,
+          "glyph": "http://www.w3.org/1998/Math/MathML",
+          "href": "#gradient",
+          "text": "HTML textMath HTML"
+        }
+      },
+      {
+        "name": "html-character-references",
+        "fixture": "entities-document.html",
+        "expression": "JSON.stringify({title:document.title,text:document.getElementById(\"out\").textContent,ambiguous:document.getElementById(\"out\").getAttribute(\"data-a\"),legacy:document.getElementById(\"out\").getAttribute(\"data-b\"),rcdata:document.getElementById(\"rc\").value,fragment:document.getElementById(\"fragment\").textContent})",
+        "expected": {
+          "title": "Entities \u2242\u0338",
+          "text": "\u00acit; \u20ac \u2233",
+          "ambiguous": "&copycat",
+          "legacy": "\u00a9!",
+          "rcdata": "\u2242\u0338",
+          "fragment": "\u00a9cat &lt; A"
+        }
+      },
+      {
+        "name": "module-graph-live-bindings",
+        "fixture": "module-graph.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "text": "Hello Rook 1",
+          "count": 1,
+          "sharedRuns": 1,
+          "currentScript": true
+        }
+      },
+      {
+        "name": "import-map-json-dom",
+        "fixture": "mapped-json-graph.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "text": "Hello Rook",
+          "marker": "mapped-json"
+        }
+      },
+      {
+        "name": "css-cascade-dom",
+        "fixture": "css-cascade.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "color": "rgb(0, 128, 0)",
+          "padding": "2px 4px",
+          "margin": "3px 2px 1px",
+          "custom": "#123456"
+        }
+      },
+      {
+        "name": "external-css-import-dom",
+        "fixture": "stylesheet-graph.html",
+        "assets": [
+          "external-main.css",
+          "external-theme.css"
+        ],
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "color": "rgb(0, 128, 0)",
+          "padding": "2px 4px",
+          "custom": "#008000"
+        }
+      },
+      {
+        "name": "font-shorthand-dom",
+        "fixture": "font-shorthand.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "style": "italic",
+          "caps": "small-caps",
+          "weight": "700",
+          "stretch": "75%",
+          "size": "20px",
+          "line": "30px",
+          "family": "serif",
+          "kerning": "auto"
+        }
+      },
+      {
+        "name": "normal-flow-geometry",
+        "fixture": "geometry.html",
+        "expression": "JSON.stringify({before:geometryBefore,after:geometryAfter})",
+        "expected": {
+          "before": [
+            90,
+            12,
+            220,
+            40
+          ],
+          "after": [
+            70,
+            12,
+            260,
+            50
+          ]
+        }
+      },
+      {
+        "name": "atomic-inline-geometry",
+        "fixture": "atomic-geometry.html",
+        "expression": "JSON.stringify({before:atomicBefore,after:atomicAfter})",
+        "expected": {
+          "before": [
+            [
+              0,
+              0,
+              60,
+              20
+            ],
+            [
+              0,
+              20,
+              80,
+              30
+            ],
+            [
+              0,
+              0,
+              120,
+              50
+            ]
+          ],
+          "after": [
+            [
+              0,
+              10,
+              60,
+              20
+            ],
+            [
+              60,
+              0,
+              80,
+              30
+            ],
+            [
+              0,
+              0,
+              200,
+              30
+            ]
+          ]
+        }
+      },
+      {
+        "name": "flex-geometry",
+        "fixture": "flex-geometry.html",
+        "expression": "JSON.stringify({before:flexBefore,after:flexAfter})",
+        "expected": {
+          "before": [
+            [
+              0,
+              0,
+              96,
+              20
+            ],
+            [
+              108,
+              0,
+              192,
+              30
+            ],
+            [
+              0,
+              0,
+              300,
+              30
+            ]
+          ],
+          "after": [
+            [
+              0,
+              0,
+              116,
+              20
+            ],
+            [
+              128,
+              0,
+              232,
+              30
+            ],
+            [
+              0,
+              0,
+              360,
+              30
+            ]
+          ]
+        }
+      },
+      {
+        "name": "image-intrinsic-geometry",
+        "fixture": "image-geometry.html",
+        "assets": [
+          "images/checker.png"
+        ],
+        "expression": "JSON.stringify((()=>{const i=document.getElementById(\"picture\"),r=i.getBoundingClientRect();return {complete:i.complete,natural:[i.naturalWidth,i.naturalHeight],rect:[r.x,r.y,r.width,r.height]}})())",
+        "expected": {
+          "complete": true,
+          "natural": [
+            40,
+            24
+          ],
+          "rect": [
+            0,
+            0,
+            80,
+            48
+          ]
+        }
+      },
+      {
+        "name": "history-route-dom",
+        "fixture": "history-router.html",
+        "expression": "JSON.stringify((()=>{document.getElementById(\"name\").value=\"Route Ready\";document.getElementById(\"next\").click();const state=history.state;history.replaceState({label:state.label,nested:state.nested},\"\",\"../three?tab=info#details\");showRoute();return [document.getElementById(\"route\").textContent,history.state.nested.count,location.pathname,location.search,location.hash,document.URL===location.href,document.body===routeBody,history.state===history.state];})())",
+        "expected": [
+          "Route Ready",
+          2,
+          "/three",
+          "?tab=info",
+          "#details",
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "url-route-dom",
+        "fixture": "url-builder.html",
+        "expression": "(()=>{const realm=urlBuilderRealm;document.getElementById(\"name\").value=\"Route Ready\";document.getElementById(\"next\").click();return JSON.stringify([document.getElementById(\"out\").textContent,location.pathname,location.search,urlBuilderTarget.searchParams.get(\"name\"),urlBuilderRealm===realm,history.state.name,new URL(document.getElementById(\"form\").action).pathname]);})()",
+        "expected": [
+          "Hello Route Ready",
+          "/url-builder/review",
+          "?from=AI+%26+Rust&name=Route+Ready",
+          "Route Ready",
+          true,
+          "Route Ready",
+          "/url-builder/save"
+        ]
+      }
+    ],
+    "files": {
+      "async-document.html": {
+        "bytes": 237,
+        "sha256": "f7f51f1688849bdb0e272e5f78407c95b6166509cf21c4505f2fc22d73a85d34"
+      },
+      "async-owned.js": {
+        "bytes": 73,
+        "sha256": "5e716cfcba0d22dcbb7eb3ba1375ab217ce8f990d6f3af8c4d0942ba644a554b"
+      },
+      "atomic-geometry.html": {
+        "bytes": 605,
+        "sha256": "bd49ebd29e5a8d85fa6592c87002d5a55403f798c9841a6841a33acbf66dc8d0"
+      },
+      "css-cascade.html": {
+        "bytes": 491,
+        "sha256": "4c82f18c06b7dce60090196639564a8f497c7e445b94101b7e0aecec7c72e231"
+      },
+      "dynamic-document.html": {
+        "bytes": 658,
+        "sha256": "da8c12707c9adb32523349e56f4815e27a165b61163bbc6f178d0216c77127bd"
+      },
+      "dynamic-one.js": {
+        "bytes": 19,
+        "sha256": "8b9aeb09e3d181a7d2be2f3132426564b9f3a10dd73f983eb498414cb4f138f7"
+      },
+      "dynamic-two.js": {
+        "bytes": 19,
+        "sha256": "941833e5be13501ba5e7f2b4766acd7d29151e68f15a5894901433e180e89376"
+      },
+      "entities-document.html": {
+        "bytes": 336,
+        "sha256": "2456652116424df90cc241b7cdbdcaac6126a36ab6ea0342369c6d591b97603b"
+      },
+      "events.html": {
+        "bytes": 437,
+        "sha256": "915fbd54a9878e57d3400886f47e2347f646e00c22bc4b7815ad7946e05eb852"
+      },
+      "external-block.js": {
+        "bytes": 140,
+        "sha256": "8159caffcfc363beaf5fdd62959921e1dd1ba54c4d5f869072d0b43fdbe35103"
+      },
+      "external-defer.js": {
+        "bytes": 87,
+        "sha256": "ef8dabf22c7680ea214bc8efaf56c0e535d84468f207a4ebf7bbac9788dbcbb6"
+      },
+      "external-main.css": {
+        "bytes": 76,
+        "sha256": "6c7df4875f38c26a567152fd263465f1a659849585409f917eed902b5d5b6865"
+      },
+      "external-order.html": {
+        "bytes": 400,
+        "sha256": "28b31be124eacba2bac8b84b2ae3a1c4e0b072d81d2617dbebe650e3d56b17d6"
+      },
+      "external-theme.css": {
+        "bytes": 23,
+        "sha256": "1df69cf98d819322955517c9c80edb4baf5ab57387fb41ba5d13f8083ba63bc6"
+      },
+      "fetch-document.html": {
+        "bytes": 421,
+        "sha256": "c97e55dde99acb715a5015c0615b831c43688d5108bd021997b4f3848c024f8c"
+      },
+      "fetch-owned.json": {
+        "bytes": 46,
+        "sha256": "3cc2e08434661196bae9c6a681458ee742c14a6cedd76e3b508ca0c6825d8e46"
+      },
+      "flex-geometry.html": {
+        "bytes": 533,
+        "sha256": "6613b22be42e360eeef76ecd4f203a411f23892df4303cca464d3014647ad5f1"
+      },
+      "font-shorthand.html": {
+        "bytes": 466,
+        "sha256": "43c393fcf185c41604d11d351c2c54ee35478ddcdd1fddcd4497490cae0c1f53"
+      },
+      "fragment-document.html": {
+        "bytes": 1003,
+        "sha256": "0b83900d65c0030624928be540180710db079250d6b3fc793c9c35c77ea947db"
+      },
+      "geometry.html": {
+        "bytes": 498,
+        "sha256": "73b1e83e2ac42af93b4098766bc64a84cc9ed49a3ed71266c1bc37ca89c60491"
+      },
+      "image-geometry.html": {
+        "bytes": 197,
+        "sha256": "9fef66c0d3541e1709647f3913c805bf74450aa12ffe660c851016cfa048215f"
+      },
+      "images/checker.png": {
+        "bytes": 522,
+        "sha256": "f921d644d9429d6ac4d04594593003e9913d01d9b1d86656c1d33182f7d83eff"
+      },
+      "inline-dom.html": {
+        "bytes": 353,
+        "sha256": "5512244aba1df47bb0228c5cae9525af850376f0c0d454c64a3117f2ab3d9b58"
+      },
+      "list-dom.html": {
+        "bytes": 406,
+        "sha256": "dbc7bd1469261d1f77aaaa33352374b469262ab90e62eff1479061b4a4082235"
+      },
+      "mapped-config.json": {
+        "bytes": 43,
+        "sha256": "1e765d2a01da864a5dc7275f533286e5906b93913c4ea1b4b94c0991f2aca0a2"
+      },
+      "mapped-format.js": {
+        "bytes": 57,
+        "sha256": "2960411ee56046193939418039d09fbbf6507c7e868f2017cd818939b6776c5d"
+      },
+      "mapped-json-graph-main.js": {
+        "bytes": 252,
+        "sha256": "db83cb2bc069f1f718c614cd74c797cd3d2228165f086a38f2ab4a2af8d7cce6"
+      },
+      "mapped-json-graph.html": {
+        "bytes": 250,
+        "sha256": "c08599b15db925c5cdf6e720edd77b703fd99d2b7e9d1856f8abc02cb19460fc"
+      },
+      "module-graph-main.js": {
+        "bytes": 344,
+        "sha256": "0da738c165cde5a0bbca8939d9bd62a5a24acdedd9e523d2a428469a7e18a3d4"
+      },
+      "module-graph.html": {
+        "bytes": 130,
+        "sha256": "fa487dec565f827318e4c03ef6fc73bd87b4f068d45a1f1052f7fffe625ce467"
+      },
+      "mutations-document.html": {
+        "bytes": 898,
+        "sha256": "ddcf402b535272a3f21fe2c14b294cc9dea8da36d1ff71a3544f2a31589606a9"
+      },
+      "namespaces-document.html": {
+        "bytes": 1073,
+        "sha256": "cd72cb1062c310b82a492f03b840f4523d65730f792d46f08e9977a2244353f7"
+      },
+      "static.html": {
+        "bytes": 263,
+        "sha256": "79f663f43708a03c202fd0dbf0157c04505d3b40d612be4beaa2049655b1d9d0"
+      },
+      "stylesheet-graph.html": {
+        "bytes": 319,
+        "sha256": "708c26f9e13721f8091fbc5dae21fa70e53df281e05bdf830d0ae8645fc491bd"
+      },
+      "template-document.html": {
+        "bytes": 768,
+        "sha256": "b6e0b0f24be9b3028d4f1c33f69b238aab38eaa52881f22af63f3769c77302bf"
+      },
+      "timers.html": {
+        "bytes": 343,
+        "sha256": "bbc26337642c27db438d529c4ef2a2af2d9a872ca22331a9f17b729c724453a8"
+      },
+      "warm-module-format.js": {
+        "bytes": 114,
+        "sha256": "d35d829efd110fc14dfce74ed6bee6697dea9a0d35af102c6d9bd25886b1292c"
+      },
+      "warm-module-shared.js": {
+        "bytes": 118,
+        "sha256": "e9dcc37b9bb826953faffead2da1be659f77febd7cd9c196eddbca1ffa3728fe"
+      },
+      "warm-module-store.js": {
+        "bytes": 113,
+        "sha256": "314a0b5011e6a2a44dc9f72ba2a18effc0dc9f17e89c4aeb2f2fad2b4695559b"
+      },
+      "history-router.html": {
+        "bytes": 812,
+        "sha256": "2dcea3e2855d1ca21bd8d201a4a7e2a124502670d1a29e34492628f0ef00224d"
+      },
+      "url-builder.html": {
+        "bytes": 862,
+        "sha256": "35d27584ccb3b972652d936954263fc7c2ee7851a4e453a3b27c31fb955a32bc"
+      }
+    }
+  },
+  "preserved_0_60": {
+    "tasks": [
+      {
+        "name": "static-extract",
+        "fixture": "static.html",
+        "expression": "JSON.stringify({title:document.title,heading:document.getElementById('heading').textContent,description:document.getElementById('description').textContent,link_path:document.querySelector('a').getAttribute('href')})",
+        "expected": {
+          "title": "Rook baseline",
+          "heading": "Agent ready",
+          "description": "\u0110\u1ecdc \u0111\u00fang n\u1ed9i dung tr\u01b0\u1edbc khi so t\u1ed1c \u0111\u1ed9.",
+          "link_path": "/next"
+        }
+      },
+      {
+        "name": "inline-dom",
+        "fixture": "inline-dom.html",
+        "expression": "JSON.stringify({title:document.title,status:document.getElementById('status').textContent})",
+        "expected": {
+          "title": "Ready",
+          "status": "Ready 20"
+        }
+      },
+      {
+        "name": "create-query-150-nodes",
+        "fixture": "list-dom.html",
+        "expression": "JSON.stringify({title:document.title,count:document.querySelectorAll('#items > li.item[data-index]').length,last:document.getElementById('items').lastChild.textContent})",
+        "expected": {
+          "title": "DOM list",
+          "count": 150,
+          "last": "Item 149"
+        }
+      },
+      {
+        "name": "fill-click-events",
+        "fixture": "events.html",
+        "expression": "(()=>{const input=document.getElementById('name');input.value='Phuc';input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('go').click();return JSON.stringify({status:document.getElementById('status').textContent,value:input.value,attribute:input.getAttribute('value'),event:input.getAttribute('data-event')});})()",
+        "expected": {
+          "status": "Hello Phuc",
+          "value": "Phuc",
+          "attribute": "initial",
+          "event": "input"
+        }
+      },
+      {
+        "name": "external-blocking-defer",
+        "fixture": "external-order.html",
+        "assets": [
+          "external-block.js",
+          "external-defer.js"
+        ],
+        "expression": "JSON.stringify({trace,title:document.title})",
+        "expected": {
+          "trace": [
+            "start",
+            "blocking:true",
+            "micro:false",
+            "body",
+            "defer:interactive:true",
+            "dom",
+            "load"
+          ],
+          "title": "External order"
+        }
+      },
+      {
+        "name": "timers-fixed-settle",
+        "fixture": "timers.html",
+        "wait_ms": 1000,
+        "expression": "JSON.stringify({text:document.getElementById(\"status\").textContent,ticks,order})",
+        "expected": {
+          "text": "Ready",
+          "ticks": 2,
+          "order": [
+            "inline",
+            "micro",
+            "timer"
+          ]
+        }
+      },
+      {
+        "name": "async-document-load",
+        "fixture": "async-document.html",
+        "assets": [
+          "async-owned.js"
+        ],
+        "expression": "JSON.stringify({asyncReady,asyncId,ready:document.readyState})",
+        "expected": {
+          "asyncReady": true,
+          "asyncId": "async-node",
+          "ready": "complete"
+        }
+      },
+      {
+        "name": "dynamic-inline-ordered",
+        "fixture": "dynamic-document.html",
+        "assets": [
+          "dynamic-one.js",
+          "dynamic-two.js"
+        ],
+        "expression": "JSON.stringify({state,order,ready:document.readyState})",
+        "expected": {
+          "state": {
+            "sync": true,
+            "restored": true,
+            "microOwner": "outer",
+            "loaded": true
+          },
+          "order": [
+            "one",
+            "two"
+          ],
+          "ready": "complete"
+        }
+      },
+      {
+        "name": "fetch-json-dom",
+        "fixture": "fetch-document.html",
+        "assets": [
+          "fetch-owned.json"
+        ],
+        "wait_ms": 1000,
+        "ready_expression": "globalThis.fetchReady===true",
+        "expression": "JSON.stringify({text:document.getElementById('out').textContent,ready:fetchReady,status:fetchMeta.status,type:fetchMeta.type})",
+        "expected": {
+          "text": "Ready from JSON",
+          "ready": true,
+          "status": 200,
+          "type": "basic"
+        }
+      },
+      {
+        "name": "fragment-insertion",
+        "fixture": "fragment-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "same": true,
+          "events": 1,
+          "ids": [
+            "before",
+            "old",
+            "after"
+          ],
+          "text": "StartOldEnd",
+          "rows": 2,
+          "cells": 3,
+          "inert": "undefined"
+        }
+      },
+      {
+        "name": "template-fragment-move",
+        "fixture": "template-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "hidden": true,
+          "same": true,
+          "empty": true,
+          "children": 0,
+          "moved": 7,
+          "inert": "undefined",
+          "text": "Template link"
+        }
+      },
+      {
+        "name": "variadic-dom-mutations",
+        "fixture": "mutations-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "text": "CFAMEnd",
+          "source": "",
+          "identity": true,
+          "removed": true,
+          "fragmentEmpty": true,
+          "ids": [
+            "c",
+            "a",
+            ""
+          ]
+        }
+      },
+      {
+        "name": "svg-mathml-namespaces",
+        "fixture": "namespaces-document.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "svg": "http://www.w3.org/2000/svg",
+          "gradient": "linearGradient",
+          "box": "0 0 10 10",
+          "htmlIntegration": true,
+          "math": "http://www.w3.org/1998/Math/MathML",
+          "mathIntegration": true,
+          "glyph": "http://www.w3.org/1998/Math/MathML",
+          "href": "#gradient",
+          "text": "HTML textMath HTML"
+        }
+      },
+      {
+        "name": "html-character-references",
+        "fixture": "entities-document.html",
+        "expression": "JSON.stringify({title:document.title,text:document.getElementById(\"out\").textContent,ambiguous:document.getElementById(\"out\").getAttribute(\"data-a\"),legacy:document.getElementById(\"out\").getAttribute(\"data-b\"),rcdata:document.getElementById(\"rc\").value,fragment:document.getElementById(\"fragment\").textContent})",
+        "expected": {
+          "title": "Entities \u2242\u0338",
+          "text": "\u00acit; \u20ac \u2233",
+          "ambiguous": "&copycat",
+          "legacy": "\u00a9!",
+          "rcdata": "\u2242\u0338",
+          "fragment": "\u00a9cat &lt; A"
+        }
+      },
+      {
+        "name": "module-graph-live-bindings",
+        "fixture": "module-graph.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "text": "Hello Rook 1",
+          "count": 1,
+          "sharedRuns": 1,
+          "currentScript": true
+        }
+      },
+      {
+        "name": "import-map-json-dom",
+        "fixture": "mapped-json-graph.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "text": "Hello Rook",
+          "marker": "mapped-json"
+        }
+      },
+      {
+        "name": "css-cascade-dom",
+        "fixture": "css-cascade.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "color": "rgb(0, 128, 0)",
+          "padding": "2px 4px",
+          "margin": "3px 2px 1px",
+          "custom": "#123456"
+        }
+      },
+      {
+        "name": "external-css-import-dom",
+        "fixture": "stylesheet-graph.html",
+        "assets": [
+          "external-main.css",
+          "external-theme.css"
+        ],
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "color": "rgb(0, 128, 0)",
+          "padding": "2px 4px",
+          "custom": "#008000"
+        }
+      },
+      {
+        "name": "font-shorthand-dom",
+        "fixture": "font-shorthand.html",
+        "expression": "JSON.stringify(fixtureOut)",
+        "expected": {
+          "style": "italic",
+          "caps": "small-caps",
+          "weight": "700",
+          "stretch": "75%",
+          "size": "20px",
+          "line": "30px",
+          "family": "serif",
+          "kerning": "auto"
+        }
+      },
+      {
+        "name": "normal-flow-geometry",
+        "fixture": "geometry.html",
+        "expression": "JSON.stringify({before:geometryBefore,after:geometryAfter})",
+        "expected": {
+          "before": [
+            90,
+            12,
+            220,
+            40
+          ],
+          "after": [
+            70,
+            12,
+            260,
+            50
+          ]
+        }
+      },
+      {
+        "name": "atomic-inline-geometry",
+        "fixture": "atomic-geometry.html",
+        "expression": "JSON.stringify({before:atomicBefore,after:atomicAfter})",
+        "expected": {
+          "before": [
+            [
+              0,
+              0,
+              60,
+              20
+            ],
+            [
+              0,
+              20,
+              80,
+              30
+            ],
+            [
+              0,
+              0,
+              120,
+              50
+            ]
+          ],
+          "after": [
+            [
+              0,
+              10,
+              60,
+              20
+            ],
+            [
+              60,
+              0,
+              80,
+              30
+            ],
+            [
+              0,
+              0,
+              200,
+              30
+            ]
+          ]
+        }
+      },
+      {
+        "name": "flex-geometry",
+        "fixture": "flex-geometry.html",
+        "expression": "JSON.stringify({before:flexBefore,after:flexAfter})",
+        "expected": {
+          "before": [
+            [
+              0,
+              0,
+              96,
+              20
+            ],
+            [
+              108,
+              0,
+              192,
+              30
+            ],
+            [
+              0,
+              0,
+              300,
+              30
+            ]
+          ],
+          "after": [
+            [
+              0,
+              0,
+              116,
+              20
+            ],
+            [
+              128,
+              0,
+              232,
+              30
+            ],
+            [
+              0,
+              0,
+              360,
+              30
+            ]
+          ]
+        }
+      },
+      {
+        "name": "image-intrinsic-geometry",
+        "fixture": "image-geometry.html",
+        "assets": [
+          "images/checker.png"
+        ],
+        "expression": "JSON.stringify((()=>{const i=document.getElementById(\"picture\"),r=i.getBoundingClientRect();return {complete:i.complete,natural:[i.naturalWidth,i.naturalHeight],rect:[r.x,r.y,r.width,r.height]}})())",
+        "expected": {
+          "complete": true,
+          "natural": [
+            40,
+            24
+          ],
+          "rect": [
+            0,
+            0,
+            80,
+            48
+          ]
+        }
+      },
+      {
+        "name": "history-route-dom",
+        "fixture": "history-router.html",
+        "expression": "JSON.stringify((()=>{document.getElementById(\"name\").value=\"Route Ready\";document.getElementById(\"next\").click();const state=history.state;history.replaceState({label:state.label,nested:state.nested},\"\",\"../three?tab=info#details\");showRoute();return [document.getElementById(\"route\").textContent,history.state.nested.count,location.pathname,location.search,location.hash,document.URL===location.href,document.body===routeBody,history.state===history.state];})())",
+        "expected": [
+          "Route Ready",
+          2,
+          "/three",
+          "?tab=info",
+          "#details",
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "name": "url-route-dom",
+        "fixture": "url-builder.html",
+        "expression": "(()=>{const realm=urlBuilderRealm;document.getElementById(\"name\").value=\"Route Ready\";document.getElementById(\"next\").click();return JSON.stringify([document.getElementById(\"out\").textContent,location.pathname,location.search,urlBuilderTarget.searchParams.get(\"name\"),urlBuilderRealm===realm,history.state.name,new URL(document.getElementById(\"form\").action).pathname]);})()",
+        "expected": [
+          "Hello Route Ready",
+          "/url-builder/review",
+          "?from=AI+%26+Rust&name=Route+Ready",
+          "Route Ready",
+          true,
+          "Route Ready",
+          "/url-builder/save"
+        ]
+      },
+      {
+        "name": "dataset-live-native-view",
+        "fixture": "dataset.html",
+        "expression": "JSON.stringify((()=>{const e=document.getElementById('box'),d=e.dataset;d.userId='Ada';d.lastSeen='2026';d['foo-Bar']='ok';Object.defineProperty(d,'fixed',{value:7,configurable:false});const before=Object.keys(d);delete d.seq;return [document.documentElement.dataset.content_root,d.userId,e.getAttribute('data-last-seen'),d['foo-Bar'],d.fixed,before,Object.keys(d)];})())",
+        "expected": [
+          "/native/",
+          "Ada",
+          "2026",
+          "ok",
+          "7",
+          [
+            "userId",
+            "seq",
+            "lastSeen",
+            "foo-Bar",
+            "fixed"
+          ],
+          [
+            "userId",
+            "lastSeen",
+            "foo-Bar",
+            "fixed"
+          ]
+        ]
+      }
+    ],
+    "files": {
+      "async-document.html": {
+        "bytes": 237,
+        "sha256": "f7f51f1688849bdb0e272e5f78407c95b6166509cf21c4505f2fc22d73a85d34"
+      },
+      "async-owned.js": {
+        "bytes": 73,
+        "sha256": "5e716cfcba0d22dcbb7eb3ba1375ab217ce8f990d6f3af8c4d0942ba644a554b"
+      },
+      "atomic-geometry.html": {
+        "bytes": 605,
+        "sha256": "bd49ebd29e5a8d85fa6592c87002d5a55403f798c9841a6841a33acbf66dc8d0"
+      },
+      "css-cascade.html": {
+        "bytes": 491,
+        "sha256": "4c82f18c06b7dce60090196639564a8f497c7e445b94101b7e0aecec7c72e231"
+      },
+      "dynamic-document.html": {
+        "bytes": 658,
+        "sha256": "da8c12707c9adb32523349e56f4815e27a165b61163bbc6f178d0216c77127bd"
+      },
+      "dynamic-one.js": {
+        "bytes": 19,
+        "sha256": "8b9aeb09e3d181a7d2be2f3132426564b9f3a10dd73f983eb498414cb4f138f7"
+      },
+      "dynamic-two.js": {
+        "bytes": 19,
+        "sha256": "941833e5be13501ba5e7f2b4766acd7d29151e68f15a5894901433e180e89376"
+      },
+      "entities-document.html": {
+        "bytes": 336,
+        "sha256": "2456652116424df90cc241b7cdbdcaac6126a36ab6ea0342369c6d591b97603b"
+      },
+      "events.html": {
+        "bytes": 437,
+        "sha256": "915fbd54a9878e57d3400886f47e2347f646e00c22bc4b7815ad7946e05eb852"
+      },
+      "external-block.js": {
+        "bytes": 140,
+        "sha256": "8159caffcfc363beaf5fdd62959921e1dd1ba54c4d5f869072d0b43fdbe35103"
+      },
+      "external-defer.js": {
+        "bytes": 87,
+        "sha256": "ef8dabf22c7680ea214bc8efaf56c0e535d84468f207a4ebf7bbac9788dbcbb6"
+      },
+      "external-main.css": {
+        "bytes": 76,
+        "sha256": "6c7df4875f38c26a567152fd263465f1a659849585409f917eed902b5d5b6865"
+      },
+      "external-order.html": {
+        "bytes": 400,
+        "sha256": "28b31be124eacba2bac8b84b2ae3a1c4e0b072d81d2617dbebe650e3d56b17d6"
+      },
+      "external-theme.css": {
+        "bytes": 23,
+        "sha256": "1df69cf98d819322955517c9c80edb4baf5ab57387fb41ba5d13f8083ba63bc6"
+      },
+      "fetch-document.html": {
+        "bytes": 421,
+        "sha256": "c97e55dde99acb715a5015c0615b831c43688d5108bd021997b4f3848c024f8c"
+      },
+      "fetch-owned.json": {
+        "bytes": 46,
+        "sha256": "3cc2e08434661196bae9c6a681458ee742c14a6cedd76e3b508ca0c6825d8e46"
+      },
+      "flex-geometry.html": {
+        "bytes": 533,
+        "sha256": "6613b22be42e360eeef76ecd4f203a411f23892df4303cca464d3014647ad5f1"
+      },
+      "font-shorthand.html": {
+        "bytes": 466,
+        "sha256": "43c393fcf185c41604d11d351c2c54ee35478ddcdd1fddcd4497490cae0c1f53"
+      },
+      "fragment-document.html": {
+        "bytes": 1003,
+        "sha256": "0b83900d65c0030624928be540180710db079250d6b3fc793c9c35c77ea947db"
+      },
+      "geometry.html": {
+        "bytes": 498,
+        "sha256": "73b1e83e2ac42af93b4098766bc64a84cc9ed49a3ed71266c1bc37ca89c60491"
+      },
+      "image-geometry.html": {
+        "bytes": 197,
+        "sha256": "9fef66c0d3541e1709647f3913c805bf74450aa12ffe660c851016cfa048215f"
+      },
+      "images/checker.png": {
+        "bytes": 522,
+        "sha256": "f921d644d9429d6ac4d04594593003e9913d01d9b1d86656c1d33182f7d83eff"
+      },
+      "inline-dom.html": {
+        "bytes": 353,
+        "sha256": "5512244aba1df47bb0228c5cae9525af850376f0c0d454c64a3117f2ab3d9b58"
+      },
+      "list-dom.html": {
+        "bytes": 406,
+        "sha256": "dbc7bd1469261d1f77aaaa33352374b469262ab90e62eff1479061b4a4082235"
+      },
+      "mapped-config.json": {
+        "bytes": 43,
+        "sha256": "1e765d2a01da864a5dc7275f533286e5906b93913c4ea1b4b94c0991f2aca0a2"
+      },
+      "mapped-format.js": {
+        "bytes": 57,
+        "sha256": "2960411ee56046193939418039d09fbbf6507c7e868f2017cd818939b6776c5d"
+      },
+      "mapped-json-graph-main.js": {
+        "bytes": 252,
+        "sha256": "db83cb2bc069f1f718c614cd74c797cd3d2228165f086a38f2ab4a2af8d7cce6"
+      },
+      "mapped-json-graph.html": {
+        "bytes": 250,
+        "sha256": "c08599b15db925c5cdf6e720edd77b703fd99d2b7e9d1856f8abc02cb19460fc"
+      },
+      "module-graph-main.js": {
+        "bytes": 344,
+        "sha256": "0da738c165cde5a0bbca8939d9bd62a5a24acdedd9e523d2a428469a7e18a3d4"
+      },
+      "module-graph.html": {
+        "bytes": 130,
+        "sha256": "fa487dec565f827318e4c03ef6fc73bd87b4f068d45a1f1052f7fffe625ce467"
+      },
+      "mutations-document.html": {
+        "bytes": 898,
+        "sha256": "ddcf402b535272a3f21fe2c14b294cc9dea8da36d1ff71a3544f2a31589606a9"
+      },
+      "namespaces-document.html": {
+        "bytes": 1073,
+        "sha256": "cd72cb1062c310b82a492f03b840f4523d65730f792d46f08e9977a2244353f7"
+      },
+      "static.html": {
+        "bytes": 263,
+        "sha256": "79f663f43708a03c202fd0dbf0157c04505d3b40d612be4beaa2049655b1d9d0"
+      },
+      "stylesheet-graph.html": {
+        "bytes": 319,
+        "sha256": "708c26f9e13721f8091fbc5dae21fa70e53df281e05bdf830d0ae8645fc491bd"
+      },
+      "template-document.html": {
+        "bytes": 768,
+        "sha256": "b6e0b0f24be9b3028d4f1c33f69b238aab38eaa52881f22af63f3769c77302bf"
+      },
+      "timers.html": {
+        "bytes": 343,
+        "sha256": "bbc26337642c27db438d529c4ef2a2af2d9a872ca22331a9f17b729c724453a8"
+      },
+      "warm-module-format.js": {
+        "bytes": 114,
+        "sha256": "d35d829efd110fc14dfce74ed6bee6697dea9a0d35af102c6d9bd25886b1292c"
+      },
+      "warm-module-shared.js": {
+        "bytes": 118,
+        "sha256": "e9dcc37b9bb826953faffead2da1be659f77febd7cd9c196eddbca1ffa3728fe"
+      },
+      "warm-module-store.js": {
+        "bytes": 113,
+        "sha256": "314a0b5011e6a2a44dc9f72ba2a18effc0dc9f17e89c4aeb2f2fad2b4695559b"
+      },
+      "history-router.html": {
+        "bytes": 812,
+        "sha256": "2dcea3e2855d1ca21bd8d201a4a7e2a124502670d1a29e34492628f0ef00224d"
+      },
+      "url-builder.html": {
+        "bytes": 862,
+        "sha256": "35d27584ccb3b972652d936954263fc7c2ee7851a4e453a3b27c31fb955a32bc"
+      },
+      "dataset.html": {
+        "bytes": 218,
+        "sha256": "651364a2094986e29cf358c9827a3b2ed92f1e12d44cdd21c273a1f37c467227"
+      }
+    }
+  }
+}

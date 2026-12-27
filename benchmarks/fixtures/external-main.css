@@ -1,0 +1,2 @@
+@import "./external-theme.css";
+#status{color:var(--brand);padding:2px 4px}

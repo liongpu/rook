@@ -1,0 +1,13 @@
+<!doctype html><html><head><title>Warm fetch</title></head><body>
+<button id="go" type="button">Load data</button><section id="status">Waiting</section>
+<script>
+globalThis.trace=[];globalThis.fetchMeta=null;
+document.getElementById('go').addEventListener('click',()=>{
+  trace.push('click');
+  fetch('/warm-data.json').then(async r=>{fetchMeta={status:r.status,type:r.type};return r.json()}).then(data=>{
+    trace.push('fetch');const p=document.getElementById('status');
+    p.innerHTML='<strong>'+data.text+'</strong><svg><text>&NotEqualTilde;</text></svg>';
+    p.setAttribute('data-done','1');
+  }).catch(e=>{globalThis.fetchError=String(e);});
+});
+</script></body></html>

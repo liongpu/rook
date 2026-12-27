@@ -1,0 +1,17 @@
+<!doctype html><html><head><title>Warm Fetch POST</title></head><body>
+<button id="go" type="button">Load data</button><p id="status">Waiting</p>
+<script>
+globalThis.trace=[];globalThis.postMeta=null;
+const postURL=__POST_URL_JSON__;
+document.getElementById('go').addEventListener('click',async()=>{
+  trace.push('click');
+  try {
+    const request=new Request(postURL,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','X-Warm-Profile':'fetch-post'},body:JSON.stringify({name:'Phúc',count:2})});
+    const first=await fetch(request.clone());await first.json();
+    const response=await fetch(request);const result=await response.json();
+    globalThis.postMeta={method:result.method,contentType:result.contentType,origin:result.origin,profile:result.profile,data:result.data,methods:result.methods,status:response.status,type:response.type,header:response.headers.get('x-post-result'),used:request.bodyUsed};
+    document.getElementById('status').textContent='Posted '+result.data.name;trace.push('post');
+  }catch(error){globalThis.postMeta={error:String(error)};document.getElementById('status').textContent='Failed: '+String(error);trace.push('error');}
+  document.getElementById('status').setAttribute('data-done','1');
+});
+</script></body></html>

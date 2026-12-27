@@ -1,0 +1,19 @@
+{
+  "scope": "Benchmark/reference Firefox BiDi client only. Pure Python universal wheel, no Rook runtime/native dependency.",
+  "distribution": "websockets",
+  "version": "17.4",
+  "requires_python": ">=3.11",
+  "wheel": {
+    "filename": "websockets-17.4-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/eb/27/9db924cb0dbf22eade78d98fbae77790f9bf6bc729e6ab29aef9d68e4156/websockets-17.4-py3-none-any.whl",
+    "bytes": 212900,
+    "sha256": "c6bd2c9781915592b209160d0f017d4c7c82ad53075e6b0c24d2a89299e7f9e9"
+  },
+  "license": {
+    "path": "licenses/websockets-17.4-LICENSE.txt",
+    "bytes": 1514,
+    "sha256": "3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8"
+  },
+  "metadata_url": "https://pypi.org/pypi/websockets/17.4/json",
+  "protocol_reference": "https://developer.mozilla.org/en-US/docs/Web/WebDriver/How_to/Create_BiDi_connection"
+}

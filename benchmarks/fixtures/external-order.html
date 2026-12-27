@@ -1,0 +1,5 @@
+<!doctype html><html><head><title>External order</title>
+<script>globalThis.trace=['start'];document.addEventListener('DOMContentLoaded',()=>trace.push('dom'));window.addEventListener('load',()=>trace.push('load'));</script>
+<script src="external-block.js"></script>
+<script defer src="external-defer.js"></script>
+</head><body><p id="late">Ready</p><script>trace.push('body')</script></body></html>

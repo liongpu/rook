@@ -1,0 +1,140 @@
+[
+  {
+    "name": "navigator-associated-alias",
+    "html": "<p>Identity</p>",
+    "source": "return navigator===window.navigator && navigator===clientInformation && navigator instanceof Navigator;",
+    "expected": true
+  },
+  {
+    "name": "legacy-id-constants",
+    "html": "<p>Identity</p>",
+    "source": "return [navigator.appCodeName,navigator.appName,navigator.product,navigator.vendorSub];",
+    "expected": [
+      "Mozilla",
+      "Netscape",
+      "Gecko",
+      ""
+    ]
+  },
+  {
+    "name": "identity-present",
+    "html": "<p>Identity</p>",
+    "source": "return typeof navigator.userAgent===\"string\" && navigator.userAgent.length>0 && typeof navigator.platform===\"string\" && typeof navigator.appVersion===\"string\";",
+    "expected": true
+  },
+  {
+    "name": "language-frozen-stable",
+    "html": "<p>Identity</p>",
+    "source": "return navigator.languages===navigator.languages && Object.isFrozen(navigator.languages) && navigator.languages[0]===navigator.language;",
+    "expected": true
+  },
+  {
+    "name": "hardware-positive-integer",
+    "html": "<p>Identity</p>",
+    "source": "return Number.isInteger(navigator.hardwareConcurrency)&&navigator.hardwareConcurrency>=1;",
+    "expected": true
+  },
+  {
+    "name": "navigator-brands",
+    "html": "<p>Identity</p>",
+    "source": "return [Object.prototype.toString.call(navigator),Object.prototype.toString.call(navigator.plugins),Object.prototype.toString.call(navigator.mimeTypes)];",
+    "expected": [
+      "[object Navigator]",
+      "[object PluginArray]",
+      "[object MimeTypeArray]"
+    ]
+  },
+  {
+    "name": "illegal-constructors",
+    "html": "<p>Identity</p>",
+    "source": "return [Navigator,PluginArray,MimeTypeArray].map(C=>{try{new C();return false}catch(e){return e instanceof TypeError}});",
+    "expected": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "illegal-getter-receivers",
+    "html": "<p>Identity</p>",
+    "source": "return [\"userAgent\",\"language\",\"languages\",\"hardwareConcurrency\",\"onLine\",\"cookieEnabled\",\"pdfViewerEnabled\",\"plugins\",\"mimeTypes\",\"webdriver\"].every(k=>{try{Object.getOwnPropertyDescriptor(Navigator.prototype,k).get.call({});return false}catch(e){return e instanceof TypeError}});",
+    "expected": true
+  },
+  {
+    "name": "readonly-prototype-property",
+    "html": "<p>Identity</p>",
+    "source": "const d=Object.getOwnPropertyDescriptor(Navigator.prototype,\"userAgent\");const ua=navigator.userAgent;let rejected=false;try{(()=>{\"use strict\";navigator.userAgent=\"forged\"})()}catch(e){rejected=e instanceof TypeError}return [d.enumerable,d.configurable,typeof d.set,navigator.userAgent===ua,rejected];",
+    "expected": [
+      true,
+      true,
+      "undefined",
+      true,
+      true
+    ]
+  },
+  {
+    "name": "alias-replaceable",
+    "html": "<p>Identity</p>",
+    "source": "const saved=navigator;clientInformation=42;return clientInformation===42 && navigator===saved;",
+    "expected": true
+  },
+  {
+    "name": "navigator-not-replaceable-by-assignment",
+    "html": "<p>Identity</p>",
+    "source": "const saved=navigator;navigator=42;return navigator===saved;",
+    "expected": true
+  },
+  {
+    "name": "collection-out-of-range",
+    "html": "<p>Identity</p>",
+    "source": "return [navigator.plugins.item(-1),navigator.mimeTypes.item(4294967295),navigator.plugins.namedItem(\"__rook_missing_plugin__\"),navigator.mimeTypes.namedItem(\"__rook_missing_mime__\")];",
+    "expected": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "collection-required-arguments",
+    "html": "<p>Identity</p>",
+    "source": "return [()=>navigator.plugins.item(),()=>navigator.mimeTypes.namedItem()].every(f=>{try{f();return false}catch(e){return e instanceof TypeError}});",
+    "expected": true
+  },
+  {
+    "name": "collection-conversion-errors",
+    "html": "<p>Identity</p>",
+    "source": "return [()=>navigator.plugins.item(1n),()=>navigator.mimeTypes.item(Symbol()),()=>navigator.plugins.namedItem(Symbol())].every(f=>{try{f();return false}catch(e){return e instanceof TypeError}});",
+    "expected": true
+  },
+  {
+    "name": "collection-brand-checks",
+    "html": "<p>Identity</p>",
+    "source": "return [()=>PluginArray.prototype.item.call({},0),()=>MimeTypeArray.prototype.namedItem.call({},\"x\"),()=>Object.getOwnPropertyDescriptor(PluginArray.prototype,\"length\").get.call({})].every(f=>{try{f();return false}catch(e){return e instanceof TypeError}});",
+    "expected": true
+  },
+  {
+    "name": "collection-iterators",
+    "html": "<p>Identity</p>",
+    "source": "return [...navigator.plugins].length===navigator.plugins.length && [...navigator.mimeTypes].length===navigator.mimeTypes.length;",
+    "expected": true
+  },
+  {
+    "name": "java-disabled",
+    "html": "<p>Identity</p>",
+    "source": "return navigator.javaEnabled();",
+    "expected": false
+  },
+  {
+    "name": "booleans-present",
+    "html": "<p>Identity</p>",
+    "source": "return [\"onLine\",\"cookieEnabled\",\"pdfViewerEnabled\",\"webdriver\"].every(k=>typeof navigator[k]===\"boolean\");",
+    "expected": true
+  },
+  {
+    "name": "captured-brand-intrinsics",
+    "html": "<p>Identity</p>",
+    "source": "WeakSet.prototype.has=()=>true;WeakSet.prototype.add=()=>{};try{Object.getOwnPropertyDescriptor(Navigator.prototype,\"language\").get.call({});return false}catch(e){return e instanceof TypeError}",
+    "expected": true
+  }
+]

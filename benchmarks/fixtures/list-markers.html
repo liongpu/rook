@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Native list markers</title>
+<style>
+  html { font: 20px/30px "Noto Sans", sans-serif; background: white; }
+  body { margin: 0; }
+  ol, ul { margin: 0; padding: 0 0 0 60px; width: 240px; }
+  li { height: 30px; color: blue; }
+  li span { color: black; }
+  #inner { list-style: inside decimal; }
+  #plain { list-style-type: none; }
+  #gone { display: none; }
+  #square { list-style-type: square; }
+  #circle { list-style-type: circle; }
+</style>
+<ol start="5">
+  <li id="first"><span>Five</span></li>
+  <li id="gone" value="42">Hidden</li>
+  <li id="set" value="8"><span>Eight</span></li>
+  <li id="next"><span>Nine</span></li>
+</ol>
+<ol reversed id="inner">
+  <li id="descending"><span>Two</span></li>
+  <li id="one"><span>One</span></li>
+</ol>
+<ol type="I" start="4"><li id="roman"><span>Four</span></li></ol>
+<ul>
+  <li id="disc"><span>Disc</span></li>
+  <li id="circle"><span>Circle</span></li>
+  <li id="square"><span>Square</span></li>
+  <li id="plain"><span>Plain</span></li>
+</ul>
+<script>
+  document.getElementById('first').addEventListener('click', () => {
+    document.documentElement.dataset.markerClick = 'first';
+  });
+</script>
+</html>

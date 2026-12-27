@@ -1,0 +1,586 @@
+[
+  {
+    "name": "font-syntax-0",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "16px serif",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "16px",
+      "normal",
+      "serif"
+    ]
+  },
+  {
+    "name": "font-syntax-1",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"italic small-caps bold condensed 16px/1.5 serif\";return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "italic small-caps bold condensed 16px / 1.5 serif",
+      "italic",
+      "small-caps",
+      "bold",
+      "condensed",
+      "16px",
+      "1.5",
+      "serif"
+    ]
+  },
+  {
+    "name": "font-syntax-2",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"bold italic 20px/30px \\\"Open Sans\\\",sans-serif\";return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "italic bold 20px / 30px \"Open Sans\", sans-serif",
+      "italic",
+      "normal",
+      "bold",
+      "normal",
+      "20px",
+      "30px",
+      "\"Open Sans\", sans-serif"
+    ]
+  },
+  {
+    "name": "font-syntax-3",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"normal normal normal normal 16px serif\";return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "16px serif",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "16px",
+      "normal",
+      "serif"
+    ]
+  },
+  {
+    "name": "font-syntax-4",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"oblique 20deg 753 12pt serif\";return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "oblique 20deg 753 12pt serif",
+      "oblique 20deg",
+      "normal",
+      "753",
+      "normal",
+      "12pt",
+      "normal",
+      "serif"
+    ]
+  },
+  {
+    "name": "font-syntax-5",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"400 16px serif\";return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "400 16px serif",
+      "normal",
+      "normal",
+      "400",
+      "normal",
+      "16px",
+      "normal",
+      "serif"
+    ]
+  },
+  {
+    "name": "font-syntax-6",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"0/0 serif\";return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "0px / 0 serif",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "0px",
+      "0",
+      "serif"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-0",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"bold bold 16px serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-1",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"16px\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-2",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"16px/serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-3",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"normal normal normal normal normal 16px serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-4",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"75% 16px serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-5",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"all-small-caps 16px serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-6",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"oblique 100deg 16px serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-7",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"inherit serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-8",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"16px inherit\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-9",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"italic initial serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "atomic-invalid-font-10",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.font=\"16px/initial serif\";return [s.font,s.cssText]",
+    "expected": [
+      "16px serif",
+      "font: 16px serif;"
+    ]
+  },
+  {
+    "name": "all-font-subproperties-reset",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.cssText=\"font-kerning:none;font-optical-sizing:none;font-size-adjust:.5;font-variant:small-caps oldstyle-nums; font-feature-settings: \\\"liga\\\" 0;font-variation-settings: \\\"wght\\\" 900\";s.font=\"16px serif\";return [\"fontStyle\", \"fontVariantCaps\", \"fontWeight\", \"fontStretch\", \"fontSize\", \"lineHeight\", \"fontFamily\", \"fontKerning\", \"fontOpticalSizing\", \"fontSizeAdjust\", \"fontFeatureSettings\", \"fontVariationSettings\", \"fontVariantLigatures\", \"fontVariantNumeric\", \"fontVariantEastAsian\", \"fontVariantAlternates\", \"fontVariantPosition\", \"fontVariantEmoji\", \"fontLanguageOverride\"].map(n=>s[n])",
+    "expected": [
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "16px",
+      "normal",
+      "serif",
+      "auto",
+      "auto",
+      "none",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "normal",
+      "normal"
+    ]
+  },
+  {
+    "name": "independent-synthesis-and-palette-survive-font",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontSynthesis=\"none\";s.fontPalette=\"dark\";s.font=\"italic 20px serif\";return [s.fontSynthesis,s.fontPalette,s.font]",
+    "expected": [
+      "none",
+      "dark",
+      "italic 20px serif"
+    ]
+  },
+  {
+    "name": "font-wide-inherit",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"inherit\";return [s.font,s.fontKerning,s.fontSize,s.fontVariantNumeric]",
+    "expected": [
+      "inherit",
+      "inherit",
+      "inherit",
+      "inherit"
+    ]
+  },
+  {
+    "name": "font-wide-initial",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"initial\";return [s.font,s.fontKerning,s.fontSize,s.fontVariantNumeric]",
+    "expected": [
+      "initial",
+      "initial",
+      "initial",
+      "initial"
+    ]
+  },
+  {
+    "name": "font-wide-unset",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"unset\";return [s.font,s.fontKerning,s.fontSize,s.fontVariantNumeric]",
+    "expected": [
+      "unset",
+      "unset",
+      "unset",
+      "unset"
+    ]
+  },
+  {
+    "name": "font-wide-revert",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"revert\";return [s.font,s.fontKerning,s.fontSize,s.fontVariantNumeric]",
+    "expected": [
+      "revert",
+      "revert",
+      "revert",
+      "revert"
+    ]
+  },
+  {
+    "name": "important-group-priority-and-remove",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.setProperty(\"font\",\"16px serif\",\"important\");const before=[s.getPropertyPriority(\"font\"),s.getPropertyPriority(\"font-kerning\"),s.length];const old=s.removeProperty(\"font\");return [before,old,s.length]",
+    "expected": [
+      [
+        "important",
+        "important",
+        19
+      ],
+      "16px serif",
+      0
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        [
+          "important",
+          "important",
+          19
+        ],
+        "",
+        0
+      ]
+    },
+    "reference_note": "CSSOM removal returns the pre-removal getPropertyValue; observed Chrome159 returns empty for this shorthand, as for the existing margin reference case. Not a conformance or speed win."
+  },
+  {
+    "name": "font-mixed-longhand-priority-disables-shorthand",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.setProperty(\"font\",\"16px serif\",\"important\");s.fontSize=\"20px\";return [s.font,s.fontSize,s.getPropertyPriority(\"font\"),s.getPropertyPriority(\"font-family\")]",
+    "expected": [
+      "",
+      "20px",
+      "",
+      "important"
+    ]
+  },
+  {
+    "name": "font-cssText-serialization-roundtrip",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"italic small-caps bold condensed 16px/1.5 serif\";const text=s.cssText;s.cssText=text;return [text,s.font,s.length]",
+    "expected": [
+      "font: italic small-caps bold condensed 16px / 1.5 serif;",
+      "italic small-caps bold condensed 16px / 1.5 serif",
+      19
+    ]
+  },
+  {
+    "name": "computed-font-and-stretch",
+    "html": "<div id=x style=\"font:italic small-caps bold condensed 16px/1.5 serif\">Owned</div>",
+    "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [s.font,s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily]",
+    "expected": [
+      "italic small-caps 700 condensed 16px / 24px serif",
+      "italic",
+      "small-caps",
+      "700",
+      "75%",
+      "16px",
+      "24px",
+      "serif"
+    ]
+  },
+  {
+    "name": "normal-computed-weight-is-omitted",
+    "html": "<div id=x style=\"font:400 16px serif\">Owned</div>",
+    "source": "return getComputedStyle(document.getElementById(\"x\")).font",
+    "expected": "16px serif"
+  },
+  {
+    "name": "inherit-font-reset-vs-independent-values",
+    "html": "<div style=\"font-kerning:none;font-variant:small-caps;font-synthesis:none;font-palette:dark\"><span id=x style=\"font:20px serif\">Owned</span></div>",
+    "source": "const s=getComputedStyle(document.getElementById(\"x\"));return [s.fontKerning,s.fontVariantCaps,s.fontSize,s.fontSynthesis,s.fontPalette]",
+    "expected": [
+      "auto",
+      "normal",
+      "20px",
+      "none",
+      "dark"
+    ]
+  },
+  {
+    "name": "font-variables-and-partial-longhand-cascade",
+    "html": "<style>:root{--f:italic small-caps 700 condensed 16px/1.5 serif}</style><div id=x>Owned</div>",
+    "source": "const x=document.getElementById(\"x\");x.style.font=\"var(--f)\";x.style.fontSize=\"20px\";const s=getComputedStyle(x);return [s.fontStyle,s.fontVariantCaps,s.fontWeight,s.fontStretch,s.fontSize,s.lineHeight,s.fontFamily,x.style.font]",
+    "expected": [
+      "italic",
+      "small-caps",
+      "700",
+      "75%",
+      "20px",
+      "30px",
+      "serif",
+      ""
+    ]
+  },
+  {
+    "name": "invalid-variable-font-inherits-each-longhand",
+    "html": "<div style=\"font:600 24px serif\"><span id=x style=\"font:var(--missing)\">Owned</span></div>",
+    "source": "return [getComputedStyle(document.getElementById(\"x\")).fontSize,getComputedStyle(document.getElementById(\"x\")).fontWeight]",
+    "expected": [
+      "24px",
+      "600"
+    ]
+  },
+  {
+    "name": "font-variable-csswide-inherit",
+    "html": "<div style=\"font:24px serif;font-kerning:none;--f:inherit\"><span id=x style=\"font:var(--f)\">Owned</span></div>",
+    "source": "return [getComputedStyle(document.getElementById(\"x\")).fontSize,getComputedStyle(document.getElementById(\"x\")).fontKerning]",
+    "expected": [
+      "24px",
+      "none"
+    ],
+    "reference_note": "Custom property inherit is CSS-wide and therefore does not supply a token value; missing variable inherits font longhands."
+  },
+  {
+    "name": "font-variant-0",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariant=\"small-caps\";return [s.fontVariant,s.fontVariantCaps,s.fontVariantLigatures]",
+    "expected": [
+      "small-caps",
+      "small-caps",
+      "normal"
+    ]
+  },
+  {
+    "name": "font-variant-1",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariant=\"tabular-nums oldstyle-nums small-caps\";return [s.fontVariant,s.fontVariantCaps,s.fontVariantLigatures]",
+    "expected": [
+      "small-caps tabular-nums oldstyle-nums",
+      "small-caps",
+      "normal"
+    ]
+  },
+  {
+    "name": "font-variant-2",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariant=\"ruby full-width jis04\";return [s.fontVariant,s.fontVariantCaps,s.fontVariantLigatures]",
+    "expected": [
+      "jis04 full-width ruby",
+      "normal",
+      "normal"
+    ]
+  },
+  {
+    "name": "font-variant-3",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariant=\"no-contextual discretionary-ligatures\";return [s.fontVariant,s.fontVariantCaps,s.fontVariantLigatures]",
+    "expected": [
+      "no-contextual discretionary-ligatures",
+      "normal",
+      "no-contextual discretionary-ligatures"
+    ]
+  },
+  {
+    "name": "font-variant-4",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariant=\"none\";return [s.fontVariant,s.fontVariantCaps,s.fontVariantLigatures]",
+    "expected": [
+      "none",
+      "normal",
+      "none"
+    ]
+  },
+  {
+    "name": "font-variant-5",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariant=\"normal\";return [s.fontVariant,s.fontVariantCaps,s.fontVariantLigatures]",
+    "expected": [
+      "normal",
+      "normal",
+      "normal"
+    ]
+  },
+  {
+    "name": "font-variant-6",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariant=\"super emoji\";return [s.fontVariant,s.fontVariantCaps,s.fontVariantLigatures]",
+    "expected": [
+      "super emoji",
+      "normal",
+      "normal"
+    ]
+  },
+  {
+    "name": "longhand-fontStyle-40",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontStyle=\"oblique .25turn\";return s.fontStyle",
+    "expected": "oblique 0.25turn"
+  },
+  {
+    "name": "longhand-fontStyle-41",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontStyle=\"oblique 14deg\";return s.fontStyle",
+    "expected": "oblique 14deg"
+  },
+  {
+    "name": "longhand-fontStretch-42",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontStretch=\"condensed\";return s.fontStretch",
+    "expected": "condensed"
+  },
+  {
+    "name": "longhand-fontStretch-43",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontStretch=\"65%\";return s.fontStretch",
+    "expected": "65%"
+  },
+  {
+    "name": "longhand-fontKerning-44",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontKerning=\"none\";return s.fontKerning",
+    "expected": "none"
+  },
+  {
+    "name": "longhand-fontOpticalSizing-45",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontOpticalSizing=\"none\";return s.fontOpticalSizing",
+    "expected": "none"
+  },
+  {
+    "name": "longhand-fontSizeAdjust-46",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontSizeAdjust=\".5\";return s.fontSizeAdjust",
+    "expected": "0.5"
+  },
+  {
+    "name": "longhand-fontSizeAdjust-47",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontSizeAdjust=\"from-font\";return s.fontSizeAdjust",
+    "expected": "from-font"
+  },
+  {
+    "name": "longhand-fontLanguageOverride-48",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontLanguageOverride=\"\\\"ENG\\\"\";return s.fontLanguageOverride",
+    "expected": "\"ENG\""
+  },
+  {
+    "name": "longhand-fontPalette-49",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontPalette=\"--custom\";return s.fontPalette",
+    "expected": "--custom"
+  },
+  {
+    "name": "longhand-fontVariantCaps-50",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariantCaps=\"all-small-caps\";return s.fontVariantCaps",
+    "expected": "all-small-caps"
+  },
+  {
+    "name": "longhand-fontVariantEmoji-51",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariantEmoji=\"text\";return s.fontVariantEmoji",
+    "expected": "text"
+  },
+  {
+    "name": "features-normalize-on-off",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontFeatureSettings=\"\\\"liga\\\" on,\\\"kern\\\" off\";return [s.fontFeatureSettings,getComputedStyle(document.getElementById(\"x\")).fontFeatureSettings]",
+    "expected": [
+      "\"liga\", \"kern\" 0",
+      "\"kern\" 0, \"liga\""
+    ]
+  },
+  {
+    "name": "variations-compute-sort-and-last-value",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.fontVariationSettings=\"\\\"wght\\\" 400,\\\"wdth\\\" 75,\\\"wght\\\" 700\";return [s.fontVariationSettings,getComputedStyle(document.getElementById(\"x\")).fontVariationSettings]",
+    "expected": [
+      "\"wght\" 400, \"wdth\" 75, \"wght\" 700",
+      "\"wdth\" 75, \"wght\" 700"
+    ]
+  },
+  {
+    "name": "non-initial-reset-only-value-prevents-font-serialization",
+    "html": "<div id=x>Owned</div>",
+    "source": "const s=document.getElementById(\"x\").style;s.font=\"16px serif\";s.fontKerning=\"none\";return [s.font,s.fontKerning]",
+    "expected": [
+      "",
+      "none"
+    ]
+  },
+  {
+    "name": "unsupported-system-font-capability",
+    "html": "<div id=x>Owned</div>",
+    "source": "return [CSS.supports(\"font\",\"caption\"),CSS.supports(\"font\",\"menu\")]",
+    "expected": [
+      false,
+      false
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        true,
+        true
+      ]
+    },
+    "reference_note": "Rook has no platform system-font mapping/shaping yet. System-font keywords are unsupported; this is a capability difference, not a conformance win.",
+    "rook_policy": true
+  }
+]

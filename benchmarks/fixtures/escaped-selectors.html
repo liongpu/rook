@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Escaped identifiers</title>
+<style>
+  #123 { color: red }
+  #\31 23, .café { color: green }
+  #\31  .outside { color: blue }
+  #\31 .inside { color: purple }
+  #trail\  { color: teal }
+  #approve\:a\.1::\62 efore { content: 'Review: ' }
+  @media (min-width: 1px) { .hover\:bg-sky-700 { font-weight: 700 } }
+</style>
+<main id="orders">
+  <section id="123" data-key="digits">Digits</section>
+  <section id="1" data-key="one" class="inside"><span data-key="descendant" class="outside">Child</span></section>
+  <article id="order:open" class="café hover:bg-sky-700" data-key="order">
+    <button id="approve:a.1" class="button[ok]" data-key="button" onclick="document.getElementById('status:result').textContent='Approved order'">Approve</button>
+  </article>
+  <p id="list,a)" data-key="list">List punctuation</p>
+  <p id="a'b" data-key="quote">Quote</p>
+  <p id="a&#92;b" data-key="backslash">Backslash</p>
+  <p id="trail " data-key="space">Trailing space</p>
+  <p id="-" class="--ok" data-key="dash">Dash</p>
+  <p id="&#x1D306;" data-key="astral">Astral identifier</p>
+  <p id="a b" data-key="nbsp">Nonbreaking space</p>
+  <p id="eof�" data-key="replacement">Replacement</p>
+  <café data-key="custom"></café>
+  <svg><linearGradient data-key="foreign"></linearGradient></svg>
+  <p id="status:result">Pending</p>
+</main>

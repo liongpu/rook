@@ -1,0 +1,357 @@
+[
+  {
+    "name": "Request-defaults-and-fragment",
+    "source": "const r=new Request(\"https://example.com/a#keep\");return [r.url,r.method,r.mode,r.redirect,r.credentials,r.body,r.bodyUsed,r.signal.aborted,r.destination,r.cache];",
+    "expected": [
+      "https://example.com/a#keep",
+      "GET",
+      "cors",
+      "follow",
+      "same-origin",
+      null,
+      false,
+      false,
+      "",
+      "default"
+    ]
+  },
+  {
+    "name": "Request-method-normalization",
+    "source": "return [\"get\",\"PoSt\",\"patch\",\"PATCH\",\"Options\"].map(method=>new Request(\"https://example.com/\",{method}).method);",
+    "expected": [
+      "GET",
+      "POST",
+      "patch",
+      "PATCH",
+      "OPTIONS"
+    ]
+  },
+  {
+    "name": "Request-forbidden-methods",
+    "source": "const out=[];for(const method of [\"TRACE\",\"connect\",\"TRACK\",\"bad method\",\"\"]){try{new Request(\"https://example.com/\",{method})}catch(e){out.push(e.name)}}return out;",
+    "expected": [
+      "TypeError",
+      "TypeError",
+      "TypeError",
+      "TypeError",
+      "TypeError"
+    ]
+  },
+  {
+    "name": "Request-credentials-URL-rejected",
+    "source": "try{new Request(\"https://user:password@example.com/\")}catch(e){return e.name}",
+    "expected": "TypeError"
+  },
+  {
+    "name": "Request-string-body-once-clone",
+    "source": "const r=new Request(\"https://example.com/\",{method:\"POST\",body:\"Vi\u1ec7t \ud83d\ude00\"}),c=r.clone();const before=[r.bodyUsed,c.bodyUsed,r.headers.get(\"content-type\")];const text=await r.text();let repeat;try{await r.text()}catch(e){repeat=e.name}return [before,text,r.bodyUsed,await c.text(),repeat];",
+    "expected": [
+      [
+        false,
+        false,
+        "text/plain;charset=UTF-8"
+      ],
+      "Vi\u1ec7t \ud83d\ude00",
+      true,
+      "Vi\u1ec7t \ud83d\ude00",
+      "TypeError"
+    ]
+  },
+  {
+    "name": "Request-empty-body-is-nonnull",
+    "source": "const r=new Request(\"https://example.com/\",{method:\"POST\",body:\"\"});return [r.bodyUsed,await r.text(),r.bodyUsed];",
+    "expected": [
+      false,
+      "",
+      true
+    ]
+  },
+  {
+    "name": "Request-null-body-not-consumed",
+    "source": "const r=new Request(\"https://example.com/\");return [await r.text(),r.bodyUsed,await r.text()];",
+    "expected": [
+      "",
+      false,
+      ""
+    ]
+  },
+  {
+    "name": "Request-GET-HEAD-body-rejected",
+    "source": "const out=[];for(const method of [\"GET\",\"HEAD\"]){try{new Request(\"https://example.com/\",{method,body:\"\"})}catch(e){out.push(e.name)}}return out;",
+    "expected": [
+      "TypeError",
+      "TypeError"
+    ]
+  },
+  {
+    "name": "Request-input-transfer-and-override",
+    "source": "const a=new Request(\"https://example.com/\",{method:\"POST\",body:\"old\"}),b=new Request(a);const flags=[a.bodyUsed,b.bodyUsed];const c=new Request(b,{body:\"new\"});return [flags,b.bodyUsed,await b.text(),await c.text()];",
+    "expected": [
+      [
+        true,
+        false
+      ],
+      false,
+      "old",
+      "new"
+    ]
+  },
+  {
+    "name": "Request-used-copy-rejected",
+    "source": "const a=new Request(\"https://example.com/\",{method:\"POST\",body:\"x\"});await a.text();try{new Request(a)}catch(e){return e.name}",
+    "expected": "TypeError"
+  },
+  {
+    "name": "Request-null-method-change-GET-retains-body-error",
+    "source": "const a=new Request(\"https://example.com/\",{method:\"POST\",body:\"x\"});try{new Request(a,{method:\"GET\"})}catch(e){return [e.name,a.bodyUsed]}",
+    "expected": [
+      "TypeError",
+      false
+    ]
+  },
+  {
+    "name": "Request-buffer-copy-and-view-offset",
+    "source": "const b=new Uint8Array([7,0,255,8]),r=new Request(\"https://example.com/\",{method:\"POST\",body:new DataView(b.buffer,1,2)});b[1]=99;return [Array.from(new Uint8Array(await r.arrayBuffer())),r.headers.get(\"content-type\")];",
+    "expected": [
+      [
+        0,
+        255
+      ],
+      null
+    ]
+  },
+  {
+    "name": "Request-JSON-and-Response-body-mixin",
+    "source": "const r=new Request(\"https://example.com/\",{method:\"POST\",body:JSON.stringify({x:42})});return [await r.json(),Array.from(await new Response(new Uint8Array([0,255])).bytes())];",
+    "expected": [
+      {
+        "x": 42
+      },
+      [
+        0,
+        255
+      ]
+    ]
+  },
+  {
+    "name": "Request-body-USV-isolated-surrogate",
+    "source": "const r=new Request(\"https://example.com/\",{method:\"POST\",body:\"\\ud800\"});return await r.text();",
+    "expected": "\ufffd"
+  },
+  {
+    "name": "Request-signal-dependency",
+    "source": "const c=new AbortController(),r=new Request(\"https://example.com/\",{signal:c.signal}),clone=r.clone();const distinct=r.signal!==c.signal&&clone.signal!==r.signal;c.abort(\"stop\");return [distinct,r.signal.aborted,clone.signal.aborted,r.signal.reason,clone.signal.reason];",
+    "expected": [
+      true,
+      true,
+      true,
+      "stop",
+      "stop"
+    ]
+  },
+  {
+    "name": "Request-invalid-signal",
+    "source": "try{new Request(\"https://example.com/\",{signal:{aborted:false}})}catch(e){return e.name}",
+    "expected": "TypeError"
+  },
+  {
+    "name": "Request-headers-forbidden-guard",
+    "source": "const r=new Request(\"https://example.com/\",{headers:{Cookie:\"bad\",Host:\"bad\",Origin:\"https://forged\",Connection:\"close\",\"Content-Length\":\"99\",\"Sec-Fetch-Site\":\"same-origin\",\"X-Owned\":\"yes\",\"X-HTTP-Method-Override\":\"TRACE\"}});r.headers.set(\"Cookie\",\"also bad\");return [r.headers.get(\"cookie\"),r.headers.get(\"host\"),r.headers.get(\"origin\"),r.headers.get(\"content-length\"),r.headers.get(\"sec-fetch-site\"),r.headers.get(\"x-owned\"),r.headers.get(\"x-http-method-override\")];",
+    "expected": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "yes",
+      null
+    ]
+  },
+  {
+    "name": "Request-no-cors-header-guard",
+    "source": "const r=new Request(\"https://example.com/\",{method:\"POST\",mode:\"no-cors\",headers:{\"Content-Type\":\"application/json\",\"X-Owned\":\"no\",Range:\"bytes=0-9\",Accept:\"text/plain\"},body:\"data\"});r.headers.append(\"accept\",\"(unsafe)\");r.headers.set(\"x-owned\",\"no\");return [r.headers.get(\"content-type\"),r.headers.get(\"x-owned\"),r.headers.get(\"range\"),r.headers.get(\"accept\")];",
+    "expected": [
+      "text/plain;charset=UTF-8",
+      null,
+      null,
+      "text/plain"
+    ]
+  },
+  {
+    "name": "Request-clone-headers-independent",
+    "source": "const r=new Request(\"https://example.com/\",{headers:{\"X-Owned\":\"first\"}}),c=r.clone();r.headers.set(\"X-Owned\",\"second\");return [r.headers.get(\"x-owned\"),c.headers.get(\"x-owned\")];",
+    "expected": [
+      "second",
+      "first"
+    ]
+  },
+  {
+    "name": "Headers-ByteString-and-newline",
+    "source": "const out=[];for(const [k,v] of [[\"X-\ud83d\ude00\",\"x\"],[\"x\",\"\ud83d\ude00\"],[\"x\",\"x\\r\\nInjected: yes\"]]){try{new Headers([[k,v]])}catch(e){out.push(e.name)}}return out;",
+    "expected": [
+      "TypeError",
+      "TypeError",
+      "TypeError"
+    ]
+  },
+  {
+    "name": "Response-forbidden-response-headers",
+    "source": "const r=new Response(\"x\",{headers:{\"set-cookie\":\"secret=1\",\"X-Allowed\":\"yes\"}});r.headers.append(\"set-cookie\",\"other=2\");return [r.headers.get(\"set-cookie\"),r.headers.get(\"x-allowed\")];",
+    "expected": [
+      null,
+      "yes"
+    ]
+  },
+  {
+    "name": "URLSearchParams-parsing-USV-and-repeats",
+    "source": "const p=new URLSearchParams(\"?a=one+two&a=%F0%9F%98%80&bad=%FF&nul=%00\");return [p.size,[...p],p.getAll(\"a\"),p.toString()];",
+    "expected": [
+      4,
+      [
+        [
+          "a",
+          "one two"
+        ],
+        [
+          "a",
+          "\ud83d\ude00"
+        ],
+        [
+          "bad",
+          "\ufffd"
+        ],
+        [
+          "nul",
+          "\u0000"
+        ]
+      ],
+      [
+        "one two",
+        "\ud83d\ude00"
+      ],
+      "a=one+two&a=%F0%9F%98%80&bad=%EF%BF%BD&nul=%00"
+    ]
+  },
+  {
+    "name": "URLSearchParams-null-and-record",
+    "source": "return [new URLSearchParams(null).toString(),new URLSearchParams({a:\"x y\",b:\"\\ud800\"}).toString()];",
+    "expected": [
+      "null=",
+      "a=x+y&b=%EF%BF%BD"
+    ]
+  },
+  {
+    "name": "URLSearchParams-set-delete-has-value",
+    "source": "const p=new URLSearchParams([[\"a\",\"1\"],[\"b\",\"2\"],[\"a\",\"3\"]]);p.set(\"a\",\"4\");p.append(\"a\",\"5\");p.delete(\"a\",\"4\");return [[...p],p.has(\"a\",\"5\"),p.has(\"a\",\"4\"),p.get(\"none\")];",
+    "expected": [
+      [
+        [
+          "b",
+          "2"
+        ],
+        [
+          "a",
+          "5"
+        ]
+      ],
+      true,
+      false,
+      null
+    ]
+  },
+  {
+    "name": "URLSearchParams-stable-UTF16-sort",
+    "source": "const p=new URLSearchParams([[\"z\",\"1\"],[\"a\",\"2\"],[\"a\",\"3\"],[\"\ud83d\ude00\",\"4\"],[\"\ue000\",\"5\"]]);p.sort();return [...p];",
+    "expected": [
+      [
+        "a",
+        "2"
+      ],
+      [
+        "a",
+        "3"
+      ],
+      [
+        "z",
+        "1"
+      ],
+      [
+        "\ud83d\ude00",
+        "4"
+      ],
+      [
+        "\ue000",
+        "5"
+      ]
+    ]
+  },
+  {
+    "name": "URLSearchParams-live-iteration",
+    "source": "const p=new URLSearchParams(\"a=1&b=2\"),r=[];p.forEach((v,k)=>{r.push([k,v]);if(k===\"a\")p.append(\"c\",\"3\")});return r;",
+    "expected": [
+      [
+        "a",
+        "1"
+      ],
+      [
+        "b",
+        "2"
+      ],
+      [
+        "c",
+        "3"
+      ]
+    ]
+  },
+  {
+    "name": "URLSearchParams-sequence-conversion-errors",
+    "source": "const out=[];for(const input of [[[\"a\"]],[[\"a\",\"b\",\"c\"]]]){try{new URLSearchParams(input)}catch(e){out.push(e.name)}}return out;",
+    "expected": [
+      "TypeError",
+      "TypeError"
+    ]
+  },
+  {
+    "name": "Request-URLSearchParams-snapshot",
+    "source": "const p=new URLSearchParams([[\"q\",\"Ph\u00fac \ud83d\ude00\"],[\"a\",\"1\"],[\"a\",\"2\"]]),r=new Request(\"https://example.com/\",{method:\"POST\",body:p});p.set(\"q\",\"changed\");return [r.headers.get(\"content-type\"),await r.text()];",
+    "expected": [
+      "application/x-www-form-urlencoded;charset=UTF-8",
+      "q=Ph%C3%BAc+%F0%9F%98%80&a=1&a=2"
+    ]
+  },
+  {
+    "name": "Request-FormData-body-snapshot",
+    "source": "const f=new FormData();f.append(\"q\",\"Ph\u00fac\ud83d\ude00\");f.append(\"a\",\"1\");f.append(\"a\",\"2\");const r=new Request(\"https://example.com/\",{method:\"POST\",body:f});f.set(\"q\",\"changed\");const body=await r.text();return [r.headers.get(\"content-type\").startsWith(\"multipart/form-data; boundary=\"),body.includes(\"Ph\u00fac\ud83d\ude00\"),body.includes(\"changed\"),body.split(\"name=\\\"a\\\"\").length-1,body.endsWith(\"--\\r\\n\")];",
+    "expected": [
+      true,
+      true,
+      false,
+      2,
+      true
+    ]
+  },
+  {
+    "name": "Response-URLSearchParams-body",
+    "source": "const r=new Response(new URLSearchParams({q:\"x y\"}));return [r.headers.get(\"content-type\"),await r.text()];",
+    "expected": [
+      "application/x-www-form-urlencoded;charset=UTF-8",
+      "q=x+y"
+    ]
+  },
+  {
+    "name": "Request-custom-Content-Type-preserved",
+    "source": "const r=new Request(\"https://example.com/\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:\"{}\"});return [r.headers.get(\"content-type\"),await r.text()];",
+    "expected": [
+      "application/json",
+      "{}"
+    ]
+  },
+  {
+    "name": "Request-body-option-conversion-fails-before-source-transfer",
+    "source": "const r=new Request(\"https://example.com/\",{method:\"POST\",body:\"old\"});try{new Request(r,{body:{toString(){throw Error(\"conversion\")}}})}catch(e){return [e.name,r.bodyUsed]}",
+    "expected": [
+      "Error",
+      false
+    ]
+  }
+]

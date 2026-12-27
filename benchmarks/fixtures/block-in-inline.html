@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Block inside inline layout</title>
+<style>
+body { margin: 0; font: 0/0 sans-serif; background-color: white; }
+.outer { width: 200px; padding: 1px 0; text-align: right; }
+.inline { display: inline-block; width: 20px; height: 10px; background-color: blue; }
+.block { display: block; width: 50%; height: 12px; margin: 4px 0 6px; background-color: blue; }
+.second { margin: 8px 0 0; }
+#owner { background-color: red; }
+#nested { text-align: left; }
+#atomic { display: inline-block; }
+#fixed { display: block; width: 65px; height: 16px; margin: 4px 0; }
+</style>
+<div id="host" class="outer"><span id="owner"><span id="nested"><i id="before" class="inline"></i> <i id="block" class="block"></i> <i id="second" class="block second"></i> <i id="after" class="inline"></i></span></span></div>
+<div id="empty-host" class="outer"><span id="empty-owner"><b id="only" class="block"></b></span></div>
+<span id="atomic"><span><b id="fixed"></b></span></span>
+<script>
+document.getElementById("block").addEventListener("click", event => {
+  document.documentElement.dataset.clicked = event.target.id;
+});
+</script>

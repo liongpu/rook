@@ -1,0 +1,5 @@
+<!doctype html><title>Fetch JSON</title><p id="out">Waiting</p>
+<script>
+globalThis.fetchReady=false;
+fetch('fetch-owned.json').then(response=>{globalThis.fetchMeta={status:response.status,type:response.type};return response.json()}).then(data=>{document.getElementById('out').textContent=data.message;globalThis.fetchReady=true}).catch(error=>{document.getElementById('out').textContent='ERROR:'+error.name});
+</script>

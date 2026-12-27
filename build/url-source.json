@@ -1,0 +1,151 @@
+{
+  "scope": "Exact pinned registry URL source with explicit original browser API/parser corrections. Broker and public API share the same canonical parser; no network authority is created by URL objects. Original patched-file bytes retained for review.",
+  "crate": "url",
+  "version": "2.5.9",
+  "archive_url": "https://static.crates.io/crates/url/url-2.5.9.crate",
+  "archive_sha256": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a",
+  "path": "vendor/url-2.5.9",
+  "patch_base_path": "vendor/upstream-url-2.5.9",
+  "patch_base_files": [
+    "src/parser.rs",
+    "src/lib.rs",
+    "src/quirks.rs",
+    "src/host.rs"
+  ],
+  "files": {
+    ".cargo_vcs_info.json": {
+      "bytes": 97,
+      "upstream_sha256": "6694ea703881edb84f8b077df14120796b034ce81e1fa501e1b477cd8242f6c1",
+      "bytes_after": 97,
+      "sha256": "6694ea703881edb84f8b077df14120796b034ce81e1fa501e1b477cd8242f6c1",
+      "patched": false
+    },
+    "Cargo.lock": {
+      "bytes": 17623,
+      "upstream_sha256": "afd7075167dbbfd9761bc1aa41c4349d2eb11801f0653804da3d6acbd9974750",
+      "bytes_after": 17623,
+      "sha256": "afd7075167dbbfd9761bc1aa41c4349d2eb11801f0653804da3d6acbd9974750",
+      "patched": false
+    },
+    "Cargo.toml": {
+      "bytes": 2423,
+      "upstream_sha256": "8f084b776440d30dd3c1334d0a35126ecf2d2fa8ef18d3ac6c4318ec747adbbd",
+      "bytes_after": 2423,
+      "sha256": "8f084b776440d30dd3c1334d0a35126ecf2d2fa8ef18d3ac6c4318ec747adbbd",
+      "patched": false
+    },
+    "Cargo.toml.orig": {
+      "bytes": 1968,
+      "upstream_sha256": "4524a58196e7fb6bfc6dc4704400799596ad3c6c40924a04167f4979e65a583e",
+      "bytes_after": 1968,
+      "sha256": "4524a58196e7fb6bfc6dc4704400799596ad3c6c40924a04167f4979e65a583e",
+      "patched": false
+    },
+    "LICENSE-APACHE": {
+      "bytes": 10847,
+      "upstream_sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "bytes_after": 10847,
+      "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "patched": false
+    },
+    "LICENSE-MIT": {
+      "bytes": 1072,
+      "upstream_sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5",
+      "bytes_after": 1072,
+      "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5",
+      "patched": false
+    },
+    "README.md": {
+      "bytes": 1303,
+      "upstream_sha256": "141354cfa79fe3a7e739834bf6e001ff1293169e1809cf9eb6d5c8af0b7a191f",
+      "bytes_after": 1303,
+      "sha256": "141354cfa79fe3a7e739834bf6e001ff1293169e1809cf9eb6d5c8af0b7a191f",
+      "patched": false
+    },
+    "src/host.rs": {
+      "bytes": 16151,
+      "upstream_sha256": "24bba45b14cb843ea0fe5c857284d458097a13a84847f5c6a15a14c9e1334335",
+      "bytes_after": 17160,
+      "sha256": "58666253fef1a31aab121f8e833dc1fe8588188db31812d7e6a361d9ee52ad96",
+      "patched": true
+    },
+    "src/lib.rs": {
+      "bytes": 107821,
+      "upstream_sha256": "208c0d522e74e04bafe1107b58acd2c932095b013a86de60e9126f15cb73f0c8",
+      "bytes_after": 108242,
+      "sha256": "c4c529edf309fc464f540c013030bbe865ca8e5a9fa5dc7f9caffb60a7d25127",
+      "patched": true
+    },
+    "src/origin.rs": {
+      "bytes": 4263,
+      "upstream_sha256": "53d1fb0b3832609ba6be7001df906f03226a501acee1d114e22c6d572ebfadad",
+      "bytes_after": 4263,
+      "sha256": "53d1fb0b3832609ba6be7001df906f03226a501acee1d114e22c6d572ebfadad",
+      "patched": false
+    },
+    "src/parser.rs": {
+      "bytes": 68774,
+      "upstream_sha256": "9f868941a6291c323bf8020db4a733b0b460397b693164cb7da863e69ecfc69e",
+      "bytes_after": 67201,
+      "sha256": "c839be7cf0e5cb9696dd4555b9f1dccd27134eba57bb354e4d8aed5b6752896d",
+      "patched": true
+    },
+    "src/path_segments.rs": {
+      "bytes": 9257,
+      "upstream_sha256": "a9c23a17afa6551b87b789a28407b83493ce73251d8cb16b9268ebb5f499eac9",
+      "bytes_after": 9257,
+      "sha256": "a9c23a17afa6551b87b789a28407b83493ce73251d8cb16b9268ebb5f499eac9",
+      "patched": false
+    },
+    "src/quirks.rs": {
+      "bytes": 10821,
+      "upstream_sha256": "c3c8380f9dbecf65924272e904cad8876bda0c62e0e48a3c6b1344fac258102f",
+      "bytes_after": 10935,
+      "sha256": "67fe26c1ee421ec4ede735e4052bab83bba19923739bee6cde49ee2f05238a07",
+      "patched": true
+    },
+    "src/slicing.rs": {
+      "bytes": 7281,
+      "upstream_sha256": "b59bf2fa4cbfd31619b860766268d4e99b46537d3b9702b73f6d0a979a7de24a",
+      "bytes_after": 7281,
+      "sha256": "b59bf2fa4cbfd31619b860766268d4e99b46537d3b9702b73f6d0a979a7de24a",
+      "patched": false
+    },
+    "tests/expected_failures.txt": {
+      "bytes": 2551,
+      "upstream_sha256": "9c258df221787cbd08f2e6016c7bd64da28008c5e9c38bd7a155b0a440112019",
+      "bytes_after": 2551,
+      "sha256": "9c258df221787cbd08f2e6016c7bd64da28008c5e9c38bd7a155b0a440112019",
+      "patched": false
+    },
+    "tests/setters_tests.json": {
+      "bytes": 80314,
+      "upstream_sha256": "ca0fd23fa12bedd6a1258c66f641500349abd942fad9c23336f23d88ed4a9a47",
+      "bytes_after": 80314,
+      "sha256": "ca0fd23fa12bedd6a1258c66f641500349abd942fad9c23336f23d88ed4a9a47",
+      "patched": false
+    },
+    "tests/unit.rs": {
+      "bytes": 46160,
+      "upstream_sha256": "3c95ebee99f84189407ec0ec68e3a10903249d09fe59957eb4711ecb76d287e2",
+      "bytes_after": 46160,
+      "sha256": "3c95ebee99f84189407ec0ec68e3a10903249d09fe59957eb4711ecb76d287e2",
+      "patched": false
+    },
+    "tests/urltestdata.json": {
+      "bytes": 218798,
+      "upstream_sha256": "d2eef2efe1d230f86456b2910ddf268d755dcec4ee491efc1ecd7cf742d1499e",
+      "bytes_after": 218798,
+      "sha256": "d2eef2efe1d230f86456b2910ddf268d755dcec4ee491efc1ecd7cf742d1499e",
+      "patched": false
+    },
+    "tests/wpt.rs": {
+      "bytes": 14670,
+      "upstream_sha256": "1a8e313fd63b93a263dc58cfd09dcbc0598618b8f8b736ffff05d4b33a1e7ada",
+      "bytes_after": 14670,
+      "sha256": "1a8e313fd63b93a263dc58cfd09dcbc0598618b8f8b736ffff05d4b33a1e7ada",
+      "patched": false
+    }
+  },
+  "algorithm_source": "https://url.spec.whatwg.org/#concept-domain-parser"
+}

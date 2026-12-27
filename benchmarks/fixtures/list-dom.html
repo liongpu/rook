@@ -1,0 +1,10 @@
+<!doctype html><html><head><title>DOM list</title></head><body>
+<h1>List task</h1><ul id="items"></ul>
+<script>
+const items = document.getElementById('items');
+for (let index=0; index<150; index++) {
+    const item=document.createElement('li');
+    item.className='item'; item.setAttribute('data-index',String(index));
+    item.textContent='Item '+index; items.appendChild(item);
+}
+</script></body></html>

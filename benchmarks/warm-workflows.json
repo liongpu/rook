@@ -1,0 +1,398 @@
+{
+  "contract": "Same semantic end state, explicit current refs, selector readiness at common 1 second timeout; local MCP stdio version 2024-11-05. Rook keeps full native metadata/snapshots in tool responses; wire responses and isolation boundaries differ. Timers/HTTP delay belong to the fixture and are not startup measurements. Keyboard profile validates current field identity/value before pressing Enter; Obscura keyboard selector vs Rook native ref, focus/code/keyCode differences are explicit and not judged equivalent.",
+  "snapshot_max_chars_obscura": 12000,
+  "wait_timeout_ms": 1000,
+  "warm_data_delay_ms": 30,
+  "warm_data": {
+    "text": "Ready "
+  },
+  "profiles": [
+    {
+      "name": "form-timer",
+      "fixture": "warm-form.html",
+      "title": "Warm form",
+      "kind": "form",
+      "input_value": "Ph\u00fac",
+      "ready_selector": "[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,attribute:document.getElementById(\"name\").getAttribute(\"value\"),trace})",
+      "expected": {
+        "title": "Warm form",
+        "text": "Hello Ph\u00fac",
+        "value": "Ph\u00fac",
+        "attribute": "initial",
+        "trace": [
+          "input",
+          "change",
+          "click",
+          "timer"
+        ]
+      }
+    },
+    {
+      "name": "fetch-fragment",
+      "fixture": "warm-fetch.html",
+      "title": "Warm fetch",
+      "kind": "fetch",
+      "ready_selector": "[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,strong:document.querySelector(\"strong\").textContent,svg:document.querySelector(\"svg\").namespaceURI,status:fetchMeta.status,type:fetchMeta.type,trace})",
+      "expected": {
+        "title": "Warm fetch",
+        "text": "Ready \u2242\u0338",
+        "strong": "Ready ",
+        "svg": "http://www.w3.org/2000/svg",
+        "status": 200,
+        "type": "basic",
+        "trace": [
+          "click",
+          "fetch"
+        ]
+      }
+    },
+    {
+      "name": "link-navigation",
+      "fixture": "warm-index.html",
+      "title": "Warm index",
+      "kind": "link",
+      "ready_selector": "#destination",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"destination\").textContent,fresh:typeof departingSecret===\"undefined\",destination:location.href.endsWith(\"/warm-destination.html\")})",
+      "expected": {
+        "title": "Warm destination",
+        "text": "Arrived \u00a9",
+        "fresh": true,
+        "destination": true
+      }
+    },
+    {
+      "name": "keyboard-timer",
+      "fixture": "warm-keyboard.html",
+      "title": "Warm keyboard",
+      "kind": "keyboard",
+      "input_value": "Ph\u00fac",
+      "ready_selector": "[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,attribute:document.getElementById(\"name\").getAttribute(\"value\"),trace})",
+      "expected": {
+        "title": "Warm keyboard",
+        "text": "Hello Ph\u00fac",
+        "value": "Ph\u00fac",
+        "attribute": "initial",
+        "trace": [
+          "input",
+          "change",
+          "keydown:Enter",
+          "keyup:Enter",
+          "timer"
+        ]
+      },
+      "scope_note": "Common keyboard handler/timer result only. Rook focuses and checks native refs; pinned Obscura browser_press_key accepts selector only and dispatches without focus. Focus, physical code/keyCode, trusted input and native submission are not equivalent and not benchmarked."
+    },
+    {
+      "name": "selection-typing",
+      "fixture": "warm-editing.html",
+      "title": "Warm selection editing",
+      "kind": "editing",
+      "input_value": "Ph\u00fac\ud83d\ude00",
+      "ready_selector": "[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,attribute:document.getElementById(\"name\").getAttribute(\"value\"),selection:[document.getElementById(\"name\").selectionStart,document.getElementById(\"name\").selectionEnd]})",
+      "expected": {
+        "title": "Warm selection editing",
+        "text": "Hello Ph\u00fac\ud83d\ude00",
+        "value": "Ph\u00fac\ud83d\ude00",
+        "attribute": "initial",
+        "selection": [
+          6,
+          6
+        ]
+      },
+      "scope_note": "Capability diagnostic, not an expected speed comparison. Rook native select_text/type_text replace a UTF-16 selection. Pinned Obscura browser_type is explicitly an append operation and was observed to append despite a selection set through its evaluator. No alternate evaluator edit is substituted; output mismatch makes every comparative metric ineligible."
+    },
+    {
+      "name": "native-form-post",
+      "fixture": "warm-native-form.html",
+      "title": "Warm native form",
+      "kind": "native-form",
+      "input_value": "Ph\u00fac",
+      "ready_selector": "#destination",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"destination\").textContent,method:postResult.method,contentType:postResult.contentType,origin:postResult.origin,fields:postResult.fields,fresh:typeof departingSecret===\"undefined\"})",
+      "expected": {
+        "title": "Warm native result",
+        "text": "Posted Ph\u00fac",
+        "method": "POST",
+        "contentType": "application/x-www-form-urlencoded",
+        "origin": true,
+        "fields": [
+          [
+            "name",
+            "Ph\u00fac"
+          ],
+          [
+            "tag",
+            "one"
+          ],
+          [
+            "tag",
+            "two"
+          ],
+          [
+            "send",
+            "yes"
+          ]
+        ],
+        "fresh": true
+      },
+      "scope_note": "Actual HTTP POST and new document through each engine native click/default action, same scalar form/UTF-8 URL encoding, repeated hidden names and submitter. Server captures method, Content-Type, Origin and ordered fields. No evaluator submission workaround; an engine that omits navigation/body/origin fails correctness and comparative gates."
+    },
+    {
+      "name": "fetch-post-preflight",
+      "fixture": "warm-fetch-post.html",
+      "title": "Warm Fetch POST",
+      "kind": "fetch-post",
+      "ready_selector": "[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,post:postMeta,trace})",
+      "expected": {
+        "title": "Warm Fetch POST",
+        "text": "Posted Ph\u00fac",
+        "post": {
+          "method": "POST",
+          "contentType": "application/json",
+          "origin": true,
+          "profile": "fetch-post",
+          "data": {
+            "name": "Ph\u00fac",
+            "count": 2
+          },
+          "methods": [
+            "OPTIONS",
+            "POST",
+            "POST"
+          ],
+          "status": 200,
+          "type": "cors",
+          "header": "verified",
+          "used": true
+        },
+        "trace": [
+          "click",
+          "post"
+        ]
+      },
+      "scope_note": "Actual cross-origin JSON POST through Request clone and original, with explicit custom header, server-captured OPTIONS/POST/POST (one cached preflight), Origin/body/header validation, filtered response and bodyUsed. Own second loopback origin. No evaluator transport fallback; unsupported Request or wrong preflight/caching/body/output disables comparisons. Observed pinned Obscura sends an extra OPTIONS for the second POST and omits bodyUsed; this exact-work/output profile is a capability diagnostic when those differences occur, not a performance win or a claim that browsers must always retain preflight cache."
+    },
+    {
+      "name": "module-graph-live-bindings",
+      "kind": "form",
+      "fixture": "warm-module.html",
+      "title": "Warm modules",
+      "input_value": "Ph\u00fac",
+      "initial_ready_selector": "#go[data-module-ready]",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,sharedRuns:globalThis.moduleSharedRuns})",
+      "expected": {
+        "title": "Warm modules",
+        "text": "Hello Ph\u00fac 1",
+        "value": "Ph\u00fac",
+        "sharedRuns": 1
+      },
+      "scope_note": "Actual four-resource static diamond module graph with live binding, semantic DOM and native fill/click. Readiness wait is common work. Correctness gate applies before any speed claim; no evaluator replacement for import/default action."
+    },
+    {
+      "name": "import-map-json-sri",
+      "kind": "form",
+      "fixture": "warm-mapped-json.html",
+      "title": "Warm mapped JSON",
+      "input_value": "Ph\u00fac",
+      "initial_ready_selector": "#go[data-module-ready]",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,marker:globalThis.mappedMarker})",
+      "expected": {
+        "title": "Warm mapped JSON",
+        "text": "Hello Ph\u00fac",
+        "value": "Ph\u00fac",
+        "marker": "mapped-json"
+      },
+      "scope_note": "Import map aliases + typed JSON module + SRI for three captured resources, fixed-width fresh URLs and no-store, native AI fill/click. Requires matching output and three actual HTTP files before comparison. Unsupported engine behavior is a capability diagnostic, not a speed win."
+    },
+    {
+      "name": "css-cascade-inline",
+      "kind": "form",
+      "fixture": "warm-style.html",
+      "title": "Warm CSS",
+      "input_value": "Ph\u00fac",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,color:getComputedStyle(document.getElementById(\"status\")).color,padding:getComputedStyle(document.getElementById(\"status\")).padding,margin:getComputedStyle(document.getElementById(\"status\")).marginTop})",
+      "expected": {
+        "title": "Warm CSS",
+        "text": "Hello Ph\u00fac",
+        "value": "Ph\u00fac",
+        "color": "rgb(0, 128, 0)",
+        "padding": "2px 4px",
+        "margin": "3px"
+      },
+      "scope_note": "Inline stylesheet cascade/custom properties + CSSOM mutation after actual native fill/click. Computed colors and explicit lengths only; not layout/paint. Both engines must return exact same output before any comparative metric."
+    },
+    {
+      "name": "external-css-import",
+      "kind": "form",
+      "fixture": "warm-external-style.html",
+      "title": "Warm external CSS",
+      "input_value": "Ph\u00fac",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,color:getComputedStyle(document.getElementById(\"status\")).color,padding:getComputedStyle(document.getElementById(\"status\")).padding,margin:getComputedStyle(document.getElementById(\"status\")).marginTop,custom:getComputedStyle(document.getElementById(\"status\")).getPropertyValue(\"--brand\")})",
+      "expected": {
+        "title": "Warm external CSS",
+        "text": "Hello Ph\u00fac",
+        "value": "Ph\u00fac",
+        "color": "rgb(0, 128, 0)",
+        "padding": "2px 4px",
+        "margin": "3px",
+        "custom": "#008000"
+      },
+      "scope_note": "Two actual HTTP CSS files including @import, fresh fixed-width URLs/no-store and captured file sets. Same native fill/click and eight RPCs. Exact computed color/length/custom property output and actual resource graph required; no layout/paint claim and no speed claim for a mismatching engine."
+    },
+    {
+      "name": "font-shorthand-cascade",
+      "kind": "form",
+      "fixture": "warm-font.html",
+      "title": "Warm fonts",
+      "input_value": "Ph\u00fac",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,style:getComputedStyle(document.getElementById(\"status\")).fontStyle,caps:getComputedStyle(document.getElementById(\"status\")).fontVariantCaps,weight:getComputedStyle(document.getElementById(\"status\")).fontWeight,stretch:getComputedStyle(document.getElementById(\"status\")).fontStretch,size:getComputedStyle(document.getElementById(\"status\")).fontSize,line:getComputedStyle(document.getElementById(\"status\")).lineHeight,family:getComputedStyle(document.getElementById(\"status\")).fontFamily,kerning:getComputedStyle(document.getElementById(\"status\")).fontKerning})",
+      "expected": {
+        "title": "Warm fonts",
+        "text": "Hello Ph\u00fac",
+        "value": "Ph\u00fac",
+        "style": "italic",
+        "caps": "small-caps",
+        "weight": "700",
+        "stretch": "75%",
+        "size": "20px",
+        "line": "30px",
+        "family": "serif",
+        "kerning": "auto"
+      },
+      "scope_note": "Actual native fill/click, inline CSS font shorthand/reset/cascade after class mutation. Matching computed CSS metadata required before comparison; no font IO, glyph metrics, layout or paint work implied."
+    },
+    {
+      "name": "normal-flow-geometry",
+      "kind": "form",
+      "fixture": "warm-geometry.html",
+      "title": "Warm geometry",
+      "input_value": "Rook",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify((()=>{const r=document.getElementById(\"target\").getBoundingClientRect();return {title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,rect:[r.x,r.y,r.width,r.height]}})())",
+      "expected": {
+        "title": "Warm geometry",
+        "text": "Hello Rook",
+        "value": "Rook",
+        "rect": [
+          70,
+          60,
+          260,
+          50
+        ]
+      },
+      "scope_note": "Actual normal-flow block/padding/auto-margin geometry after native fill/click/class mutation. Fixed 400px containing block and explicit control-group height make output independent of default viewport/fonts. Exact geometry/output required; mismatches disable every comparative metric. No glyph/raster/whole-page parity claim."
+    },
+    {
+      "name": "atomic-inline-geometry",
+      "kind": "form",
+      "fixture": "warm-atomic-geometry.html",
+      "title": "Warm atomic geometry",
+      "input_value": "Rook",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,rects:[\"a\",\"b\",\"stage\"].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [r.x,r.y,r.width,r.height]})})",
+      "expected": {
+        "title": "Warm atomic geometry",
+        "text": "Hello Rook",
+        "value": "Rook",
+        "rects": [
+          [
+            0,
+            58,
+            60,
+            20
+          ],
+          [
+            60,
+            48,
+            80,
+            30
+          ],
+          [
+            0,
+            48,
+            200,
+            30
+          ]
+        ]
+      },
+      "scope_note": "Actual normal-flow block/padding/auto-margin geometry after native fill/click/class mutation. Fixed 400px containing block and explicit control-group height make output independent of default viewport/fonts. Exact geometry/output required; mismatches disable every comparative metric. No glyph/raster/whole-page parity claim."
+    },
+    {
+      "name": "flex-geometry",
+      "kind": "form",
+      "fixture": "warm-flex-geometry.html",
+      "title": "Warm flex geometry",
+      "input_value": "Rook",
+      "ready_selector": "#status[data-done]",
+      "evaluate": "JSON.stringify({title:document.title,text:document.getElementById(\"status\").textContent,value:document.getElementById(\"name\").value,rects:[\"a\",\"b\",\"stage\"].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [r.x,r.y,r.width,r.height]})})",
+      "expected": {
+        "title": "Warm flex geometry",
+        "text": "Hello Rook",
+        "value": "Rook",
+        "rects": [
+          [
+            0,
+            48,
+            116,
+            20
+          ],
+          [
+            128,
+            48,
+            232,
+            30
+          ],
+          [
+            0,
+            48,
+            360,
+            30
+          ]
+        ]
+      },
+      "scope_note": "Actual normal-flow block/padding/auto-margin geometry after native fill/click/class mutation. Fixed 400px containing block and explicit control-group height make output independent of default viewport/fonts. Exact geometry/output required; mismatches disable every comparative metric. No glyph/raster/whole-page parity claim."
+    },
+    {
+      "name": "native-raster-decode",
+      "kind": "images",
+      "fixture": "warm-images.html",
+      "title": "Warm images",
+      "initial_evaluate": "JSON.stringify([document.getElementById(\"picture\").complete,document.getElementById(\"picture\").naturalWidth,document.getElementById(\"picture\").naturalHeight])",
+      "initial_expected": [
+        true,
+        40,
+        24
+      ],
+      "ready_selector": "[data-done]",
+      "evaluate": "JSON.stringify((()=>{const i=document.getElementById(\"picture\"),r=i.getBoundingClientRect();return {title:document.title,text:document.getElementById(\"status\").textContent,complete:i.complete,natural:[i.naturalWidth,i.naturalHeight],rect:[r.width,r.height],events:[trace.includes(\"click\"),trace.includes(\"load\"),trace.includes(\"decoded\")]}})())",
+      "expected": {
+        "title": "Warm images",
+        "text": "Image ready 24x40",
+        "complete": true,
+        "natural": [
+          24,
+          40
+        ],
+        "rect": [
+          48,
+          80
+        ],
+        "events": [
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  ]
+}

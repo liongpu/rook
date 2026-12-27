@@ -1,0 +1,80 @@
+{
+  "repository": "https://github.com/web-platform-tests/wpt.git",
+  "revision": "34606f66d07b707f636765459aa6a9cf2ec165c1",
+  "scope": "Complete unmodified inbody01/blocks/ruby/noscript01/tests2-through-tests9 tree sources. Original native and owned HTTP runners honor script metadata. No full WPT/HTML5/fragment/layout/production claim.",
+  "files": {
+    "crates/rook-dom/data/html5-inbody01.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/inbody01.dat",
+      "bytes": 836,
+      "sha256": "cb722f2853ec9613b71ea68e8bb26f474cc450b64612930591ab2656406222fe",
+      "git_blob_sha1": "10f6520f6fe0c64ac57ebee89bdbbbeac1a3849c"
+    },
+    "crates/rook-dom/data/html5-blocks.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/blocks.dat",
+      "bytes": 9688,
+      "sha256": "e3b7da1b57a4ec6991443dfc7ab3270f41d0f5959092a49be3e0edca0dae2104",
+      "git_blob_sha1": "a1a9c75218865eaad103a1cbb77263e566868ad2"
+    },
+    "crates/rook-dom/data/html5-ruby.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/ruby.dat",
+      "bytes": 4471,
+      "sha256": "5ae76ac4570d40e6648066798dd3ff729231bec98d3e010fdd67e0257f23a742",
+      "git_blob_sha1": "f4e5e4e48d72f3cd67a56766d898ea5b9f4ce338"
+    },
+    "crates/rook-dom/data/html5-noscript01.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/noscript01.dat",
+      "bytes": 4619,
+      "sha256": "e82449304a6371c14ed490384b6d814b7b1eeb1022dbc5caa2045fc8400655d7",
+      "git_blob_sha1": "ec3496ce92fee5878f3455025978c09624cf693a"
+    },
+    "crates/rook-dom/data/html5-tests2.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests2.dat",
+      "bytes": 13193,
+      "sha256": "9cf76b5f4890065c04fc82ae828379a55b85cbe76f584fb1ef23dcef0a77b86b",
+      "git_blob_sha1": "9232edde3091880495754475f98377a25c682639"
+    },
+    "crates/rook-dom/data/html5-tests3.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests3.dat",
+      "bytes": 4601,
+      "sha256": "c4b4d8e0ea3d978c49d1e6a985d427164858b71ec980153c4526ed0c398f43b9",
+      "git_blob_sha1": "c7583d99e8b698287e1a45042126485c42d3c174"
+    },
+    "crates/rook-dom/data/html5-tests4.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests4.dat",
+      "bytes": 1308,
+      "sha256": "792f9bb43b2b233a43b126d456550d17beb533ce0af4a4d24e34f09a68fd44e5",
+      "git_blob_sha1": "53770de9e6b5edaff0749b04c00640d555ba46bb"
+    },
+    "crates/rook-dom/data/html5-tests5.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests5.dat",
+      "bytes": 3160,
+      "sha256": "bf80b927082290541781844906abdcb72f091488f7a11e8b7d9ac00076dd4fce",
+      "git_blob_sha1": "1ef8cae421386e5d1faaae4a2be85c267aa8f9b8"
+    },
+    "crates/rook-dom/data/html5-tests6.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests6.dat",
+      "bytes": 11065,
+      "sha256": "be16c74d2a9862283262968439c95b9bfce6182ea61055a3c886c28d14f3e01a",
+      "git_blob_sha1": "8c36dd3d56c0573112e770f0dc7239fa957d1654"
+    },
+    "crates/rook-dom/data/html5-tests7.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests7.dat",
+      "bytes": 7339,
+      "sha256": "aeb9569589c809b1a563c0b163173e8cf980a6a4028cb7c210f19c181b56999a",
+      "git_blob_sha1": "aa7e16b408e2e68e0c94c998505980d7aa7b99e1"
+    },
+    "crates/rook-dom/data/html5-tests8.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests8.dat",
+      "bytes": 2664,
+      "sha256": "f3c8b1baece162e7e8c394540cdf9057266bb738bb0ad539a9d9b2f9d365f162",
+      "git_blob_sha1": "d532801e497da812cc7eb2ac89bdc9299829a33e"
+    },
+    "crates/rook-dom/data/html5-tests9.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/tests9.dat",
+      "bytes": 10391,
+      "sha256": "857820f088506a6d20ea6acefbf19c0a6c4de87a39b24988878066397516b36f",
+      "git_blob_sha1": "1456324ffc21f3c2c10c2e8aa7ada6b3a5edd62d"
+    }
+  },
+  "both_scripting_modes": true
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "name": "prepend-mixed-order",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const x=document.createElement(\"s\");x.textContent=\"X\";p.prepend(\"1\",x,\"2\");return p.textContent;",
+    "expected": "1X2ABC"
+  },
+  {
+    "name": "append-mixed-order",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");p.append(\"X\",null,undefined,42,true,1n);return p.textContent;",
+    "expected": "ABCXnullundefined42true1"
+  },
+  {
+    "name": "empty-strings-separate-text-nodes",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");q.append(\"\",\"A\",\"\");return [...q.childNodes].map(n=>[n.nodeType,n.textContent]);",
+    "expected": [
+      [
+        3,
+        ""
+      ],
+      [
+        3,
+        "A"
+      ],
+      [
+        3,
+        ""
+      ]
+    ]
+  },
+  {
+    "name": "duplicate-node-last-position",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");p.prepend(a,a,b,a);return [...p.children].map(n=>n.id);",
+    "expected": [
+      "b",
+      "a",
+      "c"
+    ]
+  },
+  {
+    "name": "fragment-twice-moves-contents-once",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const f=document.createDocumentFragment();f.append(a,b);p.prepend(f,f);return [p.textContent,f.childNodes.length,p.firstChild===a];",
+    "expected": [
+      "ABC",
+      0,
+      true
+    ]
+  },
+  {
+    "name": "self-before-single",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.before(b);return [...p.children].map(n=>n.id);",
+    "expected": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "name": "self-after-single",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.after(b);return [...p.children].map(n=>n.id);",
+    "expected": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "name": "before-viable-previous",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.before(a,b,a);return [...p.children].map(n=>n.id);",
+    "expected": [
+      "b",
+      "a",
+      "c"
+    ]
+  },
+  {
+    "name": "after-viable-next",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.after(c,b,c);return [...p.children].map(n=>n.id);",
+    "expected": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "name": "replaceWith-self-in-batch",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.replaceWith(b,c,\"!\");return [p.textContent,b.parentNode===p,c.parentNode===p];",
+    "expected": [
+      "ABC!",
+      true,
+      true
+    ]
+  },
+  {
+    "name": "replaceWith-self-single",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.replaceWith(b);return p.textContent;",
+    "expected": "ABC"
+  },
+  {
+    "name": "replaceWith-node-next-sibling",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.replaceWith(c);return [p.textContent,b.parentNode,c.parentNode===p];",
+    "expected": [
+      "AC",
+      null,
+      true
+    ]
+  },
+  {
+    "name": "replaceWith-empty-removes",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.replaceWith();return [p.textContent,b.parentNode];",
+    "expected": [
+      "AC",
+      null
+    ]
+  },
+  {
+    "name": "before-after-mixed",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.before(\"<X>\",a);b.after(c,\"&Y\");return p.textContent;",
+    "expected": "<X>ABC&Y"
+  },
+  {
+    "name": "replaceChildren-keeps-node-identity",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const saved=b;b.addEventListener(\"x\",()=>b.id=\"heard\");p.replaceChildren(c,\"X\",b);b.dispatchEvent(new Event(\"x\"));return [p.textContent,p.lastChild===saved,b.id,a.parentNode];",
+    "expected": [
+      "CXB",
+      true,
+      "heard",
+      null
+    ]
+  },
+  {
+    "name": "replaceChildren-clear",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");p.replaceChildren();return [p.childNodes.length,a.parentNode,b.parentNode,c.parentNode];",
+    "expected": [
+      0,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "replaceChildren-existing-only",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");p.replaceChildren(b);return [p.textContent,p.firstChild===b,b.parentNode===p];",
+    "expected": [
+      "B",
+      true,
+      true
+    ]
+  },
+  {
+    "name": "fragment-parent-methods",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const f=document.createDocumentFragment();f.prepend(a,\"X\");f.append(b);f.replaceChildren(b,a);q.append(f);return [q.textContent,f.childNodes.length,p.textContent];",
+    "expected": [
+      "BA",
+      0,
+      "C"
+    ]
+  },
+  {
+    "name": "detached-child-still-converts",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const x=document.createElement(\"x\");let calls=0;x.before({toString(){calls++;return \"A\"}});x.after(\"B\");x.replaceWith(\"C\");return [calls,x.parentNode,x.childNodes.length];",
+    "expected": [
+      1,
+      null,
+      0
+    ]
+  },
+  {
+    "name": "all-conversions-before-moves",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const trace=[];try{p.append(a,{toString(){trace.push(p.textContent);return \"X\"}},{toString(){trace.push(p.textContent);throw new Error(\"stop\")}})}catch{}return [trace,p.textContent,a.parentNode===p];",
+    "expected": [
+      [
+        "ABC",
+        "ABC"
+      ],
+      "ABC",
+      true
+    ]
+  },
+  {
+    "name": "conversion-reentrant-reparent-target",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");b.before({toString(){q.appendChild(b);return \"X\"}});return [p.textContent,q.textContent,b.parentNode===q];",
+    "expected": [
+      "AC",
+      "XB",
+      true
+    ]
+  },
+  {
+    "name": "symbol-conversion-rejects-before-move",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");let error;try{p.append(a,Symbol())}catch(e){error=e.name}return [error,p.textContent,a.parentNode===p];",
+    "expected": [
+      "TypeError",
+      "ABC",
+      true
+    ]
+  },
+  {
+    "name": "hierarchy-failure-staging-side-effects",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");let error;try{p.append(a,document,b)}catch(e){error=[e.name,e.code]}return [error,p.textContent,a.parentNode?.nodeType??null,a.parentNode?.textContent??null,b.parentNode===p];",
+    "expected": [
+      [
+        "HierarchyRequestError",
+        3
+      ],
+      "BC",
+      11,
+      "A",
+      true
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        [
+          "HierarchyRequestError",
+          3
+        ],
+        "C",
+        null,
+        null,
+        false
+      ]
+    },
+    "reference_note": "Chrome 159 uses virtual fragment conversion; observed error side effects differ from current DOM Standard. See Chromium node.cc and whatwg/dom#1313. Rook keeps standard expected output."
+  },
+  {
+    "name": "invalid-final-document-retains-conversion",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");let error;try{document.append(a,b)}catch(e){error=e.name}return [error,p.textContent,a.parentNode===b.parentNode,a.parentNode?.nodeType??null,a.parentNode?.textContent??null];",
+    "expected": [
+      "HierarchyRequestError",
+      "C",
+      true,
+      11,
+      "AB"
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        "HierarchyRequestError",
+        "C",
+        true,
+        null,
+        null
+      ]
+    },
+    "reference_note": "Chrome 159 uses virtual fragment conversion; observed error side effects differ from current DOM Standard. See Chromium node.cc and whatwg/dom#1313. Rook keeps standard expected output."
+  },
+  {
+    "name": "single-node-hierarchy-does-not-detach",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");let error;try{a.append(p)}catch(e){error=e.name}return [error,p.textContent,p.parentNode===document.body,a.parentNode===p];",
+    "expected": [
+      "HierarchyRequestError",
+      "ABC",
+      true,
+      true
+    ]
+  },
+  {
+    "name": "self-parent-batch-retains-staging",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");let error;try{p.prepend(a,p)}catch(e){error=e.name}return [error,p.parentNode?.nodeType??null,a.parentNode===p.parentNode,p.textContent,p.parentNode?.firstChild===a];",
+    "expected": [
+      "HierarchyRequestError",
+      11,
+      true,
+      "BC",
+      true
+    ],
+    "expected_by_engine": {
+      "chrome": [
+        "HierarchyRequestError",
+        null,
+        true,
+        "BC",
+        false
+      ]
+    },
+    "reference_note": "Chrome 159 uses virtual fragment conversion; observed error side effects differ from current DOM Standard. See Chromium node.cc and whatwg/dom#1313. Rook keeps standard expected output."
+  },
+  {
+    "name": "replaceChild-required-and-return",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const ret=p.replaceChild(c,b);return [ret===b,p.textContent,b.parentNode,p.lastChild===c];",
+    "expected": [
+      true,
+      "AC",
+      null,
+      true
+    ]
+  },
+  {
+    "name": "replaceChild-self",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");return [p.replaceChild(b,b)===b,p.textContent];",
+    "expected": [
+      true,
+      "ABC"
+    ]
+  },
+  {
+    "name": "replaceChild-existing-earlier-sibling",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");p.replaceChild(a,b);return p.textContent;",
+    "expected": "AC"
+  },
+  {
+    "name": "replaceChild-fragment",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const f=document.createDocumentFragment();f.append(c,\"X\",a);p.replaceChild(f,b);return [p.textContent,b.parentNode,f.childNodes.length];",
+    "expected": [
+      "CXA",
+      null,
+      0
+    ]
+  },
+  {
+    "name": "replaceChild-failure-atomic",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const f=document.createDocumentFragment();f.append(a,b);let error;try{a.replaceChild(f,c)}catch(e){error=e.name}return [error,p.textContent,f.childNodes.length,a.parentNode===f];",
+    "expected": [
+      "HierarchyRequestError",
+      "C",
+      2,
+      true
+    ]
+  },
+  {
+    "name": "replaceChild-notfound",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");let error;try{p.replaceChild(a,q)}catch(e){error=e.name}return [error,p.textContent,a.parentNode===p];",
+    "expected": [
+      "NotFoundError",
+      "ABC",
+      true
+    ]
+  },
+  {
+    "name": "replaceChild-text-parent-error-priority",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const t=document.createTextNode(\"x\");let error;try{t.replaceChild(a,q)}catch(e){error=e.name}return [error,p.textContent];",
+    "expected": [
+      "HierarchyRequestError",
+      "ABC"
+    ]
+  },
+  {
+    "name": "document-root-replace",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const old=document.documentElement,newRoot=document.createElement(\"html\");const ret=document.replaceChild(newRoot,old);return [ret===old,document.documentElement===newRoot,old.parentNode];",
+    "expected": [
+      true,
+      true,
+      null
+    ]
+  },
+  {
+    "name": "document-replaceChildren-valid-root",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const old=document.documentElement,root=document.createElement(\"html\");try{document.replaceChildren(root)}catch(e){return {error:e.name,oldKept:document.documentElement===old}}return {root:document.documentElement===root,count:document.children.length};",
+    "expected": {
+      "root": true,
+      "count": 1
+    },
+    "expected_by_engine": {
+      "chrome": {
+        "error": "HierarchyRequestError",
+        "oldKept": true
+      }
+    },
+    "reference_note": "DOM Standard excludes removed children from document replaceChildren validity; Chrome 159 still rejects this case. See whatwg/dom#1045 and WPT commit e3cad70090774540f1e8ee0137b3d1310a86dd8b."
+  },
+  {
+    "name": "document-replaceChildren-invalid-text",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const root=document.documentElement;let error;try{document.replaceChildren(\"bad\")}catch(e){error=e.name}return [error,document.documentElement===root];",
+    "expected": [
+      "HierarchyRequestError",
+      true
+    ]
+  },
+  {
+    "name": "document-replaceChildren-clear",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");document.replaceChildren();return [document.documentElement,document.childNodes.length];",
+    "expected": [
+      null,
+      0
+    ]
+  },
+  {
+    "name": "template-normal-children-not-content",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const x=document.createElement(\"template\");x.innerHTML=\"<b>Inert</b>\";x.prepend(\"Live\");q.append(x);return [x.childNodes.length,x.textContent,x.content.textContent,x.innerHTML];",
+    "expected": [
+      1,
+      "Live",
+      "Inert",
+      "<b>Inert</b>"
+    ]
+  },
+  {
+    "name": "template-host-cycle",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const x=document.createElement(\"template\");let error;try{x.content.append(x)}catch(e){error=e.name}return [error,x.parentNode,x.content.childNodes.length];",
+    "expected": [
+      "HierarchyRequestError",
+      null,
+      0
+    ]
+  },
+  {
+    "name": "text-comment-childnode",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const text=new Text(\"Hello\"),comment=new Comment(\"Note\");q.append(text,comment);text.before(\"A\");comment.after(\"B\");comment.replaceWith(\"C\");return [q.textContent,text instanceof Text,text instanceof CharacterData,comment instanceof Comment,comment.data];",
+    "expected": [
+      "AHelloCB",
+      true,
+      true,
+      true,
+      "Note"
+    ]
+  },
+  {
+    "name": "parsed-characterdata-wrapper",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const x=document.createElement(\"div\");x.innerHTML=\"Text<!--Note-->\";return [x.firstChild instanceof Text,x.lastChild instanceof Comment,x.lastChild instanceof CharacterData,x.firstChild.data,x.lastChild.data];",
+    "expected": [
+      true,
+      true,
+      true,
+      "Text",
+      "Note"
+    ]
+  },
+  {
+    "name": "characterdata-data-update",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const text=new Text(\"\ud83c\udf0a\");q.append(text);text.data=\"A\ud83c\udf0aB\";return [text.length,text.data,q.textContent];",
+    "expected": [
+      4,
+      "A\ud83c\udf0aB",
+      "A\ud83c\udf0aB"
+    ]
+  },
+  {
+    "name": "constructors-and-required-args",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const funcs=[()=>new CharacterData(),()=>document.createTextNode(),()=>document.createComment(),()=>new Text(Symbol()),()=>p.replaceChild(a)];return funcs.map(f=>{try{f();return false}catch(e){return e instanceof TypeError}});",
+    "expected": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "method-exposure",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const t=document.createTextNode(\"x\"),f=document.createDocumentFragment();return [typeof Node.prototype.append,typeof Node.prototype.remove,typeof t.append,typeof document.before,typeof f.remove,typeof t.before,typeof p.prepend];",
+    "expected": [
+      "undefined",
+      "undefined",
+      "undefined",
+      "undefined",
+      "undefined",
+      "function",
+      "function"
+    ]
+  },
+  {
+    "name": "mixin-brands",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const funcs=[()=>Element.prototype.append.call(document,\"x\"),()=>Document.prototype.prepend.call(p,\"x\"),()=>DocumentFragment.prototype.replaceChildren.call(p),()=>Element.prototype.before.call(new Text(),\"x\"),()=>CharacterData.prototype.after.call(p,\"x\")];return funcs.map(f=>{try{f();return false}catch(e){return e instanceof TypeError}});",
+    "expected": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "method-descriptors-unscopables",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const d=Object.getOwnPropertyDescriptor(Element.prototype,\"prepend\"),u=Element.prototype[Symbol.unscopables];return [d.enumerable,d.configurable,d.writable,d.value.length,d.value.name,u.prepend,u.append,u.before,u.replaceChildren,Object.getPrototypeOf(u)===null];",
+    "expected": [
+      true,
+      true,
+      true,
+      0,
+      "prepend",
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "name": "native-targets-ignore-page-overrides",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");p.appendChild=()=>{throw Error(\"fake\")};document.createTextNode=()=>{throw Error(\"fake\")};Object.defineProperty(b,\"parentNode\",{get(){throw Error(\"fake\")}});p.prepend(b,\"X\");return [p.textContent,p.firstChild===b];",
+    "expected": [
+      "BXAC",
+      true
+    ]
+  },
+  {
+    "name": "private-encoding-ignores-prototype-toJSON",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");Array.prototype.toJSON=()=>[{node:0}];Object.prototype.toJSON=()=>({node:0});JSON.stringify=()=>\"forged\";p.prepend(\"X\");return p.textContent;",
+    "expected": "XABC"
+  },
+  {
+    "name": "fake-node-not-accepted-as-native-id",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const fake=Object.create(Node.prototype);fake.toString=()=>\"Text\";p.prepend(fake);return p.textContent;",
+    "expected": "TextABC"
+  },
+  {
+    "name": "bulk-insert-visible-before-script",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");const s=document.createElement(\"script\"),later=document.createElement(\"span\");later.id=\"later\";s.textContent=\"globalThis.bulkSawLater=!!document.getElementById(\\\"later\\\")\";p.prepend(s,later);return bulkSawLater;",
+    "expected": true
+  },
+  {
+    "name": "bulk-inline-script-order",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");globalThis.bulkTrace=[];const first=document.createElement(\"script\"),second=document.createElement(\"script\");first.textContent=\"bulkTrace.push(\\\"first\\\")\";second.textContent=\"bulkTrace.push(\\\"second\\\")\";q.append(first,second);return bulkTrace;",
+    "expected": [
+      "first",
+      "second"
+    ]
+  },
+  {
+    "name": "script-removed-before-postconnection-step",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");globalThis.bulkTrace=[];const first=document.createElement(\"script\"),second=document.createElement(\"script\");second.id=\"second\";first.textContent=\"bulkTrace.push(\\\"first\\\");document.getElementById(\\\"second\\\").remove()\";second.textContent=\"bulkTrace.push(\\\"second\\\")\";q.append(first,second);return bulkTrace;",
+    "expected": [
+      "first"
+    ]
+  },
+  {
+    "name": "inert-script-remains-inert",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");q.innerHTML=\"<script>globalThis.bulkBad=1</script>\";const s=q.firstChild;p.prepend(s);p.replaceChildren(s);return typeof bulkBad;",
+    "expected": "undefined"
+  },
+  {
+    "name": "script-text-batch-preparation",
+    "html": "<div id=p><i id=a>A</i><b id=b>B</b><u id=c>C</u></div><div id=q></div>",
+    "source": "const p=document.getElementById(\"p\"),q=document.getElementById(\"q\"),a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),c=document.getElementById(\"c\");globalThis.bulkTrace=[];const s=document.createElement(\"script\");q.append(s);s.append(\"bulkTrace.push(1);\",\"bulkTrace.push(2)\");return bulkTrace;",
+    "expected": [
+      1,
+      2
+    ]
+  },
+  {
+    "name": "document-reinsert-existing-root-validity",
+    "html": "<p>Root</p>",
+    "source": "const root=document.documentElement;let error=null;try{document.appendChild(root)}catch(e){error=e.name}return {error,same:document.documentElement===root};",
+    "expected": {
+      "error": "HierarchyRequestError",
+      "same": true
+    }
+  }
+]
