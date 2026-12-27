@@ -19,20 +19,20 @@ jobs:
         run: cargo fmt --all --check
       - name: Run pinned offline source verifiers
         run: |
-          python3 scripts/verify_html_tree.py --check
+          python3 scripts/verify_html_tree_tests.py --check
           python3 scripts/verify_psl.py --check
           python3 scripts/verify_reqwest.py --check
           python3 scripts/verify_url.py --check
-          python3 scripts/verify_process_resources.py --check
+          python3 scripts/verify_process_usage.py --check
           python3 scripts/verify_wake_channel.py --check
           python3 scripts/verify_fonts.py --check
-          python3 scripts/verify_svg_text.py --check
+          python3 scripts/verify_layout.py --check
           python3 scripts/verify_images.py --check
-          python3 scripts/verify_encodings.py --check
-          python3 scripts/verify_lodash.py --check
+          python3 scripts/verify_encoding.py --check
+          python3 scripts/verify_script_fixtures.py --check
           python3 scripts/verify_raster.py --check
-          python3 scripts/verify_entities.py --check
-          python3 scripts/verify_unicode_editing.py --check
+          python3 scripts/generate_entities.py --check
+          python3 scripts/generate_unicode_editing.py --check
       - name: Verify SVG assets are well-formed XML
         run: |
           python3 -c '
