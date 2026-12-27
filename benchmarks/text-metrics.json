@@ -1,0 +1,436 @@
+[
+  {
+    "name": "empty",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": ""
+  },
+  {
+    "name": "latin",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Hello Rook"
+  },
+  {
+    "name": "proportional-wide",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "WWW"
+  },
+  {
+    "name": "proportional-thin",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "iii"
+  },
+  {
+    "name": "kerning",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "AVATAR To Wa"
+  },
+  {
+    "name": "ligatures",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "office ffi ffl fi fl"
+  },
+  {
+    "name": "Vietnamese-NFC",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Tiếng Việt rất đẹp"
+  },
+  {
+    "name": "Vietnamese-NFD",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Tiếng Việt"
+  },
+  {
+    "name": "combining",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "ạ́ ë́"
+  },
+  {
+    "name": "Greek",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Ελληνικά"
+  },
+  {
+    "name": "Cyrillic",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Привет мир"
+  },
+  {
+    "name": "whitespace",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "a\tb\nc\rd\fe"
+  },
+  {
+    "name": "spaces",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "  Hello  "
+  },
+  {
+    "name": "punctuation",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "(Hello), <Rook>!"
+  },
+  {
+    "name": "bold",
+    "font": "bold 20px \"Noto Sans\"",
+    "text": "AV office Tiếng Việt"
+  },
+  {
+    "name": "italic",
+    "font": "italic 20px \"Noto Sans\"",
+    "text": "fjy AV office"
+  },
+  {
+    "name": "bold-italic",
+    "font": "italic bold 20px \"Noto Sans\"",
+    "text": "fjy AV office"
+  },
+  {
+    "name": "fractional-size",
+    "font": "17.25px \"Noto Sans\"",
+    "text": "Tiếng Việt AV office"
+  },
+  {
+    "name": "small-size",
+    "font": "10px \"Noto Sans\"",
+    "text": "AV office"
+  },
+  {
+    "name": "large-size",
+    "font": "128px \"Noto Sans\"",
+    "text": "AV office"
+  },
+  {
+    "name": "no-kerning",
+    "font": "20px \"Noto Sans\"",
+    "text": "AVATAR To Wa",
+    "kerning": "none"
+  },
+  {
+    "name": "Arabic-RTL",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "سلام عليكم",
+    "direction": "rtl"
+  },
+  {
+    "name": "Arabic-LTR",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "سلام عليكم",
+    "direction": "ltr"
+  },
+  {
+    "name": "mixed-bidi",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Hello سلام 123!",
+    "direction": "ltr"
+  },
+  {
+    "name": "mixed-bidi-RTL",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Hello سلام 123!",
+    "direction": "rtl"
+  },
+  {
+    "name": "align-start-ltr",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "start",
+    "direction": "ltr"
+  },
+  {
+    "name": "align-start-rtl",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "start",
+    "direction": "rtl"
+  },
+  {
+    "name": "align-end-ltr",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "end",
+    "direction": "ltr"
+  },
+  {
+    "name": "align-end-rtl",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "end",
+    "direction": "rtl"
+  },
+  {
+    "name": "align-left-ltr",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "left",
+    "direction": "ltr"
+  },
+  {
+    "name": "align-left-rtl",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "left",
+    "direction": "rtl"
+  },
+  {
+    "name": "align-right-ltr",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "right",
+    "direction": "ltr"
+  },
+  {
+    "name": "align-right-rtl",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "right",
+    "direction": "rtl"
+  },
+  {
+    "name": "align-center-ltr",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "center",
+    "direction": "ltr"
+  },
+  {
+    "name": "align-center-rtl",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hello",
+    "align": "center",
+    "direction": "rtl"
+  },
+  {
+    "name": "inherited-RTL",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "inherit",
+    "inherited_direction": "rtl",
+    "align": "start"
+  },
+  {
+    "name": "baseline-top-20",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "top"
+  },
+  {
+    "name": "baseline-hanging-20",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "hanging"
+  },
+  {
+    "name": "baseline-middle-20",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "middle"
+  },
+  {
+    "name": "baseline-ideographic-20",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "ideographic"
+  },
+  {
+    "name": "baseline-bottom-20",
+    "font": "20px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "bottom"
+  },
+  {
+    "name": "baseline-top-17.25",
+    "font": "17.25px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "top"
+  },
+  {
+    "name": "baseline-hanging-17.25",
+    "font": "17.25px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "hanging"
+  },
+  {
+    "name": "baseline-middle-17.25",
+    "font": "17.25px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "middle"
+  },
+  {
+    "name": "baseline-ideographic-17.25",
+    "font": "17.25px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "ideographic"
+  },
+  {
+    "name": "baseline-bottom-17.25",
+    "font": "17.25px \"Noto Sans\"",
+    "text": "Hg",
+    "baseline": "bottom"
+  },
+  {
+    "name": "Arabic-brackets",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "(سلام) 123"
+  },
+  {
+    "name": "bidi-isolates",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "Hello ⁧سلام 123⁩ !"
+  },
+  {
+    "name": "Arabic-marks",
+    "font": "20px \"Noto Sans\", \"Noto Sans Arabic\"",
+    "text": "السَّلَامُ عَلَيْكُمْ"
+  },
+  {
+    "name": "auto-kerning-10",
+    "font": "10px \"Noto Sans\"",
+    "text": "AVATAR To Wa",
+    "kerning": "auto"
+  },
+  {
+    "name": "auto-kerning-20",
+    "font": "20px \"Noto Sans\"",
+    "text": "AVATAR To Wa",
+    "kerning": "auto"
+  },
+  {
+    "name": "numeric-normal",
+    "font": "400 20px \"Noto Sans\"",
+    "text": "Hello"
+  },
+  {
+    "name": "numeric-bold",
+    "font": "700 20px \"Noto Sans\"",
+    "text": "Hello"
+  },
+  {
+    "name": "relative-em",
+    "font": "1.25em \"Noto Sans\"",
+    "text": "Hello"
+  },
+  {
+    "name": "relative-rem",
+    "font": "1.25rem \"Noto Sans\"",
+    "text": "Hello"
+  },
+  {
+    "name": "empty-baseline-top",
+    "font": "20px \"Noto Sans\"",
+    "text": "",
+    "baseline": "top"
+  },
+  {
+    "name": "empty-baseline-hanging",
+    "font": "20px \"Noto Sans\"",
+    "text": "",
+    "baseline": "hanging"
+  },
+  {
+    "name": "empty-baseline-middle",
+    "font": "20px \"Noto Sans\"",
+    "text": "",
+    "baseline": "middle"
+  },
+  {
+    "name": "empty-baseline-ideographic",
+    "font": "20px \"Noto Sans\"",
+    "text": "",
+    "baseline": "ideographic"
+  },
+  {
+    "name": "empty-baseline-bottom",
+    "font": "20px \"Noto Sans\"",
+    "text": "",
+    "baseline": "bottom"
+  },
+  {
+    "name": "space-baseline-top",
+    "font": "20px \"Noto Sans\"",
+    "text": "   ",
+    "baseline": "top"
+  },
+  {
+    "name": "space-baseline-hanging",
+    "font": "20px \"Noto Sans\"",
+    "text": "   ",
+    "baseline": "hanging"
+  },
+  {
+    "name": "space-baseline-middle",
+    "font": "20px \"Noto Sans\"",
+    "text": "   ",
+    "baseline": "middle"
+  },
+  {
+    "name": "space-baseline-ideographic",
+    "font": "20px \"Noto Sans\"",
+    "text": "   ",
+    "baseline": "ideographic"
+  },
+  {
+    "name": "space-baseline-bottom",
+    "font": "20px \"Noto Sans\"",
+    "text": "   ",
+    "baseline": "bottom"
+  },
+  {
+    "name": "primary-Arabic-baseline-alphabetic",
+    "font": "20px \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl",
+    "baseline": "alphabetic"
+  },
+  {
+    "name": "primary-Arabic-baseline-top",
+    "font": "20px \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl",
+    "baseline": "top"
+  },
+  {
+    "name": "primary-Arabic-baseline-hanging",
+    "font": "20px \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl",
+    "baseline": "hanging"
+  },
+  {
+    "name": "primary-Arabic-baseline-middle",
+    "font": "20px \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl",
+    "baseline": "middle"
+  },
+  {
+    "name": "primary-Arabic-baseline-ideographic",
+    "font": "20px \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl",
+    "baseline": "ideographic"
+  },
+  {
+    "name": "primary-Arabic-baseline-bottom",
+    "font": "20px \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl",
+    "baseline": "bottom"
+  },
+  {
+    "name": "first-known-Arabic-family",
+    "font": "20px \"Not Installed\", \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl"
+  },
+  {
+    "name": "quoted-comma-family-before-Arabic",
+    "font": "20px \"Unknown, Face\", \"Noto Sans Arabic\"",
+    "text": "سلام",
+    "direction": "rtl"
+  },
+  {
+    "name": "line-height-ignored-by-canvas",
+    "font": "20px/2 \"Noto Sans\"",
+    "text": "Hello"
+  }
+]

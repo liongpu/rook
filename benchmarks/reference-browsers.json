@@ -1,0 +1,58 @@
+{
+  "scope": "Installed reference browser critical code/data pins, not shipped components or full signed-bundle/release attestation. Fresh-profile headless automation only; default engine sandboxes remain requested.",
+  "chrome": {
+    "version": "Google Chrome 159.0.8154.108",
+    "files": {
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome": {
+        "bytes": 349152,
+        "sha256": "af19de78c78f4b894f6588390d6a808f6c98966d95e74fceaf487f47ba6fb933"
+      },
+      "/Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/Current/Google Chrome Framework": {
+        "bytes": 539975200,
+        "sha256": "4dec4f52e6ae6dcdc0327e7ee2c1a18af3a6025ee897fd80d7cee9a31572b121"
+      }
+    }
+  },
+  "firefox": {
+    "version": "162.0.1",
+    "build_id": "20261214154921",
+    "source_repository": "https://hg.mozilla.org/releases/mozilla-release",
+    "source_revision": "fdd738b6e67272b321ff9d63b5fe032badd32d90",
+    "files": {
+      "/Applications/Firefox.app/Contents/MacOS/firefox": {
+        "bytes": 174848,
+        "sha256": "282bffed6888638ea57614627950c29f8ce26b296351ba0abc8dc77d97158182"
+      },
+      "/Applications/Firefox.app/Contents/MacOS/XUL": {
+        "bytes": 358755952,
+        "sha256": "3808dc24aed87c35d8c3896d53f0804d6ada3f9c927ca601da2934c501b29306"
+      },
+      "/Applications/Firefox.app/Contents/Resources/omni.ja": {
+        "bytes": 49962595,
+        "sha256": "dc5c2315b352c6b2c132aff12bddb95f1b5d1fc87fa11aee6ffcda145a295865"
+      },
+      "/Applications/Firefox.app/Contents/Resources/browser/omni.ja": {
+        "bytes": 56998566,
+        "sha256": "104636e924634d5834b18d3ec5c5296771cbf224dddd8a76f1b13ab5581d056c"
+      },
+      "/Applications/Firefox.app/Contents/Resources/application.ini": {
+        "bytes": 899,
+        "sha256": "2dc1c106c773ca9f8d1cf97b9722344c8841ea71bac67254818f7f6e3b371328"
+      },
+      "/Applications/Firefox.app/Contents/Resources/platform.ini": {
+        "bytes": 167,
+        "sha256": "13523bac679926a24905801449bff62120eda64cc4fda5cb81dd570da033c4b2"
+      }
+    }
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1,
+    "color_scheme": "light"
+  },
+  "references": [
+    "https://developer.mozilla.org/en-US/docs/Web/WebDriver/How_to/Create_BiDi_connection",
+    "https://www.w3.org/TR/webdriver-bidi/"
+  ]
+}

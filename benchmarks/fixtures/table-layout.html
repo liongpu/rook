@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Tables and native point controls</title>
+<style>
+body { margin: 0; font: 0/0 sans-serif; background-color: white; }
+#fixed { width: 240px; table-layout: fixed; border-spacing: 5px 4px; border: 2px solid black; }
+#fixed caption { height: 12px; }
+#fixed td { height: 20px; padding: 0; }
+#fixed-first-column { width: 45px; }
+#first-line { width: 70px; }
+#auto-host { width: 200px; }
+#automatic td { height: 10px; }
+.sample { display: inline-block; height: 8px; }
+#port { width: 180px; height: 70px; overflow: auto; scrollbar-width: none; border: 3px solid red; padding: 3px; }
+#gap { height: 115px; }
+#tail { height: 160px; }
+#watched { table-layout: fixed; width: 140px; border-spacing: 0; }
+#watched td { height: 24px; padding: 0; }
+#target { background-color: blue; }
+#go { display: block; width: 35px; height: 18px; padding: 0; margin: 0; border: 0; appearance: none; font: inherit; background-color: green; }
+</style>
+<table id="fixed">
+  <caption id="caption">Fixed columns</caption>
+  <colgroup><col id="fixed-first-column"><col span="2"></colgroup>
+  <tbody id="fixed-group">
+    <tr id="first-row"><td id="tall" rowspan="2"></td><td id="first-line"></td><td id="remaining"></td></tr>
+    <tr id="second-row"><td id="wide" colspan="2"></td></tr>
+  </tbody>
+</table>
+<div id="auto-host" style="width:200px">
+  <table id="automatic" cellspacing="4" cellpadding="0">
+    <tfoot id="footer"><tr><td id="auto-wide" colspan="2"><i class="sample" style="width:90px"></i></td></tr></tfoot>
+    <tbody id="auto-body"><tr><td id="auto-a" width="30"><i class="sample" style="width:20px"></i></td><td id="auto-b"><i class="sample" style="width:60px"></i></td></tr></tbody>
+  </table>
+</div>
+<div id="port">
+  <div id="gap"></div>
+  <table id="watched"><tbody><tr><td id="target"><button id="go">Advance</button></td><td></td></tr></tbody></table>
+  <div id="tail"></div>
+</div>
+<script>
+const port = document.getElementById("port");
+const target = document.getElementById("target");
+globalThis.entries = [];
+new IntersectionObserver(([entry]) => {
+  entries.push([entry.isIntersecting, entry.rootBounds.height, entry.boundingClientRect.height]);
+  port.dataset.state = entry.isIntersecting ? "visible" : "outside";
+}, {root: port}).observe(target);
+document.getElementById("go").addEventListener("click", event => {
+  document.documentElement.dataset.action = event.target.id;
+});
+</script>

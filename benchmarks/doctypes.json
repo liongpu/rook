@@ -1,0 +1,770 @@
+[
+  {
+    "name": "modern",
+    "html": "<!doctype html>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "case-fold-name",
+    "html": "<!DoCtYpE HtMl>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "no-space-name",
+    "html": "<!doctypehtml>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "empty-name",
+    "html": "<!doctype>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"\",\"\",\"\"]"
+  },
+  {
+    "name": "wrong-name",
+    "html": "<!doctype potato>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"potato\",\"\",\"\"]"
+  },
+  {
+    "name": "missing-doctype",
+    "html": "<p>Hello</p>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",null,null,null]"
+  },
+  {
+    "name": "empty-document",
+    "html": "",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",null,null,null]"
+  },
+  {
+    "name": "only-whitespace",
+    "html": " \t\r\n",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",null,null,null]"
+  },
+  {
+    "name": "comment-before-doctype",
+    "html": "<!--a--><!doctype html>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "initial-non-ascii-whitespace",
+    "html": " <!doctype html>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",null,null,null]"
+  },
+  {
+    "name": "initial-leading-text",
+    "html": "x<!doctype html>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",null,null,null]"
+  },
+  {
+    "name": "doctype-after-html",
+    "html": "<html><!doctype html>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",null,null,null]"
+  },
+  {
+    "name": "ignore-second-doctype",
+    "html": "<!doctype html><!doctype potato>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "bom-and-preprocess",
+    "html": "﻿\r\n<!doctype html>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "quirks-exact-public",
+    "html": "<!doctype html PUBLIC \"HTML\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"HTML\",\"\"]"
+  },
+  {
+    "name": "ibm-system",
+    "html": "<!doctype html SYSTEM \"HTTP://WWW.IBM.COM/DATA/DTD/V11/IBMXHTML1-TRANSITIONAL.DTD\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"\",\"HTTP://WWW.IBM.COM/DATA/DTD/V11/IBMXHTML1-TRANSITIONAL.DTD\"]"
+  },
+  {
+    "name": "legacy-compat",
+    "html": "<!doctype html SYSTEM \"about:legacy-compat\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"about:legacy-compat\"]"
+  },
+  {
+    "name": "unknown-system-is-inert",
+    "html": "<!doctype html SYSTEM \"http://127.0.0.1/private.dtd\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"http://127.0.0.1/private.dtd\"]"
+  },
+  {
+    "name": "public-no-entity-decode",
+    "html": "<!doctype html PUBLIC \"a&amp;b\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"a&amp;b\",\"\"]"
+  },
+  {
+    "name": "null-and-ascii-fold-name",
+    "html": "<!doctype H\u0000É SYSTEM \"a\r\nb\u0000\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"h�É\",\"\",\"a\\nb�\"]"
+  },
+  {
+    "name": "html4-trans-0",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"-//W3C//DTD HTML 4.01 Transitional//EN\",\"\"]"
+  },
+  {
+    "name": "html4-trans-3",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"-//W3C//DTD HTML 4.01 Transitional//EN\",\"\"]"
+  },
+  {
+    "name": "html4-trans-4",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"x\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"-//W3C//DTD HTML 4.01 Transitional//EN\",\"x\"]"
+  },
+  {
+    "name": "html4-frame-0",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.01 Frameset//EN\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"-//W3C//DTD HTML 4.01 Frameset//EN\",\"\"]"
+  },
+  {
+    "name": "html4-frame-3",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.01 Frameset//EN\" \"\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"-//W3C//DTD HTML 4.01 Frameset//EN\",\"\"]"
+  },
+  {
+    "name": "html4-frame-4",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.01 Frameset//EN\" \"x\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"-//W3C//DTD HTML 4.01 Frameset//EN\",\"x\"]"
+  },
+  {
+    "name": "xhtml-trans",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"-//W3C//DTD XHTML 1.0 Transitional//EN\",\"\"]"
+  },
+  {
+    "name": "xhtml-frame",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD XHTML 1.0 Frameset//EN\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"-//W3C//DTD XHTML 1.0 Frameset//EN\",\"\"]"
+  },
+  {
+    "name": "html-strict",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.01//EN\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"-//W3C//DTD HTML 4.01//EN\",\"\"]"
+  },
+  {
+    "name": "name-eof",
+    "html": "<!doctype html",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "public-eof",
+    "html": "<!doctype html PUBLIC \"x\"",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"x\",\"\"]"
+  },
+  {
+    "name": "system-eof",
+    "html": "<!doctype html SYSTEM \"x\"",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"\",\"x\"]"
+  },
+  {
+    "name": "garbage-after-system-eof",
+    "html": "<!doctype html SYSTEM \"x\" garbage",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"x\"]"
+  },
+  {
+    "name": "garbage-after-system-close",
+    "html": "<!doctype html SYSTEM \"x\" garbage>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"\",\"x\"]"
+  },
+  {
+    "name": "bogus-name",
+    "html": "<!doctype html x>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"\",\"\"]"
+  },
+  {
+    "name": "public-immediate-quote",
+    "html": "<!doctype html PUBLIC'x''y'>",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"CSS1Compat\",\"html\",\"x\",\"y\"]"
+  },
+  {
+    "name": "abrupt-public",
+    "html": "<!doctype html PUBLIC \"a>b\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"a\",\"\"]"
+  },
+  {
+    "name": "abrupt-system",
+    "html": "<!doctype html SYSTEM \"a>b\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype?document.doctype.name:null,document.doctype?document.doctype.publicId:null,document.doctype?document.doctype.systemId:null])",
+    "expected": "[\"BackCompat\",\"html\",\"\",\"a\"]"
+  },
+  {
+    "name": "doctype-child-order",
+    "html": " <!--a--><!doctype html><!--b--><html><!--c--><head></head><body>x</body>",
+    "expression": "JSON.stringify([Array.from(document.childNodes,n=>n.nodeType+\":\"+n.nodeName),Array.from(document.documentElement.childNodes,n=>n.nodeType+\":\"+n.nodeName),document.body.textContent])",
+    "expected": "[[\"8:#comment\",\"10:html\",\"8:#comment\",\"1:HTML\"],[\"8:#comment\",\"1:HEAD\",\"1:BODY\"],\"x\"]"
+  },
+  {
+    "name": "doctype-node-interface",
+    "html": "<!doctype html PUBLIC \"P\" \"S\">",
+    "expression": "JSON.stringify([document.doctype instanceof DocumentType,document.doctype instanceof Node,Object.prototype.toString.call(document.doctype),document.doctype.nodeType,document.doctype.nodeName,document.doctype.name,document.doctype.publicId,document.doctype.systemId,document.doctype.textContent,document.doctype.nodeValue,document.doctype.ownerDocument===document,document.doctype.parentNode===document,document.doctype.isConnected,document.doctype.childNodes.length,Node.DOCUMENT_TYPE_NODE,document.doctype.DOCUMENT_TYPE_NODE])",
+    "expected": "[true,true,\"[object DocumentType]\",10,\"html\",\"html\",\"P\",\"S\",null,null,true,true,true,0,10,10]"
+  },
+  {
+    "name": "doctype-readonly-and-text-setters",
+    "html": "<!doctype html>",
+    "expression": "(()=>{const d=document.doctype;let converted=0,strict=\"\";d.name=\"bad\";d.publicId=\"bad\";d.textContent={toString(){converted++;return \"x\"}};d.nodeValue=\"x\";try{(()=>{\"use strict\";d.systemId=\"bad\"})()}catch(e){strict=e.name}return JSON.stringify([d.name,d.publicId,d.systemId,d.textContent,d.nodeValue,d.childNodes.length,converted,strict])})()",
+    "expected": "[\"html\",\"\",\"\",null,null,0,1,\"TypeError\"]"
+  },
+  {
+    "name": "mode-does-not-change-after-doctype-remove",
+    "html": "<!doctype html>",
+    "expression": "(()=>{const d=document.doctype;d.remove();return JSON.stringify([document.doctype,document.compatMode,d.parentNode,d.isConnected,d.ownerDocument===document])})()",
+    "expected": "[null,\"CSS1Compat\",null,false,true]"
+  },
+  {
+    "name": "programmatic-doctype-does-not-change-mode",
+    "html": "<p>x</p>",
+    "expression": "(()=>{const d=document.implementation.createDocumentType(\"html\",\"P\",\"S\");document.insertBefore(d,document.documentElement);return JSON.stringify([document.compatMode,document.doctype===d,d.name,d.publicId,d.systemId,document.implementation===document.implementation,Object.prototype.toString.call(document.implementation)])})()",
+    "expected": "[\"BackCompat\",true,\"html\",\"P\",\"S\",true,\"[object DOMImplementation]\"]"
+  },
+  {
+    "name": "doctype-root-reinsertion",
+    "html": "<!doctype html>",
+    "expression": "(()=>{const d=document.doctype,r=document.documentElement,out=[];for(const f of [()=>document.appendChild(r),()=>document.insertBefore(d,d),()=>document.insertBefore(r,r)])try{f();out.push(\"bad\")}catch(e){out.push(e.name)}return JSON.stringify([out,Array.from(document.childNodes,n=>n.nodeName)])})()",
+    "expected": "[[\"HierarchyRequestError\",\"HierarchyRequestError\",\"HierarchyRequestError\"],[\"html\",\"HTML\"]]"
+  },
+  {
+    "name": "doctype-illegal-parent-duplicate-order",
+    "html": "<!doctype html>",
+    "expression": "(()=>{const d=document.doctype,out=[];for(const f of [()=>document.body.appendChild(d),()=>document.createDocumentFragment().appendChild(d),()=>document.appendChild(d),()=>document.insertBefore(document.implementation.createDocumentType(\"x\",\"\",\"\"),d),()=>d.appendChild(document.createTextNode(\"bad\"))])try{f();out.push(\"bad\")}catch(e){out.push(e.name)}return JSON.stringify([out,document.doctype===d,document.documentElement.nextSibling===null])})()",
+    "expected": "[[\"HierarchyRequestError\",\"HierarchyRequestError\",\"HierarchyRequestError\",\"HierarchyRequestError\",\"HierarchyRequestError\"],true,true]"
+  },
+  {
+    "name": "doctype-replace-and-childnode",
+    "html": "<!doctype html>",
+    "expression": "(()=>{const old=document.doctype,n=document.implementation.createDocumentType(\"NEW\",\"p\",\"s\");old.replaceWith(n);n.before(document.createComment(\"a\"));n.after(document.createComment(\"b\"));return JSON.stringify([document.doctype===n,old.parentNode,Array.from(document.childNodes,n=>n.nodeName),n.previousElementSibling,n.nextElementSibling])})()",
+    "expected": "[true,null,[\"#comment\",\"NEW\",\"#comment\",\"HTML\"],null,null]"
+  },
+  {
+    "name": "doctype-brands-and-constructors",
+    "html": "<!doctype html>",
+    "expression": "(()=>{const out=[];for(const f of [()=>new DocumentType(),()=>new DOMImplementation(),()=>Object.getOwnPropertyDescriptor(DocumentType.prototype,\"name\").get.call(document.body),()=>Object.getOwnPropertyDescriptor(Document.prototype,\"doctype\").get.call(document.body),()=>Object.getOwnPropertyDescriptor(Document.prototype,\"compatMode\").get.call({}),()=>DOMImplementation.prototype.createDocumentType.call({},\"x\",\"\",\"\"),()=>document.implementation.createDocumentType(\"x\")])try{f();out.push(\"bad\")}catch(e){out.push(e.name)}return JSON.stringify(out)})()",
+    "expected": "[\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\",\"TypeError\"]"
+  },
+  {
+    "name": "doctype-name-validation",
+    "html": "<!doctype html>",
+    "expression": "(()=>{const out=[];for(const name of [\"\",\"1\",\"/\",\"a=b\",\"a::b\",\"🦀\",\"a b\",\"a\\fb\",\"\\0\",\">\"])try{out.push(document.implementation.createDocumentType(name,\"\",\"\").name)}catch(e){out.push(e.name)}return JSON.stringify(out)})()",
+    "expected": "[\"\",\"1\",\"/\",\"a=b\",\"a::b\",\"🦀\",\"InvalidCharacterError\",\"InvalidCharacterError\",\"InvalidCharacterError\",\"InvalidCharacterError\"]"
+  },
+  {
+    "name": "quirks-selector-css-and-live-class",
+    "html": "<style>#up.mix{color:red}[id=up]{background-color:blue}</style><div id=UP class=\"MiX OTHER\"></div>",
+    "expression": "(()=>{const x=document.getElementById(\"UP\"),c=document.getElementsByClassName(\"mix other\"),a=c.length;x.className=\"mix other\";return JSON.stringify([document.compatMode,document.getElementById(\"up\"),document.querySelectorAll(\"#up\").length,document.querySelectorAll(\"[id=up]\").length,document.querySelectorAll(\".MiX\").length,getComputedStyle(x).color,a,c.length])})()",
+    "expected": "[\"BackCompat\",null,1,0,1,\"rgb(255, 0, 0)\",1,1]"
+  },
+  {
+    "name": "quirks-table-in-p",
+    "html": "<p>x<table><tr><td>y</table>z",
+    "expression": "document.body.innerHTML",
+    "expected": "<p>x<table><tbody><tr><td>y</td></tr></tbody></table>z</p>"
+  },
+  {
+    "name": "quirks-fragment-inherits-mode",
+    "html": "<div id=x></div>",
+    "expression": "(()=>{const x=document.getElementById(\"x\");x.innerHTML=\"<p>x<table><tr><td>y</table>z\";return x.innerHTML})()",
+    "expected": "<p>x<table><tbody><tr><td>y</td></tr></tbody></table>z</p>"
+  },
+  {
+    "name": "standards-selector-css-and-live-class",
+    "html": "<!doctype html><style>#up.mix{color:red}[id=up]{background-color:blue}</style><div id=UP class=\"MiX OTHER\"></div>",
+    "expression": "(()=>{const x=document.getElementById(\"UP\"),c=document.getElementsByClassName(\"mix other\"),a=c.length;x.className=\"mix other\";return JSON.stringify([document.compatMode,document.getElementById(\"up\"),document.querySelectorAll(\"#up\").length,document.querySelectorAll(\"[id=up]\").length,document.querySelectorAll(\".MiX\").length,getComputedStyle(x).color,a,c.length])})()",
+    "expected": "[\"CSS1Compat\",null,0,0,0,\"rgb(0, 0, 0)\",0,1]"
+  },
+  {
+    "name": "standards-table-in-p",
+    "html": "<!doctype html><p>x<table><tr><td>y</table>z",
+    "expression": "document.body.innerHTML",
+    "expected": "<p>x</p><table><tbody><tr><td>y</td></tr></tbody></table>z"
+  },
+  {
+    "name": "standards-fragment-inherits-mode",
+    "html": "<!doctype html><div id=x></div>",
+    "expression": "(()=>{const x=document.getElementById(\"x\");x.innerHTML=\"<p>x<table><tr><td>y</table>z\";return x.innerHTML})()",
+    "expected": "<p>x</p><table><tbody><tr><td>y</td></tr></tbody></table>z"
+  },
+  {
+    "name": "limited-selector-css-and-live-class",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"><style>#up.mix{color:red}[id=up]{background-color:blue}</style><div id=UP class=\"MiX OTHER\"></div>",
+    "expression": "(()=>{const x=document.getElementById(\"UP\"),c=document.getElementsByClassName(\"mix other\"),a=c.length;x.className=\"mix other\";return JSON.stringify([document.compatMode,document.getElementById(\"up\"),document.querySelectorAll(\"#up\").length,document.querySelectorAll(\"[id=up]\").length,document.querySelectorAll(\".MiX\").length,getComputedStyle(x).color,a,c.length])})()",
+    "expected": "[\"CSS1Compat\",null,0,0,0,\"rgb(0, 0, 0)\",0,1]"
+  },
+  {
+    "name": "limited-table-in-p",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"><p>x<table><tr><td>y</table>z",
+    "expression": "document.body.innerHTML",
+    "expected": "<p>x</p><table><tbody><tr><td>y</td></tr></tbody></table>z"
+  },
+  {
+    "name": "limited-fragment-inherits-mode",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"><div id=x></div>",
+    "expression": "(()=>{const x=document.getElementById(\"x\");x.innerHTML=\"<p>x<table><tr><td>y</table>z\";return x.innerHTML})()",
+    "expected": "<p>x</p><table><tbody><tr><td>y</td></tr></tbody></table>z"
+  },
+  {
+    "name": "doctype-rejected-in-fragment",
+    "html": "<!doctype html><div id=x></div>",
+    "expression": "(()=>{document.getElementById(\"x\").innerHTML=\"<!doctype potato><p>x</p>\";return JSON.stringify([document.doctype.name,document.compatMode,document.getElementById(\"x\").innerHTML])})()",
+    "expected": "[\"html\",\"CSS1Compat\",\"<p>x</p>\"]"
+  },
+  {
+    "name": "legacy-prefix-1",
+    "html": "<!doctype html PUBLIC \"+//Silmaril//dtd html Pro v0r11 19970101//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"+//Silmaril//dtd html Pro v0r11 19970101//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-2",
+    "html": "<!doctype html PUBLIC \"-//as//dtd html 3.0 ASwEDIT + EXTENSIONS//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//as//dtd html 3.0 ASwEDIT + EXTENSIONS//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-3",
+    "html": "<!doctype html PUBLIC \"-//AdvaSoft Ltd//DTD HTML 3.0 asWedit + extensions//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//AdvaSoft Ltd//DTD HTML 3.0 asWedit + extensions//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-4",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html 2.0 lEVEL 1//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html 2.0 lEVEL 1//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-5",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML 2.0 Level 2//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML 2.0 Level 2//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-6",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html 2.0 sTRICT lEVEL 1//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html 2.0 sTRICT lEVEL 1//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-7",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML 2.0 Strict Level 2//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML 2.0 Strict Level 2//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-8",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html 2.0 sTRICT//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html 2.0 sTRICT//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-9",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML 2.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML 2.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-10",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html 2.1e//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html 2.1e//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-11",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML 3.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML 3.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-12",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html 3.2 fINAL//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html 3.2 fINAL//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-13",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML 3.2//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML 3.2//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-14",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html 3//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html 3//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-15",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML Level 0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML Level 0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-16",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html lEVEL 1//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html lEVEL 1//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-17",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML Level 2//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML Level 2//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-18",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html lEVEL 3//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html lEVEL 3//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-19",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML Strict Level 0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML Strict Level 0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-20",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html sTRICT lEVEL 1//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html sTRICT lEVEL 1//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-21",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML Strict Level 2//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML Strict Level 2//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-22",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html sTRICT lEVEL 3//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html sTRICT lEVEL 3//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-23",
+    "html": "<!doctype html PUBLIC \"-//IETF//DTD HTML Strict//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//IETF//DTD HTML Strict//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-24",
+    "html": "<!doctype html PUBLIC \"-//ietf//dtd html//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//ietf//dtd html//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-25",
+    "html": "<!doctype html PUBLIC \"-//Metrius//DTD Metrius Presentational//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//Metrius//DTD Metrius Presentational//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-26",
+    "html": "<!doctype html PUBLIC \"-//mICROSOFT//dtd iNTERNET eXPLORER 2.0 html sTRICT//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//mICROSOFT//dtd iNTERNET eXPLORER 2.0 html sTRICT//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-27",
+    "html": "<!doctype html PUBLIC \"-//Microsoft//DTD Internet Explorer 2.0 HTML//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//Microsoft//DTD Internet Explorer 2.0 HTML//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-28",
+    "html": "<!doctype html PUBLIC \"-//mICROSOFT//dtd iNTERNET eXPLORER 2.0 tABLES//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//mICROSOFT//dtd iNTERNET eXPLORER 2.0 tABLES//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-29",
+    "html": "<!doctype html PUBLIC \"-//Microsoft//DTD Internet Explorer 3.0 HTML Strict//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//Microsoft//DTD Internet Explorer 3.0 HTML Strict//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-30",
+    "html": "<!doctype html PUBLIC \"-//mICROSOFT//dtd iNTERNET eXPLORER 3.0 html//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//mICROSOFT//dtd iNTERNET eXPLORER 3.0 html//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-31",
+    "html": "<!doctype html PUBLIC \"-//Microsoft//DTD Internet Explorer 3.0 Tables//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//Microsoft//DTD Internet Explorer 3.0 Tables//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-32",
+    "html": "<!doctype html PUBLIC \"-//nETSCAPE cOMM. cORP.//dtd html//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//nETSCAPE cOMM. cORP.//dtd html//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-33",
+    "html": "<!doctype html PUBLIC \"-//Netscape Comm. Corp.//DTD Strict HTML//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//Netscape Comm. Corp.//DTD Strict HTML//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-34",
+    "html": "<!doctype html PUBLIC \"-//o'rEILLY AND aSSOCIATES//dtd html 2.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//o'rEILLY AND aSSOCIATES//dtd html 2.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-35",
+    "html": "<!doctype html PUBLIC \"-//O'Reilly and Associates//DTD HTML Extended 1.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//O'Reilly and Associates//DTD HTML Extended 1.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-36",
+    "html": "<!doctype html PUBLIC \"-//o'rEILLY AND aSSOCIATES//dtd html eXTENDED rELAXED 1.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//o'rEILLY AND aSSOCIATES//dtd html eXTENDED rELAXED 1.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-37",
+    "html": "<!doctype html PUBLIC \"-//SQ//DTD HTML 2.0 HoTMetaL + extensions//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//SQ//DTD HTML 2.0 HoTMetaL + extensions//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-38",
+    "html": "<!doctype html PUBLIC \"-//sOFTqUAD sOFTWARE//dtd hOtmETAl pro 6.0::19990601::EXTENSIONS TO html 4.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//sOFTqUAD sOFTWARE//dtd hOtmETAl pro 6.0::19990601::EXTENSIONS TO html 4.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-39",
+    "html": "<!doctype html PUBLIC \"-//SoftQuad//DTD HoTMetaL PRO 4.0::19971010::extensions to HTML 4.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//SoftQuad//DTD HoTMetaL PRO 4.0::19971010::extensions to HTML 4.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-40",
+    "html": "<!doctype html PUBLIC \"-//sPYGLASS//dtd html 2.0 eXTENDED//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//sPYGLASS//dtd html 2.0 eXTENDED//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-41",
+    "html": "<!doctype html PUBLIC \"-//Sun Microsystems Corp.//DTD HotJava HTML//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//Sun Microsystems Corp.//DTD HotJava HTML//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-42",
+    "html": "<!doctype html PUBLIC \"-//sUN mICROSYSTEMS cORP.//dtd hOTjAVA sTRICT html//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//sUN mICROSYSTEMS cORP.//dtd hOTjAVA sTRICT html//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-43",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 3 1995-03-24//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//W3C//DTD HTML 3 1995-03-24//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-44",
+    "html": "<!doctype html PUBLIC \"-//w3c//dtd html 3.2 dRAFT//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//w3c//dtd html 3.2 dRAFT//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-45",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 3.2 Final//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//W3C//DTD HTML 3.2 Final//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-46",
+    "html": "<!doctype html PUBLIC \"-//w3c//dtd html 3.2//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//w3c//dtd html 3.2//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-47",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 3.2S Draft//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//W3C//DTD HTML 3.2S Draft//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-48",
+    "html": "<!doctype html PUBLIC \"-//w3c//dtd html 4.0 fRAMESET//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//w3c//dtd html 4.0 fRAMESET//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-49",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//W3C//DTD HTML 4.0 Transitional//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-50",
+    "html": "<!doctype html PUBLIC \"-//w3c//dtd html eXPERIMENTAL 19960712//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//w3c//dtd html eXPERIMENTAL 19960712//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-51",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD HTML Experimental 970421//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//W3C//DTD HTML Experimental 970421//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-52",
+    "html": "<!doctype html PUBLIC \"-//w3c//dtd w3 html//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//w3c//dtd w3 html//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-53",
+    "html": "<!doctype html PUBLIC \"-//W3O//DTD W3 HTML 3.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//W3O//DTD W3 HTML 3.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-54",
+    "html": "<!doctype html PUBLIC \"-//wEBtECHS//dtd mOZILLA html 2.0//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//wEBtECHS//dtd mOZILLA html 2.0//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-55",
+    "html": "<!doctype html PUBLIC \"-//WebTechs//DTD Mozilla HTML//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//WebTechs//DTD Mozilla HTML//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-56",
+    "html": "<!doctype html PUBLIC \"-//w3c//dtd xhtml 1.0 fRAMESET//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"CSS1Compat\",\"-//w3c//dtd xhtml 1.0 fRAMESET//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-prefix-57",
+    "html": "<!doctype html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//suffix\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"CSS1Compat\",\"-//W3C//DTD XHTML 1.0 Transitional//suffix\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-exact-1",
+    "html": "<!doctype html PUBLIC \"-//W3O//DTD W3 HTML Strict 3.0//EN//\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-//W3O//DTD W3 HTML Strict 3.0//EN//\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-exact-2",
+    "html": "<!doctype html PUBLIC \"-/w3c/dtd html 4.0 tRANSITIONAL/en\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"-/w3c/dtd html 4.0 tRANSITIONAL/en\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  },
+  {
+    "name": "legacy-exact-3",
+    "html": "<!doctype html PUBLIC \"HTML\">",
+    "expression": "JSON.stringify([document.compatMode,document.doctype.publicId])",
+    "expected": "[\"BackCompat\",\"HTML\"]",
+    "standard_reference": "https://html.spec.whatwg.org/multipage/parsing.html#the-initial-insertion-mode"
+  }
+]

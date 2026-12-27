@@ -1,0 +1,11 @@
+{
+  "name": "rook-browser",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript/ESM SDK for Rook (isolated sandboxed agent-native browser)",
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.ts",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/web-platform-tests/wpt.git",
+  "revision": "34606f66d07b707f636765459aa6a9cf2ec165c1",
+  "scope": "Complete unmodified16-case comments01 tree corpus, original native tokenizer/HTTP runner, original owned tag/raw-state cases. Upstream parse errors retained without position/API conformance. Existing WPT BSD notice applies.",
+  "files": {
+    "crates/rook-dom/data/html5-comments01.dat": {
+      "url": "https://raw.githubusercontent.com/web-platform-tests/wpt/34606f66d07b707f636765459aa6a9cf2ec165c1/html/syntax/parsing/resources/comments01.dat",
+      "bytes": 3349,
+      "sha256": "c2f3a5ab4baf24f360ee14272aad18c33deffb9a56c2d5964777b1b6e0b8e3c1",
+      "git_blob_sha1": "f9a4ece8b5b3b6d1fa1dcfd77a75fb541797e8ef"
+    }
+  }
+}

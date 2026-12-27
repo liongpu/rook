@@ -1,0 +1,905 @@
+{
+  "scope": "Owned dataset/native DOMStringMap contracts; explicit existing UTF16 attribute limitation remains. Not full WPT/WebIDL/custom-elements/DOM conformance.",
+  "sources": [
+    "https://html.spec.whatwg.org/multipage/dom.html#dom-dataset",
+    "https://webidl.spec.whatwg.org/#legacy-platform-objects",
+    "https://dom.spec.whatwg.org/#valid-attribute-local-name"
+  ],
+  "cases": [
+    {
+      "name": "same-object-and-brand",
+      "source": "return [d===e.dataset,d instanceof DOMStringMap,Object.getPrototypeOf(d)===DOMStringMap.prototype,Object.prototype.toString.call(d)];",
+      "expected": [
+        true,
+        true,
+        true,
+        "[object DOMStringMap]"
+      ]
+    },
+    {
+      "name": "constructor-and-tag-descriptors",
+      "source": "let g=Object.getOwnPropertyDescriptor(globalThis,\"DOMStringMap\"),t=Object.getOwnPropertyDescriptor(DOMStringMap.prototype,Symbol.toStringTag);return [DOMStringMap.name,DOMStringMap.length,g.writable,g.enumerable,g.configurable,t.value,t.writable,t.enumerable,t.configurable];",
+      "expected": [
+        "DOMStringMap",
+        0,
+        true,
+        false,
+        true,
+        "DOMStringMap",
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "name": "getter-shape",
+      "source": "let g=Object.getOwnPropertyDescriptor(HTMLElement.prototype,\"dataset\");return [g.get.name,g.get.length,g.set===undefined,g.enumerable,g.configurable];",
+      "expected": [
+        "get dataset",
+        0,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "illegal-constructor",
+      "source": "return [err(()=>new DOMStringMap()),err(()=>DOMStringMap())];",
+      "expected": [
+        "TypeError",
+        "TypeError"
+      ]
+    },
+    {
+      "name": "getter-brand",
+      "source": "let g=Object.getOwnPropertyDescriptor(HTMLElement.prototype,\"dataset\").get;return [err(()=>g.call({})),err(()=>g.call(document)),err(()=>g.call(document.createTextNode(\"x\"))),err(()=>g.call(document.createElementNS(\"urn:owned\",\"x\")))];",
+      "expected": [
+        "TypeError",
+        "TypeError",
+        "TypeError",
+        "TypeError"
+      ]
+    },
+    {
+      "name": "namespace-surfaces",
+      "source": "return [\"http://www.w3.org/1999/xhtml\",\"http://www.w3.org/2000/svg\",\"http://www.w3.org/1998/Math/MathML\",\"urn:owned\"].map(ns=>{let n=document.createElementNS(ns,\"x\");return [typeof n.dataset,n.dataset===n.dataset]});",
+      "expected": [
+        [
+          "object",
+          true
+        ],
+        [
+          "object",
+          true
+        ],
+        [
+          "object",
+          true
+        ],
+        [
+          "undefined",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "cross-interface-getter-brand",
+      "source": "let s=document.createElementNS(\"http://www.w3.org/2000/svg\",\"g\"),m=document.createElementNS(\"http://www.w3.org/1998/Math/MathML\",\"mrow\"),g=Object.getOwnPropertyDescriptor(HTMLElement.prototype,\"dataset\").get;return [err(()=>g.call(s)),err(()=>g.call(m))];",
+      "expected": [
+        "TypeError",
+        "TypeError"
+      ]
+    },
+    {
+      "name": "attribute-live-read",
+      "source": "e.setAttribute(\"data-user-id\",\"one\");let a=d.userId;e.setAttribute(\"data-user-id\",\"two\");let b=d.userId;e.removeAttribute(\"data-user-id\");return [a,b,d.userId===undefined,Object.keys(d)];",
+      "expected": [
+        "one",
+        "two",
+        true,
+        []
+      ]
+    },
+    {
+      "name": "getter-name-mapping",
+      "source": "for(const [k,v] of [[\"data-foo-bar\",\"a\"],[\"data-foo--bar\",\"b\"],[\"data-\",\"c\"],[\"data--a\",\"d\"],[\"data-\u00c4\",\"e\"]])e.setAttribute(k,v);return [Object.keys(d),d.fooBar,d[\"foo-Bar\"],d[\"\"],d.A,d[\"\u00c4\"],d[\"foo-bar\"]===undefined];",
+      "expected": [
+        [
+          "fooBar",
+          "foo-Bar",
+          "",
+          "A",
+          "\u00c4"
+        ],
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        true
+      ]
+    },
+    {
+      "name": "uppercase-namespace-attribute-excluded",
+      "source": "e.setAttributeNS(\"urn:owned\",\"data-X\",\"foreign\");e.setAttributeNS(null,\"data-Y\",\"nullns\");e.setAttribute(\"data--x\",\"visible\");return [Object.keys(d),d.X,d.Y===undefined];",
+      "expected": [
+        [
+          "X"
+        ],
+        "visible",
+        true
+      ],
+      "engine_expected": {
+        "chrome": [
+          [
+            "X"
+          ],
+          "foreign",
+          false
+        ],
+        "firefox": [
+          [
+            "Y",
+            "X"
+          ],
+          "visible",
+          true
+        ]
+      },
+      "reference_note": "Installed Chrome getter matches transformed local names of otherwise excluded uppercase/namespaced attributes; Firefox enumeration includes an uppercase null-namespace name. Standards key list and lookup remain distinct."
+    },
+    {
+      "name": "setter-name-mapping",
+      "source": "d.fooBar=\"x\";d.ABC=\"y\";d[\"foo-Bar\"]=\"z\";d[\"\"]=\"empty\";return [e.getAttributeNames(),e.getAttribute(\"data-foo-bar\"),e.getAttribute(\"data--a-b-c\"),e.getAttribute(\"data-foo--bar\"),d[\"\"]];",
+      "expected": [
+        [
+          "data-foo-bar",
+          "data--a-b-c",
+          "data-foo--bar",
+          "data-"
+        ],
+        "x",
+        "y",
+        "z",
+        "empty"
+      ]
+    },
+    {
+      "name": "numeric-order",
+      "source": "e.setAttribute(\"data-10\",\"a\");e.setAttribute(\"data-2\",\"b\");e.setAttribute(\"data-1\",\"c\");return [Object.keys(d),Reflect.ownKeys(d)];",
+      "expected": [
+        [
+          "10",
+          "2",
+          "1"
+        ],
+        [
+          "10",
+          "2",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "unicode-key-value",
+      "source": "d[\"\u00e9-\u00c4\"]=\"\u4f60\u597d\ud83d\udc9a\";return [Object.keys(d),e.getAttribute(\"data-\u00e9-\u00c4\"),d[\"\u00e9-\u00c4\"]];",
+      "expected": [
+        [
+          "\u00e9-\u00c4"
+        ],
+        "\u4f60\u597d\ud83d\udc9a",
+        "\u4f60\u597d\ud83d\udc9a"
+      ]
+    },
+    {
+      "name": "scalar-coercion",
+      "source": "d.a=null;d.b=undefined;d.c=42;d.d=true;d.e=12n;return [d.a,d.b,d.c,d.d,d.e];",
+      "expected": [
+        "null",
+        "undefined",
+        "42",
+        "true",
+        "12"
+      ]
+    },
+    {
+      "name": "object-value-coercion",
+      "source": "let calls=[];d.x={[Symbol.toPrimitive](hint){calls.push(hint);return \"owned\";}};return [calls,d.x];",
+      "expected": [
+        [
+          "string"
+        ],
+        "owned"
+      ]
+    },
+    {
+      "name": "symbol-value-rejects",
+      "source": "return [err(()=>d.x=Symbol(\"x\")),e.hasAttribute(\"data-x\")];",
+      "expected": [
+        "TypeError",
+        false
+      ]
+    },
+    {
+      "name": "syntax-error-and-atomicity",
+      "source": "d.x=\"old\";let a;try{d[\"bad-key\"]=\"new\";}catch(x){a=[x.name,x.code,x instanceof DOMException];}return [a,d.x,e.getAttributeNames()];",
+      "expected": [
+        [
+          "SyntaxError",
+          12,
+          true
+        ],
+        "old",
+        [
+          "data-x"
+        ]
+      ]
+    },
+    {
+      "name": "invalid-name-error-and-atomicity",
+      "source": "d.x=\"old\";let a;try{d[\"bad key\"]=\"new\";}catch(x){a=[x.name,x.code,x instanceof DOMException];}return [a,d.x,e.getAttributeNames()];",
+      "expected": [
+        [
+          "InvalidCharacterError",
+          5,
+          true
+        ],
+        "old",
+        [
+          "data-x"
+        ]
+      ]
+    },
+    {
+      "name": "allowed-punctuation",
+      "source": "for(const k of [\"x?\", \"x<\", \"x\\\"\", \"foo:bar\", \"a.b\", \"a_b\", \"-1\"])d[k]=\"v\";return Object.keys(d);",
+      "expected": [
+        "x?",
+        "x<",
+        "x\"",
+        "foo:bar",
+        "a.b",
+        "a_b",
+        "-1"
+      ]
+    },
+    {
+      "name": "forbidden-attribute-characters",
+      "source": "return [\"a b\", \"a/b\", \"a=b\", \"a>b\", \"a\\u0000b\", \"a\\tb\", \"a\\nb\"].map(k=>err(()=>d[k]=\"x\"));",
+      "expected": [
+        "InvalidCharacterError",
+        "InvalidCharacterError",
+        "InvalidCharacterError",
+        "InvalidCharacterError",
+        "InvalidCharacterError",
+        "InvalidCharacterError",
+        "InvalidCharacterError"
+      ]
+    },
+    {
+      "name": "update-and-reinsert-order",
+      "source": "d.b=\"one\";d.a=\"two\";d.b=\"three\";let a=Object.keys(d);delete d.b;d.b=\"four\";return [a,Object.keys(d),d.b];",
+      "expected": [
+        [
+          "b",
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        "four"
+      ]
+    },
+    {
+      "name": "legacy-builtins-overridden",
+      "source": "d.constructor=\"ctor\";d.toString=\"text\";d.hasOwnProperty=\"own\";return [d.constructor,d.toString,d.hasOwnProperty,Object.keys(d),d instanceof DOMStringMap];",
+      "expected": [
+        "ctor",
+        "text",
+        "own",
+        [
+          "constructor",
+          "toString",
+          "hasOwnProperty"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "proto-key-is-data",
+      "source": "let p=Object.getPrototypeOf(d);d.__proto__=\"owned\";return [Object.getPrototypeOf(d)===p,d.__proto__,e.getAttribute(\"data-__proto__\"),Object.keys(d)];",
+      "expected": [
+        true,
+        "owned",
+        "owned",
+        [
+          "__proto__"
+        ]
+      ]
+    },
+    {
+      "name": "to-json-and-then-are-string-data",
+      "source": "d.toJSON=\"text\";d.then=\"pending\";return [JSON.parse(encode(d)),typeof d.then];",
+      "expected": [
+        {
+          "toJSON": "text",
+          "then": "pending"
+        },
+        "string"
+      ]
+    },
+    {
+      "name": "object-assign",
+      "source": "Object.assign(d,{firstName:\"Ada\",active:true});return [Object.keys(d),d.firstName,d.active];",
+      "expected": [
+        [
+          "firstName",
+          "active"
+        ],
+        "Ada",
+        "true"
+      ]
+    },
+    {
+      "name": "entries-and-descriptor",
+      "source": "d.x=\"one\";let a=Object.getOwnPropertyDescriptor(d,\"x\");a.value=\"ignored\";return [Object.entries(d),a.writable,a.enumerable,a.configurable,d.x];",
+      "expected": [
+        [
+          [
+            "x",
+            "one"
+          ]
+        ],
+        true,
+        true,
+        true,
+        "one"
+      ]
+    },
+    {
+      "name": "define-default-descriptor",
+      "source": "let ok=Reflect.defineProperty(d,\"x\",{value:4});return [ok,Object.getOwnPropertyDescriptor(d,\"x\"),Object.keys(d)];",
+      "expected": [
+        true,
+        {
+          "value": "4",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        [
+          "x"
+        ]
+      ]
+    },
+    {
+      "name": "define-flags-do-not-freeze-named-property",
+      "source": "Object.defineProperty(d,\"x\",{value:\"a\",writable:false,enumerable:false,configurable:false});d.x=\"b\";return [Object.getOwnPropertyDescriptor(d,\"x\"),delete d.x,e.hasAttribute(\"data-x\")];",
+      "expected": [
+        {
+          "value": "b",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        true,
+        false
+      ]
+    },
+    {
+      "name": "define-accessor-rejected",
+      "source": "return [Reflect.defineProperty(d,\"x\",{get(){return \"x\";}}),e.hasAttribute(\"data-x\"),err(()=>Object.defineProperty(d,\"y\",{set(v){}}))];",
+      "expected": [
+        false,
+        false,
+        "TypeError"
+      ],
+      "engine_expected": {
+        "chrome": [
+          true,
+          false,
+          "TypeError"
+        ]
+      },
+      "reference_note": "Installed Chrome Reflect.defineProperty reports true for a getter descriptor although no attribute is created; named setter accessor definition is rejected by Web IDL."
+    },
+    {
+      "name": "generic-descriptor-rejected",
+      "source": "return [Reflect.defineProperty(d,\"x\",{}),Object.keys(d)];",
+      "expected": [
+        false,
+        []
+      ],
+      "engine_expected": {
+        "chrome": [
+          true,
+          [
+            "x"
+          ]
+        ]
+      },
+      "reference_note": "Installed Chrome accepts an empty descriptor and creates the named string value undefined; Web IDL requires a data descriptor."
+    },
+    {
+      "name": "writable-only-descriptor",
+      "source": "let ok=Reflect.defineProperty(d,\"x\",{writable:true});return [ok,d.x,Object.getOwnPropertyDescriptor(d,\"x\")];",
+      "expected": [
+        true,
+        "undefined",
+        {
+          "value": "undefined",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      ]
+    },
+    {
+      "name": "delete-unsupported-does-not-delete-prototype",
+      "source": "return [delete d.toString,typeof d.toString,delete d[\"bad-key\"],Object.keys(d)];",
+      "expected": [
+        true,
+        "function",
+        true,
+        []
+      ]
+    },
+    {
+      "name": "symbol-properties-are-ordinary",
+      "source": "let s=Symbol(\"owned\");d.x=\"a\";d[s]=17;return [d[s],Object.keys(d),Object.getOwnPropertySymbols(d).length,Reflect.ownKeys(d).map(k=>typeof k)];",
+      "expected": [
+        17,
+        [
+          "x"
+        ],
+        1,
+        [
+          "string",
+          "symbol"
+        ]
+      ],
+      "engine_expected": {
+        "chrome": [
+          17,
+          [
+            "x"
+          ],
+          1,
+          [
+            "symbol",
+            "string"
+          ]
+        ]
+      },
+      "reference_note": "Installed Chrome native interceptor ownKeys reports an own Symbol before supported named strings; Web IDL orders supported named strings first."
+    },
+    {
+      "name": "symbol-nonconfigurable",
+      "source": "let s=Symbol();Object.defineProperty(d,s,{value:9});return [d[s],Reflect.deleteProperty(d,s),Object.getOwnPropertyDescriptor(d,s).configurable];",
+      "expected": [
+        9,
+        false,
+        false
+      ]
+    },
+    {
+      "name": "prevent-extensions-rejects",
+      "source": "return [Reflect.preventExtensions(d),Object.isExtensible(d),err(()=>Object.freeze(d)),err(()=>Object.seal(d)),Object.isExtensible(d)];",
+      "expected": [
+        false,
+        true,
+        "TypeError",
+        "TypeError",
+        true
+      ]
+    },
+    {
+      "name": "prototype-change-retains-native-map",
+      "source": "let p={inherited:3};Object.setPrototypeOf(d,p);d.x=\"v\";return [Object.getPrototypeOf(d)===p,d.inherited,d.x,e.getAttribute(\"data-x\")];",
+      "expected": [
+        true,
+        3,
+        "v",
+        "v"
+      ]
+    },
+    {
+      "name": "reflect-set-other-receiver",
+      "source": "d.x=\"a\";let r={};return [Reflect.set(d,\"x\",\"b\",r),r.x,d.x,Object.getOwnPropertyDescriptor(r,\"x\")];",
+      "expected": [
+        true,
+        "b",
+        "a",
+        {
+          "value": "b",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        }
+      ],
+      "engine_expected": {
+        "firefox": [
+          true,
+          null,
+          "b",
+          null
+        ]
+      },
+      "reference_note": "Installed Firefox invokes the dataset setter on the holder rather than defining a data property on the separate receiver."
+    },
+    {
+      "name": "inherited-receiver-set",
+      "source": "d.x=\"a\";let r=Object.create(d);r.x=\"b\";r.y=\"c\";return [r.x,r.y,d.x,d.y===undefined,Object.keys(r),Object.keys(d)];",
+      "expected": [
+        "b",
+        "c",
+        "a",
+        true,
+        [
+          "x",
+          "y"
+        ],
+        [
+          "x"
+        ]
+      ],
+      "engine_expected": {
+        "firefox": [
+          "b",
+          "c",
+          "b",
+          false,
+          [],
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "reference_note": "Installed Firefox changes the dataset holder rather than creating the receiver own property."
+    },
+    {
+      "name": "receiver-nonwritable",
+      "source": "d.x=\"a\";let r={};Object.defineProperty(r,\"x\",{value:\"locked\"});return [Reflect.set(d,\"x\",\"b\",r),r.x,d.x];",
+      "expected": [
+        false,
+        "locked",
+        "a"
+      ],
+      "engine_expected": {
+        "firefox": [
+          true,
+          "locked",
+          "b"
+        ]
+      },
+      "reference_note": "Installed Firefox changes the holder even with a nonwritable receiver property."
+    },
+    {
+      "name": "receiver-proxy-definition",
+      "source": "d.x=\"a\";let calls=[];let r=new Proxy({},{defineProperty(t,k,desc){calls.push([k,desc.value,desc.writable,desc.enumerable,desc.configurable]);return false;}});return [Reflect.set(d,\"x\",\"b\",r),calls,d.x];",
+      "expected": [
+        false,
+        [
+          [
+            "x",
+            "b",
+            true,
+            true,
+            true
+          ]
+        ],
+        "a"
+      ],
+      "engine_expected": {
+        "firefox": [
+          true,
+          [],
+          "b"
+        ]
+      },
+      "reference_note": "Installed Firefox changes the holder without invoking the receiver Proxy definition."
+    },
+    {
+      "name": "named-property-shadows-prototype-setter",
+      "source": "d.x=\"a\";let a=[];Object.defineProperty(DOMStringMap.prototype,\"x\",{set(v){a.push(v)},configurable:true});let r={};Reflect.set(d,\"x\",\"b\",r);return [a,r.x,d.x];",
+      "expected": [
+        [],
+        "b",
+        "a"
+      ],
+      "engine_expected": {
+        "firefox": [
+          [],
+          null,
+          "b"
+        ]
+      },
+      "reference_note": "Installed Firefox changes the holder rather than the separate receiver."
+    },
+    {
+      "name": "namespace-qualified-view",
+      "source": "e.setAttributeNS(\"urn:owned\",\"data-foo\",\"foreign\");d.foo=\"update\";return [d.foo,e.getAttributeNS(\"urn:owned\",\"data-foo\"),e.getAttributeNS(null,\"data-foo\"),Object.keys(d)];",
+      "expected": [
+        "foreign",
+        "foreign",
+        "update",
+        [
+          "foo"
+        ]
+      ],
+      "engine_expected": {
+        "chrome": [
+          "update",
+          "update",
+          null,
+          [
+            "foo"
+          ]
+        ],
+        "firefox": [
+          "update",
+          "foreign",
+          "update",
+          [
+            "foo"
+          ]
+        ]
+      },
+      "reference_note": "Standards setter creates/updates the null-namespace attribute; getter observes the first ordered matching qualified data name. Chrome updates the foreign attribute; Firefox getter prioritizes null namespace."
+    },
+    {
+      "name": "duplicate-qualified-names",
+      "source": "e.setAttributeNS(\"urn:a\",\"data-x\",\"a\");e.setAttributeNS(\"urn:b\",\"data-x\",\"b\");let a=[d.x,Object.keys(d)];delete d.x;a.push(d.x,Object.keys(d));return a;",
+      "expected": [
+        "a",
+        [
+          "x"
+        ],
+        "b",
+        [
+          "x"
+        ]
+      ],
+      "engine_expected": {
+        "firefox": [
+          null,
+          [],
+          null,
+          []
+        ]
+      },
+      "reference_note": "Installed Firefox ignores the foreign namespace data attributes in getter/enumeration."
+    },
+    {
+      "name": "namespace-prefix-is-not-data-prefix",
+      "source": "e.setAttributeNS(\"urn:owned\",\"p:data-x\",\"prefixed\");e.setAttributeNS(\"urn:owned\",\"data-y\",\"qualified\");return [Object.keys(d),d.y,d.x===undefined];",
+      "expected": [
+        [
+          "y"
+        ],
+        "qualified",
+        true
+      ],
+      "engine_expected": {
+        "chrome": [
+          [
+            "x",
+            "y"
+          ],
+          "qualified",
+          false
+        ],
+        "firefox": [
+          [],
+          null,
+          true
+        ]
+      },
+      "reference_note": "Installed Chrome exposes prefixed local data names; Firefox ignores foreign namespace attributes. Standard uses the full ordered qualified name."
+    },
+    {
+      "name": "svg-case-sensitive",
+      "source": "let n=document.createElementNS(\"http://www.w3.org/2000/svg\",\"g\");n.setAttribute(\"DATA-x\",\"hidden\");n.setAttribute(\"data-X\",\"hidden\");n.setAttribute(\"data--x\",\"visible\");return [Object.keys(n.dataset),n.dataset.X,n.dataset.x===undefined];",
+      "expected": [
+        [
+          "X"
+        ],
+        "visible",
+        true
+      ],
+      "engine_expected": {
+        "chrome": [
+          [
+            "X"
+          ],
+          "hidden",
+          true
+        ],
+        "firefox": [
+          [
+            "X",
+            "X"
+          ],
+          "visible",
+          true
+        ]
+      },
+      "reference_note": "Installed Chrome getter observes an otherwise excluded uppercase data attribute; Firefox duplicates the enumerated property name. Standard excludes ASCII uppercase suffixes."
+    },
+    {
+      "name": "per-element-identity",
+      "source": "let n=document.createElement(\"div\");d.x=\"one\";n.dataset.x=\"two\";return [d===n.dataset,d.x,n.dataset.x];",
+      "expected": [
+        false,
+        "one",
+        "two"
+      ]
+    },
+    {
+      "name": "detached-element-remains-associated",
+      "source": "document.body.append(e);d.x=\"one\";e.remove();d.x=\"two\";return [d===e.dataset,d.x,e.getAttribute(\"data-x\")];",
+      "expected": [
+        true,
+        "two",
+        "two"
+      ]
+    },
+    {
+      "name": "reentrant-value-coercion",
+      "source": "d.a=\"one\";d.b=\"two\";d.a={toString(){delete d.a;d.c=\"three\";return \"outer\";}};return [Object.keys(d),d.a,d.b,d.c];",
+      "expected": [
+        [
+          "b",
+          "c",
+          "a"
+        ],
+        "outer",
+        "two",
+        "three"
+      ]
+    },
+    {
+      "name": "reentrant-value-read",
+      "source": "d.x=\"one\";d.y={toString(){return d.x+\"-read\";}};return [d.x,d.y];",
+      "expected": [
+        "one",
+        "one-read"
+      ]
+    },
+    {
+      "name": "throwing-value-coercion-is-atomic",
+      "source": "d.x=\"old\";let a=err(()=>d.x={toString(){throw new RangeError(\"owned\");}});return [a,d.x,e.getAttributeNames()];",
+      "expected": [
+        "RangeError",
+        "old",
+        [
+          "data-x"
+        ]
+      ]
+    },
+    {
+      "name": "property-key-before-value-coercion",
+      "source": "let seq=[];let k={[Symbol.toPrimitive](h){seq.push(\"key:\"+h);return \"userId\";}},v={[Symbol.toPrimitive](h){seq.push(\"value:\"+h);return \"value\";}};Reflect.set(d,k,v);return [seq,d.userId];",
+      "expected": [
+        [
+          "key:string",
+          "value:string"
+        ],
+        "value"
+      ]
+    },
+    {
+      "name": "coercion-before-key-validation",
+      "source": "let seq=[];let a=err(()=>Reflect.set(d,\"bad-key\",{toString(){seq.push(\"value\");return \"x\";}}));return [a,seq,Object.keys(d)];",
+      "expected": [
+        "SyntaxError",
+        [
+          "value"
+        ],
+        []
+      ]
+    },
+    {
+      "name": "poisoned-dom-methods-do-not-retarget",
+      "source": "e.getAttribute=e.setAttribute=e.getAttributeNames=e.removeAttribute=()=>{throw new Error(\"poison\");};d.x=\"a\";let a=d.x,keys=Object.keys(d);delete d.x;return [a,keys,d.x===undefined];",
+      "expected": [
+        "a",
+        [
+          "x"
+        ],
+        true
+      ]
+    },
+    {
+      "name": "poisoned-primordials-do-not-retarget",
+      "source": "WeakMap.prototype.get=()=>{throw new Error(\"poison\");};Reflect.apply=()=>{throw new Error(\"poison\");};Object.create=()=>{throw new Error(\"poison\");};let n=document.createElement(\"div\");n.dataset.x=\"owned\";return [n.dataset===n.dataset,n.dataset.x];",
+      "expected": [
+        true,
+        "owned"
+      ]
+    },
+    {
+      "name": "descriptor-uses-own-data-fields",
+      "source": "d.x=\"owned\";Object.defineProperty(Object.prototype,\"value\",{set(){throw new Error(\"poison\");},configurable:true});let a=Object.getOwnPropertyDescriptor(d,\"x\");return [a.value,a.writable,a.enumerable,a.configurable];",
+      "expected": [
+        "owned",
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "selector-observes-data-write-and-delete",
+      "source": "document.body.append(e);d.active=\"yes\";let a=document.querySelectorAll(\"[data-active=yes]\").length;delete d.active;return [a,document.querySelectorAll(\"[data-active=yes]\").length];",
+      "expected": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "getter-readonly",
+      "source": "return [err(()=>{(()=>{\"use strict\";e.dataset={x:\"fake\"};})()}),e.dataset===d,e.getAttributeNames()];",
+      "expected": [
+        "TypeError",
+        true,
+        []
+      ]
+    },
+    {
+      "name": "value-utf16-known-native-string-limit",
+      "source": "d.x=\"\\ud800\";return [d.x.charCodeAt(0),e.getAttribute(\"data-x\").charCodeAt(0)];",
+      "expected": [
+        55296,
+        55296
+      ],
+      "reference_note": "Existing Rust UTF8 attribute model replaces an unpaired UTF16 surrogate. Explicit limitation, not standard parity or benchmark eligibility.",
+      "engine_expected": {
+        "rook": [
+          65533,
+          65533
+        ]
+      }
+    },
+    {
+      "name": "selector-style-invalidates-after-dataset-write",
+      "source": "let style=document.createElement(\"style\");style.textContent=\"div[data-state=on]{color:rgb(1,2,3)}\";document.head.append(style);document.body.append(e);d.state=\"on\";let a=getComputedStyle(e).color;d.state=\"off\";return [a,getComputedStyle(e).color];",
+      "expected": [
+        "rgb(1, 2, 3)",
+        "rgb(0, 0, 0)"
+      ]
+    },
+    {
+      "name": "delete-reveals-prototype-again",
+      "source": "d.toString=\"owned\";let a=Object.prototype.hasOwnProperty.call(d,\"toString\");delete d.toString;return [a,typeof d.toString,Object.keys(d),Object.getOwnPropertyDescriptor(d,\"toString\")===undefined];",
+      "expected": [
+        true,
+        "function",
+        [],
+        true
+      ]
+    },
+    {
+      "name": "indexed-read-define-describe-delete",
+      "source": "d[10]=\"ten\";Object.defineProperty(d,\"2\",{value:22});let a=[d[10],d[2],Object.getOwnPropertyDescriptor(d,\"10\"),Reflect.ownKeys(d)];delete d[10];a.push(Object.keys(d));return a;",
+      "expected": [
+        "ten",
+        "22",
+        {
+          "value": "ten",
+          "writable": true,
+          "enumerable": true,
+          "configurable": true
+        },
+        [
+          "10",
+          "2"
+        ],
+        [
+          "2"
+        ]
+      ]
+    }
+  ]
+}

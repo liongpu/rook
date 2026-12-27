@@ -1,0 +1,3 @@
+<!doctype html><html><head><title>Warm fonts</title><style>#status{font:16px serif}.done{font:italic small-caps 700 condensed 20px/1.5 serif!important}</style></head><body>
+<label>Name<input id=name value=initial></label><button id=go>Submit</button><p id=status>Waiting</p>
+<script>document.getElementById('go').addEventListener('click',()=>{const s=document.getElementById('status');s.textContent='Hello '+document.getElementById('name').value;s.className='done';s.style.fontKerning='none';s.setAttribute('data-done','')})</script></body></html>

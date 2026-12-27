@@ -1,0 +1,1844 @@
+[
+  {
+    "name": "classic-codec-Shift_JIS",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d2293fa967b223b",
+        "content_type": "text/javascript;charset=Shift_JIS"
+      }
+    },
+    "expected": "日本",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-Shift_JIS",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a2293fa967b227d",
+        "content_type": "text/css;charset=Shift_JIS"
+      }
+    },
+    "expected": "\"日本\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-EUC-JP",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22c6fccbdc223b",
+        "content_type": "text/javascript;charset=EUC-JP"
+      }
+    },
+    "expected": "日本",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-EUC-JP",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22c6fccbdc227d",
+        "content_type": "text/css;charset=EUC-JP"
+      }
+    },
+    "expected": "\"日本\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-2022-JP",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d221b2442467c4b5c1b2842223b",
+        "content_type": "text/javascript;charset=ISO-2022-JP"
+      }
+    },
+    "expected": "日本",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-2022-JP",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a221b2442467c4b5c1b2842227d",
+        "content_type": "text/css;charset=ISO-2022-JP"
+      }
+    },
+    "expected": "\"日本\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-GBK",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22d6d0cec4223b",
+        "content_type": "text/javascript;charset=GBK"
+      }
+    },
+    "expected": "中文",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-GBK",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22d6d0cec4227d",
+        "content_type": "text/css;charset=GBK"
+      }
+    },
+    "expected": "\"中文\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-gb18030",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22d6d0cec49439fc36223b",
+        "content_type": "text/javascript;charset=gb18030"
+      }
+    },
+    "expected": "中文😀",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-gb18030",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22d6d0cec49439fc36227d",
+        "content_type": "text/css;charset=gb18030"
+      }
+    },
+    "expected": "\"中文😀\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-Big5",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22a4a4a4e5223b",
+        "content_type": "text/javascript;charset=Big5"
+      }
+    },
+    "expected": "中文",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-Big5",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22a4a4a4e5227d",
+        "content_type": "text/css;charset=Big5"
+      }
+    },
+    "expected": "\"中文\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-EUC-KR",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22c7d1b1b9223b",
+        "content_type": "text/javascript;charset=EUC-KR"
+      }
+    },
+    "expected": "한국",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-EUC-KR",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22c7d1b1b9227d",
+        "content_type": "text/css;charset=EUC-KR"
+      }
+    },
+    "expected": "\"한국\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-KOI8-R",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22f0d2c9d7c5d4223b",
+        "content_type": "text/javascript;charset=KOI8-R"
+      }
+    },
+    "expected": "Привет",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-KOI8-R",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22f0d2c9d7c5d4227d",
+        "content_type": "text/css;charset=KOI8-R"
+      }
+    },
+    "expected": "\"Привет\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-KOI8-U",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22f5cbd2c1a7cec1223b",
+        "content_type": "text/javascript;charset=KOI8-U"
+      }
+    },
+    "expected": "Україна",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-KOI8-U",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22f5cbd2c1a7cec1227d",
+        "content_type": "text/css;charset=KOI8-U"
+      }
+    },
+    "expected": "\"Україна\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-IBM866",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d228fe0a8a2a5e2223b",
+        "content_type": "text/javascript;charset=IBM866"
+      }
+    },
+    "expected": "Привет",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-IBM866",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a228fe0a8a2a5e2227d",
+        "content_type": "text/css;charset=IBM866"
+      }
+    },
+    "expected": "\"Привет\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-macintosh",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d226361668e223b",
+        "content_type": "text/javascript;charset=macintosh"
+      }
+    },
+    "expected": "café",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-macintosh",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a226361668e227d",
+        "content_type": "text/css;charset=macintosh"
+      }
+    },
+    "expected": "\"café\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-x-mac-cyrillic",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d228ff0e8e2e5f2223b",
+        "content_type": "text/javascript;charset=x-mac-cyrillic"
+      }
+    },
+    "expected": "Привет",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-x-mac-cyrillic",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a228ff0e8e2e5f2227d",
+        "content_type": "text/css;charset=x-mac-cyrillic"
+      }
+    },
+    "expected": "\"Привет\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-874",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e4b7c2223b",
+        "content_type": "text/javascript;charset=windows-874"
+      }
+    },
+    "expected": "ไทย",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-874",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e4b7c2227d",
+        "content_type": "text/css;charset=windows-874"
+      }
+    },
+    "expected": "\"ไทย\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1250",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e8223b",
+        "content_type": "text/javascript;charset=windows-1250"
+      }
+    },
+    "expected": "č",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1250",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e8227d",
+        "content_type": "text/css;charset=windows-1250"
+      }
+    },
+    "expected": "\"č\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1251",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=windows-1251"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1251",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1251"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1252",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e9223b",
+        "content_type": "text/javascript;charset=windows-1252"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1252",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e9227d",
+        "content_type": "text/css;charset=windows-1252"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1253",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22d9223b",
+        "content_type": "text/javascript;charset=windows-1253"
+      }
+    },
+    "expected": "Ω",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1253",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22d9227d",
+        "content_type": "text/css;charset=windows-1253"
+      }
+    },
+    "expected": "\"Ω\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1254",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22f0223b",
+        "content_type": "text/javascript;charset=windows-1254"
+      }
+    },
+    "expected": "ğ",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1254",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22f0227d",
+        "content_type": "text/css;charset=windows-1254"
+      }
+    },
+    "expected": "\"ğ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1255",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e0223b",
+        "content_type": "text/javascript;charset=windows-1255"
+      }
+    },
+    "expected": "א",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1255",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e0227d",
+        "content_type": "text/css;charset=windows-1255"
+      }
+    },
+    "expected": "\"א\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1256",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22d4223b",
+        "content_type": "text/javascript;charset=windows-1256"
+      }
+    },
+    "expected": "ش",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1256",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22d4227d",
+        "content_type": "text/css;charset=windows-1256"
+      }
+    },
+    "expected": "\"ش\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1257",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e2223b",
+        "content_type": "text/javascript;charset=windows-1257"
+      }
+    },
+    "expected": "ā",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1257",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e2227d",
+        "content_type": "text/css;charset=windows-1257"
+      }
+    },
+    "expected": "\"ā\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-windows-1258",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22f0223b",
+        "content_type": "text/javascript;charset=windows-1258"
+      }
+    },
+    "expected": "đ",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-windows-1258",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22f0227d",
+        "content_type": "text/css;charset=windows-1258"
+      }
+    },
+    "expected": "\"đ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-2",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e8223b",
+        "content_type": "text/javascript;charset=ISO-8859-2"
+      }
+    },
+    "expected": "č",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-2",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e8227d",
+        "content_type": "text/css;charset=ISO-8859-2"
+      }
+    },
+    "expected": "\"č\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-3",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22b1223b",
+        "content_type": "text/javascript;charset=ISO-8859-3"
+      }
+    },
+    "expected": "ħ",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-3",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22b1227d",
+        "content_type": "text/css;charset=ISO-8859-3"
+      }
+    },
+    "expected": "\"ħ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-4",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e0223b",
+        "content_type": "text/javascript;charset=ISO-8859-4"
+      }
+    },
+    "expected": "ā",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-4",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e0227d",
+        "content_type": "text/css;charset=ISO-8859-4"
+      }
+    },
+    "expected": "\"ā\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-5",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22d6223b",
+        "content_type": "text/javascript;charset=ISO-8859-5"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-5",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22d6227d",
+        "content_type": "text/css;charset=ISO-8859-5"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-6",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22d4223b",
+        "content_type": "text/javascript;charset=ISO-8859-6"
+      }
+    },
+    "expected": "ش",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-6",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22d4227d",
+        "content_type": "text/css;charset=ISO-8859-6"
+      }
+    },
+    "expected": "\"ش\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-7",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22d9223b",
+        "content_type": "text/javascript;charset=ISO-8859-7"
+      }
+    },
+    "expected": "Ω",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-7",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22d9227d",
+        "content_type": "text/css;charset=ISO-8859-7"
+      }
+    },
+    "expected": "\"Ω\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-8",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e0223b",
+        "content_type": "text/javascript;charset=ISO-8859-8"
+      }
+    },
+    "expected": "א",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-8",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e0227d",
+        "content_type": "text/css;charset=ISO-8859-8"
+      }
+    },
+    "expected": "\"א\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-10",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e0223b",
+        "content_type": "text/javascript;charset=ISO-8859-10"
+      }
+    },
+    "expected": "ā",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-10",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e0227d",
+        "content_type": "text/css;charset=ISO-8859-10"
+      }
+    },
+    "expected": "\"ā\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-13",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e2223b",
+        "content_type": "text/javascript;charset=ISO-8859-13"
+      }
+    },
+    "expected": "ā",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-13",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e2227d",
+        "content_type": "text/css;charset=ISO-8859-13"
+      }
+    },
+    "expected": "\"ā\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-14",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22f0223b",
+        "content_type": "text/javascript;charset=ISO-8859-14"
+      }
+    },
+    "expected": "ŵ",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-14",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22f0227d",
+        "content_type": "text/css;charset=ISO-8859-14"
+      }
+    },
+    "expected": "\"ŵ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-15",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22a4223b",
+        "content_type": "text/javascript;charset=ISO-8859-15"
+      }
+    },
+    "expected": "€",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-15",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22a4227d",
+        "content_type": "text/css;charset=ISO-8859-15"
+      }
+    },
+    "expected": "\"€\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-16",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22ba223b",
+        "content_type": "text/javascript;charset=ISO-8859-16"
+      }
+    },
+    "expected": "ș",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-16",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22ba227d",
+        "content_type": "text/css;charset=ISO-8859-16"
+      }
+    },
+    "expected": "\"ș\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-UTF-8",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22c3a920f09f9880223b",
+        "content_type": "text/javascript;charset=UTF-8"
+      }
+    },
+    "expected": "é 😀",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-UTF-8",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22c3a920f09f9880227d",
+        "content_type": "text/css;charset=UTF-8"
+      }
+    },
+    "expected": "\"é 😀\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-UTF-16LE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "67006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90020003dd800de22003b00",
+        "content_type": "text/javascript;charset=UTF-16LE"
+      }
+    },
+    "expected": "é 😀",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-UTF-16LE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "230070007b002d002d006d00610072006b00650072003a002200e90020003dd800de22007d00",
+        "content_type": "text/css;charset=UTF-16LE"
+      }
+    },
+    "expected": "\"é 😀\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-UTF-16BE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "0067006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90020d83dde000022003b",
+        "content_type": "text/javascript;charset=UTF-16BE"
+      }
+    },
+    "expected": "é 😀",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-UTF-16BE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "00230070007b002d002d006d00610072006b00650072003a002200e90020d83dde000022007d",
+        "content_type": "text/css;charset=UTF-16BE"
+      }
+    },
+    "expected": "\"é 😀\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-ISO-8859-8-I",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e0223b",
+        "content_type": "text/javascript;charset=ISO-8859-8-I"
+      }
+    },
+    "expected": "א",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-ISO-8859-8-I",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e0227d",
+        "content_type": "text/css;charset=ISO-8859-8-I"
+      }
+    },
+    "expected": "\"א\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-x-user-defined",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=x-user-defined"
+      }
+    },
+    "expected": "",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-x-user-defined",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=x-user-defined"
+      }
+    },
+    "expected": "\"\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-codec-replacement",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d226d757374206e6f742065786563757465223b",
+        "content_type": "text/javascript;charset=replacement"
+      }
+    },
+    "expected": null,
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-codec-replacement",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a226d757374206e6f74206170706c79227d",
+        "content_type": "text/css;charset=replacement"
+      }
+    },
+    "expected": "",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-fallback-document",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "windows-1251"
+  },
+  {
+    "name": "classic-fallback-attribute",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "classic-fallback-invalid-attribute",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "windows-1251",
+    "charset": "unknown"
+  },
+  {
+    "name": "classic-header-over-attribute",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=windows-1251"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "classic-unknown-header-keeps-fallback",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=unknown"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "classic-malformed-quote-preserved",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d2282223b676c6f62616c546869732e61667465723d313b",
+        "content_type": "text/javascript;charset=shift_jis"
+      }
+    },
+    "expected": "�",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-BOM-over-header-UTF-8",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "efbbbf676c6f62616c546869732e616e737765723d22c3a9223b",
+        "content_type": "text/javascript;charset=windows-1251"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "classic-BOM-over-header-UTF-16LE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "fffe67006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90022003b00",
+        "content_type": "text/javascript;charset=windows-1251"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "classic-BOM-over-header-UTF-16BE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "feff0067006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90022003b",
+        "content_type": "text/javascript;charset=windows-1251"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "classic-integrity-raw",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=windows-1251",
+        "gzip": false
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-GOf7o5NNbYWujiInzP2Uwrku2EXnSBSg5WDeK0URUD4=",
+    "event": "load"
+  },
+  {
+    "name": "classic-integrity-normalized",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=windows-1251",
+        "gzip": false
+      }
+    },
+    "expected": null,
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-0s1F3usSIQxap03VOKm3xSoPlFHL96OsCgY3P1x2fQ4=",
+    "event": "error"
+  },
+  {
+    "name": "classic-integrity-mismatch",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=windows-1251",
+        "gzip": false
+      }
+    },
+    "expected": null,
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-U4p0HGInM6/hR4Gek52CzAce376z60ntcBpVl1rCiLM=",
+    "event": "error"
+  },
+  {
+    "name": "classic-integrity-gzip-raw",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript;charset=windows-1251",
+        "gzip": true
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-GOf7o5NNbYWujiInzP2Uwrku2EXnSBSg5WDeK0URUD4=",
+    "event": "load"
+  },
+  {
+    "name": "css-fallback-document",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "windows-1251"
+  },
+  {
+    "name": "css-fallback-attribute",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "css-fallback-invalid-attribute",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "windows-1251",
+    "charset": "unknown"
+  },
+  {
+    "name": "css-header-over-attribute",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1251"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "css-unknown-header-keeps-fallback",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=unknown"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "css-malformed-quote-preserved",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a2282223b636f6c6f723a7265647d",
+        "content_type": "text/css;charset=shift_jis"
+      }
+    },
+    "expected": "\"�\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "css-BOM-over-header-UTF-8",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "efbbbf23707b2d2d6d61726b65723a22c3a9227d",
+        "content_type": "text/css;charset=windows-1251"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "css-BOM-over-header-UTF-16LE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "fffe230070007b002d002d006d00610072006b00650072003a002200e90022007d00",
+        "content_type": "text/css;charset=windows-1251"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "css-BOM-over-header-UTF-16BE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "feff00230070007b002d002d006d00610072006b00650072003a002200e90022007d",
+        "content_type": "text/css;charset=windows-1251"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "css-integrity-raw",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1251",
+        "gzip": false
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-C5lUsVOGWLNk7L1koZn1LK9BBaBWFITbPVqLkZ+wj4I=",
+    "event": "load"
+  },
+  {
+    "name": "css-integrity-normalized",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1251",
+        "gzip": false
+      }
+    },
+    "expected": "",
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-UblWAjhB0Nr/iGKs936qourjtME3JsEB80TNbVPpQtM=",
+    "event": "error"
+  },
+  {
+    "name": "css-integrity-mismatch",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1251",
+        "gzip": false
+      }
+    },
+    "expected": "",
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-U4p0HGInM6/hR4Gek52CzAce376z60ntcBpVl1rCiLM=",
+    "event": "error"
+  },
+  {
+    "name": "css-integrity-gzip-raw",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1251",
+        "gzip": true
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8",
+    "integrity": "sha256-C5lUsVOGWLNk7L1koZn1LK9BBaBWFITbPVqLkZ+wj4I=",
+    "event": "load"
+  },
+  {
+    "name": "module-ignores-header-windows-1251",
+    "kind": "module",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22c3a9223b",
+        "content_type": "text/javascript;charset=windows-1251"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "module-ignores-header-unknown",
+    "kind": "module",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22c3a9223b",
+        "content_type": "text/javascript;charset=unknown"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "module-ignores-header-utf-16le",
+    "kind": "module",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22c3a9223b",
+        "content_type": "text/javascript;charset=utf-16le"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "module-ignores-header-windows-1252",
+    "kind": "module",
+    "assets": {
+      "main.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e9223b",
+        "content_type": "text/javascript;charset=windows-1252"
+      }
+    },
+    "expected": "�",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "module-UTF8-BOM",
+    "kind": "module",
+    "assets": {
+      "main.js": {
+        "body_hex": "efbbbf676c6f62616c546869732e616e737765723d22c3a9223b",
+        "content_type": "text/javascript;charset=windows-1251"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "module-JSON-UTF8",
+    "kind": "module",
+    "assets": {
+      "main.js": {
+        "body_hex": "696d706f727420646174612066726f6d20222e2f76616c75652e6a736f6e222077697468207b747970653a226a736f6e227d3b676c6f62616c546869732e616e737765723d646174612e76616c75653b",
+        "content_type": "text/javascript;charset=windows-1251"
+      },
+      "value.json": {
+        "body_hex": "7b2276616c7565223a22c3a9227d",
+        "content_type": "application/json;charset=windows-1251"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-declaration-exact",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "4063686172736574202277696e646f77732d31323531223b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "CSS-declaration-single-quotes",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "4063686172736574202777696e646f77732d31323531273b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "CSS-declaration-uppercase",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "4043484152534554202277696e646f77732d31323531223b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "CSS-declaration-space-before",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "204063686172736574202277696e646f77732d31323531223b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "CSS-declaration-two-spaces",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "406368617273657420202277696e646f77732d31323531223b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "CSS-declaration-comment-before",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "2f2a2a2f4063686172736574202277696e646f77732d31323531223b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "CSS-declaration-unknown",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "40636861727365742022756e6b6e6f776e223b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "CSS-HTTP-over-declaration",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "4063686172736574202277696e646f77732d31323531223b23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1252"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-declaration-UTF16-maps-UTF8",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "406368617273657420227574662d3136223b23707b2d2d6d61726b65723a22c3a9227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-import-inherits-effective-encoding",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "40696d706f727420226368696c642e637373223b",
+        "content_type": "text/css;charset=windows-1251"
+      },
+      "child.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-import-child-HTTP-overrides",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "40696d706f727420226368696c642e637373223b",
+        "content_type": "text/css;charset=windows-1251"
+      },
+      "child.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css;charset=windows-1252"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-serialized-child-distinct-environments",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "40696d706f727420226c6566742e637373223b40696d706f7274202272696768742e637373223b",
+        "content_type": "text/css"
+      },
+      "left.css": {
+        "body_hex": "40696d706f727420226368696c642e637373223b",
+        "content_type": "text/css;charset=windows-1251"
+      },
+      "right.css": {
+        "body_hex": "40696d706f727420226368696c642e637373223b",
+        "content_type": "text/css;charset=windows-1252",
+        "after_request": "child.css"
+      },
+      "child.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-import-query-encoding",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "40696d706f727420226368696c642e6373733f703de9223b",
+        "content_type": "text/css;charset=windows-1252"
+      },
+      "child.css": {
+        "body_hex": "23707b2d2d6d61726b65723a224f4b227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"OK\"",
+    "document_encoding": "UTF-8",
+    "expected_queries": [
+      "child.css?p=%C3%A9"
+    ]
+  },
+  {
+    "name": "CSS-distinct-child-URLs-distinct-environments",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "40696d706f727420226c6566742e637373223b40696d706f7274202272696768742e637373223b",
+        "content_type": "text/css"
+      },
+      "left.css": {
+        "body_hex": "40696d706f727420226368696c642e6373733f736964653d6c656674223b",
+        "content_type": "text/css;charset=windows-1251"
+      },
+      "right.css": {
+        "body_hex": "40696d706f727420226368696c642e6373733f736964653d7269676874223b",
+        "content_type": "text/css;charset=windows-1252",
+        "after_request": "child.css"
+      },
+      "child.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "CSS-overlapping-child-distinct-environments",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "40696d706f727420226c6566742e637373223b40696d706f7274202272696768742e637373223b",
+        "content_type": "text/css"
+      },
+      "left.css": {
+        "body_hex": "40696d706f727420226368696c642e637373223b",
+        "content_type": "text/css;charset=windows-1251"
+      },
+      "right.css": {
+        "body_hex": "40696d706f727420227365656e2e637373223b40696d706f727420226368696c642e637373223b",
+        "content_type": "text/css;charset=windows-1252",
+        "after_request": "child.css"
+      },
+      "child.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css",
+        "after_request": "seen.css"
+      },
+      "seen.css": {
+        "body_hex": "",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"æ\"",
+    "document_encoding": "UTF-8",
+    "chrome_expected": [
+      "UTF-8",
+      "\"ж\"",
+      [
+        "load"
+      ]
+    ],
+    "reference_difference": "Installed Chrome159 coalesces the pending child URL and reuses the first encoding. Serialized completion and distinct-URL controls decode independently. Rook keeps parent encoding in graph identity per CSS Cascade; this case is not a shared or performance output."
+  },
+  {
+    "name": "classic-UTF16-attribute-fallback-UTF-16LE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "67006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90022003b00",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "UTF-16LE"
+  },
+  {
+    "name": "classic-UTF16-document-fallback-UTF-16LE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "67006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90022003b00",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-16LE"
+  },
+  {
+    "name": "classic-UTF16-attribute-fallback-UTF-16BE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "0067006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90022003b",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-8",
+    "charset": "UTF-16BE"
+  },
+  {
+    "name": "classic-UTF16-document-fallback-UTF-16BE",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "0067006c006f00620061006c0054006800690073002e0061006e0073007700650072003d002200e90022003b",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "é",
+    "document_encoding": "UTF-16BE"
+  },
+  {
+    "name": "css-UTF16-attribute-fallback-UTF-16LE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "230070007b002d002d006d00610072006b00650072003a002200e90022007d00",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-8",
+    "charset": "UTF-16LE"
+  },
+  {
+    "name": "css-UTF16-document-fallback-UTF-16LE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "230070007b002d002d006d00610072006b00650072003a002200e90022007d00",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-16LE"
+  },
+  {
+    "name": "css-UTF16-attribute-fallback-UTF-16BE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "00230070007b002d002d006d00610072006b00650072003a002200e90022007d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-8",
+    "charset": "UTF-16BE"
+  },
+  {
+    "name": "css-UTF16-document-fallback-UTF-16BE",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "00230070007b002d002d006d00610072006b00650072003a002200e90022007d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-16BE"
+  },
+  {
+    "name": "inline-CSS-import-inherits-UTF-16LE",
+    "kind": "inline-css",
+    "assets": {
+      "main.css": {
+        "body_hex": "230070007b002d002d006d00610072006b00650072003a002200e90022007d00",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-16LE"
+  },
+  {
+    "name": "inline-CSS-import-inherits-UTF-16BE",
+    "kind": "inline-css",
+    "assets": {
+      "main.css": {
+        "body_hex": "00230070007b002d002d006d00610072006b00650072003a002200e90022007d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"é\"",
+    "document_encoding": "UTF-16BE"
+  },
+  {
+    "name": "inline-CSS-ignores-charset-attribute",
+    "kind": "inline-css",
+    "assets": {
+      "main.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "windows-1251",
+    "charset": "windows-1252"
+  },
+  {
+    "name": "module-JSON-malformed-UTF8-string",
+    "kind": "module",
+    "assets": {
+      "main.js": {
+        "body_hex": "696d706f727420646174612066726f6d20222e2f76616c75652e6a736f6e222077697468207b747970653a226a736f6e227d3b676c6f62616c546869732e616e737765723d646174612e76616c75653b",
+        "content_type": "text/javascript"
+      },
+      "value.json": {
+        "body_hex": "7b2276616c7565223a22e9227d",
+        "content_type": "application/json;charset=windows-1252"
+      }
+    },
+    "expected": "�",
+    "document_encoding": "UTF-8"
+  },
+  {
+    "name": "classic-redirect-keeps-fallback",
+    "kind": "classic",
+    "assets": {
+      "main.js": {
+        "body_hex": "",
+        "content_type": "text/javascript",
+        "status": 302,
+        "headers": {
+          "Location": "./final.js"
+        }
+      },
+      "final.js": {
+        "body_hex": "676c6f62616c546869732e616e737765723d22e6223b",
+        "content_type": "text/javascript"
+      }
+    },
+    "expected": "ж",
+    "document_encoding": "UTF-8",
+    "charset": "windows-1251"
+  },
+  {
+    "name": "CSS-redirect-keeps-import-environment",
+    "kind": "css",
+    "assets": {
+      "main.css": {
+        "body_hex": "",
+        "content_type": "text/css",
+        "status": 302,
+        "headers": {
+          "Location": "./sub/final.css"
+        }
+      },
+      "sub/final.css": {
+        "body_hex": "40696d706f727420226368696c642e637373223b",
+        "content_type": "text/css;charset=windows-1251"
+      },
+      "sub/child.css": {
+        "body_hex": "23707b2d2d6d61726b65723a22e6227d",
+        "content_type": "text/css"
+      }
+    },
+    "expected": "\"ж\"",
+    "document_encoding": "UTF-8"
+  }
+]

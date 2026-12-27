@@ -1,0 +1,4 @@
+<!doctype html><title>Warm images</title><style>body{margin:0}img{display:block;width:48px}</style><img id=picture src="__BASE__checker.png" alt="Original checker"><button id=go>Load data</button><p id=status>Waiting</p><script>
+const picture=document.getElementById('picture'),status=document.getElementById('status');globalThis.trace=[];
+document.getElementById('go').onclick=()=>{trace.push('click');picture.onload=()=>trace.push('load');picture.src='__BASE__portrait.png';picture.decode().then(()=>{trace.push('decoded');status.textContent='Image ready '+picture.naturalWidth+'x'+picture.naturalHeight;status.setAttribute('data-done','')})};
+</script>

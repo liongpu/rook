@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Inventory positions</title>
+<style>
+  #b, #c { color: rgb(0, 0, 255); }
+  tr:nth-child(2 of #unlisted, .eligible) { color: rgb(0, 128, 0); }
+</style>
+<main>
+  <table><tbody id="orders">
+    <tr id="a" class="eligible"><td>Alpha</td></tr>
+    <!-- No element position for this comment or adjacent whitespace. -->
+    <tr id="skip" hidden><td>Hidden row</td></tr>
+    <tr id="b" class="eligible"><td><button id="second" data-state="pending">Review Beta</button></td></tr>
+    <tr id="c" class="eligible"><td><button id="third" data-state="pending">Review Gamma</button></td></tr>
+    <tr id="d"><td>Delta</td></tr>
+    <tr id="e" class="eligible"><td>Epsilon</td></tr>
+  </tbody></table>
+  <div id="mixed"><a id="html-first"></a><a id="html-second"></a></div>
+  <div id="status">Waiting</div>
+</main>
+<script>
+  const mixedTypes = document.getElementById('mixed');
+  for (const id of ['svg-first', 'svg-second']) {
+    const link = document.createElementNS('http://www.w3.org/2000/svg', 'a');
+    link.setAttribute('id', id);
+    mixedTypes.append(link);
+  }
+  document.getElementById('third').addEventListener('click', () => {
+    document.getElementById('status').textContent = 'Reviewed Gamma';
+  });
+</script>

@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>URL builder</title>
+<form id="form" method="post" action="save">
+  <input id="name" name="name" aria-label="Name">
+  <button id="next" type="button">Review</button>
+  <button id="send">Save</button>
+</form>
+<p id="out">Ready</p>
+<script>
+globalThis.urlBuilderRealm = {};
+document.getElementById('next').onclick = () => {
+  const name = document.getElementById('name').value;
+  const target = new URL('/url-builder/review', location.href);
+  target.searchParams.set('name', name);
+  target.searchParams.set('from', 'AI & Rust');
+  target.searchParams.sort();
+  history.pushState({name}, '', target);
+  globalThis.urlBuilderTarget = target;
+  document.getElementById('form').action = new URL('save', target).href;
+  document.getElementById('out').textContent = 'Hello ' + target.searchParams.get('name');
+};
+</script>

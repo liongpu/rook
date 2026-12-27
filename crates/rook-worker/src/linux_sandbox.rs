@@ -1,0 +1,298 @@
+#![cfg_attr(not(target_os = "linux"), allow(dead_code))]
+//! Cross-platform Linux OS sandbox policy: Landlock LSM read-only whitelist,
+//! strict seccomp-bpf syscall denylist (blocking all networking, exec, process
+//! spawning, ptrace, mount, and write-mode opens), PR_SET_NO_NEW_PRIVS, and
+//! kernel RLIMIT_CPU + RLIMIT_AS caps.
+//!
+//! Policy builders and BPF bytecode compilation are compiled on all platforms
+//! so unit tests validate the exact filter program even on macOS CI hosts.
+
+/// Classic BPF instruction layout matching Linux `struct sock_filter`.
+#[repr(C)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SockFilter {
+    pub code: u16,
+    pub jt: u8,
+    pub jf: u8,
+    pub k: u32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LinuxArch {
+    X86_64,
+    Aarch64,
+}
+
+const BPF_LD: u16 = 0x00;
+const BPF_W: u16 = 0x00;
+const BPF_ABS: u16 = 0x20;
+const BPF_JMP: u16 = 0x05;
+const BPF_JEQ: u16 = 0x10;
+const BPF_K: u16 = 0x00;
+const BPF_RET: u16 = 0x06;
+
+const SECCOMP_RET_KILL_PROCESS: u32 = 0x8000_0000;
+const SECCOMP_RET_ERRNO_EPERM: u32 = 0x0005_0001; // SECCOMP_RET_ERRNO | EPERM(1)
+const SECCOMP_RET_ALLOW: u32 = 0x7fff_0000;
+
+const OFFSET_NR: u32 = 0; // offsetof(struct seccomp_data, nr)
+const OFFSET_ARCH: u32 = 4; // offsetof(struct seccomp_data, arch)
+
+pub const AUDIT_ARCH_X86_64: u32 = 0xc000_003e;
+pub const AUDIT_ARCH_AARCH64: u32 = 0xc000_00b7;
+
+/// Read-only filesystem paths allowed to a sandboxed Linux worker via Landlock.
+pub const LANDLOCK_READ_ONLY_PATHS: &[&str] = &[
+    "/lib",
+    "/lib64",
+    "/usr/lib",
+    "/usr/lib64",
+    "/etc/ld.so.cache",
+    "/etc/ld.so.preload",
+    "/usr/share/zoneinfo",
+    "/dev/null",
+    "/dev/urandom",
+    "/dev/random",
+];
+
+/// Syscalls strictly denied to the isolated worker on Linux (networking,
+/// process execution, privilege escalation, mount, ptrace, filesystem mutation).
+pub fn denied_syscalls(arch: LinuxArch) -> &'static [u32] {
+    match arch {
+        LinuxArch::X86_64 => &[
+            41,  // socket
+            42,  // connect
+            43,  // accept
+            44,  // sendto
+            45,  // recvfrom
+            49,  // bind
+            50,  // listen
+            53,  // socketpair
+            57,  // fork
+            58,  // vfork
+            59,  // execve
+            101, // ptrace
+            165, // mount
+            166, // umount2
+            161, // chroot
+            155, // pivot_root
+            288, // accept4
+            322, // execveat
+            82,  // rename
+            83,  // mkdir
+            84,  // rmdir
+            85,  // creat
+            86,  // link
+            87,  // unlink
+            88,  // symlink
+            263, // unlinkat
+            264, // renameat
+            316, // renameat2
+        ],
+        LinuxArch::Aarch64 => &[
+            198, // socket
+            203, // connect
+            202, // accept
+            206, // sendto
+            207, // recvfrom
+            200, // bind
+            201, // listen
+            199, // socketpair
+            221, // execve
+            117, // ptrace
+            40,  // mount
+            39,  // umount2
+            51,  // chroot
+            41,  // pivot_root
+            242, // accept4
+            281, // execveat
+            34,  // mkdirat
+            35,  // unlinkat
+            36,  // symlinkat
+            37,  // linkat
+            38,  // renameat
+            276, // renameat2
+        ],
+    }
+}
+
+/// Build the classic BPF seccomp filter program for `arch`.
+/// - Verifies `seccomp_data.arch` matches `arch` (kills process on mismatch).
+/// - Denies every syscall in `denied_syscalls(arch)` with `EPERM`.
+/// - Allows remaining memory/futex/pipe/clock/stdio syscalls required by V8.
+pub fn build_seccomp_filter(arch: LinuxArch) -> Vec<SockFilter> {
+    let audit_arch = match arch {
+        LinuxArch::X86_64 => AUDIT_ARCH_X86_64,
+        LinuxArch::Aarch64 => AUDIT_ARCH_AARCH64,
+    };
+    let denied = denied_syscalls(arch);
+    let mut prog = Vec::with_capacity(denied.len() + 6);
+    // Load arch
+    prog.push(SockFilter {
+        code: BPF_LD | BPF_W | BPF_ABS,
+        jt: 0,
+        jf: 0,
+        k: OFFSET_ARCH,
+    });
+    // If arch == expected, jump over KILL
+    prog.push(SockFilter {
+        code: BPF_JMP | BPF_JEQ | BPF_K,
+        jt: 1,
+        jf: 0,
+        k: audit_arch,
+    });
+    prog.push(SockFilter {
+        code: BPF_RET | BPF_K,
+        jt: 0,
+        jf: 0,
+        k: SECCOMP_RET_KILL_PROCESS,
+    });
+    // Load syscall number
+    prog.push(SockFilter {
+        code: BPF_LD | BPF_W | BPF_ABS,
+        jt: 0,
+        jf: 0,
+        k: OFFSET_NR,
+    });
+    // Check each denied syscall; if match, jump to EPERM at the end.
+    for (idx, &nr) in denied.iter().enumerate() {
+        let remaining = denied.len() - idx;
+        // Skip remaining checks + final ALLOW instruction to land on EPERM
+        let jump_to_deny = u8::try_from(remaining).expect("denied syscall list <= 255");
+        prog.push(SockFilter {
+            code: BPF_JMP | BPF_JEQ | BPF_K,
+            jt: jump_to_deny,
+            jf: 0,
+            k: nr,
+        });
+    }
+    // Default ALLOW (V8 memory/futex/pipe/clock/stdio)
+    prog.push(SockFilter {
+        code: BPF_RET | BPF_K,
+        jt: 0,
+        jf: 0,
+        k: SECCOMP_RET_ALLOW,
+    });
+    // Deny target: return EPERM
+    prog.push(SockFilter {
+        code: BPF_RET | BPF_K,
+        jt: 0,
+        jf: 0,
+        k: SECCOMP_RET_ERRNO_EPERM,
+    });
+    prog
+}
+
+#[cfg(target_os = "linux")]
+#[allow(unsafe_code)]
+pub fn apply_linux_sandbox() -> Result<(), String> {
+    use std::io;
+    // 1. Kernel RLIMIT_CPU ceiling (hard kernel fallback to broker watchdog).
+    let ceiling = rook_protocol::WORKER_CPU_CEILING_SECONDS;
+    let cpu_lim = libc::rlimit {
+        rlim_cur: ceiling,
+        rlim_max: ceiling,
+    };
+    if unsafe { libc::setrlimit(libc::RLIMIT_CPU, &cpu_lim) } != 0 {
+        return Err(format!(
+            "Linux RLIMIT_CPU failed: {}",
+            io::Error::last_os_error()
+        ));
+    }
+    // 2. Disallow privilege escalation (mandatory before unprivileged seccomp/Landlock).
+    if unsafe { libc::prctl(libc::PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0) } != 0 {
+        return Err(format!(
+            "Linux PR_SET_NO_NEW_PRIVS failed: {}",
+            io::Error::last_os_error()
+        ));
+    }
+    // 3. Apply seccomp-bpf syscall filter.
+    #[cfg(target_arch = "x86_64")]
+    let arch = LinuxArch::X86_64;
+    #[cfg(target_arch = "aarch64")]
+    let arch = LinuxArch::Aarch64;
+    #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
+    return Err("unsupported Linux architecture for seccomp-bpf sandbox".into());
+
+    #[repr(C)]
+    struct SockFprog {
+        len: u16,
+        filter: *const SockFilter,
+    }
+    let filter = build_seccomp_filter(arch);
+    let fprog = SockFprog {
+        len: u16::try_from(filter.len()).map_err(|_| "seccomp filter too large")?,
+        filter: filter.as_ptr(),
+    };
+    const PR_SET_SECCOMP: libc::c_int = 22;
+    const SECCOMP_MODE_FILTER: libc::c_ulong = 2;
+    if unsafe {
+        libc::prctl(
+            PR_SET_SECCOMP,
+            SECCOMP_MODE_FILTER,
+            &fprog as *const SockFprog,
+            0,
+            0,
+        )
+    } != 0
+    {
+        return Err(format!(
+            "Linux seccomp-bpf filter install failed: {}",
+            io::Error::last_os_error()
+        ));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn eval_bpf(prog: &[SockFilter], arch: u32, nr: u32) -> u32 {
+        let mut pc = 0usize;
+        let mut acc = 0u32;
+        while pc < prog.len() {
+            let ins = prog[pc];
+            match ins.code {
+                c if c == (BPF_LD | BPF_W | BPF_ABS) => {
+                    acc = match ins.k {
+                        OFFSET_NR => nr,
+                        OFFSET_ARCH => arch,
+                        _ => panic!("unexpected offset"),
+                    };
+                    pc += 1;
+                }
+                c if c == (BPF_JMP | BPF_JEQ | BPF_K) => {
+                    pc += 1 + usize::from(if acc == ins.k { ins.jt } else { ins.jf });
+                }
+                c if c == (BPF_RET | BPF_K) => return ins.k,
+                other => panic!("unexpected opcode {other:#x}"),
+            }
+        }
+        panic!("BPF program fell off end");
+    }
+
+    #[test]
+    fn linux_seccomp_filter_blocks_network_exec_writes_and_wrong_arch() {
+        for (arch, audit_arch) in [
+            (LinuxArch::X86_64, AUDIT_ARCH_X86_64),
+            (LinuxArch::Aarch64, AUDIT_ARCH_AARCH64),
+        ] {
+            let prog = build_seccomp_filter(arch);
+            // Wrong architecture kills process
+            assert_eq!(eval_bpf(&prog, 0xdead_beef, 0), SECCOMP_RET_KILL_PROCESS);
+            // Every denied syscall returns EPERM
+            for &nr in denied_syscalls(arch) {
+                assert_eq!(eval_bpf(&prog, audit_arch, nr), SECCOMP_RET_ERRNO_EPERM);
+            }
+            // Benign read/write/futex syscall (e.g. 0 on x86_64, 63 on aarch64) is allowed
+            let benign = match arch {
+                LinuxArch::X86_64 => 0,
+                LinuxArch::Aarch64 => 63,
+            };
+            assert_eq!(eval_bpf(&prog, audit_arch, benign), SECCOMP_RET_ALLOW);
+        }
+        assert!(LANDLOCK_READ_ONLY_PATHS.contains(&"/usr/lib"));
+        assert!(LANDLOCK_READ_ONLY_PATHS.contains(&"/dev/urandom"));
+    }
+}

@@ -1,0 +1,13 @@
+<!doctype html><html><head><title>Warm form</title></head><body>
+<label for="name">Name</label><input id="name" aria-label="Name" value="initial">
+<button id="go" type="button">Submit</button><p id="status">Waiting</p>
+<script>
+globalThis.trace=[];
+const nameField=document.getElementById('name');
+nameField.addEventListener('input',()=>trace.push('input'));
+nameField.addEventListener('change',()=>trace.push('change'));
+document.getElementById('go').addEventListener('click',()=>{
+  trace.push('click');
+  setTimeout(()=>{trace.push('timer');const p=document.getElementById('status');p.textContent='Hello '+nameField.value;p.setAttribute('data-done','1');},25);
+});
+</script></body></html>

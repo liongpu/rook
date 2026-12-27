@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Intersection observer controls</title>
+<style>
+body { margin: 0; }
+#port { width: 120px; height: 100px; overflow: auto; scrollbar-width: none; padding: 2px; }
+#start { height: 160px; }
+#target { width: 60px; height: 80px; background: #7964b1; }
+#end { height: 400px; }
+#gap { height: 900px; }
+#outside { width: 60px; height: 64px; }
+#page-end { height: 900px; }
+</style>
+<div id="port">
+  <div id="start"></div>
+  <div id="target"></div>
+  <div id="end"></div>
+</div>
+<div id="gap"></div>
+<div id="outside"></div>
+<img id="lazy" width="20" height="20" alt="Loaded on intersection">
+<button id="advance" disabled>Advance</button>
+<p id="status">Waiting</p>
+<div id="page-end"></div>
+<script>
+const port = document.getElementById("port");
+const target = document.getElementById("target");
+const outside = document.getElementById("outside");
+const image = document.getElementById("lazy");
+const advance = document.getElementById("advance");
+const statusText = document.getElementById("status");
+globalThis.nested = [];
+globalThis.viewport = [];
+globalThis.rootMarginInitial = null;
+globalThis.percentMarginInitial = null;
+globalThis.clipInitial = null;
+globalThis.scrollMarginInitial = null;
+const summarize = entry => [
+  entry.isIntersecting, Math.round(entry.intersectionRatio * 1000),
+  entry.boundingClientRect.y, entry.intersectionRect.height,
+];
+globalThis.nestedObserver = new IntersectionObserver(function(entries, observer) {
+  for (const entry of entries) nested.push(summarize(entry));
+  globalThis.entryBrands = entries.every(entry =>
+    entry instanceof IntersectionObserverEntry &&
+    entry.target === target &&
+    entry.boundingClientRect instanceof DOMRectReadOnly &&
+    entry.rootBounds.height === 104 &&
+    Number.isFinite(entry.time)
+  ) && this === observer && observer === nestedObserver;
+  port.dataset.observations = nested.length;
+}, {root: port, threshold: [1, 0, .5]});
+nestedObserver.observe(target);
+nestedObserver.observe(target);
+globalThis.syncRecords = nestedObserver.takeRecords().length;
+new IntersectionObserver(([entry], observer) => {
+  globalThis.rootMarginInitial = [entry.isIntersecting, entry.rootBounds.height, observer.rootMargin];
+  observer.disconnect();
+}, {rootMargin: "0px 0px 384px 0px"}).observe(outside);
+new IntersectionObserver(([entry], observer) => {
+  globalThis.percentMarginInitial = [entry.isIntersecting, entry.rootBounds.height, observer.rootMargin];
+  observer.disconnect();
+}, {rootMargin: "0px 0px 30% 0px"}).observe(outside);
+new IntersectionObserver(([entry], observer) => {
+  globalThis.clipInitial = [entry.isIntersecting, Math.round(entry.intersectionRatio * 1000)];
+  observer.disconnect();
+}).observe(target);
+new IntersectionObserver(([entry], observer) => {
+  globalThis.scrollMarginInitial = Math.round(entry.intersectionRatio * 1000);
+  observer.disconnect();
+}, {scrollMargin: "75px"}).observe(target);
+const viewportObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    viewport.push(entry.isIntersecting);
+    if (entry.isIntersecting && !image.hasAttribute("src")) image.src = "/images/checker.png";
+  }
+});
+viewportObserver.observe(outside);
+image.addEventListener("load", () => {
+  advance.disabled = false;
+  statusText.textContent = "Image ready";
+  statusText.dataset.loaded = "yes";
+});
+advance.addEventListener("click", () => {
+  statusText.textContent = "Advanced";
+});
+</script>

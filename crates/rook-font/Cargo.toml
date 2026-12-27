@@ -1,0 +1,15 @@
+[package]
+name = "rook-font"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+[dependencies]
+rustybuzz = "=0.20.1"
+unicode-bidi = "=0.3.18"
+unicode-script = "=0.5.9"
+[lints]
+workspace = true
+
+[build-dependencies]
+rustybuzz = "=0.20.1"

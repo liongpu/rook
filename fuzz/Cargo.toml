@@ -1,0 +1,35 @@
+[package]
+name = "rook-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+libfuzzer-sys = "=0.4.13"
+rook-dom = { path = "../crates/rook-dom" }
+rook-layout = { path = "../crates/rook-layout" }
+rook-protocol = { path = "../crates/rook-protocol" }
+serde_json = "1.0"
+
+[patch.crates-io]
+url = { path = "../vendor/url-2.5.9" }
+
+[[bin]]
+name = "html_dom"
+path = "fuzz_targets/html_dom.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "worker_ingress"
+path = "fuzz_targets/worker_ingress.rs"
+test = false
+doc = false
+bench = false

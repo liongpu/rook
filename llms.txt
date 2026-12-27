@@ -1,0 +1,35 @@
+# Rook
+
+> Rook is a fast, OS-sandboxed Rust headless browser with V8 + V8 Heap Sandbox built for AI agents, structured extraction, and MCP (`2025-11-25`, 32 native tools). ~30 MiB RSS, 5.06 ms median workflow latency, layout-aware prompt-injection filtering, and zero Chromium/Playwright dependencies.
+
+## Quick Commands for LLMs & Developers
+
+- Build strict release pair: `CARGO_TARGET_DIR=target/rook-stall-strict sh scripts/build.sh --heap-sandbox`
+- Verify OS sandbox (25 probes): `target/rook-stall-strict/release/rook sandbox-check`
+- Start MCP server (32 tools): `rook mcp --compat-profile standard --profile default`
+- Extract clean Markdown: `rook open <url> --markdown`
+- Extract structured metadata (JSON-LD/OG/RSS/modal): `rook open <url> --metadata`
+- Extract visible ARIA tree: `rook open <url> --a11y`
+- Export searchable vector PDF 1.4: `rook open <url> --pdf out.pdf`
+- Route via user proxy (HTTP/SOCKS5/SOCKS5H): `rook open <url> --proxy socks5://127.0.0.1:40000 --compat-profile standard`
+- Warm sandboxed CLI daemon (~5.6–6.2 ms p50): `rook daemon start &` then `rook open <url> --daemon --markdown`
+
+## Key Files
+
+- [README (English)](README.md): Overview, 4-browser benchmarks (Rook vs Chrome 159 vs Firefox 162 vs Opera 142), quick start, MCP catalog, and security architecture.
+- [Agent Skill](skills/rook-browser/SKILL.md): Installable `SKILL.md` for Claude Code, Codex, Cursor, Windsurf, and Antigravity.
+- [LLM System Prompt](prompts/rook-agent-prompt.md): Copy-pasteable prompt instructions teaching LLMs optimal Rook tool usage and prompt-injection handling.
+- [Python SDK](sdk/python/rook_browser/client.py): Zero-dependency `RookBrowser` / `RookPage` client over MCP stdio.
+- [TypeScript SDK](sdk/typescript/rook-browser/index.mjs): Zero-dependency ESM client + [index.d.ts](sdk/typescript/rook-browser/index.d.ts).
+- [Contributing](CONTRIBUTING.md): Pull-request workflow for protected `main`.
+- [Security](SECURITY.md): Security boundary summary and vulnerability reporting.
+- [License](LICENSE): MIT License.
+
+## MCP 2025-11-25 Tool Summary (32 Tools)
+
+- Sessions & Navigation: `rook_session_create`, `rook_session_close`, `rook_navigate`, `rook_load`, `rook_history`, `rook_open_frame`, `rook_set_viewport`
+- Perception & Shield: `rook_snapshot`, `rook_inspect_a11y`, `rook_extract_markdown`, `rook_extract_metadata`, `rook_extract`, `rook_diagnose`
+- Interaction: `rook_click`, `rook_click_at`, `rook_hover`, `rook_fill`, `rook_select_option`, `rook_focus`, `rook_type_text`, `rook_select_text`, `rook_press_key`, `rook_scroll`
+- Execution & Waiting: `rook_evaluate` (`await_promise`), `rook_wait` (`selector`, `text`, `text_gone`, `network_idle`)
+- Rendering: `rook_render_png`, `rook_read_png`, `rook_render_svg`, `rook_render_pdf`
+- DevTools & Policy: `rook_console_logs`, `rook_network_log`, `rook_set_request_policy`

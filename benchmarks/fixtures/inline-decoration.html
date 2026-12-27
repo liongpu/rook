@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rook inline decoration</title>
+<style>
+  body { margin: 0; background-color: white }
+  .row { width: 200px; font-size: 0; line-height: 24px }
+  .chip { color: black; background-color: #67a9f5; border: 2px solid #e53340;
+          padding: 4px 6px; margin: 80px 5px }
+  .atom { display: inline-block; width: 26px; height: 0 }
+  #single-host, #rtl-host, #intrinsic-host, #negative-host, #empty-host { height: 32px }
+  #wrap-host { width: 44px; height: 56px }
+  #rtl-host { direction: rtl }
+  #rtl { padding-left: 12px; margin-left: 9px }
+  #intrinsic { display: inline-block; vertical-align: top }
+  #percent { padding: 1px 10%; margin: 0 -2px 0 3px }
+  #negative { margin: 0 -4px 0 -8px }
+  #empty { padding: 3px 4px; margin: 0 5px }
+  #forced-host { height: 56px }
+  #interrupted-host { height: 70px }
+  #interrupt { width: 52px; height: 12px; background-color: #13a15a }
+</style>
+<div class="row" id="single-host"><span class="chip" id="single" role="button" aria-label="Decorated chip"
+  onclick="document.documentElement.dataset.inlineClick = this.id"><i class="atom"></i></span><i class="atom" id="after"></i></div>
+<div class="row" id="wrap-host"><span class="chip" id="wrap"><i class="atom" id="first"></i> <i class="atom" id="last"></i></span></div>
+<div class="row" id="rtl-host"><span class="chip" id="rtl"><i class="atom" id="rtl-atom"></i></span></div>
+<div class="row" id="intrinsic-host"><span id="intrinsic"><span class="chip" id="nested"><i class="atom"></i></span><i class="atom"></i></span></div>
+<div class="row" id="negative-host"><i class="atom"></i><span class="chip" id="negative"><span id="percent"><i class="atom"></i></span></span><i class="atom" id="negative-next"></i></div>
+<div class="row" id="empty-host"><i class="atom"></i><span class="chip" id="empty"></span><i class="atom" id="empty-next"></i></div>
+<div class="row" id="forced-host"><span class="chip" id="forced"><i class="atom"></i><br><i class="atom"></i></span></div>
+<div class="row" id="interrupted-host"><span class="chip" id="interrupted"><i class="atom"></i><span id="interrupt" style="display:block"></span><i class="atom"></i></span></div>

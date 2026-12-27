@@ -1,0 +1,347 @@
+[
+  {
+    "name": "root-absolute-camera",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(100,200);return [scrollX,scrollY,pageXOffset,pageYOffset,document.documentElement.scrollWidth,document.documentElement.scrollHeight]",
+    "expected": [
+      100,
+      200,
+      100,
+      200,
+      600,
+      1000
+    ]
+  },
+  {
+    "name": "root-clamp",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(9999,9999);return [scrollX,scrollY,pageXOffset,pageYOffset,document.documentElement.scrollWidth,document.documentElement.scrollHeight]",
+    "expected": [
+      280,
+      760,
+      280,
+      760,
+      600,
+      1000
+    ]
+  },
+  {
+    "name": "root-negative",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(100,200);scrollTo(-10,-20);return [scrollX,scrollY,pageXOffset,pageYOffset,document.documentElement.scrollWidth,document.documentElement.scrollHeight]",
+    "expected": [
+      0,
+      0,
+      0,
+      0,
+      600,
+      1000
+    ]
+  },
+  {
+    "name": "root-relative-partial-options",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo({left:10,top:20});scrollBy({top:30});scrollTo({left:50});return [scrollX,scrollY,pageXOffset,pageYOffset,document.documentElement.scrollWidth,document.documentElement.scrollHeight]",
+    "expected": [
+      50,
+      50,
+      50,
+      50,
+      600,
+      1000
+    ]
+  },
+  {
+    "name": "root-element-alias",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "document.documentElement.scrollTop=40;document.documentElement.scrollLeft=20;return [scrollX,scrollY,document.scrollingElement===document.documentElement,document.documentElement.clientWidth,document.documentElement.clientHeight]",
+    "expected": [
+      20,
+      40,
+      true,
+      320,
+      240
+    ]
+  },
+  {
+    "name": "root-nonfinite-normalization",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(40,50);scrollTo(NaN,Infinity);return [scrollX,scrollY]",
+    "expected": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "root-camera-geometry-hit",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(20,80);const r=document.getElementById(\"x\").getBoundingClientRect();return [r.x,r.y,r.width,r.height,document.elementFromPoint(10,10).id,document.elementFromPoint(-1,10)]",
+    "expected": [
+      -20,
+      -80,
+      600,
+      1000,
+      "x",
+      null
+    ]
+  },
+  {
+    "name": "body-overflow-propagates-to-viewport",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><style>body{height:60px;overflow:hidden}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(20,80);return [scrollX,scrollY,document.body.scrollTop,document.body.clientHeight,document.documentElement.scrollHeight]",
+    "expected": [
+      20,
+      80,
+      0,
+      60,
+      1000
+    ]
+  },
+  {
+    "name": "root-clamps-after-content-shrink",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(20,80);document.getElementById(\"x\").style.height=\"100px\";return [scrollX,scrollY]",
+    "expected": [
+      20,
+      0
+    ]
+  },
+  {
+    "name": "inner-auto",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"width:100px;height:60px;padding:10px;overflow:auto\"><div id=x style=\"width:200px;height:200px;background-color:blue\"></div></div>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTo(50,100);const r=document.getElementById(\"x\").getBoundingClientRect();return [p.scrollLeft,p.scrollTop,p.scrollWidth,p.scrollHeight,p.clientWidth,p.clientHeight,r.x,r.y,document.elementFromPoint(150,20).id]",
+    "expected": [
+      50,
+      100,
+      220,
+      220,
+      120,
+      80,
+      -40,
+      -90,
+      ""
+    ]
+  },
+  {
+    "name": "inner-scroll",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"width:100px;height:60px;padding:10px;overflow:scroll\"><div id=x style=\"width:200px;height:200px;background-color:blue\"></div></div>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTo(50,100);const r=document.getElementById(\"x\").getBoundingClientRect();return [p.scrollLeft,p.scrollTop,p.scrollWidth,p.scrollHeight,p.clientWidth,p.clientHeight,r.x,r.y,document.elementFromPoint(150,20).id]",
+    "expected": [
+      50,
+      100,
+      220,
+      220,
+      120,
+      80,
+      -40,
+      -90,
+      ""
+    ]
+  },
+  {
+    "name": "inner-hidden",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"width:100px;height:60px;padding:10px;overflow:hidden\"><div id=x style=\"width:200px;height:200px;background-color:blue\"></div></div>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTo(50,100);const r=document.getElementById(\"x\").getBoundingClientRect();return [p.scrollLeft,p.scrollTop,p.scrollWidth,p.scrollHeight,p.clientWidth,p.clientHeight,r.x,r.y,document.elementFromPoint(150,20).id]",
+    "expected": [
+      50,
+      100,
+      220,
+      220,
+      120,
+      80,
+      -40,
+      -90,
+      ""
+    ]
+  },
+  {
+    "name": "inner-clip",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"width:100px;height:60px;padding:10px;overflow:clip\"><div id=x style=\"width:200px;height:200px;background-color:blue\"></div></div>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTo(50,100);const r=document.getElementById(\"x\").getBoundingClientRect();return [p.scrollLeft,p.scrollTop,p.scrollWidth,p.scrollHeight,p.clientWidth,p.clientHeight,r.x,r.y,document.elementFromPoint(150,20).id]",
+    "expected": [
+      0,
+      0,
+      210,
+      210,
+      120,
+      80,
+      10,
+      10,
+      ""
+    ]
+  },
+  {
+    "name": "inner-visible",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"width:100px;height:60px;padding:10px;overflow:visible\"><div id=x style=\"width:200px;height:200px;background-color:blue\"></div></div>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTo(50,100);const r=document.getElementById(\"x\").getBoundingClientRect();return [p.scrollLeft,p.scrollTop,p.scrollWidth,p.scrollHeight,p.clientWidth,p.clientHeight,r.x,r.y,document.elementFromPoint(150,20).id]",
+    "expected": [
+      0,
+      0,
+      210,
+      210,
+      120,
+      80,
+      10,
+      10,
+      "x"
+    ]
+  },
+  {
+    "name": "nested-independent-offsets",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=a style=\"width:140px;height:100px;overflow:hidden\"><div style=\"height:30px\"></div><div id=b style=\"width:100px;height:60px;overflow:hidden\"><div id=x style=\"width:180px;height:300px;background-color:blue\"></div></div><div style=\"height:150px\"></div></div>",
+    "source": "const a=document.getElementById(\"a\"),b=document.getElementById(\"b\"),x=document.getElementById(\"x\");a.scrollTop=20;b.scrollTop=50;const r=x.getBoundingClientRect();return [a.scrollTop,b.scrollTop,r.x,r.y,document.elementFromPoint(10,15).id,document.elementFromPoint(110,15).id]",
+    "expected": [
+      20,
+      50,
+      0,
+      -40,
+      "x",
+      "a"
+    ]
+  },
+  {
+    "name": "padding-and-margin-overflow",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"width:100px;height:60px;padding:10px;overflow:hidden\"><div id=x style=\"width:200px;height:200px;margin-right:5px;margin-bottom:7px\"></div></div>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTo(999,999);return [p.scrollWidth,p.scrollHeight,p.scrollLeft,p.scrollTop]",
+    "expected": [
+      225,
+      227,
+      105,
+      147
+    ]
+  },
+  {
+    "name": "inline-overflow-does-not-create-scrollport",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><span id=p style=\"overflow:hidden\"><span id=x style=\"display:inline-block;width:500px;height:50px\"></span></span>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTop=20;return [p.scrollTop,p.scrollLeft,p.clientWidth,p.clientHeight]",
+    "expected": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "detached-scroll-state",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=p style=\"width:100px;height:60px;overflow:hidden\"><div style=\"height:300px\"></div></div>",
+    "source": "const p=document.getElementById(\"p\");p.scrollTop=40;p.remove();return [p.scrollTop,p.scrollLeft,p.scrollWidth,p.clientWidth]",
+    "expected": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "scroll-method-aliases",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "return [scroll===scrollTo,Element.prototype.scroll===Element.prototype.scrollTo,typeof document.documentElement.scrollBy]",
+    "expected": [
+      false,
+      false,
+      "function"
+    ]
+  },
+  {
+    "name": "scroll-options-coercion",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo({left:\"10\",top:true,behavior:\"instant\"});return [scrollX,scrollY]",
+    "expected": [
+      10,
+      1
+    ]
+  },
+  {
+    "name": "scroll-options-invalid-dictionary",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "const result=[];for(const x of [1,\"x\",true,Symbol()]){try{await scrollTo(x);result.push(\"none\")}catch(e){result.push(e.name)}}return result",
+    "expected": [
+      "TypeError",
+      "TypeError",
+      "TypeError",
+      "TypeError"
+    ],
+    "async": true
+  },
+  {
+    "name": "scroll-options-invalid-enum",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "let name;try{await scrollTo({behavior:\"bad\"})}catch(e){name=e.name}return name",
+    "expected": "TypeError",
+    "async": true
+  },
+  {
+    "name": "scroll-element-illegal-receiver",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "const g=Object.getOwnPropertyDescriptor(Element.prototype,\"scrollTop\").get;const names=[];for(const f of [()=>g.call({}),()=>Element.prototype.scrollTo.call({},0,0)])try{await f()}catch(e){names.push(e.name)}return names",
+    "expected": [
+      "TypeError",
+      "TypeError"
+    ],
+    "async": true
+  },
+  {
+    "name": "root-fractional-scroll",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(10.4,20.6);return [scrollX,scrollY]",
+    "expected": [
+      10,
+      21
+    ]
+  },
+  {
+    "name": "mouse-default-view-has-no-page-offset",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(10,50);const e=new MouseEvent(\"click\",{clientX:3,clientY:5});return [e.clientX,e.clientY,e.pageX,e.pageY]",
+    "expected": [
+      3,
+      5,
+      3,
+      5
+    ]
+  },
+  {
+    "name": "instant-scroll-promises-both-complete",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "const a=scrollTo(0,30),b=scrollTo(0,40);const r=await Promise.all([a,b]);return [a instanceof Promise,r.map(x=>x.interrupted),scrollY]",
+    "expected": [
+      true,
+      [
+        false,
+        false
+      ],
+      40
+    ],
+    "async": true
+  },
+  {
+    "name": "scroll-noop-promise",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "const p=scrollBy(0,0);return [p instanceof Promise,(await p).interrupted]",
+    "expected": [
+      true,
+      false
+    ],
+    "async": true
+  },
+  {
+    "name": "mouse-window-view-page-offset",
+    "html": "<style>*{scrollbar-width:none}body{margin:0;font-size:0;line-height:0}</style><div id=x style=\"width:600px;height:1000px;background-color:red\"></div>",
+    "source": "scrollTo(10,50);const e=new MouseEvent(\"click\",{clientX:3,clientY:5,view:window});return [e.pageX,e.pageY]",
+    "expected": [
+      13,
+      55
+    ]
+  },
+  {
+    "name": "display-none-has-zero-client-rect-after-root-scroll",
+    "html": "<style>*{scrollbar-width:none}</style><style>body{margin:0}#hidden{display:none}</style><div style=\"height:1000px\"></div><div id=hidden></div>",
+    "source": "scrollTo(0,50);const r=document.getElementById(\"hidden\").getBoundingClientRect();return [r.x,r.y,r.width,r.height]",
+    "expected": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CSS text case transforms</title>
+<style>
+  body { margin: 0; background-color: white; font: 18px/24px "Noto Sans", sans-serif }
+  .row { display: flex; height: 34px }
+  .cell { flex: 0 0 230px }
+  .chip { display: inline-block; padding: 3px 6px; background-color: #e9effa; color: #17305c }
+  .upper { text-transform: uppercase }
+  .lower { text-transform: lowercase }
+  .cap { text-transform: capitalize }
+  .split { border-left: 1px solid #bad0ea }
+  #wrapped { height: 86px }
+  #wrapped .chip { width: 106px }
+</style>
+<div class="row" id="upper">
+  <div class="cell"><span class="chip upper" role="button" aria-label="Show case"
+    onclick="document.documentElement.dataset.caseClick=this.textContent">Straße ﬁancé</span></div>
+  <div class="cell"><span class="chip">STRASSE FIANCÉ</span></div>
+</div>
+<div class="row" id="lower">
+  <div class="cell"><span class="chip lower">ΟΣ İSTANBUL</span></div>
+  <div class="cell"><span class="chip">ος i̇stanbul</span></div>
+</div>
+<div class="row" id="turkish-upper" lang="tr">
+  <div class="cell"><span class="chip upper">iki ıslak</span></div>
+  <div class="cell"><span class="chip">İKİ ISLAK</span></div>
+</div>
+<div class="row" id="turkish-lower" lang="tr">
+  <div class="cell"><span class="chip lower">I İ İ</span></div>
+  <div class="cell"><span class="chip">ı i i</span></div>
+</div>
+<div class="row" id="capitalize" lang="nl">
+  <div class="cell"><span class="chip cap">ijssel &amp; mIxEd</span></div>
+  <div class="cell"><span class="chip">IJssel &amp; MIxEd</span></div>
+</div>
+<div class="row" id="inline-boundary">
+  <div class="cell"><span class="chip cap"><span class="split">al</span>pha mixedCase</span></div>
+  <div class="cell"><span class="chip"><span class="split">Al</span>pha MixedCase</span></div>
+</div>
+<div class="row" id="greek-upper" lang="el">
+  <div class="cell"><span class="chip upper">άδεια</span></div>
+  <div class="cell"><span class="chip">ΑΔΕΙΑ</span></div>
+</div>
+<div class="row" id="wrapped">
+  <div class="cell"><span class="chip upper">straße phase wide</span></div>
+  <div class="cell"><span class="chip">STRASSE PHASE WIDE</span></div>
+</div>

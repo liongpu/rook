@@ -1,0 +1,190 @@
+[
+  {
+    "name": "ruby-sibling-recovery-document",
+    "html": "<!doctype html><ruby id=r>A<rb id=a>B<rt id=t>C<rp id=p>D<rb id=b>E",
+    "expression": "(()=>{return JSON.stringify(Array.from(document.getElementById(\"r\").children,n=>[n.localName,n.textContent]));})()",
+    "expected": "[[\"rb\",\"B\"],[\"rt\",\"C\"],[\"rp\",\"D\"],[\"rb\",\"E\"]]"
+  },
+  {
+    "name": "ruby-rtc-group-document",
+    "html": "<!doctype html><ruby id=r><rb>A<rtc><rt>B<rt>C<rp>D<rb>E",
+    "expression": "(()=>{const r=document.getElementById(\"r\");return JSON.stringify([Array.from(r.children,n=>[n.localName,n.textContent]),Array.from(r.children[1].children,n=>[n.localName,n.textContent])]);})()",
+    "expected": "[[[\"rb\",\"A\"],[\"rtc\",\"BCD\"],[\"rb\",\"E\"]],[[\"rt\",\"B\"],[\"rt\",\"C\"],[\"rp\",\"D\"]]]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-document-rb",
+    "html": "<!doctype html><ruby><b>A</ruby><rb id=x>B",
+    "expression": "(()=>{const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"body\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-document-rtc",
+    "html": "<!doctype html><ruby><b>A</ruby><rtc id=x>B",
+    "expression": "(()=>{const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"body\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-document-rp",
+    "html": "<!doctype html><ruby><b>A</ruby><rp id=x>B",
+    "expression": "(()=>{const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"body\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-document-rt",
+    "html": "<!doctype html><ruby><b>A</ruby><rt id=x>B",
+    "expression": "(()=>{const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"body\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-sibling-recovery-fragment",
+    "html": "<!doctype html><div id=stage></div>",
+    "expression": "(()=>{document.getElementById(\"stage\").innerHTML=\"<ruby id=r>A<rb id=a>B<rt id=t>C<rp id=p>D<rb id=b>E\";return JSON.stringify(Array.from(document.getElementById(\"r\").children,n=>[n.localName,n.textContent]));})()",
+    "expected": "[[\"rb\",\"B\"],[\"rt\",\"C\"],[\"rp\",\"D\"],[\"rb\",\"E\"]]"
+  },
+  {
+    "name": "ruby-rtc-group-fragment",
+    "html": "<!doctype html><div id=stage></div>",
+    "expression": "(()=>{document.getElementById(\"stage\").innerHTML=\"<ruby id=r><rb>A<rtc><rt>B<rt>C<rp>D<rb>E\";const r=document.getElementById(\"r\");return JSON.stringify([Array.from(r.children,n=>[n.localName,n.textContent]),Array.from(r.children[1].children,n=>[n.localName,n.textContent])]);})()",
+    "expected": "[[[\"rb\",\"A\"],[\"rtc\",\"BCD\"],[\"rb\",\"E\"]],[[\"rt\",\"B\"],[\"rt\",\"C\"],[\"rp\",\"D\"]]]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-fragment-rb",
+    "html": "<!doctype html><div id=stage></div>",
+    "expression": "(()=>{document.getElementById(\"stage\").innerHTML=\"<ruby><b>A</ruby><rb id=x>B\";const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"div\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-fragment-rtc",
+    "html": "<!doctype html><div id=stage></div>",
+    "expression": "(()=>{document.getElementById(\"stage\").innerHTML=\"<ruby><b>A</ruby><rtc id=x>B\";const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"div\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-fragment-rp",
+    "html": "<!doctype html><div id=stage></div>",
+    "expression": "(()=>{document.getElementById(\"stage\").innerHTML=\"<ruby><b>A</ruby><rp id=x>B\";const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"div\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-no-early-format-reconstruction-fragment-rt",
+    "html": "<!doctype html><div id=stage></div>",
+    "expression": "(()=>{document.getElementById(\"stage\").innerHTML=\"<ruby><b>A</ruby><rt id=x>B\";const x=document.getElementById(\"x\");return JSON.stringify([x.parentNode.localName,x.firstChild.localName,x.textContent]);})()",
+    "expected": "[\"div\",\"b\",\"B\"]"
+  },
+  {
+    "name": "ruby-scope-table-cell",
+    "html": "<!doctype html><ruby><table><tr><td><rb id=a>A<rt id=b>B",
+    "expression": "JSON.stringify([document.getElementById(\"b\").parentNode.id,document.getElementById(\"a\").parentNode.localName])",
+    "expected": "[\"a\",\"td\"]"
+  },
+  {
+    "name": "ruby-scope-foreign-integration-point",
+    "html": "<!doctype html><ruby><svg><foreignObject><rt id=a>A<rb id=b>B",
+    "expression": "JSON.stringify([document.getElementById(\"b\").parentNode.id,document.getElementById(\"a\").namespaceURI])",
+    "expected": "[\"a\",\"http://www.w3.org/1999/xhtml\"]"
+  },
+  {
+    "name": "ruby-does-not-close-non-implied-format",
+    "html": "<!doctype html><ruby><rb><b id=a>A<rt id=b>B",
+    "expression": "JSON.stringify(document.getElementById(\"b\").parentNode.id)",
+    "expected": "\"a\""
+  },
+  {
+    "name": "ruby-no-scope-outside-ruby",
+    "html": "<!doctype html><div><rb id=a>A<rt id=b>B<rb id=c>C",
+    "expression": "JSON.stringify([document.getElementById(\"b\").parentNode.id,document.getElementById(\"c\").parentNode.id])",
+    "expected": "[\"a\",\"b\"]"
+  },
+  {
+    "name": "ruby-form-controls-owners",
+    "html": "<!doctype html><form id=f><ruby id=r><rb><input id=person name=person><rt>Hint<rb><button id=go name=go value=yes>Send",
+    "expression": "JSON.stringify([document.getElementById(\"person\").form.id,document.getElementById(\"go\").form.id,document.getElementById(\"go\").parentNode.parentNode.id,document.getElementById(\"r\").children.length])",
+    "expected": "[\"f\",\"f\",\"r\",3]"
+  },
+  {
+    "name": "frameset-fragment-dom-pi-whitespace",
+    "html": "<!doctype html><frameset id=r>",
+    "expression": "(()=>{const r=document.getElementById(\"r\");r.innerHTML=\"x \\u00a0\\n<!--c--><?pi?><frameset><frame name=a></frameset><frame name=b><noframes><b>fallback</b></noframes>\";return JSON.stringify([Array.from(r.children,n=>n.localName),Array.from(r.childNodes,n=>n.nodeType),r.firstChild.data,r.textContent,Array.from(r.querySelectorAll(\"frame\"),n=>n.name)]);})()",
+    "expected": "[[\"frameset\",\"frame\",\"noframes\"],[3,8,7,1,1,1],\" \\n\",\" \\n<b>fallback</b>\",[\"a\",\"b\"]]"
+  },
+  {
+    "name": "frameset-fragment-ignore-ghost-controls-True",
+    "html": "<!doctype html><frameset id=r>",
+    "expression": "(()=>{const r=document.getElementById(\"r\");r.innerHTML=\"<noscript><input id=ghost></noscript><frame name=kept>\";return JSON.stringify([document.getElementById(\"ghost\"),r.children.length,r.firstChild.localName]);})()",
+    "expected": "[null,1,\"frame\"]",
+    "scripting_enabled": true
+  },
+  {
+    "name": "frameset-fragment-ignore-ghost-controls-False",
+    "html": "<!doctype html><frameset id=r>",
+    "expression": "(()=>{const r=document.getElementById(\"r\");r.innerHTML=\"<noscript><input id=ghost></noscript><frame name=kept>\";return JSON.stringify([document.getElementById(\"ghost\"),r.children.length,r.firstChild.localName]);})()",
+    "expected": "[null,1,\"frame\"]",
+    "scripting_enabled": false
+  },
+  {
+    "name": "frameset-fragment-end-root-ignored",
+    "html": "<!doctype html><frameset id=r>",
+    "expression": "(()=>{const r=document.getElementById(\"r\");r.innerHTML=\"</frameset><frame name=one></frameset><frame name=two>\";return JSON.stringify(Array.from(r.children,n=>n.name));})()",
+    "expected": "[\"one\",\"two\"]"
+  },
+  {
+    "name": "frameset-fragment-noframes-raw",
+    "html": "<!doctype html><frameset id=r>",
+    "expression": "(()=>{const r=document.getElementById(\"r\");r.innerHTML=\"<noframes><script>globalThis.fragmentRan=true</script></noframes>\";return JSON.stringify([r.firstChild.textContent,r.querySelector(\"script\"),typeof fragmentRan]);})()",
+    "expected": "[\"<script>globalThis.fragmentRan=true</script>\",null,\"undefined\"]"
+  },
+  {
+    "name": "foreign-frameset-context-keeps-namespace",
+    "html": "<!doctype html><div>",
+    "expression": "(()=>{const r=document.createElementNS(\"http://www.w3.org/2000/svg\",\"frameset\");r.innerHTML=\"<frame/>\";return JSON.stringify([r.firstChild.localName,r.firstChild.namespaceURI]);})()",
+    "expected": "[\"frame\",\"http://www.w3.org/2000/svg\"]"
+  },
+  {
+    "name": "ordinary-fragment-ignores-frames",
+    "html": "<!doctype html><div id=r>",
+    "expression": "(()=>{const r=document.getElementById(\"r\");r.innerHTML=\"<frameset><frame></frameset><b>B</b>\";return JSON.stringify([r.children.length,r.firstChild.localName]);})()",
+    "expected": "[1,\"b\"]"
+  },
+  {
+    "name": "foreign-and-literal-attribute-identity",
+    "html": "<!doctype html><body xlink:href=literal><math xlink:href=namespaced xml:lang=en>",
+    "expression": "JSON.stringify([document.body.getAttributeNS(\"\",\"xlink:href\"),document.body.getAttributeNS(\"http://www.w3.org/1999/xlink\",\"href\"),document.querySelector(\"math\").getAttributeNS(\"http://www.w3.org/1999/xlink\",\"href\"),document.querySelector(\"math\").getAttributeNS(\"http://www.w3.org/XML/1998/namespace\",\"lang\")])",
+    "expected": "[\"literal\",null,\"namespaced\",\"en\"]"
+  },
+  {
+    "name": "fragment-raw-context-textarea",
+    "html": "<!doctype html><div id=r>",
+    "expression": "(()=>{const n=document.createElement(\"textarea\");n.innerHTML=\"\\n<&amp;<b>X</b>\";return JSON.stringify([n.textContent,n.querySelector(\"b\")!==null]);})()",
+    "expected": "[\"\\n<&<b>X</b>\",false]"
+  },
+  {
+    "name": "fragment-raw-context-title",
+    "html": "<!doctype html><div id=r>",
+    "expression": "(()=>{const n=document.createElement(\"title\");n.innerHTML=\"\\n<&amp;<b>X</b>\";return JSON.stringify([n.textContent,n.querySelector(\"b\")!==null]);})()",
+    "expected": "[\"\\n<&<b>X</b>\",false]"
+  },
+  {
+    "name": "fragment-raw-context-style",
+    "html": "<!doctype html><div id=r>",
+    "expression": "(()=>{const n=document.createElement(\"style\");n.innerHTML=\"\\n<&amp;<b>X</b>\";return JSON.stringify([n.textContent,n.querySelector(\"b\")!==null]);})()",
+    "expected": "[\"\\n<&amp;<b>X</b>\",false]"
+  },
+  {
+    "name": "fragment-raw-context-script",
+    "html": "<!doctype html><div id=r>",
+    "expression": "(()=>{const n=document.createElement(\"script\");n.innerHTML=\"\\n<&amp;<b>X</b>\";return JSON.stringify([n.textContent,n.querySelector(\"b\")!==null]);})()",
+    "expected": "[\"\\n<&amp;<b>X</b>\",false]"
+  },
+  {
+    "name": "fragment-raw-context-plaintext",
+    "html": "<!doctype html><div id=r>",
+    "expression": "(()=>{const n=document.createElement(\"plaintext\");n.innerHTML=\"\\n<&amp;<b>X</b>\";return JSON.stringify([n.textContent,n.querySelector(\"b\")!==null]);})()",
+    "expected": "[\"\\n<&amp;<b>X</b>\",false]"
+  },
+  {
+    "name": "fragment-raw-context-pre",
+    "html": "<!doctype html><div id=r>",
+    "expression": "(()=>{const n=document.createElement(\"pre\");n.innerHTML=\"\\n<&amp;<b>X</b>\";return JSON.stringify([n.textContent,n.querySelector(\"b\")!==null]);})()",
+    "expected": "[\"\\n<&X\",true]"
+  }
+]
