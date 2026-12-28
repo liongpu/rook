@@ -20,6 +20,10 @@
  <a href="README-es.md">Español</a>
 </p>
 
+<p>
+ <a href="docs/whitepaper/whitepaper-ja.md"><b>技術ホワイトペーパー (Whitepaper)</b></a>
+</p>
+
 </div>
 
 ---

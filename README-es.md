@@ -20,6 +20,10 @@
  <b>Español</b>
 </p>
 
+<p>
+ <a href="docs/whitepaper/whitepaper-es.md"><b>Whitepaper Técnico</b></a>
+</p>
+
 </div>
 
 ---
