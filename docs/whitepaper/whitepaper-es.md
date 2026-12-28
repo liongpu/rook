@@ -165,7 +165,7 @@ Fuera de MCP, Rook incluye un **Demonio CLI Persistente** (`5.64 - 6.20 ms` p50)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/liongpu/rook/main/scripts/install.sh | sh
 rook sandbox-check
-rook fetch https://example.com --markdown
+rook open https://example.com --markdown
 ```
 
 **Windows (PowerShell):**
