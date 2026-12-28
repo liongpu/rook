@@ -3,6 +3,11 @@
 # which dynamically links only libc.so.6 and libm.so.6.
 FROM debian:bookworm-slim
 
+LABEL org.opencontainers.image.source="https://github.com/liongpu/rook" \
+      org.opencontainers.image.description="OS-sandboxed Rust headless browser for AI agents with V8 and 32 native MCP tools" \
+      org.opencontainers.image.licenses="MIT OR Apache-2.0" \
+      io.modelcontextprotocol.server.name="io.github.liongpu/rook"
+
 ARG ROOK_VERSION=1.0.0
 
 RUN apt-get update \
