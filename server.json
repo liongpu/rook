@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.liongpu/rook",
+  "title": "Rook",
+  "description": "OS-sandboxed Rust headless browser for AI agents with V8, layout-aware prompt-injection filtering, and 32 native MCP tools.",
+  "repository": {
+    "url": "https://github.com/liongpu/rook",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/liongpu/rook:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
