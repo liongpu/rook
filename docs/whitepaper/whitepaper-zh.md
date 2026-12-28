@@ -165,7 +165,7 @@ Rook 原生实现 MCP `2025-11-25` stdio 协议，零外部依赖，涵盖五大
 ```bash
 curl -fsSL https://raw.githubusercontent.com/liongpu/rook/main/scripts/install.sh | sh
 rook sandbox-check
-rook fetch https://example.com --markdown
+rook open https://example.com --markdown
 ```
 
 **Windows (PowerShell)：**

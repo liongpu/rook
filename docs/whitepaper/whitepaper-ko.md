@@ -165,7 +165,7 @@ MCP 외에도 **웜 샌드박스 CLI 데몬**(`5.64 - 6.20 ms` p50), **Python** 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/liongpu/rook/main/scripts/install.sh | sh
 rook sandbox-check
-rook fetch https://example.com --markdown
+rook open https://example.com --markdown
 ```
 
 **Windows (PowerShell):**

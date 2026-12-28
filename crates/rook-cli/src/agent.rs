@@ -1118,6 +1118,7 @@ impl Page {
 pub(crate) struct Agent {
     service: std::sync::Arc<crate::resources::Service>,
     sessions: BTreeMap<String, Page>,
+    origin_output_bytes: BTreeMap<String, usize>,
     next_id: u64,
     run_id: String,
     frame_message_cursor: u64,
@@ -1146,11 +1147,65 @@ impl Agent {
         Ok(Self {
             service,
             sessions: BTreeMap::new(),
+            origin_output_bytes: BTreeMap::new(),
             next_id: 0,
             run_id,
             frame_message_cursor: 0,
             profile,
         })
+    }
+    fn resolve_content_origin(&self, session: &str, value: &Value) -> (String, bool) {
+        if let Some(origin) = self
+            .sessions
+            .get(session)
+            .and_then(|page| page.message_origin.as_deref())
+        {
+            return (origin.to_string(), true);
+        }
+        if let Some(origin) = value
+            .pointer("/page/url")
+            .and_then(Value::as_str)
+            .and_then(|raw| url::Url::parse(raw).ok())
+            .map(|url| url.origin().ascii_serialization())
+            .filter(|origin| origin != "null")
+        {
+            return (origin, false);
+        }
+        ("opaque".to_string(), false)
+    }
+    fn snapshot_payload_bytes(value: &Value) -> usize {
+        value
+            .pointer("/page/snapshot")
+            .filter(|snapshot| !snapshot.is_null())
+            .and_then(|snapshot| serde_json::to_string(snapshot).ok())
+            .map(|serialized| serialized.len())
+            .unwrap_or(0)
+    }
+    fn account_untrusted_output(
+        &mut self,
+        session: &str,
+        value: &mut Value,
+        payload_bytes: usize,
+    ) -> Result<(), String> {
+        let (origin, origin_verified) = self.resolve_content_origin(session, value);
+        let current = self.origin_output_bytes.get(&origin).copied().unwrap_or(0);
+        let next = current.saturating_add(payload_bytes);
+        if next > rook_protocol::MAX_ORIGIN_OUTPUT_BYTES {
+            return Err(format!(
+                "per-origin extracted output budget exceeded for {origin} (limit {} bytes)",
+                rook_protocol::MAX_ORIGIN_OUTPUT_BYTES
+            ));
+        }
+        self.origin_output_bytes.insert(origin.clone(), next);
+        value["content_provenance"] = json!({
+            "trust_boundary": "untrusted_web_page",
+            "untrusted_content": true,
+            "origin": origin,
+            "origin_verified": origin_verified,
+            "origin_bytes_used": next,
+            "origin_bytes_limit": rook_protocol::MAX_ORIGIN_OUTPUT_BYTES,
+        });
+        Ok(())
     }
     pub(crate) fn save_profile_all(&self) {
         let Some(profile) = &self.profile else {
@@ -2649,37 +2704,44 @@ impl Agent {
                 // click/fill/hover/select directly from rook_inspect_a11y!
                 if value["page"]["ok"] == true
                     && let Some(raw_json) = value["page"]["result"].as_str()
-                    && let Ok(mut report) = serde_json::from_str::<Value>(raw_json)
-                    && let Some(revision) = value["page"]["dom_revision"].as_u64()
-                    && let Some(page) = self.sessions.get_mut(&p.session)
                 {
-                    let generation = page.generation;
-                    let epoch = page.epoch;
-                    if let Some(nodes) = report.get_mut("nodes").and_then(Value::as_array_mut) {
-                        for node in nodes {
-                            if let Some(id) = node.get("id").and_then(Value::as_u64) {
-                                let id = id as usize;
-                                let reference = format!(
-                                    "{}:d{generation}:r{revision}:s{epoch}:n{id}",
-                                    p.session
-                                );
-                                let contact = node
-                                    .get("contact_field")
-                                    .and_then(|v| serde_json::from_value(v.clone()).ok());
-                                node["ref"] = json!(reference);
-                                page.references.insert(
-                                    reference,
-                                    Target {
-                                        node: id,
-                                        revision,
-                                        contact,
-                                    },
-                                );
+                    let payload_bytes = raw_json.len();
+                    if let Ok(mut report) = serde_json::from_str::<Value>(raw_json)
+                        && let Some(revision) = value["page"]["dom_revision"].as_u64()
+                    {
+                        self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                        if let Some(page) = self.sessions.get_mut(&p.session) {
+                            let generation = page.generation;
+                            let epoch = page.epoch;
+                            if let Some(nodes) =
+                                report.get_mut("nodes").and_then(Value::as_array_mut)
+                            {
+                                for node in nodes {
+                                    if let Some(id) = node.get("id").and_then(Value::as_u64) {
+                                        let id = id as usize;
+                                        let reference = format!(
+                                            "{}:d{generation}:r{revision}:s{epoch}:n{id}",
+                                            p.session
+                                        );
+                                        let contact = node
+                                            .get("contact_field")
+                                            .and_then(|v| serde_json::from_value(v.clone()).ok());
+                                        node["ref"] = json!(reference);
+                                        page.references.insert(
+                                            reference,
+                                            Target {
+                                                node: id,
+                                                revision,
+                                                contact,
+                                            },
+                                        );
+                                    }
+                                }
                             }
                         }
+                        value["a11y"] = report;
+                        value["page"]["result"] = Value::Null;
                     }
-                    value["a11y"] = report;
-                    value["page"]["result"] = Value::Null;
                 }
                 Ok(value)
             }
@@ -2695,10 +2757,13 @@ impl Agent {
                 let mut value = self.follow_with_snapshot(&p.session, response, Some(false))?;
                 if value["page"]["ok"] == true
                     && let Some(raw_json) = value["page"]["result"].as_str()
-                    && let Ok(md) = serde_json::from_str::<Value>(raw_json)
                 {
-                    value["markdown"] = md;
-                    value["page"]["result"] = Value::Null;
+                    let payload_bytes = raw_json.len();
+                    if let Ok(md) = serde_json::from_str::<Value>(raw_json) {
+                        self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                        value["markdown"] = md;
+                        value["page"]["result"] = Value::Null;
+                    }
                 }
                 Ok(value)
             }
@@ -2712,10 +2777,13 @@ impl Agent {
                 let mut value = self.follow_with_snapshot(&p.session, response, Some(false))?;
                 if value["page"]["ok"] == true
                     && let Some(raw_json) = value["page"]["result"].as_str()
-                    && let Ok(meta) = serde_json::from_str::<Value>(raw_json)
                 {
-                    value["metadata"] = meta;
-                    value["page"]["result"] = Value::Null;
+                    let payload_bytes = raw_json.len();
+                    if let Ok(meta) = serde_json::from_str::<Value>(raw_json) {
+                        self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                        value["metadata"] = meta;
+                        value["page"]["result"] = Value::Null;
+                    }
                 }
                 Ok(value)
             }
@@ -2839,7 +2907,12 @@ impl Agent {
                     snapshot_page,
                     ..Default::default()
                 })?;
-                self.follow(&p.session, response)
+                let mut value = self.follow(&p.session, response)?;
+                if value["page"]["ok"] == true {
+                    let payload_bytes = Self::snapshot_payload_bytes(&value);
+                    self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                }
+                Ok(value)
             }
             "evaluate" => {
                 let p: Evaluate = params(call.params)?;
@@ -2993,7 +3066,18 @@ impl Agent {
                     }],
                     ..Default::default()
                 })?;
-                self.follow(&p.session, response)
+                let mut value = self.follow(&p.session, response)?;
+                if value["page"]["ok"] == true {
+                    let result_bytes = value
+                        .pointer("/page/result")
+                        .and_then(Value::as_str)
+                        .map(str::len)
+                        .unwrap_or(0);
+                    let payload_bytes =
+                        result_bytes.saturating_add(Self::snapshot_payload_bytes(&value));
+                    self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                }
+                Ok(value)
             }
             "wait" => {
                 let p: Wait = params(call.params)?;
@@ -3088,5 +3172,93 @@ mod tests {
         ] {
             assert!(params::<Empty>(value).is_err());
         }
+    }
+
+    #[test]
+    fn untrusted_content_envelope_tags_origin_and_trust_boundary() {
+        let mut agent = Agent::new(rook_net::Policy::default()).expect("agent");
+        let mut page = Page::new(None, true);
+        page.message_origin = Some("https://docs.example.test".into());
+        agent.sessions.insert("s1".into(), page);
+
+        let mut verified = json!({"page": {"ok": true, "url": "https://docs.example.test/page"}});
+        agent
+            .account_untrusted_output("s1", &mut verified, 1_024)
+            .expect("verified origin within budget");
+        assert_eq!(
+            verified["content_provenance"]["trust_boundary"],
+            "untrusted_web_page"
+        );
+        assert_eq!(verified["content_provenance"]["untrusted_content"], true);
+        assert_eq!(
+            verified["content_provenance"]["origin"],
+            "https://docs.example.test"
+        );
+        assert_eq!(verified["content_provenance"]["origin_verified"], true);
+        assert_eq!(verified["content_provenance"]["origin_bytes_used"], 1_024);
+        assert_eq!(
+            verified["content_provenance"]["origin_bytes_limit"],
+            rook_protocol::MAX_ORIGIN_OUTPUT_BYTES
+        );
+
+        let mut synthetic =
+            json!({"page": {"ok": true, "url": "https://synthetic.example.test/a"}});
+        agent
+            .account_untrusted_output("s-missing", &mut synthetic, 512)
+            .expect("synthetic origin within budget");
+        assert_eq!(
+            synthetic["content_provenance"]["origin"],
+            "https://synthetic.example.test"
+        );
+        assert_eq!(synthetic["content_provenance"]["origin_verified"], false);
+        assert_eq!(synthetic["content_provenance"]["origin_bytes_used"], 512);
+
+        let mut opaque = json!({"page": {"ok": true, "url": "about:blank"}});
+        agent
+            .account_untrusted_output("s-missing", &mut opaque, 256)
+            .expect("opaque origin within budget");
+        assert_eq!(opaque["content_provenance"]["origin"], "opaque");
+        assert_eq!(opaque["content_provenance"]["origin_verified"], false);
+        assert_eq!(opaque["content_provenance"]["origin_bytes_used"], 256);
+    }
+
+    #[test]
+    fn per_origin_output_budget_fails_closed_when_exceeded() {
+        let mut agent = Agent::new(rook_net::Policy::default()).expect("agent");
+        let mut page = Page::new(None, true);
+        page.message_origin = Some("https://flood.example.test".into());
+        agent.sessions.insert("s1".into(), page);
+
+        let half = rook_protocol::MAX_ORIGIN_OUTPUT_BYTES / 2;
+        let mut first = json!({"page": {"ok": true}});
+        agent
+            .account_untrusted_output("s1", &mut first, half)
+            .expect("first half fits");
+        let mut second = json!({"page": {"ok": true}});
+        agent
+            .account_untrusted_output(
+                "s1",
+                &mut second,
+                rook_protocol::MAX_ORIGIN_OUTPUT_BYTES - half,
+            )
+            .expect("exact limit fits");
+        assert_eq!(
+            second["content_provenance"]["origin_bytes_used"],
+            rook_protocol::MAX_ORIGIN_OUTPUT_BYTES
+        );
+
+        let mut overflow = json!({"page": {"ok": true}});
+        let err = agent
+            .account_untrusted_output("s1", &mut overflow, 1)
+            .expect_err("exceeding per-origin budget must fail closed");
+        assert!(err.contains("per-origin extracted output budget exceeded"));
+        assert!(overflow.get("content_provenance").is_none());
+
+        // Distinct origins keep independent budgets.
+        let mut other = json!({"page": {"ok": true, "url": "https://other.example.test/"}});
+        agent
+            .account_untrusted_output("s2", &mut other, 128)
+            .expect("independent origin stays allowed");
+        assert_eq!(other["content_provenance"]["origin_bytes_used"], 128);
     }
 }

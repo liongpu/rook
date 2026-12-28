@@ -26,6 +26,7 @@ pub const MAX_PAGE_SCRIPT_BYTES: usize = 8 * 1024 * 1024;
 pub const MAX_REQUEST_BYTES: usize = 512 * 1024;
 pub const MAX_RESPONSE_BYTES: usize = 512 * 1024;
 pub const MAX_OUTPUT_BYTES: usize = 64 * 1024;
+pub const MAX_ORIGIN_OUTPUT_BYTES: usize = 2 * 1024 * 1024;
 pub const EXECUTION_TIMEOUT_MS: u64 = 250;
 pub const WORKER_TIMEOUT_MS: u64 = 3_000;
 // Private broker/worker startup barrier, before any request/probe/page input.
