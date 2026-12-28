@@ -27,7 +27,8 @@
  <a href="#quick-start">Quick Start</a> ·
  <a href="#mcp-server">MCP &amp; LLM Setup</a> ·
  <a href="#security-architecture">Security</a> ·
- <a href="#scope-and-limitations">Scope</a>
+ <a href="#scope-and-limitations">Scope</a> ·
+ <a href="docs/whitepaper/README.md"><b>Whitepaper</b></a>
 </p>
 
 </div>

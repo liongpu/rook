@@ -27,7 +27,8 @@
  <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> ·
  <a href="#mcp-server">MCP Server</a> ·
  <a href="#kiến-trúc-bảo-mật">Bảo mật</a> ·
- <a href="#phạm-vi-và-giới-hạn">Phạm vi</a>
+ <a href="#phạm-vi-và-giới-hạn">Phạm vi</a> ·
+ <a href="docs/whitepaper/whitepaper-vi.md"><b>Whitepaper</b></a>
 </p>
 
 </div>
