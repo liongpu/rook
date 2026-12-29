@@ -393,6 +393,8 @@ struct Page {
     loaded: bool,
     cookie_source: Option<String>,
     message_origin: Option<String>,
+    fetched_final_url: Option<String>,
+    site_output_bytes: BTreeMap<String, usize>,
     frame_endpoints: Vec<frame_message::Endpoint>,
     generation: u64,
     epoch: u64,
@@ -436,6 +438,8 @@ impl Page {
             loaded: false,
             cookie_source: None,
             message_origin: None,
+            fetched_final_url: None,
+            site_output_bytes: BTreeMap::new(),
             frame_endpoints: Vec::new(),
             generation: 0,
             epoch: 0,
@@ -472,6 +476,7 @@ impl Page {
         self.frame_load_pending = false;
         self.cookie_source = None;
         self.message_origin = None;
+        self.fetched_final_url = None;
         self.frame_endpoints.clear();
         self.frame_policy = None;
         self.console_history.clear();
@@ -694,6 +699,7 @@ impl Page {
             .ok()
             .map(|url| url.origin().ascii_serialization())
             .filter(|origin| origin != "null");
+        self.fetched_final_url = Some(fetched.url.clone());
         let mut response = self.load_checked(
             Request {
                 html: Some(fetched.html),
@@ -1118,7 +1124,6 @@ impl Page {
 pub(crate) struct Agent {
     service: std::sync::Arc<crate::resources::Service>,
     sessions: BTreeMap<String, Page>,
-    origin_output_bytes: BTreeMap<String, usize>,
     next_id: u64,
     run_id: String,
     frame_message_cursor: u64,
@@ -1147,61 +1152,108 @@ impl Agent {
         Ok(Self {
             service,
             sessions: BTreeMap::new(),
-            origin_output_bytes: BTreeMap::new(),
             next_id: 0,
             run_id,
             frame_message_cursor: 0,
             profile,
         })
     }
-    fn resolve_content_origin(&self, session: &str, value: &Value) -> (String, bool) {
-        if let Some(origin) = self
-            .sessions
-            .get(session)
-            .and_then(|page| page.message_origin.as_deref())
-        {
-            return (origin.to_string(), true);
+    fn root_session_name(&self, session: &str) -> String {
+        let mut current = session;
+        for _ in 0..=rook_protocol::MAX_FRAME_DEPTH as usize {
+            let Some(owner) = self
+                .sessions
+                .get(current)
+                .and_then(|page| page.frame.as_ref())
+                .map(|frame| frame.owner.as_str())
+            else {
+                break;
+            };
+            if owner == current || !self.sessions.contains_key(owner) {
+                break;
+            }
+            current = owner;
         }
-        if let Some(origin) = value
-            .pointer("/page/url")
-            .and_then(Value::as_str)
-            .and_then(|raw| url::Url::parse(raw).ok())
-            .map(|url| url.origin().ascii_serialization())
-            .filter(|origin| origin != "null")
-        {
-            return (origin, false);
-        }
-        ("opaque".to_string(), false)
+        current.to_string()
     }
-    fn snapshot_payload_bytes(value: &Value) -> usize {
+    fn resolve_content_provenance(
+        &self,
+        session: &str,
+        value: &Value,
+    ) -> (String, bool, String, Option<String>) {
+        let page = self.sessions.get(session);
+        let final_url = page.and_then(|p| p.fetched_final_url.clone()).or_else(|| {
+            value
+                .pointer("/page/url")
+                .and_then(Value::as_str)
+                .map(str::to_string)
+        });
+        let (origin, origin_verified) =
+            if let Some(origin) = page.and_then(|p| p.message_origin.as_deref()) {
+                (origin.to_string(), true)
+            } else if let Some(origin) = final_url
+                .as_deref()
+                .and_then(|raw| url::Url::parse(raw).ok())
+                .map(|url| url.origin().ascii_serialization())
+                .filter(|origin| origin != "null")
+            {
+                (origin, false)
+            } else {
+                ("opaque".to_string(), false)
+            };
+        let site_key = final_url
+            .as_deref()
+            .and_then(|raw| url::Url::parse(raw).ok())
+            .and_then(|url| rook_net::registrable_site(&url))
+            .or_else(|| {
+                url::Url::parse(&origin)
+                    .ok()
+                    .and_then(|url| rook_net::registrable_site(&url))
+            })
+            .unwrap_or_else(|| "opaque".to_string());
+        (origin, origin_verified, site_key, final_url)
+    }
+    fn snapshot_payload_json(value: &Value) -> Option<String> {
         value
             .pointer("/page/snapshot")
             .filter(|snapshot| !snapshot.is_null())
             .and_then(|snapshot| serde_json::to_string(snapshot).ok())
-            .map(|serialized| serialized.len())
-            .unwrap_or(0)
     }
     fn account_untrusted_output(
         &mut self,
         session: &str,
         value: &mut Value,
-        payload_bytes: usize,
+        budget_bytes: usize,
+        content_for_hash: &[u8],
     ) -> Result<(), String> {
-        let (origin, origin_verified) = self.resolve_content_origin(session, value);
-        let current = self.origin_output_bytes.get(&origin).copied().unwrap_or(0);
-        let next = current.saturating_add(payload_bytes);
+        let (origin, origin_verified, site_key, final_url) =
+            self.resolve_content_provenance(session, value);
+        let root_session = self.root_session_name(session);
+        let page = self
+            .sessions
+            .get_mut(&root_session)
+            .ok_or("unknown session")?;
+        let current = page.site_output_bytes.get(&site_key).copied().unwrap_or(0);
+        let next = current.saturating_add(budget_bytes);
         if next > rook_protocol::MAX_ORIGIN_OUTPUT_BYTES {
             return Err(format!(
-                "per-origin extracted output budget exceeded for {origin} (limit {} bytes)",
+                "per-site extracted output budget exceeded for {site_key} in session {root_session} (limit {} bytes)",
                 rook_protocol::MAX_ORIGIN_OUTPUT_BYTES
             ));
         }
-        self.origin_output_bytes.insert(origin.clone(), next);
+        page.site_output_bytes.insert(site_key.clone(), next);
+        let content_sha256 = rook_net::sha256_hex(content_for_hash);
         value["content_provenance"] = json!({
             "trust_boundary": "untrusted_web_page",
             "untrusted_content": true,
             "origin": origin,
             "origin_verified": origin_verified,
+            "site": site_key,
+            "final_url": final_url,
+            "content_sha256": content_sha256,
+            "budget_scope": "session",
+            "site_bytes_used": next,
+            "site_bytes_limit": rook_protocol::MAX_ORIGIN_OUTPUT_BYTES,
             "origin_bytes_used": next,
             "origin_bytes_limit": rook_protocol::MAX_ORIGIN_OUTPUT_BYTES,
         });
@@ -2706,10 +2758,16 @@ impl Agent {
                     && let Some(raw_json) = value["page"]["result"].as_str()
                 {
                     let payload_bytes = raw_json.len();
+                    let hash_input = raw_json.as_bytes().to_vec();
                     if let Ok(mut report) = serde_json::from_str::<Value>(raw_json)
                         && let Some(revision) = value["page"]["dom_revision"].as_u64()
                     {
-                        self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                        self.account_untrusted_output(
+                            &p.session,
+                            &mut value,
+                            payload_bytes,
+                            &hash_input,
+                        )?;
                         if let Some(page) = self.sessions.get_mut(&p.session) {
                             let generation = page.generation;
                             let epoch = page.epoch;
@@ -2760,7 +2818,18 @@ impl Agent {
                 {
                     let payload_bytes = raw_json.len();
                     if let Ok(md) = serde_json::from_str::<Value>(raw_json) {
-                        self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                        let hash_input = md
+                            .get("markdown")
+                            .and_then(Value::as_str)
+                            .unwrap_or(raw_json)
+                            .as_bytes()
+                            .to_vec();
+                        self.account_untrusted_output(
+                            &p.session,
+                            &mut value,
+                            payload_bytes,
+                            &hash_input,
+                        )?;
                         value["markdown"] = md;
                         value["page"]["result"] = Value::Null;
                     }
@@ -2779,8 +2848,14 @@ impl Agent {
                     && let Some(raw_json) = value["page"]["result"].as_str()
                 {
                     let payload_bytes = raw_json.len();
+                    let hash_input = raw_json.as_bytes().to_vec();
                     if let Ok(meta) = serde_json::from_str::<Value>(raw_json) {
-                        self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                        self.account_untrusted_output(
+                            &p.session,
+                            &mut value,
+                            payload_bytes,
+                            &hash_input,
+                        )?;
                         value["metadata"] = meta;
                         value["page"]["result"] = Value::Null;
                     }
@@ -2909,8 +2984,14 @@ impl Agent {
                 })?;
                 let mut value = self.follow(&p.session, response)?;
                 if value["page"]["ok"] == true {
-                    let payload_bytes = Self::snapshot_payload_bytes(&value);
-                    self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                    let snapshot_json = Self::snapshot_payload_json(&value).unwrap_or_default();
+                    let payload_bytes = snapshot_json.len();
+                    self.account_untrusted_output(
+                        &p.session,
+                        &mut value,
+                        payload_bytes,
+                        snapshot_json.as_bytes(),
+                    )?;
                 }
                 Ok(value)
             }
@@ -3068,14 +3149,21 @@ impl Agent {
                 })?;
                 let mut value = self.follow(&p.session, response)?;
                 if value["page"]["ok"] == true {
-                    let result_bytes = value
+                    let result_str = value
                         .pointer("/page/result")
                         .and_then(Value::as_str)
-                        .map(str::len)
+                        .unwrap_or("")
+                        .to_string();
+                    let snapshot_bytes = Self::snapshot_payload_json(&value)
+                        .map(|s| s.len())
                         .unwrap_or(0);
-                    let payload_bytes =
-                        result_bytes.saturating_add(Self::snapshot_payload_bytes(&value));
-                    self.account_untrusted_output(&p.session, &mut value, payload_bytes)?;
+                    let payload_bytes = result_str.len().saturating_add(snapshot_bytes);
+                    self.account_untrusted_output(
+                        &p.session,
+                        &mut value,
+                        payload_bytes,
+                        result_str.as_bytes(),
+                    )?;
                 }
                 Ok(value)
             }
@@ -3175,90 +3263,123 @@ mod tests {
     }
 
     #[test]
-    fn untrusted_content_envelope_tags_origin_and_trust_boundary() {
+    fn untrusted_content_envelope_tags_origin_site_final_url_and_sha256() {
         let mut agent = Agent::new(rook_net::Policy::default()).expect("agent");
         let mut page = Page::new(None, true);
-        page.message_origin = Some("https://docs.example.test".into());
+        page.message_origin = Some("https://sub.docs.example.co.uk".into());
+        page.fetched_final_url = Some("https://sub.docs.example.co.uk/after-redirect?v=2".into());
         agent.sessions.insert("s1".into(), page);
 
-        let mut verified = json!({"page": {"ok": true, "url": "https://docs.example.test/page"}});
+        let body = b"# Heading\nCited passage";
+        let mut verified = json!({"page": {"ok": true, "url": "https://ignored.example/"}});
         agent
-            .account_untrusted_output("s1", &mut verified, 1_024)
+            .account_untrusted_output("s1", &mut verified, 1_024, body)
             .expect("verified origin within budget");
+        let prov = &verified["content_provenance"];
+        assert_eq!(prov["trust_boundary"], "untrusted_web_page");
+        assert_eq!(prov["untrusted_content"], true);
+        assert_eq!(prov["origin"], "https://sub.docs.example.co.uk");
+        assert_eq!(prov["origin_verified"], true);
+        assert_eq!(prov["site"], "https://example.co.uk");
         assert_eq!(
-            verified["content_provenance"]["trust_boundary"],
-            "untrusted_web_page"
+            prov["final_url"],
+            "https://sub.docs.example.co.uk/after-redirect?v=2"
         );
-        assert_eq!(verified["content_provenance"]["untrusted_content"], true);
+        assert_eq!(prov["content_sha256"], rook_net::sha256_hex(body));
+        assert_eq!(prov["budget_scope"], "session");
+        assert_eq!(prov["site_bytes_used"], 1_024);
         assert_eq!(
-            verified["content_provenance"]["origin"],
-            "https://docs.example.test"
-        );
-        assert_eq!(verified["content_provenance"]["origin_verified"], true);
-        assert_eq!(verified["content_provenance"]["origin_bytes_used"], 1_024);
-        assert_eq!(
-            verified["content_provenance"]["origin_bytes_limit"],
+            prov["site_bytes_limit"],
             rook_protocol::MAX_ORIGIN_OUTPUT_BYTES
         );
 
-        let mut synthetic =
-            json!({"page": {"ok": true, "url": "https://synthetic.example.test/a"}});
+        // Synthetic load in a fresh session gets unverified provenance and opaque fallback.
+        agent.sessions.insert("s2".into(), Page::new(None, true));
+        let mut synthetic = json!({"page": {"ok": true, "url": "https://a.user.github.io/post"}});
         agent
-            .account_untrusted_output("s-missing", &mut synthetic, 512)
+            .account_untrusted_output("s2", &mut synthetic, 512, b"synthetic")
             .expect("synthetic origin within budget");
         assert_eq!(
             synthetic["content_provenance"]["origin"],
-            "https://synthetic.example.test"
+            "https://a.user.github.io"
         );
         assert_eq!(synthetic["content_provenance"]["origin_verified"], false);
-        assert_eq!(synthetic["content_provenance"]["origin_bytes_used"], 512);
+        assert_eq!(
+            synthetic["content_provenance"]["site"],
+            "https://user.github.io"
+        );
+        assert_eq!(
+            synthetic["content_provenance"]["final_url"],
+            "https://a.user.github.io/post"
+        );
 
         let mut opaque = json!({"page": {"ok": true, "url": "about:blank"}});
         agent
-            .account_untrusted_output("s-missing", &mut opaque, 256)
+            .account_untrusted_output("s2", &mut opaque, 256, b"opaque")
             .expect("opaque origin within budget");
         assert_eq!(opaque["content_provenance"]["origin"], "opaque");
+        assert_eq!(opaque["content_provenance"]["site"], "opaque");
         assert_eq!(opaque["content_provenance"]["origin_verified"], false);
-        assert_eq!(opaque["content_provenance"]["origin_bytes_used"], 256);
     }
 
     #[test]
-    fn per_origin_output_budget_fails_closed_when_exceeded() {
+    fn session_site_budget_blocks_subdomain_shuffling_and_isolates_sessions() {
         let mut agent = Agent::new(rook_net::Policy::default()).expect("agent");
-        let mut page = Page::new(None, true);
-        page.message_origin = Some("https://flood.example.test".into());
-        agent.sessions.insert("s1".into(), page);
+        let mut page1 = Page::new(None, true);
+        page1.message_origin = Some("https://a1.flood.example.co.uk".into());
+        page1.fetched_final_url = Some("https://a1.flood.example.co.uk/p1".into());
+        agent.sessions.insert("s1".into(), page1);
 
         let half = rook_protocol::MAX_ORIGIN_OUTPUT_BYTES / 2;
         let mut first = json!({"page": {"ok": true}});
         agent
-            .account_untrusted_output("s1", &mut first, half)
-            .expect("first half fits");
+            .account_untrusted_output("s1", &mut first, half, b"chunk-1")
+            .expect("first subdomain chunk fits");
+
+        // Navigating to a different subdomain of the same registrable domain
+        // must share the exact same session site budget.
+        let page1_mut = agent.sessions.get_mut("s1").expect("s1");
+        page1_mut.message_origin = Some("https://a2.flood.example.co.uk".into());
+        page1_mut.fetched_final_url = Some("https://a2.flood.example.co.uk/p2".into());
+
         let mut second = json!({"page": {"ok": true}});
         agent
             .account_untrusted_output(
                 "s1",
                 &mut second,
                 rook_protocol::MAX_ORIGIN_OUTPUT_BYTES - half,
+                b"chunk-2",
             )
-            .expect("exact limit fits");
+            .expect("second subdomain hits exact registrable-domain limit");
         assert_eq!(
-            second["content_provenance"]["origin_bytes_used"],
+            second["content_provenance"]["site"],
+            "https://example.co.uk"
+        );
+        assert_eq!(
+            second["content_provenance"]["site_bytes_used"],
             rook_protocol::MAX_ORIGIN_OUTPUT_BYTES
         );
 
+        let page1_mut = agent.sessions.get_mut("s1").expect("s1");
+        page1_mut.message_origin = Some("https://a3.flood.example.co.uk".into());
+        page1_mut.fetched_final_url = Some("https://a3.flood.example.co.uk/p3".into());
         let mut overflow = json!({"page": {"ok": true}});
         let err = agent
-            .account_untrusted_output("s1", &mut overflow, 1)
-            .expect_err("exceeding per-origin budget must fail closed");
-        assert!(err.contains("per-origin extracted output budget exceeded"));
+            .account_untrusted_output("s1", &mut overflow, 1, b"overflow")
+            .expect_err("subdomain shuffling cannot bypass registrable-domain budget");
+        assert!(err.contains("per-site extracted output budget exceeded"));
         assert!(overflow.get("content_provenance").is_none());
 
-        // Distinct origins keep independent budgets.
-        let mut other = json!({"page": {"ok": true, "url": "https://other.example.test/"}});
+        // A separate session starts with a clean site budget, so one hostile
+        // task cannot exhaust the budget for later sessions.
+        let mut page2 = Page::new(None, true);
+        page2.message_origin = Some("https://a1.flood.example.co.uk".into());
+        page2.fetched_final_url = Some("https://a1.flood.example.co.uk/fresh".into());
+        agent.sessions.insert("s2".into(), page2);
+        let mut isolated = json!({"page": {"ok": true}});
         agent
-            .account_untrusted_output("s2", &mut other, 128)
-            .expect("independent origin stays allowed");
-        assert_eq!(other["content_provenance"]["origin_bytes_used"], 128);
+            .account_untrusted_output("s2", &mut isolated, 128, b"fresh-session")
+            .expect("separate session must keep independent site budget");
+        assert_eq!(isolated["content_provenance"]["site_bytes_used"], 128);
     }
 }

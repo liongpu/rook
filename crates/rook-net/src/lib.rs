@@ -27,6 +27,26 @@ pub use resource::TextResource;
 pub type Result<T> = std::result::Result<T, String>;
 const NAV_TIMEOUT: Duration = Duration::from_secs(10);
 
+/// Return the schemeful registrable site (`scheme://eTLD+1` or `scheme://ip`)
+/// using Rook's pinned Public Suffix List, or `None` for non-HTTP(S) / hostless URLs.
+pub fn registrable_site(url: &Url) -> Option<String> {
+    if !matches!(url.scheme(), "http" | "https") || url.host().is_none() {
+        return None;
+    }
+    Some(site::site(url))
+}
+
+/// Compute a lowercase hexadecimal SHA-256 digest of `bytes`.
+pub fn sha256_hex(bytes: &[u8]) -> String {
+    let digest = aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, bytes);
+    let mut out = String::with_capacity(64);
+    for byte in digest.as_ref() {
+        use std::fmt::Write as _;
+        let _ = write!(&mut out, "{byte:02x}");
+    }
+    out
+}
+
 /// Count the normalized HTML before allocating the escaped representation.
 fn document_preformatted(text: &str) -> Result<String> {
     let mut bytes = text.len() + "<pre></pre>".len();
