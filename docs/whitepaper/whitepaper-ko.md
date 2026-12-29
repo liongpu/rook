@@ -50,7 +50,7 @@ Rook은 **MIT / Apache-2.0** 이중 라이선스로 제공되며 **macOS (`arm64
 Rook은 신뢰 정책 계층과 비신뢰 웹 실행 계층을 두 개의 OS 프로세스로 엄격히 분리합니다.
 
 <div align="center">
-  <img src="../assets/architecture.svg" alt="Rook 브로커 및 샌드박스 워커 이중 프로세스 아키텍처" width="100%" />
+  <img src="../assets/architecture.png" alt="Rook 브로커 및 샌드박스 워커 이중 프로세스 아키텍처" width="100%" />
 </div>
 
 ### 3.1. 신뢰 브로커 프로세스 (`rook`)
@@ -98,7 +98,7 @@ Rook은 모든 웹페이지를 적대적 입력으로 가정하고 세 OS 모두
 ## 5. 레이아웃 인식 프롬프트 인젝션 필터링
 
 <div align="center">
-  <img src="../assets/anti-prompt-injection.svg" alt="Rook 레이아웃 인식 프롬프트 인젝션 필터링 파이프라인" width="100%" />
+  <img src="../assets/anti-prompt-injection.png" alt="Rook 레이아웃 인식 프롬프트 인젝션 필터링 파이프라인" width="100%" />
 </div>
 
 Rook은 Markdown이나 ARIA 스냅샷을 생성하기 전에 Rust에서 실제 CSS 캐스케이드와 Flexbox/Grid 박스 지오메트리를 계산하여 사용자에게 실제로 보이는 텍스트만 추출합니다. 여섯 가지 숨김 텍스트 공격 벡터를 자동 제거합니다.
@@ -115,7 +115,7 @@ Rook은 Markdown이나 ARIA 스냅샷을 생성하기 전에 Rust에서 실제 C
 ## 6. 검증된 5대 브라우저 벤치마크
 
 <div align="center">
-  <img src="../assets/benchmark-4-browsers.svg" alt="Rook vs Firefox 162, Chrome 159, Opera 142, Apple Safari 27.3.1 벤치마크" width="100%" />
+  <img src="../assets/benchmark-4-browsers.png" alt="Rook vs Firefox 162, Chrome 159, Opera 142, Apple Safari 27.3.1 벤치마크" width="100%" />
 </div>
 
 ### 6.1. 동일 로컬 HTTP 워크플로 측정 (Apple Silicon macOS)

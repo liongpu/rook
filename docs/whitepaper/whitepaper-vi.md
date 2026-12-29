@@ -50,7 +50,7 @@ Khi kết nối AI agent với web thông qua trình duyệt desktop truyền th
 Rook tách biệt cứng ranh giới tin cậy giữa tầng chính sách và tầng thực thi nội dung web thành hai tiến trình hệ điều hành độc lập:
 
 <div align="center">
-  <img src="../assets/architecture.svg" alt="Kiến trúc 2 tiến trình broker và sandboxed worker của Rook" width="100%" />
+  <img src="../assets/architecture.png" alt="Kiến trúc 2 tiến trình broker và sandboxed worker của Rook" width="100%" />
 </div>
 
 ### 3.1. Tiến trình Broker tin cậy (`rook`)
@@ -98,7 +98,7 @@ Rook coi mọi trang web đều có thể chứa mã độc và áp dụng cơ c
 ## 5. Bộ lọc Prompt Injection theo bố cục thực tế
 
 <div align="center">
-  <img src="../assets/anti-prompt-injection.svg" alt="Quy trình lọc prompt injection theo bố cục của Rook" width="100%" />
+  <img src="../assets/anti-prompt-injection.png" alt="Quy trình lọc prompt injection theo bố cục của Rook" width="100%" />
 </div>
 
 Nhờ tự tính toán CSS cascade và hình học hộp Flexbox/Grid bằng Rust trước khi xuất Markdown hoặc cây ARIA, Rook phân biệt chính xác văn bản hiển thị với người dùng thay vì đọc mù DOM thô. Sáu nhóm kỹ thuật giấu chữ bị loại bỏ tự động:
@@ -115,7 +115,7 @@ Nhờ tự tính toán CSS cascade và hình học hộp Flexbox/Grid bằng Rus
 ## 6. Kết quả Benchmark 5 Trình duyệt
 
 <div align="center">
-  <img src="../assets/benchmark-4-browsers.svg" alt="Đối chiếu benchmark Rook với Firefox 162, Chrome 159, Opera 142 và Apple Safari 27.3.1" width="100%" />
+  <img src="../assets/benchmark-4-browsers.png" alt="Đối chiếu benchmark Rook với Firefox 162, Chrome 159, Opera 142 và Apple Safari 27.3.1" width="100%" />
 </div>
 
 ### 6.1. Bộ phép đo chuẩn hóa trên Apple Silicon macOS

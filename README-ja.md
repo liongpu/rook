@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook: AIエージェント向けRust製OSサンドボックスブラウザ" width="100%" />
+<img src="docs/assets/rook-hero.png" alt="Rook: AIエージェント向けRust製OSサンドボックスブラウザ" width="100%" />
 
 <p>
  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
@@ -41,7 +41,7 @@ ChromiumやPlaywrightのラッパーではなく、HTML5パーサ・アリーナ
 ## ベンチマーク
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 ベンチマーク" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.png" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 ベンチマーク" width="100%" />
 </div>
 
 ### 主要ブラウザ比較（Apple Silicon macOS）
@@ -65,7 +65,7 @@ ChromiumやPlaywrightのラッパーではなく、HTML5パーサ・アリーナ
 ## AIエージェント向け機能
 
 <div align="center">
- <img src="docs/assets/anti-prompt-injection.svg" alt="Rook レイアウト認識型プロンプトインジェクション対策" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.png" alt="Rook レイアウト認識型プロンプトインジェクション対策" width="100%" />
 </div>
 
 - **レイアウト認識型プロンプトインジェクション除去**：RustのCSS・レイアウト計算段階で6種類の隠しテキスト（`opacity: 0`・背景同色・`<= 1px`極小文字・画面外`-9999px`・`0×0 overflow:hidden`・`hidden`/`inert`/`aria-hidden`）を自動除外し、監査シグナルを返します。
@@ -121,7 +121,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## セキュリティアーキテクチャ
 
 <div align="center">
- <img src="docs/assets/architecture.svg" alt="Rook 2プロセスサンドボックスアーキテクチャ" width="100%" />
+ <img src="docs/assets/architecture.png" alt="Rook 2プロセスサンドボックスアーキテクチャ" width="100%" />
 </div>
 
 - **信頼ブローカー（`rook`）**：固定`rustls` TLS・SSRF防御・プロキシ・Cookie・AES-256-GCMプロファイル・10 ms監視（CPU 30秒 / RSS 256 MiB / 実行期限 250 ms）。

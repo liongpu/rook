@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook: AI 에이전트를 위한 Rust 기반 OS 샌드박스 브라우저" width="100%" />
+<img src="docs/assets/rook-hero.png" alt="Rook: AI 에이전트를 위한 Rust 기반 OS 샌드박스 브라우저" width="100%" />
 
 <p>
  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
@@ -41,7 +41,7 @@ Chromium이나 Playwright 래퍼가 아닌 순수 Rust HTML5 파서, 아레나 D
 ## 벤치마크
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 벤치마크" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.png" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 벤치마크" width="100%" />
 </div>
 
 ### 주요 브라우저 비교 (Apple Silicon macOS)
@@ -65,7 +65,7 @@ Chromium이나 Playwright 래퍼가 아닌 순수 Rust HTML5 파서, 아레나 D
 ## AI 에이전트 기능
 
 <div align="center">
- <img src="docs/assets/anti-prompt-injection.svg" alt="Rook 레이아웃 기반 프롬프트 인젝션 필터링" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.png" alt="Rook 레이아웃 기반 프롬프트 인젝션 필터링" width="100%" />
 </div>
 
 - **레이아웃 기반 프롬프트 인젝션 필터링**: Rust CSS/레이아웃 단계에서 6가지 숨김 공격 텍스트(`opacity: 0`, 배경 동일 색상, `<= 1px` 초소형 폰트, 화면 밖 `-9999px`, `0×0 overflow:hidden`, `hidden`/`inert`/`aria-hidden`)를 자동 제거하고 감사 신호를 제공합니다.
@@ -121,7 +121,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## 보안 아키텍처
 
 <div align="center">
- <img src="docs/assets/architecture.svg" alt="Rook 2-프로세스 샌드박스 아키텍처" width="100%" />
+ <img src="docs/assets/architecture.png" alt="Rook 2-프로세스 샌드박스 아키텍처" width="100%" />
 </div>
 
 - **신뢰 브로커(`rook`)**: 고정 `rustls` TLS, SSRF 차단, 프록시, 쿠키, AES-256-GCM 프로필 및 10 ms 워치독(CPU 30초 / RSS 256 MiB / 실행 제한 250 ms).

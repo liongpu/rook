@@ -50,7 +50,7 @@ Rook は **MIT / Apache-2.0** のデュアルライセンスで公開されて�
 Rook は信頼境界を 2 つの独立した OS プロセスに厳格分離しています。
 
 <div align="center">
-  <img src="../assets/architecture.svg" alt="Rook のブローカーとサンドボックスワーカーの 2 プロセス構成" width="100%" />
+  <img src="../assets/architecture.png" alt="Rook のブローカーとサンドボックスワーカーの 2 プロセス構成" width="100%" />
 </div>
 
 ### 3.1. 信頼ブローカープロセス（`rook`）
@@ -98,7 +98,7 @@ Rook はすべての Web ページを敵対的入力とみなし、3 OS すべ�
 ## 5. レイアウト認識型プロンプトインジェクション対策
 
 <div align="center">
-  <img src="../assets/anti-prompt-injection.svg" alt="Rook のレイアウト認識型プロンプトインジェクションフィルタリング" width="100%" />
+  <img src="../assets/anti-prompt-injection.png" alt="Rook のレイアウト認識型プロンプトインジェクションフィルタリング" width="100%" />
 </div>
 
 Rook は Markdown や ARIA スナップショットを出力する前に、Rust 側で CSS カスケードと Flexbox/Grid の幾何計算を実行し、実際に可視なテキストのみを抽出します。以下の 6 種類の隠しテキスト攻撃を自動除外します。
@@ -115,7 +115,7 @@ Rook は Markdown や ARIA スナップショットを出力する前に、Rust 
 ## 6. 5 ブラウザ比較ベンチマーク
 
 <div align="center">
-  <img src="../assets/benchmark-4-browsers.svg" alt="Rook と Firefox 162、Chrome 159、Opera 142、Apple Safari 27.3.1 のベンチマーク比較" width="100%" />
+  <img src="../assets/benchmark-4-browsers.png" alt="Rook と Firefox 162、Chrome 159、Opera 142、Apple Safari 27.3.1 のベンチマーク比較" width="100%" />
 </div>
 
 ### 6.1. 同一ローカル HTTP ワークフロー計測（Apple Silicon macOS）

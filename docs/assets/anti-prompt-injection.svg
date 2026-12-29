@@ -72,19 +72,19 @@
  <line x1="768" y1="126" x2="1088" y2="126" stroke="#A7F3D0" stroke-width="1"/>
  <text x="784" y="112" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">3. CLEAN AGENT OUTPUT</text>
 
- <rect x="784" y="140" width="288" height="54" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
- <text x="798" y="160" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Markdown Reader · rook_extract_markdown</text>
- <text x="798" y="177" fill="#1F2937" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8"># Q4 Financial Report (0 injections)</text>
- <text x="798" y="189" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">stripped_hidden_nodes: 4</text>
+ <rect x="784" y="140" width="288" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+ <text x="798" y="159" fill="#047857" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Markdown · rook_extract_markdown</text>
+ <text x="798" y="177" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11"># Q4 Financial Report (0 injections)</text>
+ <text x="798" y="191" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">stripped_hidden_nodes: 4</text>
 
- <rect x="784" y="204" width="288" height="54" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
- <text x="798" y="224" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">ARIA Tree + Live Refs · rook_inspect_a11y</text>
- <text x="798" y="241" fill="#1F2937" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">button "Submit" visible=true ref="s1:n9"</text>
- <text x="798" y="253" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Direct click / fill / hover by ref</text>
+ <rect x="784" y="206" width="288" height="58" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+ <text x="798" y="225" fill="#1D4ED8" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">ARIA Tree · rook_inspect_a11y</text>
+ <text x="798" y="243" fill="#0F172A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">button "Submit" ref="s1:n9"</text>
+ <text x="798" y="257" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">Direct click / fill / hover by ref</text>
 
- <rect x="784" y="268" width="288" height="52" rx="8" fill="#F8FAFC" stroke="#E5E7EB"/>
- <text x="798" y="288" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Metadata + PDF · rook_extract_metadata</text>
- <text x="798" y="306" fill="#4B5563" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">JSON-LD · OpenGraph · RSS · Modal flag</text>
+ <rect x="784" y="272" width="288" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+ <text x="798" y="292" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700">Metadata · rook_extract_metadata</text>
+ <text x="798" y="310" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8">JSON-LD · OpenGraph · RSS · Modal</text>
 
  <text x="560" y="360" text-anchor="middle" fill="#6B7280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">All perception, filtering, and PDF/PNG/SVG rendering runs locally in Rust inside the OS sandbox.</text>
 </svg>

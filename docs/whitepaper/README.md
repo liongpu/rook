@@ -50,7 +50,7 @@ Wiring AI agents to the open web using desktop browser automation creates four r
 Rook enforces a strict privilege boundary by separating trusted policy enforcement from untrusted web content execution across two OS processes:
 
 <div align="center">
-  <img src="../assets/architecture.svg" alt="Rook two-process broker and sandboxed worker architecture" width="100%" />
+  <img src="../assets/architecture.png" alt="Rook two-process broker and sandboxed worker architecture" width="100%" />
 </div>
 
 ### 3.1. Trusted Broker Process (`rook`)
@@ -98,7 +98,7 @@ Rook assumes web pages are adversarial and applies layered isolation modeled on 
 ## 5. Layout-Aware Prompt-Injection Filtering
 
 <div align="center">
-  <img src="../assets/anti-prompt-injection.svg" alt="Rook layout-aware prompt-injection filtering pipeline" width="100%" />
+  <img src="../assets/anti-prompt-injection.png" alt="Rook layout-aware prompt-injection filtering pipeline" width="100%" />
 </div>
 
 Because Rook computes real CSS cascade and Flexbox/Grid box geometry in Rust before generating Markdown or ARIA snapshots, it evaluates visual visibility rather than blindly dumping DOM text. Extraction filters six common hidden-text prompt-injection vectors:
@@ -115,7 +115,7 @@ Because Rook computes real CSS cascade and Flexbox/Grid box geometry in Rust bef
 ## 6. Verified Benchmarks (5 Browsers)
 
 <div align="center">
-  <img src="../assets/benchmark-4-browsers.svg" alt="Rook vs Firefox 162, Chrome 159, Opera 142, and Apple Safari 27.3.1 benchmarks" width="100%" />
+  <img src="../assets/benchmark-4-browsers.png" alt="Rook vs Firefox 162, Chrome 159, Opera 142, and Apple Safari 27.3.1 benchmarks" width="100%" />
 </div>
 
 ### 6.1. Matched Local Workflow Suite (Apple Silicon macOS)

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook: Rust-native sandboxed browser for AI agents" width="100%" />
+<img src="docs/assets/rook-hero.png" alt="Rook: Rust-native sandboxed browser for AI agents" width="100%" />
 
 <p>
  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
@@ -44,7 +44,7 @@
 Instead of wrapping Chromium, WebKit, or Playwright, Rook implements its own HTML5 parser, arena DOM, CSS cascade, Flex/Grid layout engine, accessibility tree, Markdown/metadata extractors, and native PNG/SVG/PDF 1.4 renderers directly in Rust, while isolating every page inside a fresh V8 isolate and an OS process sandbox.
 
 <div align="center">
-  <img src="docs/assets/terminal-demo.svg" alt="Rook CLI Terminal Demo" width="100%" />
+  <img src="docs/assets/terminal-demo.png" alt="Rook CLI Terminal Demo" width="100%" />
 </div>
 
 ---
@@ -52,7 +52,7 @@ Instead of wrapping Chromium, WebKit, or Playwright, Rook implements its own HTM
 ## Benchmarks
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 Benchmark" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.png" alt="Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142 Benchmark" width="100%" />
 </div>
 
 ### Mainstream Browser Comparison (Apple Silicon macOS)
@@ -117,7 +117,7 @@ Measured across 6 matched local HTTP workflows covering CSS cascade (`cascade-3`
 ## Agent Capabilities
 
 <div align="center">
- <img src="docs/assets/anti-prompt-injection.svg" alt="Rook Layout-Aware Prompt-Injection Shield" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.png" alt="Rook Layout-Aware Prompt-Injection Shield" width="100%" />
 </div>
 
 ### 1. Layout-Aware Prompt-Injection Filtering
@@ -327,7 +327,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## Security Architecture
 
 <div align="center">
- <img src="docs/assets/architecture.svg" alt="Rook Two-Process Sandboxed Architecture" width="100%" />
+ <img src="docs/assets/architecture.png" alt="Rook Two-Process Sandboxed Architecture" width="100%" />
 </div>
 
 - **Process Isolation**: `rook-worker` runs inside native kernel isolation on every supported OS: macOS `/usr/bin/sandbox-exec` (25/25 probes), Linux Landlock LSM + `seccomp-bpf` (24/24 probes + `resource-check`), and Windows zero-capability AppContainer + Job Object (24/24 probes). In all modes, direct network access, arbitrary filesystem reads/writes, and child process execution are denied by the OS kernel.

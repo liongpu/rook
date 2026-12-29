@@ -50,7 +50,7 @@ Conectar agentes de IA a la web mediante automatización de navegadores de escri
 Rook aplica un límite de privilegios estricto separando la gestión de políticas confiables de la ejecución de contenido web no confiable en dos procesos del sistema operativo:
 
 <div align="center">
-  <img src="../assets/architecture.svg" alt="Arquitectura de dos procesos broker y worker en sandbox de Rook" width="100%" />
+  <img src="../assets/architecture.png" alt="Arquitectura de dos procesos broker y worker en sandbox de Rook" width="100%" />
 </div>
 
 ### 3.1. Proceso Broker Confiable (`rook`)
@@ -98,7 +98,7 @@ Rook trata cada página web como entrada potencialmente maliciosa y aplica aisla
 ## 5. Filtrado de Inyección de Prompts Basado en Diseño
 
 <div align="center">
-  <img src="../assets/anti-prompt-injection.svg" alt="Canal de filtrado de inyección de prompts basado en diseño de Rook" width="100%" />
+  <img src="../assets/anti-prompt-injection.png" alt="Canal de filtrado de inyección de prompts basado en diseño de Rook" width="100%" />
 </div>
 
 Al calcular la cascada CSS y la geometría real de cajas Flexbox/Grid en Rust antes de generar Markdown o árboles ARIA, Rook evalúa la visibilidad real del contenido en lugar de volcar el DOM sin filtrar. Se eliminan seis vectores habituales de texto oculto:
@@ -115,7 +115,7 @@ Al calcular la cascada CSS y la geometría real de cajas Flexbox/Grid en Rust an
 ## 6. Benchmarks Verificados (5 Navegadores)
 
 <div align="center">
-  <img src="../assets/benchmark-4-browsers.svg" alt="Benchmarks de Rook frente a Firefox 162, Chrome 159, Opera 142 y Apple Safari 27.3.1" width="100%" />
+  <img src="../assets/benchmark-4-browsers.png" alt="Benchmarks de Rook frente a Firefox 162, Chrome 159, Opera 142 y Apple Safari 27.3.1" width="100%" />
 </div>
 
 ### 6.1. Conjunto de Flujos HTTP Locales Equivalentes (Apple Silicon macOS)
