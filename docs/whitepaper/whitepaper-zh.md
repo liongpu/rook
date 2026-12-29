@@ -50,7 +50,7 @@ Rook 采用 **MIT / Apache-2.0** 双重开源许可，提供经过校验的 **ma
 Rook 通过两个独立操作系统进程严格隔离可信策略层与不可信网页执行层：
 
 <div align="center">
-  <img src="../assets/architecture.svg" alt="Rook 双进程 Broker 与沙箱 Worker 架构" width="100%" />
+  <img src="../assets/architecture.png" alt="Rook 双进程 Broker 与沙箱 Worker 架构" width="100%" />
 </div>
 
 ### 3.1. 可信 Broker 进程（`rook`）
@@ -98,7 +98,7 @@ Rook 默认将所有网页视为潜在对抗输入，在三大操作系统上实
 ## 5. 基于布局的提示词注入过滤
 
 <div align="center">
-  <img src="../assets/anti-prompt-injection.svg" alt="Rook 基于布局的提示词注入过滤流程" width="100%" />
+  <img src="../assets/anti-prompt-injection.png" alt="Rook 基于布局的提示词注入过滤流程" width="100%" />
 </div>
 
 Rook 在生成 Markdown 或 ARIA 快照之前，先在 Rust 中完成完整的 CSS 级联与 Flexbox/Grid 盒模型计算，仅保留真实可见内容，自动过滤六类隐藏文本攻击向量：
@@ -115,7 +115,7 @@ Rook 在生成 Markdown 或 ARIA 快照之前，先在 Rust 中完成完整的 C
 ## 6. 五款主流浏览器基准测试
 
 <div align="center">
-  <img src="../assets/benchmark-4-browsers.svg" alt="Rook 与 Firefox 162、Chrome 159、Opera 142 和 Apple Safari 27.3.1 基准对比" width="100%" />
+  <img src="../assets/benchmark-4-browsers.png" alt="Rook 与 Firefox 162、Chrome 159、Opera 142 和 Apple Safari 27.3.1 基准对比" width="100%" />
 </div>
 
 ### 6.1. 同构本地工作流测试（Apple Silicon macOS）

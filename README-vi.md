@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook: Trình duyệt Rust cách ly OS sandbox cho AI Agent" width="100%" />
+<img src="docs/assets/rook-hero.png" alt="Rook: Trình duyệt Rust cách ly OS sandbox cho AI Agent" width="100%" />
 
 <p>
  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
@@ -44,7 +44,7 @@
 Thay vì bọc lại Chromium, WebKit hay Playwright, Rook tự triển khai parser HTML5, arena DOM, CSS cascade, bộ layout Flex/Grid, cây Accessibility, bộ trích xuất Markdown/Metadata và bộ render PNG/SVG/PDF 1.4 vector hoàn toàn bằng Rust, đồng thời cô lập từng trang trong một V8 isolate mới bên trong OS process sandbox.
 
 <div align="center">
-  <img src="docs/assets/terminal-demo.svg" alt="Demo giao diện CLI Rook" width="100%" />
+  <img src="docs/assets/terminal-demo.png" alt="Demo giao diện CLI Rook" width="100%" />
 </div>
 
 ---
@@ -52,7 +52,7 @@ Thay vì bọc lại Chromium, WebKit hay Playwright, Rook tự triển khai par
 ## Benchmark
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="So sánh Benchmark Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.png" alt="So sánh Benchmark Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
 </div>
 
 ### Đối chiếu với 4 trình duyệt phổ biến (Apple Silicon macOS)
@@ -109,7 +109,7 @@ Thay vì bọc lại Chromium, WebKit hay Playwright, Rook tự triển khai par
 ## Năng lực cho AI Agent
 
 <div align="center">
- <img src="docs/assets/anti-prompt-injection.svg" alt="Lá chắn chống Prompt Injection theo Layout của Rook" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.png" alt="Lá chắn chống Prompt Injection theo Layout của Rook" width="100%" />
 </div>
 
 ### 1. Lọc Prompt Injection dựa trên Layout thật
@@ -249,7 +249,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## Kiến trúc bảo mật
 
 <div align="center">
- <img src="docs/assets/architecture.svg" alt="Kiến trúc hai tiến trình Broker và Sandboxed Worker của Rook" width="100%" />
+ <img src="docs/assets/architecture.png" alt="Kiến trúc hai tiến trình Broker và Sandboxed Worker của Rook" width="100%" />
 </div>
 
 - **Cách ly tiến trình**: `rook-worker` chạy trong `/usr/bin/sandbox-exec` (macOS) với nền tảng Landlock + `seccomp-bpf` cho Linux `x86_64`/`aarch64`: không quyền mạng, không đọc/ghi đĩa, không tạo tiến trình con.

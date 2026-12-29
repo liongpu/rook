@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/rook-hero.svg" alt="Rook: Navegador Rust con sandbox de SO para agentes de IA" width="100%" />
+<img src="docs/assets/rook-hero.png" alt="Rook: Navegador Rust con sandbox de SO para agentes de IA" width="100%" />
 
 <p>
  <img src="https://img.shields.io/badge/Core-Rust-F3F4F6?style=flat-square&labelColor=FFFFFF&color=111827" alt="Rust Core" />
@@ -41,7 +41,7 @@ En lugar de envolver Chromium o Playwright, Rook implementa en Rust puro su prop
 ## Benchmarks
 
 <div align="center">
- <img src="docs/assets/benchmark-4-browsers.svg" alt="Benchmark Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
+ <img src="docs/assets/benchmark-4-browsers.png" alt="Benchmark Rook vs Safari 27.3 vs Chrome 159 vs Firefox 162 vs Opera 142" width="100%" />
 </div>
 
 ### Comparativa frente a navegadores convencionales (Apple Silicon macOS)
@@ -65,7 +65,7 @@ Medido en 6 flujos HTTP locales idénticos (cascada CSS, consultas DOM y `Mutati
 ## Capacidades para agentes
 
 <div align="center">
- <img src="docs/assets/anti-prompt-injection.svg" alt="Escudo anti-Prompt-Injection consciente del layout en Rook" width="100%" />
+ <img src="docs/assets/anti-prompt-injection.png" alt="Escudo anti-Prompt-Injection consciente del layout en Rook" width="100%" />
 </div>
 
 - **Filtrado anti-Prompt-Injection consciente del layout**: Elimina automáticamente 6 vectores de texto oculto (`opacity: 0`, mismo color que el fondo, micro-fuente `<= 1px`, fuera de pantalla `-9999px`, `0×0 overflow:hidden`, `hidden`/`inert`/`aria-hidden`) durante el cálculo de layout en Rust.
@@ -121,7 +121,7 @@ codex mcp add rook -- /path/to/rook/target/rook-stall-strict/release/rook mcp --
 ## Arquitectura de seguridad
 
 <div align="center">
- <img src="docs/assets/architecture.svg" alt="Arquitectura de dos procesos con sandbox de Rook" width="100%" />
+ <img src="docs/assets/architecture.png" alt="Arquitectura de dos procesos con sandbox de Rook" width="100%" />
 </div>
 
 - **Broker de confianza (`rook`)**: gestiona `rustls` TLS fijado, bloqueo SSRF, proxy, cookies, perfiles AES-256-GCM y watchdog de 10 ms (30 s CPU / 256 MiB RSS / límite 250 ms).
