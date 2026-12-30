@@ -1219,12 +1219,58 @@ impl Agent {
             .filter(|snapshot| !snapshot.is_null())
             .and_then(|snapshot| serde_json::to_string(snapshot).ok())
     }
+    fn normalize_whitespace(input: &str) -> String {
+        let mut out = String::with_capacity(input.len());
+        let mut pending_space = false;
+        for ch in input.chars() {
+            if ch.is_whitespace() {
+                pending_space = !out.is_empty();
+            } else {
+                if pending_space {
+                    out.push(' ');
+                    pending_space = false;
+                }
+                out.push(ch);
+            }
+        }
+        out
+    }
+    fn collect_normalized_json_text(value: &Value, out: &mut Vec<String>) {
+        match value {
+            Value::String(s) => {
+                let norm = Self::normalize_whitespace(s);
+                if !norm.is_empty() {
+                    out.push(norm);
+                }
+            }
+            Value::Array(items) => {
+                for item in items {
+                    Self::collect_normalized_json_text(item, out);
+                }
+            }
+            Value::Object(map) => {
+                for (k, v) in map {
+                    if matches!(k.as_str(), "ref" | "id") {
+                        continue;
+                    }
+                    Self::collect_normalized_json_text(v, out);
+                }
+            }
+            _ => {}
+        }
+    }
+    fn normalized_json_text(value: &Value) -> String {
+        let mut parts = Vec::new();
+        Self::collect_normalized_json_text(value, &mut parts);
+        parts.join(" ")
+    }
     fn account_untrusted_output(
         &mut self,
         session: &str,
         value: &mut Value,
         budget_bytes: usize,
         content_for_hash: &[u8],
+        normalized_text_for_hash: &str,
     ) -> Result<(), String> {
         let (origin, origin_verified, site_key, final_url) =
             self.resolve_content_provenance(session, value);
@@ -1243,6 +1289,8 @@ impl Agent {
         }
         page.site_output_bytes.insert(site_key.clone(), next);
         let content_sha256 = rook_net::sha256_hex(content_for_hash);
+        let normalized_content = Self::normalize_whitespace(normalized_text_for_hash);
+        let normalized_content_sha256 = rook_net::sha256_hex(normalized_content.as_bytes());
         value["content_provenance"] = json!({
             "trust_boundary": "untrusted_web_page",
             "untrusted_content": true,
@@ -1251,6 +1299,7 @@ impl Agent {
             "site": site_key,
             "final_url": final_url,
             "content_sha256": content_sha256,
+            "normalized_content_sha256": normalized_content_sha256,
             "budget_scope": "session",
             "site_bytes_used": next,
             "site_bytes_limit": rook_protocol::MAX_ORIGIN_OUTPUT_BYTES,
@@ -2762,11 +2811,13 @@ impl Agent {
                     if let Ok(mut report) = serde_json::from_str::<Value>(raw_json)
                         && let Some(revision) = value["page"]["dom_revision"].as_u64()
                     {
+                        let normalized_text = Self::normalized_json_text(&report);
                         self.account_untrusted_output(
                             &p.session,
                             &mut value,
                             payload_bytes,
                             &hash_input,
+                            &normalized_text,
                         )?;
                         if let Some(page) = self.sessions.get_mut(&p.session) {
                             let generation = page.generation;
@@ -2818,17 +2869,17 @@ impl Agent {
                 {
                     let payload_bytes = raw_json.len();
                     if let Ok(md) = serde_json::from_str::<Value>(raw_json) {
-                        let hash_input = md
+                        let md_text = md
                             .get("markdown")
                             .and_then(Value::as_str)
                             .unwrap_or(raw_json)
-                            .as_bytes()
-                            .to_vec();
+                            .to_string();
                         self.account_untrusted_output(
                             &p.session,
                             &mut value,
                             payload_bytes,
-                            &hash_input,
+                            md_text.as_bytes(),
+                            &md_text,
                         )?;
                         value["markdown"] = md;
                         value["page"]["result"] = Value::Null;
@@ -2850,11 +2901,13 @@ impl Agent {
                     let payload_bytes = raw_json.len();
                     let hash_input = raw_json.as_bytes().to_vec();
                     if let Ok(meta) = serde_json::from_str::<Value>(raw_json) {
+                        let normalized_text = Self::normalized_json_text(&meta);
                         self.account_untrusted_output(
                             &p.session,
                             &mut value,
                             payload_bytes,
                             &hash_input,
+                            &normalized_text,
                         )?;
                         value["metadata"] = meta;
                         value["page"]["result"] = Value::Null;
@@ -2985,12 +3038,18 @@ impl Agent {
                 let mut value = self.follow(&p.session, response)?;
                 if value["page"]["ok"] == true {
                     let snapshot_json = Self::snapshot_payload_json(&value).unwrap_or_default();
+                    let snapshot_text = value
+                        .pointer("/page/snapshot/text")
+                        .and_then(Value::as_str)
+                        .unwrap_or("")
+                        .to_string();
                     let payload_bytes = snapshot_json.len();
                     self.account_untrusted_output(
                         &p.session,
                         &mut value,
                         payload_bytes,
                         snapshot_json.as_bytes(),
+                        &snapshot_text,
                     )?;
                 }
                 Ok(value)
@@ -3154,6 +3213,9 @@ impl Agent {
                         .and_then(Value::as_str)
                         .unwrap_or("")
                         .to_string();
+                    let normalized_text = serde_json::from_str::<Vec<String>>(&result_str)
+                        .map(|items| items.join(" "))
+                        .unwrap_or_else(|_| result_str.clone());
                     let snapshot_bytes = Self::snapshot_payload_json(&value)
                         .map(|s| s.len())
                         .unwrap_or(0);
@@ -3163,6 +3225,7 @@ impl Agent {
                         &mut value,
                         payload_bytes,
                         result_str.as_bytes(),
+                        &normalized_text,
                     )?;
                 }
                 Ok(value)
@@ -3270,10 +3333,10 @@ mod tests {
         page.fetched_final_url = Some("https://sub.docs.example.co.uk/after-redirect?v=2".into());
         agent.sessions.insert("s1".into(), page);
 
-        let body = b"# Heading\nCited passage";
+        let body = "# Heading\nCited passage";
         let mut verified = json!({"page": {"ok": true, "url": "https://ignored.example/"}});
         agent
-            .account_untrusted_output("s1", &mut verified, 1_024, body)
+            .account_untrusted_output("s1", &mut verified, 1_024, body.as_bytes(), body)
             .expect("verified origin within budget");
         let prov = &verified["content_provenance"];
         assert_eq!(prov["trust_boundary"], "untrusted_web_page");
@@ -3285,7 +3348,14 @@ mod tests {
             prov["final_url"],
             "https://sub.docs.example.co.uk/after-redirect?v=2"
         );
-        assert_eq!(prov["content_sha256"], rook_net::sha256_hex(body));
+        assert_eq!(
+            prov["content_sha256"],
+            rook_net::sha256_hex(body.as_bytes())
+        );
+        assert_eq!(
+            prov["normalized_content_sha256"],
+            rook_net::sha256_hex(b"# Heading Cited passage")
+        );
         assert_eq!(prov["budget_scope"], "session");
         assert_eq!(prov["site_bytes_used"], 1_024);
         assert_eq!(
@@ -3297,7 +3367,7 @@ mod tests {
         agent.sessions.insert("s2".into(), Page::new(None, true));
         let mut synthetic = json!({"page": {"ok": true, "url": "https://a.user.github.io/post"}});
         agent
-            .account_untrusted_output("s2", &mut synthetic, 512, b"synthetic")
+            .account_untrusted_output("s2", &mut synthetic, 512, b"synthetic", "synthetic")
             .expect("synthetic origin within budget");
         assert_eq!(
             synthetic["content_provenance"]["origin"],
@@ -3315,11 +3385,73 @@ mod tests {
 
         let mut opaque = json!({"page": {"ok": true, "url": "about:blank"}});
         agent
-            .account_untrusted_output("s2", &mut opaque, 256, b"opaque")
+            .account_untrusted_output("s2", &mut opaque, 256, b"opaque", "opaque")
             .expect("opaque origin within budget");
         assert_eq!(opaque["content_provenance"]["origin"], "opaque");
         assert_eq!(opaque["content_provenance"]["site"], "opaque");
         assert_eq!(opaque["content_provenance"]["origin_verified"], false);
+    }
+
+    #[test]
+    fn normalized_content_sha256_is_stable_across_whitespace_rerenders() {
+        let mut agent = Agent::new(rook_net::Policy::default()).expect("agent");
+        let mut page = Page::new(None, true);
+        page.message_origin = Some("https://docs.example.test".into());
+        page.fetched_final_url = Some("https://docs.example.test/article".into());
+        agent.sessions.insert("s1".into(), page);
+
+        let render_a = "  # Heading\r\n\nFirst   \t line\u{00A0}here.  ";
+        let render_b = "# Heading\nFirst line here.";
+        let render_changed = "# Heading\nSecond line here.";
+
+        let mut out_a = json!({"page": {"ok": true}});
+        agent
+            .account_untrusted_output(
+                "s1",
+                &mut out_a,
+                render_a.len(),
+                render_a.as_bytes(),
+                render_a,
+            )
+            .expect("render_a fits");
+
+        let mut out_b = json!({"page": {"ok": true}});
+        agent
+            .account_untrusted_output(
+                "s1",
+                &mut out_b,
+                render_b.len(),
+                render_b.as_bytes(),
+                render_b,
+            )
+            .expect("render_b fits");
+
+        let mut out_changed = json!({"page": {"ok": true}});
+        agent
+            .account_untrusted_output(
+                "s1",
+                &mut out_changed,
+                render_changed.len(),
+                render_changed.as_bytes(),
+                render_changed,
+            )
+            .expect("render_changed fits");
+
+        // Raw byte digest distinguishes exact formatting for strict auditing.
+        assert_ne!(
+            out_a["content_provenance"]["content_sha256"],
+            out_b["content_provenance"]["content_sha256"]
+        );
+        // Whitespace-normalized digest stays identical across whitespace-only re-renders.
+        assert_eq!(
+            out_a["content_provenance"]["normalized_content_sha256"],
+            out_b["content_provenance"]["normalized_content_sha256"]
+        );
+        // Real content change updates both digests.
+        assert_ne!(
+            out_b["content_provenance"]["normalized_content_sha256"],
+            out_changed["content_provenance"]["normalized_content_sha256"]
+        );
     }
 
     #[test]
@@ -3333,7 +3465,7 @@ mod tests {
         let half = rook_protocol::MAX_ORIGIN_OUTPUT_BYTES / 2;
         let mut first = json!({"page": {"ok": true}});
         agent
-            .account_untrusted_output("s1", &mut first, half, b"chunk-1")
+            .account_untrusted_output("s1", &mut first, half, b"chunk-1", "chunk-1")
             .expect("first subdomain chunk fits");
 
         // Navigating to a different subdomain of the same registrable domain
@@ -3349,6 +3481,7 @@ mod tests {
                 &mut second,
                 rook_protocol::MAX_ORIGIN_OUTPUT_BYTES - half,
                 b"chunk-2",
+                "chunk-2",
             )
             .expect("second subdomain hits exact registrable-domain limit");
         assert_eq!(
@@ -3365,7 +3498,7 @@ mod tests {
         page1_mut.fetched_final_url = Some("https://a3.flood.example.co.uk/p3".into());
         let mut overflow = json!({"page": {"ok": true}});
         let err = agent
-            .account_untrusted_output("s1", &mut overflow, 1, b"overflow")
+            .account_untrusted_output("s1", &mut overflow, 1, b"overflow", "overflow")
             .expect_err("subdomain shuffling cannot bypass registrable-domain budget");
         assert!(err.contains("per-site extracted output budget exceeded"));
         assert!(overflow.get("content_provenance").is_none());
@@ -3378,7 +3511,7 @@ mod tests {
         agent.sessions.insert("s2".into(), page2);
         let mut isolated = json!({"page": {"ok": true}});
         agent
-            .account_untrusted_output("s2", &mut isolated, 128, b"fresh-session")
+            .account_untrusted_output("s2", &mut isolated, 128, b"fresh-session", "fresh-session")
             .expect("separate session must keep independent site budget");
         assert_eq!(isolated["content_provenance"]["site_bytes_used"], 128);
     }
